@@ -14,6 +14,11 @@ Prueft:
       (Basis v1, A v1, v2, A v2) -> T^4/Z_3 aequivariant = (T^2_hex/Z_3)^2
   P10 Metrik verschieden: A2+A2 (Minimalnorm 2) ist kein Teilgitter endlichen Index von D4
   P11 Nulltest: Z_3-Wirkungen mit Spur 1 (Eigenwerte 1,1,w,w^2) haben keine isolierten Fixpunkte
+  P12 Fall B: Rotationszahl 74/75 schliesst nach genau 75 Umlaeufen (ggT = 1)
+  P13 Quintenkette schliesst nie: 3^a = 2^b nur fuer a=b=0; Naeherungen 12, 41, 53 mit Restkomma
+  P14 Wolfsquinte: pythagoreisches Komma in einer Quinte gesammelt (678,49 Cent statt 701,96)
+  P15 reine Stimmung: Quintenfolge auf dem Kreis gleichverteilt (Diskrepanz faellt)
+  P16 Fall C: Rekursion xi_{n+1} = xi_n (1 - 100 xi_n), kumulierter Defekt waechst wie ln n -> keine Schliessung
 """
 import itertools
 from fractions import Fraction as Fr
@@ -155,5 +160,48 @@ check(f"P10 det(A2+A2)/det(D4) = {q} ist kein Quadrat einer ganzen Zahl -> kein 
 B1 = sp.diag(sp.eye(2), A)
 check("P11 Spur-1-Wirkung (1,1,w,w^2): det(1-A)=0, Fixmenge nicht isoliert",
       (sp.eye(4) - B1).det() == 0)
+
+# ---------- P12: Fall B ----------
+from math import gcd, log2, log
+check("P12 Rotationszahl 74/75: ggT(74,75)=1, Schliessung nach genau 75 Umlaeufen",
+      gcd(74, 75) == 1 and min(k for k in range(1, 200) if (74 * k) % 75 == 0) == 75)
+
+# ---------- P13: Quintenkette ----------
+# 3^a = 2^b mit a,b>0 unmoeglich (eindeutige Primfaktorzerlegung); Naeherungen
+rests = {}
+for N, Q in [(12, 7), (41, 24), (53, 31)]:
+    rests[N] = 1200 * (N * log2(3 / 2) - Q)
+check("P13 keine exakte Schliessung; Restkommas (Cent) " +
+      ", ".join(f"{k}: {v:.3f}" for k, v in rests.items()),
+      all(abs(v) > 0 for v in rests.values()) and abs(rests[12] - 23.46) < 0.01)
+
+# ---------- P14: Wolfsquinte ----------
+pure = 1200 * log2(3 / 2)
+pyth = 1200 * (12 * log2(3 / 2) - 7)
+wolf = pure - pyth
+check(f"P14 Wolfsquinte {wolf:.2f} Cent = reine Quinte {pure:.2f} - pyth. Komma {pyth:.2f}; "
+      f"gleichstufig verteilt: {pure - pyth / 12:.2f} Cent",
+      abs(wolf - 678.49) < 0.01 and abs((pure - pyth / 12) - 700.0) < 1e-9)
+
+# ---------- P15: Gleichverteilung ----------
+def discrepancy(N):
+    pts = sorted((k * log2(3 / 2)) % 1 for k in range(N))
+    return max(max(abs((i + 1) / N - p), abs(i / N - p)) for i, p in enumerate(pts))
+D = [discrepancy(N) for N in (100, 1000, 10000)]
+check(f"P15 Diskrepanz der Quintenfolge {', '.join(f'{d:.4f}' for d in D)} faellt (dicht, gleichverteilt)",
+      D[0] > D[1] > D[2] and D[2] < 0.01)
+
+# ---------- P16: Fall C ----------
+xi = 4 / 30000
+x, S, rec = xi, 0.0, {}
+for k in range(1, 200001):
+    S += 100 * x
+    x = x * (1 - 100 * x)
+    if k in (7500, 75000):
+        rec[k] = S
+dec = rec[75000] - rec[7500]
+check(f"P16 kumulierter Defekt S(7500)={rec[7500]:.3f}, S(75000)={rec[75000]:.3f}, "
+      f"Zuwachs je Dekade {dec:.3f} ~ ln 10 = {log(10):.3f}: unbeschraenkt, keine Schliessung",
+      abs(dec - log(10)) < 0.05)
 
 print(f"\n{ok}/{n} bestanden")

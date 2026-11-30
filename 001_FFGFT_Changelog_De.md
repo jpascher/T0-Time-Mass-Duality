@@ -1512,7 +1512,7 @@ Antwort der FFGFT: Der Einwand setzt eine Dichte als Kontinuum von Teilen im Ort
 
 ## 30. November 2026 — Dok. 399: Akkordräume als Orbifolds und der Orbifold $T^4/Z_3$
 
-### Dok. 399 — Dreiklangtorus, übermäßiger Dreiklang, Diesis und die neun Fixpunkte (De 8 / En 7 Seiten)
+### Dok. 399 — Dreiklangtorus, übermäßiger Dreiklang, Diesis und die neun Fixpunkte (De 9 / En 8 Seiten)
 
 Anlass: Die Musiktheorie beschreibt Akkorde aus $n$ Tönen als Orbifold $T^n/S_n$ (Tymoczko 2006; Callender, Quinn, Tymoczko 2008) **[Q]**. Der FFGFT-Träger ist ebenfalls ein Orbifold, $T^4/Z_3$, dessen $Z_3$-Wirkung in D4 liegt (Dok. 314). Das Dokument rechnet nach, wie weit die Übereinstimmung reicht.
 
@@ -1520,5 +1520,7 @@ Dreiklänge modulo Transposition bilden einen hexagonalen Torus, auf dem die zyk
 
 Kernaussage: Der übermäßige Dreiklang ist nur dann ein Fixpunkt, wenn die Stufenzahl durch 3 teilbar ist; in reiner Stimmung fehlt die Diesis $128/125$, der zweite Generator des Quotienten aus Dok. 358 **[B]**. Das ist das hörbare Gegenstück zu Satz A aus Dok. 358: exakte $Z_3$-Symmetrie und reine Stimmung schließen einander aus. Offen bzw. gewählt: zweiter Faktor als rhythmische Phase **[S]**, Stimmtausch als Entsprechung der Sektorpaarung (Dok. 336) **[S]**.
 
-**Prüfskript:** 2/python/Dok399_Skripte/pruef_399_akkord_orbifold.py — 18/18 PASS
+Wenn die Rekursion nicht schließt: Die Nicht-Schließung sitzt nur in der ausgerollten Beschreibung, Träger und neun Fixpunkte bleiben exakt (Dok. 314) **[B]**. Fall B (eingefrorenes $\xi$, Rotationszahl $74/75$) schließt nach genau 75 Umläufen; musikalisch entspricht das einem diskreten Torus, dessen Komma entweder verteilt (gleichstufig) oder als Wolfsquinte in einer Naht gesammelt ist **[B]**. Die reine Stimmung liegt dazwischen: konstanter, irrationaler Schritt, dichte und nie schließende Wicklung **[E]**/**[B]**. Fall C (laufende Rekursion) hat einen kumulierten Defekt, der wie $\ln n$ wächst, und wird zur Spirale (Dok. 333) **[B]**; die Zuordnung der musikalischen Fälle ist eine Lesart **[S]**.
+
+**Prüfskript:** 2/python/Dok399_Skripte/pruef_399_akkord_orbifold.py — 23/23 PASS
 **Register:** kein Eintrag.
