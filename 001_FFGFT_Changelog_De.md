@@ -1507,3 +1507,18 @@ Antwort der FFGFT: Der Einwand setzt eine Dichte als Kontinuum von Teilen im Ort
 
 **Prüfskript:** 2/python/Dok398_Skripte/pruef_398_dichte_selbstwechselwirkung.py — 18/18 PASS
 **Register:** kein Eintrag.
+
+---
+
+## 30. November 2026 — Dok. 399: Akkordräume als Orbifolds und der Orbifold $T^4/Z_3$
+
+### Dok. 399 — Dreiklangtorus, übermäßiger Dreiklang, Diesis und die neun Fixpunkte (De 8 / En 7 Seiten)
+
+Anlass: Die Musiktheorie beschreibt Akkorde aus $n$ Tönen als Orbifold $T^n/S_n$ (Tymoczko 2006; Callender, Quinn, Tymoczko 2008) **[Q]**. Der FFGFT-Träger ist ebenfalls ein Orbifold, $T^4/Z_3$, dessen $Z_3$-Wirkung in D4 liegt (Dok. 314). Das Dokument rechnet nach, wie weit die Übereinstimmung reicht.
+
+Dreiklänge modulo Transposition bilden einen hexagonalen Torus, auf dem die zyklische Stimmvertauschung als Drehung um $120^\circ$ wirkt; ihre drei Fixpunkte sind das Unisono und die beiden Lagen des übermäßigen Dreiklangs **[B]**. Der Stimmtausch macht daraus Spiegelränder, die $T^4/Z_3$ nicht hat. Zwei Dreiklangtori ergeben neun Fixpunkte, und weil $\mathbb{Z}[\omega]$ ein Hauptidealring ist, sind sie äquivariant derselbe Orbifold wie der aus D4; eine explizite Basis $(v_1,Av_1,v_2,Av_2)$ ist gefunden **[B]**. Die Metrik ist verschieden: $A_2\oplus A_2$ ist kein Teilgitter endlichen Index von D4 **[B]**.
+
+Kernaussage: Der übermäßige Dreiklang ist nur dann ein Fixpunkt, wenn die Stufenzahl durch 3 teilbar ist; in reiner Stimmung fehlt die Diesis $128/125$, der zweite Generator des Quotienten aus Dok. 358 **[B]**. Das ist das hörbare Gegenstück zu Satz A aus Dok. 358: exakte $Z_3$-Symmetrie und reine Stimmung schließen einander aus. Offen bzw. gewählt: zweiter Faktor als rhythmische Phase **[S]**, Stimmtausch als Entsprechung der Sektorpaarung (Dok. 336) **[S]**.
+
+**Prüfskript:** 2/python/Dok399_Skripte/pruef_399_akkord_orbifold.py — 18/18 PASS
+**Register:** kein Eintrag.
