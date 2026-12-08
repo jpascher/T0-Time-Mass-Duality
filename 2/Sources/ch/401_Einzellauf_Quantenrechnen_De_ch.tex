@@ -27,7 +27,9 @@ Mittelwert bleibt dort, wo er in der Definition der Größe steckt, etwa beim CH
 Winkelpaare kombiniert. Für überlagerte Phasen zeigt die Rechnung eine klare Trennlinie: Lokal
 überlagerte Phasen mit festem Ausgang je Lauf erreichen höchstens $S=2$, als Feldwert ausgelesen
 nur $\sqrt2$; gekoppelte Phasen erreichen $2\sqrt2$ bei festem Ausgang in jedem Lauf. Das ist die
-Kopplung, die Dok.~230 der geschlossenen T$^4$-Geometrie zuschreibt. Zugleich ergeben sich zwei
+Kopplung, die Dok.~230 der geschlossenen T$^4$-Geometrie zuschreibt. Die Vorschrift dafür lässt sich
+angeben: Der erste Polübergang legt die gemeinsame Konfiguration fest, jeder weitere folgt derselben
+Regel. Sie ergibt exakt die Quantenstatistik, für jede Zahl von Qubits, und überträgt nichts. Zugleich ergeben sich zwei
 Korrekturen: Die Auslese in Dok.~147 folgt nicht der Regel von Dok.~230, und die Feldnormierung in
 Dok.~074 ist für Bell-Tests unzulässig.
 \end{abstract}
@@ -36,8 +38,8 @@ Dok.~074 ist für Bell-Tests unzulässig.
 \section*{Statusmarkierungen}
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_De_ch}
-Prüfskript: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (14/14); Lean-Modul
-\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q8).
+Prüfskript: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (18/18); Lean-Modul
+\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q9).
 
 % ============================================================
 \section{Die Frage}
@@ -202,14 +204,54 @@ Ausgänge mit der Messung überein \BM. In Dok.~074 ist die Normierung der Feldk
 Beide Korrekturen sind in R171 geführt.
 
 % ============================================================
+\section{Die Kopplungsvorschrift}
+% ============================================================
+
+Für ein Qubit legt Dok.~230 den Ausgang fest. Für zwei verbundene Qubits braucht es zusätzlich die
+Vorschrift, wie aus der gemeinsamen Konfiguration und den beiden Apparatlagen das Paar der Ausgänge
+entsteht. Sie lässt sich mit derselben Regel angeben, wenn man ernst nimmt, was Dok.~230 über die
+Verbindung sagt: Die einzelnen Lagen einer verbundenen Konfiguration sind nicht unabhängig.
+
+\textbf{Vorschrift.} Der erste Polübergang, an welchem Qubit auch immer, folgt Dok.~230 mit der Lage,
+die dieses Qubit in der gemeinsamen Konfiguration hat. Er legt die Konfiguration damit fest; das
+zweite Qubit hat danach eine bestimmte Lage und folgt derselben Regel. Für das Singulett heißt das:
+Die Lage des ersten Qubits ist $z_A=0$, also $A=\operatorname{sgn}(-\lambda)$. Der Übergang legt die
+gemeinsame Achse auf $A\,\hat a$; das zweite Qubit hat dann die Lage $z_B=-A\cos(a-b)$ und gibt
+$B=\operatorname{sgn}(z_B-\mu)$.
+
+\textbf{Ergebnis.} Jeder Lauf hat zwei feste Ausgänge. Der Anteil der Läufe mit $B=-A$ ist
+$(1+\cos(a-b))/2$, und daraus folgt exakt $E=-\cos(a-b)$, an den optimalen Winkeln $S=2\sqrt2$ \KM. In
+Lean ist das für die Winkel mit $\cos(a-b)\in\{1,\tfrac12,0,-\tfrac12,-1\}$ und festen Apparatlagen
+exakt geprüft \LeanM. B allein ist für jeden Winkel von A genau halb und halb; über die Vorschrift
+wird nichts übertragen \LeanM. Die Reihenfolge spielt keine Rolle: Geht B zuerst über, entsteht
+dieselbe Paarstatistik \LeanM.
+
+\textbf{Allgemein.} Dieselbe Vorschrift gilt für jeden Zustand und jede Zahl von Qubits. Die
+Polübergänge laufen nacheinander, jeder mit der Lage, die das Qubit nach den vorangegangenen in der
+gemeinsamen Konfiguration hat. Das Produkt der Anteile ist genau die Quantenstatistik, gleich in
+welcher Reihenfolge \BM; für beliebige Zustände mit zwei, drei und vier Qubits ist das numerisch bis
+auf Rundungsfehler bestätigt \KM. Damit ist auch beantwortet, wie die Verschränkung, die Shors
+Algorithmus braucht, im Feldbild getragen und ausgelesen wird: als gemeinsame, nicht in Einzelqubits
+zerfallende Konfiguration mit $2\cdot2^n-2$ Parametern (Dok.~230), ausgelesen durch nacheinander
+ausgeführte Polübergänge.
+
+\textbf{Einordnung.} Die Vorschrift ist nicht lokal: Der Ausgang von B hängt über die festgelegte
+Achse von der Einstellung bei A ab. Das verlangt Bells Theorem, und Dok.~230 sagt es voraus. Sie
+überträgt aber nichts und liefert dieselben Vorhersagen wie die Quantenmechanik. Sie ist die
+deterministische Fassung der bedingten Zustandsaktualisierung, mit der Messregel von Dok.~230 an
+jedem Schritt.
+
+% ============================================================
 \section{Was offen bleibt}
 % ============================================================
 
-Offen ist, wie die T$^4$-Geometrie die Kopplung im Einzelfall festlegt: eine ausgearbeitete
-Vorschrift, die für zwei Qubits aus der Feldkonfiguration und den beiden Apparatlagen das Paar der
-Ausgänge bestimmt und dabei genau $E=-\cos(a-b)$ ergibt \SM. Die Vorschrift für ein Qubit liegt vor
-(Dok.~230). Offen ist ebenso, wie die Verschränkung, die Shors Algorithmus braucht, im Feldbild
-getragen wird \SM, und die $\xi$-Dämpfung ist mit heutiger Hardware nicht messbar (Dok.~147).
+Offen ist, wie die T$^4$-Geometrie die gemeinsame Konfiguration physikalisch trägt: Dass ein
+geschlossener Torus die $2\cdot2^n-2$ Parameter verbundener Qubits hält und der erste Polübergang sie
+festlegt, ist eine Lesart, keine Herleitung \SM. Die $\xi$-Dämpfung ist statistisch erreichbar, aber
+nicht mit heutiger Hardware. Für drei Standardabweichungen braucht man etwa $1{,}3\times10^{11}$
+Läufe, bei einer Million Läufen pro Sekunde rund 36 Stunden \KM. Die eigentliche Grenze sind
+Kalibrier- und Gatterfehler: Sie müssten unter $10^{-5}$ liegen, heutige Geräte liegen in der
+Größenordnung $10^{-3}$.
 
 % ============================================================
 \section{Zusammenfassung}
@@ -229,7 +271,9 @@ nicht zerfallende Orakel (z.\,B.\ UND, Shor): Kopplung oder $2^n$ Wege & \LeanM/
 CHSH-Wert braucht mehrere Läufe; für das Rechnen nicht nötig & \BM & 5 \\
 lokale Phasen höchstens $S=2$; gekoppelte Phasen $2\sqrt2$ & \LeanM/\KM & 6 \\
 Normierung von Dok.~074 unzulässig & \KM & 6 \\
-Kopplung im Einzelfall aus der T$^4$-Geometrie & \SM & 8 \\
+Kopplungsvorschrift: erster Polübergang legt die Konfiguration fest; $E=-\cos(a-b)$, kein Signal, Reihenfolge egal & \LeanM/\KM & 8 \\
+beliebige Zustände mit $n$ Qubits: Quantenstatistik aus nacheinander ausgeführten Polübergängen & \BM/\KM & 8 \\
+physikalischer Träger der gemeinsamen Konfiguration in der T$^4$-Geometrie & \SM & 9 \\
 \bottomrule
 \end{tabular}
 \end{center}

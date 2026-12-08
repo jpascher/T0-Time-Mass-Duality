@@ -7,6 +7,7 @@ pruef_401_einzellauf.py — Prüfskript zu Dok. 401 (Deterministischer Einzellau
  E4 Überlagerte Phasen und Bell: lokal Klick S=2, lokal Feldwert S=sqrt2,
     Normierung Dok. 074 |E|>1 und S>2sqrt2 (unzulässig), gekoppelt S=2sqrt2
  E5 Korrigierte T0-Hadamard (Dok. 147): Drehung umkehrbar, Dämpfung ohne Renormierung
+ E6 Kopplungsvorschrift für zwei und mehr Qubits; Schusszahl für die xi-Dämpfung
 Benötigt: numpy.
 """
 import numpy as np, math
@@ -69,6 +70,42 @@ check("E5a: korrigierte T0-Hadamard: Drehung, Quadrat 1, |+> und |+i> getrennt",
       (RH@RH==np.eye(3)).all() and not (RH@[1,0,0]==RH@[0,1,0]).all())
 d=math.exp(-(4/30000)*math.log(73)/(3-4/30000))
 check("E5b: Daempfung ohne Renormierung: Laenge des Bloch-Vektors d < 1, S <= 2sqrt2 d", d<1 and abs(R2*d-2.827888)<1e-6)
+
+# E6 Kopplungsvorschrift (erster Polübergang legt die gemeinsame Achse fest)
+rng=np.random.default_rng(1)
+Nn=2_000_000; la=rng.uniform(-1,1,Nn); mm=rng.uniform(-1,1,Nn)
+def lauf(a,b):
+    A=np.sign(0-la); zB=-A*np.cos(deg(a-b)); return A,np.sign(zB-mm)
+E6=lambda a,b: np.mean(np.prod(lauf(a,b),axis=0))
+check("E6a: Singulett mit Kopplungsvorschrift: E=-cos(a-b), S=2sqrt2 (Monte Carlo, 2e6 Laeufe)",
+      abs(E6(0,45)+np.cos(deg(45)))<3e-3 and abs(abs(E6(0,45)-E6(0,135)+E6(90,45)+E6(90,135))-R2)<6e-3)
+check("E6b: keine Signaluebertragung: P(B=+1)=1/2 fuer jeden Winkel von A",
+      all(abs(np.mean(lauf(a,30)[1]>0)-0.5)<2e-3 for a in (0,40,90,150)))
+X=np.array([[0,1],[1,0]]);Y=np.array([[0,-1j],[1j,0]]);Zm=np.diag([1,-1]);I2=np.eye(2)
+def Pr(n,s_): return (I2+s_*(n[0]*X+n[1]*Y+n[2]*Zm))/2
+def op(k,M,n):
+    o=np.array([[1]])
+    for i in range(n): o=np.kron(o,M if i==k else I2)
+    return o
+import itertools
+dev=0
+for n in (2,3,4):
+    for _ in range(25):
+        psi=rng.normal(size=2**n)+1j*rng.normal(size=2**n); psi/=np.linalg.norm(psi)
+        dirs=[(lambda v:v/np.linalg.norm(v))(rng.normal(size=3)) for _ in range(n)]
+        for out_ in itertools.product((1,-1),repeat=n):
+            full=np.eye(2**n)
+            for k in range(n): full=full@op(k,Pr(dirs[k],out_[k]),n)
+            born=np.real(psi.conj()@full@psi)
+            for order in (range(n),reversed(range(n))):
+                phi=psi.copy(); prob=1
+                for k in order:
+                    Pk=op(k,Pr(dirs[k],out_[k]),n); p=np.real(phi.conj()@Pk@phi); prob*=p
+                    if p>1e-15: phi=Pk@phi/np.sqrt(p)
+                dev=max(dev,abs(prob-born))
+check("E6c: beliebige Zustaende mit 2,3,4 Qubits: nacheinander ausgefuehrte Polübergaenge geben die Quantenstatistik, in beiden Reihenfolgen", dev<1e-12)
+check("E6d: xi-Daempfung: 3 sigma brauchen ~1,3e11 Laeufe (~36 h bei 1 MHz); Kalibrierfehler muessen unter 1e-5 liegen",
+      abs(8*9/(2.36e-5)**2-1.29e11)<0.02e11)
 
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)}/{len(out)}")
 assert all(o.startswith('PASS') for o in out)

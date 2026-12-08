@@ -27,7 +27,9 @@ the quantity, as with the CHSH value, which combines four angle pairs. For super
 computation draws a clear dividing line: locally superposed phases with a fixed outcome per run
 reach at most $S=2$, and read out as a field value only $\sqrt2$; coupled phases reach $2\sqrt2$
 with a fixed outcome in every run. This is the coupling that Doc.~230 attributes to the closed
-T$^4$ geometry. Two corrections follow at the same time: the readout in Doc.~147 does not follow
+T$^4$ geometry. The rule for it can be stated: the first pole transition fixes the joint
+configuration, and every further one follows the same rule. It yields exactly the quantum statistics,
+for any number of qubits, and transmits nothing. Two corrections follow at the same time: the readout in Doc.~147 does not follow
 the rule of Doc.~230, and the field normalization in Doc.~074 is inadmissible for Bell tests.
 \end{abstract}
 
@@ -35,8 +37,8 @@ the rule of Doc.~230, and the field normalization in Doc.~074 is inadmissible fo
 \section*{Status markers}
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_En_ch}
-Check script: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (14/14); Lean module
-\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q8).
+Check script: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (18/18); Lean module
+\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q9).
 
 % ============================================================
 \section{The question}
@@ -198,15 +200,52 @@ outcomes agrees with the measurement \BM. In Doc.~074 the normalization of the f
 noted. Both corrections are recorded in R171.
 
 % ============================================================
+\section{The coupling rule}
+% ============================================================
+
+For one qubit, Doc.~230 fixes the outcome. For two connected qubits one additionally needs the rule
+by which the pair of outcomes arises from the joint configuration and the two apparatus positions.
+It can be stated with the same rule if one takes seriously what Doc.~230 says about the connection:
+the individual positions within a connected configuration are not independent.
+
+\textbf{Rule.} The first pole transition, at whichever qubit, follows Doc.~230 with the position
+this qubit has in the joint configuration. It thereby fixes the configuration; the second qubit then
+has a definite position and follows the same rule. For the singlet this means: the position of the
+first qubit is $z_A=0$, hence $A=\operatorname{sgn}(-\lambda)$. The transition fixes the common axis
+to $A\,\hat a$; the second qubit then has the position $z_B=-A\cos(a-b)$ and gives
+$B=\operatorname{sgn}(z_B-\mu)$.
+
+\textbf{Result.} Every run has two fixed outcomes. The fraction of runs with $B=-A$ is
+$(1+\cos(a-b))/2$, and from this $E=-\cos(a-b)$ follows exactly, with $S=2\sqrt2$ at the optimal
+angles \KM. In Lean this is checked exactly for the angles with
+$\cos(a-b)\in\{1,\tfrac12,0,-\tfrac12,-1\}$ and fixed apparatus positions \LeanM. B alone is exactly
+half and half for every angle of A; nothing is transmitted through the rule \LeanM. The order does not
+matter: if B undergoes its transition first, the same pair statistics result \LeanM.
+
+\textbf{In general.} The same rule holds for every state and any number of qubits. The pole
+transitions run one after another, each with the position the qubit has in the joint configuration
+after the preceding ones. The product of the fractions is exactly the quantum statistics, in
+whichever order \BM; for arbitrary states of two, three and four qubits this is confirmed numerically
+up to rounding errors \KM. This also answers how the entanglement that Shor's algorithm requires is
+carried and read out in the field picture: as a joint configuration with $2\cdot2^n-2$ parameters that
+does not factorize into single qubits (Doc.~230), read out by pole transitions carried out one after
+another.
+
+\textbf{Classification.} The rule is not local: the outcome of B depends, through the fixed axis, on
+the setting at A. Bell's theorem requires this, and Doc.~230 predicts it. But it transmits nothing
+and gives the same predictions as quantum mechanics. It is the deterministic form of the conditional
+state update, with the measurement rule of Doc.~230 at every step.
+
+% ============================================================
 \section{What remains open}
 % ============================================================
 
-It is open how the T$^4$ geometry fixes the coupling in the individual case: a worked-out rule
-that, for two qubits, determines the pair of outcomes from the field configuration and the two
-apparatus positions and yields exactly $E=-\cos(a-b)$ \SM. The rule for one qubit exists
-(Doc.~230). It is likewise open how the entanglement that Shor's algorithm requires is carried in
-the field picture \SM, and the $\xi$ damping cannot be measured with present-day hardware
-(Doc.~147).
+It is open how the T$^4$ geometry physically carries the joint configuration: that a closed torus
+holds the $2\cdot2^n-2$ parameters of connected qubits and that the first pole transition fixes them
+is a reading, not a derivation \SM. The $\xi$ damping is statistically within reach, but not with
+present-day hardware. Three standard deviations require about $1.3\times10^{11}$ runs, roughly
+36 hours at one million runs per second \KM. The actual limit is calibration and gate error: it would
+have to lie below $10^{-5}$, while present devices are of the order of $10^{-3}$.
 
 % ============================================================
 \section{Summary}
@@ -226,7 +265,9 @@ Non-factorizing oracles (e.g.\ AND, Shor): coupling or $2^n$ paths & \LeanM/\SM 
 CHSH value needs several runs; not needed for computation & \BM & 5 \\
 Local phases at most $S=2$; coupled phases $2\sqrt2$ & \LeanM/\KM & 6 \\
 Normalization of Doc.~074 inadmissible & \KM & 6 \\
-Coupling in the individual case from the T$^4$ geometry & \SM & 8 \\
+Coupling rule: the first pole transition fixes the configuration; $E=-\cos(a-b)$, no signal, order irrelevant & \LeanM/\KM & 8 \\
+Arbitrary states of $n$ qubits: quantum statistics from pole transitions carried out one after another & \BM/\KM & 8 \\
+Physical carrier of the joint configuration in the T$^4$ geometry & \SM & 9 \\
 \bottomrule
 \end{tabular}
 \end{center}

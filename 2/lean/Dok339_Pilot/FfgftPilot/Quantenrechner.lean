@@ -37,6 +37,9 @@
   * Q8: Das Bernstein-Vazirani-Orakel zerfällt in Einzel-Bit-Phasen; n getrennte
     Interferometer mit je zwei Wegen lesen das Geheimwort aus (2n Wege, nicht 2ⁿ).
     Ein nichtlineares Orakel (UND) zerfällt nicht.
+  * Q9: Kopplungsvorschrift für das Singulett: Erster Polübergang nach Dok. 230 legt die
+    gemeinsame Achse fest, der zweite folgt derselben Regel. E = −cos(a − b) exakt, keine
+    Signalübertragung, Reihenfolge ohne Einfluss.
 
   Nicht Gegenstand des Beweises: die Lesart von r² als Energiedichte, die
   deterministische Auslese, die ξ-Vorhersagen und die Hardware-Messungen.
@@ -430,6 +433,48 @@ theorem Einzelinterferometer :
     Die 2×2-Anordnung hat Determinante −2 ≠ 0, also Rang 2. Solche Orakel brauchen
     gekoppelte Träger oder 2ⁿ Wege. -/
 theorem UND_zerfaellt_nicht : (1 * (-1) - 1 * 1 : Int) = -2 := by
+  decide +kernel
+
+/-! ## Q9: Kopplungsvorschrift für zwei Qubits (Singulett)
+
+  Regel: Der erste Polübergang folgt Dok. 230, A = sgn(z_A − λ), mit der Lage z_A = 0
+  des einzelnen Qubits im Singulett. Er legt die gemeinsame Achse fest; das zweite Qubit
+  sieht danach die Lage z_B = −A·cos(a − b) und folgt derselben Regel, B = sgn(z_B − μ).
+  Alle Größen mal 4: λ ∈ {−2, 2}, μ ∈ {−3, −1, 1, 3}, c₄ = 4·cos(a − b) ∈ {4, 2, 0, −2, −4}. -/
+
+def lamA : List Int := [-2, 2]
+def muB : List Int := [-3, -1, 1, 3]
+def sgnGt (x y : Int) : Int := if decide (x > y) then 1 else -1
+def ausA (l : Int) : Int := sgnGt 0 l
+def ausB (a c4 m : Int) : Int := sgnGt (-a * c4) m
+def isumme (l : List Int) : Int := l.foldl (· + ·) 0
+
+/-- Summe von A·B über alle acht Läufe; E = Summe/8. -/
+def korrSumme (c4 : Int) : Int :=
+  isumme (lamA.map (fun l => isumme (muB.map (fun m => ausA l * ausB (ausA l) c4 m))))
+
+/-- Jeder Lauf hat einen festen Ausgang, und E = −cos(a − b) exakt (Summe = −2·c₄). -/
+theorem Singulett_E :
+    ([4, 2, 0, -2, -4] : List Int).all (fun c4 => korrSumme c4 == -2 * c4) = true := by
+  decide +kernel
+
+/-- B allein ist 50:50, gleich welchen Winkel A wählt: keine Signalübertragung. -/
+def margB (c4 : Int) : Int :=
+  isumme (lamA.map (fun l => isumme (muB.map (fun m => ausB (ausA l) c4 m))))
+
+theorem kein_Signal : ([4, 2, 0, -2, -4] : List Int).all (fun c4 => margB c4 == 0) = true := by
+  decide +kernel
+
+/-- Häufigkeit des Paars (A, B) = (s, t), einmal mit A zuerst, einmal mit B zuerst. -/
+def zaehleAB (c4 s t : Int) : Nat :=
+  (lamA.map (fun l => (muB.filter (fun m => ausA l == s && ausB (ausA l) c4 m == t)).length)).foldl (· + ·) 0
+def zaehleBA (c4 s t : Int) : Nat :=
+  (lamA.map (fun l => (muB.filter (fun m => ausB (ausA l) c4 m == s && ausA l == t)).length)).foldl (· + ·) 0
+
+/-- Die Reihenfolge der beiden Polübergänge ändert die Paarstatistik nicht. -/
+theorem Reihenfolge_egal :
+    ([4, 2, 0, -2, -4] : List Int).all (fun c4 => ([1, -1] : List Int).all (fun s => ([1, -1] : List Int).all (fun t =>
+      zaehleAB c4 s t == zaehleBA c4 s t))) = true := by
   decide +kernel
 
 end FfgftPilot.Quantenrechner
