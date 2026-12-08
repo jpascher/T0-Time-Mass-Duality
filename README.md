@@ -306,8 +306,8 @@ T0-Time-Mass-Duality/
 ├── 001_FFGFT_Changelog_De.md  # laufend (ab v1.3.4)
 ├── 000_FFGFT_Changelog_De.md  # Archiv bis v1.3.3 (eingefroren)
 ├── DOCUMENTS.md               # vollständiges Dokumentenverzeichnis
-├── RELEASE_NOTES_v1_2_3.md
-├── RELEASE_NOTES_v1_2_3_de.md
+├── RELEASE_NOTES_v1_5_3_De/En.md  # current release notes (De/En)
+├── release_notes_sicherung/   # earlier release notes
 ├── README.md
 └── README.md
 ```
@@ -488,9 +488,9 @@ Further single editions: *FFGFT Narrativ — Das Kosmische Gehirn*,
 
 ## Version history
 
-The full version history with DOIs is in the release notes:
-**[RELEASE_NOTES_v1_4_5_En.md](RELEASE_NOTES_v1_4_5_En.md)** (previous:
-[v1.4.4](RELEASE_NOTES_v1_4_4_En.md)) · Changelog (German):
+Release notes of the current version: **[RELEASE_NOTES_v1_5_3_En.md](RELEASE_NOTES_v1_5_3_En.md)**.
+Earlier release notes are kept in [`release_notes_sicherung/`](release_notes_sicherung/); all versions with their DOIs are on
+[Zenodo](https://doi.org/10.5281/zenodo.17390357) and as [GitHub releases](https://github.com/jpascher/T0-Time-Mass-Duality/releases) · Changelog (German):
 **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**
 
 ---
@@ -499,7 +499,7 @@ The full version history with DOIs is in the release notes:
 
 v1.4.5 is the first version without correction notes: every document now contains only the corrected final text, and the history of the corrections is kept in Doc. 190 and in v1.4.4. Docs. 006, 073 and 382 were corrected (R149: quark comparison with PDG 2024, simulation parameter σ instead of ξ_num, g−2 values with k_geom from Doc. 018); R148 books the remaining findings of the computational review for the documents above No. 300.
 
-All HTML pages have been brought to the state of Doc. 384. The quantum simulator was rebuilt after the deterministic measurement rule A(z, λ) = sgn(z − λ) of Doc. 230, with a new help page; the Shor tools are described as a classical simulation of order finding (R65). The corpus is available as an eight-volume complete edition in German and English. Details: [RELEASE_NOTES_v1_4_5_En.md](RELEASE_NOTES_v1_4_5_En.md).
+All HTML pages have been brought to the state of Doc. 384. The quantum simulator was rebuilt after the deterministic measurement rule A(z, λ) = sgn(z − λ) of Doc. 230, with a new help page; the Shor tools are described as a classical simulation of order finding (R65). The corpus is available as an eight-volume complete edition in German and English. Details: [Release v1.4.5](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.4.5).
 
 ---
 
@@ -759,7 +759,7 @@ erkauft ist (n_thresh = 6,41 hängt an der Setzung T = T_P).
 
 **Korrekturen:** R86 (Selbstadjungiertheit [S]→[B], R82 gestrichen); R87 (Δm²₃₂: Zahlenwerte in 320/322
 korrigiert, +16,0 %); R88 (n_thresh skalenabhängig, Matzkes Skala rekonstruiert). Check scripts: 112 Assertionen, alle OK.
-Details: [RELEASE_NOTES_v1_3_3.md](RELEASE_NOTES_v1_3_3.md)
+Details: [Release v1.3.3](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.3)
 
 ---
 
@@ -792,7 +792,7 @@ Bitwert ist eine Umparametrisierung. n_thresh = 6,41 als universelle Zahl: [X].
 → [DE](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf) · [EN](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf)
 
 **Korrekturen:** R84 (Casimir-Herleitung von ξ), R85 (Hawking-Mechanismus [S]→[K]/[B]).
-Check scripts: 69 Assertions, alle OK. Details: [RELEASE_NOTES_v1_3_2.md](RELEASE_NOTES_v1_3_2.md)
+Check scripts: 69 Assertions, alle OK. Details: [Release v1.3.2](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.2)
 
 ---
 

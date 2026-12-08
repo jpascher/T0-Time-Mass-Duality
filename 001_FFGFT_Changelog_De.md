@@ -1353,7 +1353,7 @@ Anlass: v1.4.4 ist die letzte Fassung mit datierten Korrekturvermerken (Vermerk 
 
 ### Release v1.4.5 — erste Fassung ohne Korrekturvermerke
 
-Anlass: Mit den Bereinigungsblöcken vom 6. Oktober enthalten alle Dokumente nur noch die korrigierte letzte Fassung. v1.4.5 fasst das mit den seither erfolgten Arbeiten zusammen; Release Notes: [`RELEASE_NOTES_v1_4_5_De.md`](RELEASE_NOTES_v1_4_5_De.md) · [`RELEASE_NOTES_v1_4_5_En.md`](RELEASE_NOTES_v1_4_5_En.md).
+Anlass: Mit den Bereinigungsblöcken vom 6. Oktober enthalten alle Dokumente nur noch die korrigierte letzte Fassung. v1.4.5 fasst das mit den seither erfolgten Arbeiten zusammen; Release Notes: [`RELEASE_NOTES_v1_4_5_De.md`](release_notes_sicherung/RELEASE_NOTES_v1_4_5_De.md) · [Release v1.4.5 auf GitHub](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.4.5).
 
 - **Dok. 006, 073, 382** (De/En, PDFs neu): Korrekturen nach R149 — 382 mit k_geom aus Dok. 018 (Rev. 12), Verhältnis-Linie unberührt; 006 Quarkvergleich auf PDG 2024 umgestellt (wie Dok. 384), Quark-Vorfaktoren aus Messwerten **[S]**; 073 Simulationsparameter σ statt ξ_num. Prüfskript `2/python/Dok382_Skripte/pruef_382_myon_g2_stand.py` 21/21
 - **Dok. 384** (De/En, PDF und HTML neu): Registerstand R149; Prüfskript 121/121
