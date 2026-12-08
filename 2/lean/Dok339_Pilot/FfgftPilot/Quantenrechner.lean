@@ -380,9 +380,10 @@ def sgnCos (x : Int) : Int :=
 /-- Lokal überlagerte Phase, jeder Lauf fest: A = sgn cos(a − λ), B = −sgn cos(b − λ),
     λ auf 36 Lagen im Abstand von 10° (versetzt um ½°, damit kein Ausgang auf eine
     Nullstelle fällt). Summe über alle Läufe (S mal 36). -/
+def lagen : List Int := (List.range 36).map (fun j => 20 * Int.ofNat j + 1)
+
 def lokalSumme (a b : Int) : Int :=
-  ((List.range 36).map (fun j => (20 * (j : Int) + 1))).foldl
-    (fun (acc l : Int) => acc + sgnCos (2 * a - l) * (-sgnCos (2 * b - l))) (0 : Int)
+  skalar (lagen.map (fun l => sgnCos (2 * a - l))) (lagen.map (fun l => -sgnCos (2 * b - l)))
 
 /-- An den optimalen Winkeln 0°/90°, 45°/135°: |S| = 2, nicht mehr. -/
 theorem Lokal_Phasen_S2 :
