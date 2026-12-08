@@ -8,6 +8,7 @@ pruef_401_einzellauf.py — Prüfskript zu Dok. 401 (Deterministischer Einzellau
     Normierung Dok. 074 |E|>1 und S>2sqrt2 (unzulässig), gekoppelt S=2sqrt2
  E5 Korrigierte T0-Hadamard (Dok. 147): Drehung umkehrbar, Dämpfung ohne Renormierung
  E6 Kopplungsvorschrift für zwei und mehr Qubits; Schusszahl für die xi-Dämpfung
+ E7 Vergleich mit der probabilistischen Deutung; Fehlerkorrektur und Wiederholungen
 Benötigt: numpy.
 """
 import numpy as np, math
@@ -106,6 +107,23 @@ for n in (2,3,4):
 check("E6c: beliebige Zustaende mit 2,3,4 Qubits: nacheinander ausgefuehrte Polübergaenge geben die Quantenstatistik, in beiden Reihenfolgen", dev<1e-12)
 check("E6d: xi-Daempfung: 3 sigma brauchen ~1,3e11 Laeufe (~36 h bei 1 MHz); Kalibrierfehler muessen unter 1e-5 liegen",
       abs(8*9/(2.36e-5)**2-1.29e11)<0.02e11)
+
+# E7 Vergleich mit der probabilistischen Deutung, Fehlerkorrektur und Wiederholungen
+zz=np.linspace(-0.9,0.9,7); lam=rng.uniform(-1,1,400000)
+check("E7a: gleichverteiltes lambda gibt Anteil (1+z)/2 und Varianz 1-z^2 wie die Born-Regel (gleiche Zahl an Wiederholungen)",
+      all(abs(np.mean(np.sign(z-lam)>0)-(1+z)/2)<4e-3 and abs(np.var(np.sign(z-lam))-(1-z*z))<6e-3 for z in zz))
+def zB_abs(a,b): return abs(np.cos(np.radians(a-b)))
+check("E7b: direkte Feldwert-Auslese bei B nach der Messung bei A verraet die Einstellung von A (|z_B| = 1 bzw. 0) -> Signal; Vorzeichen-Auslese erzwungen",
+      abs(zB_abs(0,0)-zB_abs(90,0))>0.99)
+pB=lambda a,b: (1-np.cos(np.radians(a-b)))/2   # A steuert lambda_A=-1 -> A immer +1 -> z_B=-cos(a-b)
+check("E7c: steuerbares lambda bei A: P(B=+1) haengt vom Winkel bei A ab (0 bzw. 1/2) -> Signal; lambda darf nicht steuerbar sein",
+      abs(pB(0,0)-pB(90,0))>0.49)
+sig=0.1; eps=rng.normal(0,sig,400000); koh=abs(np.mean(np.exp(1j*eps)))
+check("E7d: Gauss-Phasenrauschen daempft auch in der Standardrechnung quadratisch, exp(-sigma^2/2)=0,995 bei sigma=0,1, nicht linear 1-sigma",
+      abs(koh-np.exp(-sig**2/2))<1e-3 and koh>1-sig/5)
+d=np.exp(-1.333e-4*np.log(10)/2.94); v=np.array([0.3,0.2,0.8]); vn=0.97*v
+check("E7e: xi-Daempfung v->d*v (d<1) verkleinert den Bloch-Vektor auch nach dem Rauschen: sie fuegt Rauschen hinzu, unterdrueckt keines",
+      d<1 and np.linalg.norm(d*vn)<np.linalg.norm(vn)<np.linalg.norm(v))
 
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)}/{len(out)}")
 assert all(o.startswith('PASS') for o in out)

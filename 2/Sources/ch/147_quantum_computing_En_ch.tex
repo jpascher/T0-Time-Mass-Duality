@@ -1,6 +1,6 @@
 \section*{Abstract}
 
-We examine a formulation of the quantum Fourier transform within the T0 time-mass duality theory. We examine whether the $\phi$-hierarchical quantum Fourier transform ($\phi$-QFT) fulfils the same function as the standard QFT for period finding in Shor's algorithm; the proof does not hold in its present form, and an advantage over the standard QFT is not demonstrated. Three mechanisms are examined: (1) energy field superposition as a deterministic alternative to probabilistic collapse, (2) correlation fields as a description of the Bell correlations, where the fractal damping establishes no local bound and the Bell violation remains, and (3) fractal damping that suppresses decoherence. The theory makes precise theoretical predictions; the central one is a CHSH deviation of order $\xi \sim 10^{-5}$ from the Tsirelson bound. Hardware measurements (May 2026, IBM Heron r2) confirm clear Bell violation ($S = 2.74$, $96.9\%$ of the Tsirelson bound) and the runnability of T0 circuits; the $\xi$-effect itself lies far below current NISQ noise and is not resolvable with present hardware. We provide a complete Python implementation demonstrating 100 percent success rate on benchmark factorizations up to N=143. The finding is therefore twofold: the Bell violation is confirmed and the circuits run; the characteristic $\xi$ prediction is not testable with current hardware.
+We examine a formulation of the quantum Fourier transform within the T0 time-mass duality theory. We examine whether the $\phi$-hierarchical quantum Fourier transform ($\phi$-QFT) fulfils the same function as the standard QFT for period finding in Shor's algorithm; the proof does not hold in its present form, and an advantage over the standard QFT is not demonstrated. Three mechanisms are examined: (1) energy field superposition as a deterministic alternative to probabilistic collapse, (2) correlation fields as a description of the Bell correlations, where the fractal damping establishes no local bound and the Bell violation remains, and (3) fractal damping, for which a suppression of decoherence was claimed that does not hold (note at Corollary~\ref{cor:stability}). The theory makes precise theoretical predictions; the central one is a CHSH deviation of order $\xi \sim 10^{-5}$ from the Tsirelson bound. Hardware measurements (May 2026, IBM Heron r2) confirm clear Bell violation ($S = 2.74$, $96.9\%$ of the Tsirelson bound) and the runnability of T0 circuits; the $\xi$-effect itself lies far below current NISQ noise and is not resolvable with present hardware. We provide a complete Python implementation demonstrating 100 percent success rate on benchmark factorizations up to N=143. The finding is therefore twofold: the Bell violation is confirmed and the circuits run; the characteristic $\xi$ prediction is not testable with current hardware.
 
 
 \clearpage
@@ -21,7 +21,7 @@ This work establishes:
 \begin{enumerate}
 	\item \textbf{Theoretical equivalence:} Proof attempt that $\phi$-hierarchical QFT reproduces the period finding of standard QFT (Theorem~\ref{thm:main}); in its present form the proof does not hold
 	\item \textbf{Bell corrections:} Mathematical framework for Bell test modifications with predicted deviations in multi-qubit systems that are not resolvable with present NISQ hardware (Section~\ref{sec:bell})
-	\item \textbf{Stability improvement:} Demonstration that $\xi$-damping provides natural decoherence suppression (Corollary~\ref{cor:stability})
+	\item \textbf{Stability:} $\xi$-damping suppresses no decoherence (Corollary~\ref{cor:stability} with note) \textbf{[X]}
 	\item \textbf{Experimental protocols:} Detailed predictions for 73-qubit Bell tests, testable only with error-corrected hardware; the ansatz of a spatial correlation delay for satellite experiments is not a prediction of FFGFT (Section~\ref{sec:experiments})
 	\item \textbf{Implementation:} Complete algorithmic implementation with verified performance (Section~\ref{sec:implementation})
 \end{enumerate}
@@ -418,6 +418,8 @@ For future experiments with macroscopic qubits ($R/r < 10^6$), complete toroidal
 	\end{equation}
 	since $\xipar\epsilon/\Df \ll 1$ for realistic $\epsilon < 0.1$.
 \end{proof}
+
+\noindent\textit{Note (8~Dec.~2026):} The corollary does not hold \textbf{[X]}. The $\xi$ damping is a contraction channel $v\mapsto d\,v$ with $d<1$; it shrinks the Bloch vector in addition to the noise, so it adds noise and suppresses none. The comparison with $1-\epsilon$ is also skewed: Gaussian phase noise damps quadratically in the standard calculation as well, with $e^{-\sigma^2/2}$, i.e.\ to $0.995$ at $\sigma=0.1$, not to $0.9$. The same applies to the estimate in the appendix and to the places that name a natural suppression of decoherence or errors. The need for error correction in FFGFT is the same as in the standard calculation (Doc.~401, Section~10; check: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py}, E7d--E7e) \textbf{[K]}.
 
 \section{Bell Test Modifications}
 \label{sec:bell}
@@ -836,7 +838,7 @@ The factor \texttt{xi\_modulation} is strictly decreasing in $r$ and does not sh
 	\item \textbf{Deterministic reading \textbf{[S]}:} energy field qubits as a deterministic framework; this is not demonstrated: the 50-run measurement shows pure shot noise, and local deterministic models reach at most $\CHSH=2$ \textbf{[L]}
 	\item \textbf{No local bound:} The fractal damping changes CHSH only far below the measurement noise; it establishes no local bound, and the Bell violation remains
 	\item \textbf{Measurement as field readout \textbf{[S]}:} an interpretation, not a solved measurement problem; experimentally not distinguished from standard quantum mechanics
-	\item \textbf{Improved stability:} $\xi$-damping provides natural decoherence suppression
+	\item \textbf{Stability:} no natural decoherence suppression by $\xi$-damping (note at Corollary~\ref{cor:stability}) \textbf{[X]}
 \end{enumerate}
 
 \subsection{Experimental Testability}
@@ -862,14 +864,14 @@ We have presented a theoretical framework and a hardware test of quantum computi
 \begin{itemize}
 	\item Proof attempt for the $\phi$-QFT equivalence to standard QFT for period finding (Theorem~\ref{thm:main}); not proven in its present form
 	\item Bell-corrected entanglement framework with predictions that are testable only with error-corrected hardware
-	\item Demonstration of improved stability through fractal damping (Corollary~\ref{cor:stability})
+	\item improved stability through fractal damping: does not hold (Corollary~\ref{cor:stability} with note) \textbf{[X]}
 \end{itemize}
 
 \textbf{2. New physical insights}
 \begin{itemize}
 	\item Energy field qubits as a deterministic reading of the collapse \textbf{[S]}
 	\item Correlation fields describe the Bell correlations; the fractal damping establishes no local bound, and the Bell violation remains
-	\item $\xi$-damping acts as natural decoherence suppression
+	\item $\xi$-damping adds noise; it suppresses no decoherence \textbf{[X]}
 \end{itemize}
 
 \subsection{Experimental Validation}
@@ -896,7 +898,7 @@ We have presented a theoretical framework and a hardware test of quantum computi
 	\begin{enumerate}
 		\item \textbf{Deterministic foundation:} Quantum behavior emerges from energy field dynamics
 		\item \textbf{Bell violation remains:} The fractal damping establishes no local bound; local realism is excluded by the measurement
-		\item \textbf{Improved stability:} $\xi$-damping suppresses decoherence quadratically
+		\item \textbf{Stability:} $\xi$-damping suppresses no decoherence \textbf{[X]}
 		\item \textbf{Experimental validation:} IBM tests confirm the Bell violation ($S = 2.74$, 3.1 percent below $2\sqrt{2}$); a confirmation of the $\xi$ prediction to 0.02 percent does not exist
 		\item \textbf{Falsifiability:} Clear experimental criteria for verification/falsification
 	\end{enumerate}
@@ -910,7 +912,7 @@ A difference between $\xi_{\text{base}} = 1.33 \times 10^{-4}$ and a $\xi$ fitte
 
 \textbf{Practical applications:}
 \begin{itemize}
-	\item \textbf{Error correction:} T0-aware protocols could leverage $\xi$-damping for natural error suppression
+	\item \textbf{Error correction:} remains necessary to the same extent as in the standard calculation (Doc.~401) \textbf{[X]}
 	\item \textbf{Hardware design:} Optimize qubit frequencies to $\phi$-harmonic resonances (with $E_0 = 7.398$~MeV: 5.50 GHz for $n = 9$, 2.10 GHz for $n = 10$)
 	\item \textbf{Algorithm development:} T0-native algorithms leverage deterministic evolution
 	\item \textbf{Benchmarking:} $\xi$ parameter as quality metric for quantum processors
@@ -965,7 +967,7 @@ The T0 time-mass duality framework offers a new view of quantum computing. By re
 	\item \textbf{Conceptual clarity \textbf{[S]}:} in this reading no measurement paradox and no wavefunction collapse; experimentally not distinguished from standard quantum mechanics
 	\item \textbf{Mathematical framework:} Equivalence with standard quantum algorithms formulated as a proof attempt, not proven in its present form
 	\item \textbf{Experimental support:} IBM tests confirm the Bell violation ($S = 2.74$); a validation of the $\xi$ prediction to 0.02 percent does not exist
-	\item \textbf{Practical utility:} Natural error suppression and hardware optimization strategies
+	\item \textbf{Practical utility:} hardware optimization strategies; there is no natural error suppression \textbf{[X]}
 	\item \textbf{Falsifiability:} Clear criteria for experimental verification/falsification
 \end{itemize}
 
@@ -1556,7 +1558,7 @@ For $\phi$-QFT with Bell damping $\mathcal{D}(\theta) = \exp(-\xipar \theta^2/(\
 	&= |\alpha_{\phi}(y)| \cdot \left(1 - \frac{\xipar \epsilon^2}{\Df} + \mathcal{O}(\epsilon^4)\right)
 \end{align*}
 
-Since $\xipar \approx 1.333\times 10^{-4}$, the leading error term is quadratic in $\epsilon$, while for standard QFT it is linear.
+Since $\xipar \approx 1.333\times 10^{-4}$, the leading error term is quadratic in $\epsilon$; the assumption that it is linear for the standard QFT does not hold (note at Corollary~\ref{cor:stability}) \textbf{[X]}.
 
 \textbf{Corollary:} For $\sigma = 0.1$:
 \begin{align*}
