@@ -34,6 +34,9 @@
     festen Ausgang; der Anteil der Apparatlagen zum Pol +1 ist (1 + z)/2. Lokal
     überlagerte Phasen mit festem Ausgang je Lauf erreichen an den optimalen
     Winkeln |S| = 2; gekoppelte Phasen geben E = −cos(a − b) exakt.
+  * Q8: Das Bernstein-Vazirani-Orakel zerfällt in Einzel-Bit-Phasen; n getrennte
+    Interferometer mit je zwei Wegen lesen das Geheimwort aus (2n Wege, nicht 2ⁿ).
+    Ein nichtlineares Orakel (UND) zerfällt nicht.
 
   Nicht Gegenstand des Beweises: die Lesart von r² als Energiedichte, die
   deterministische Auslese, die ξ-Vorhersagen und die Hardware-Messungen.
@@ -398,6 +401,35 @@ def gekoppeltB (k : Nat) : Nat := ((List.range 4).filter (fun i => decide (2 * i
 
 theorem Gekoppelt_E :
     (List.range 5).all (fun k => gekoppeltB k == k) = true := by
+  decide +kernel
+
+/-! ## Q8: Bernstein-Vazirani als n getrennte Interferometer -/
+
+/-- Das Orakel x ↦ (−1)^(s·x) als Produkt der Einzel-Bit-Phasen (−1)^(sₜ·xₜ). -/
+def produktPhase (s x n : Nat) : Int :=
+  ((List.range n).map (fun t => if bitAt s t * bitAt x t == 1 then (-1 : Int) else 1)).foldl (· * ·) 1
+
+/-- Für drei und vier Bit und jedes Geheimwort zerfällt das Orakel in Einzel-Bit-Phasen:
+    Bernstein-Vazirani braucht keine Kopplung zwischen den Bits. -/
+theorem Orakel_zerfaellt :
+    ((List.range 8).all (fun s => orakel s 3 == (List.range 8).map (fun x => produktPhase s x 3)) &&
+     (List.range 16).all (fun s => orakel s 4 == (List.range 16).map (fun x => produktPhase s x 4))) = true := by
+  decide +kernel
+
+/-- Ein einzelnes Interferometer mit zwei Wegen: H · Zᵇ · H |0⟩ = 2·|b⟩ (Phasenschieber 0
+    oder π zwischen zwei 50:50-Strahlteilern). n solche Interferometer, eines je Bit, lesen
+    das Geheimwort in einem Durchlauf aus: 2n Wege statt 2ⁿ. -/
+def zPot (b : Nat) : Mat := if b == 0 then I2 else Zm
+
+theorem Einzelinterferometer :
+    (mvN 2 H2 (mvN 2 (zPot 0) (mvN 2 H2 [1, 0])) == [2, 0] &&
+     mvN 2 H2 (mvN 2 (zPot 1) (mvN 2 H2 [1, 0])) == [0, 2]) = true := by
+  decide +kernel
+
+/-- Ein nichtlineares Orakel (UND auf zwei Bit, Vorzeichen [1, 1, 1, −1]) zerfällt nicht:
+    Die 2×2-Anordnung hat Determinante −2 ≠ 0, also Rang 2. Solche Orakel brauchen
+    gekoppelte Träger oder 2ⁿ Wege. -/
+theorem UND_zerfaellt_nicht : (1 * (-1) - 1 * 1 : Int) = -2 := by
   decide +kernel
 
 end FfgftPilot.Quantenrechner

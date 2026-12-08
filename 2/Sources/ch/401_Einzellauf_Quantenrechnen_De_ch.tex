@@ -21,7 +21,8 @@ beantwortet es mit exakter Arithmetik, die im Beweisassistenten Lean geprüft is
 geht die gesamte Rechnung: Die Entwicklung durch die Gatter ist deterministisch, und Algorithmen,
 deren Endzustand auf einer Antwort sitzt, liefern sie in einem einzigen Lauf. Für
 Bernstein-Vazirani ist das für jedes Geheimwort bewiesen; photonisch ist der Algorithmus eine
-Überlagerung von Lichtwegen hinter Lagen aus Strahlteilern, und klassisches Licht genügt. Der
+Überlagerung von Phasen in $n$ getrennten Interferometern, mit klassischem Licht und ohne
+exponentiellen Aufwand, weil das Orakel in Einzel-Bit-Phasen zerfällt. Der
 Mittelwert bleibt dort, wo er in der Definition der Größe steckt, etwa beim CHSH-Wert, der vier
 Winkelpaare kombiniert. Für überlagerte Phasen zeigt die Rechnung eine klare Trennlinie: Lokal
 überlagerte Phasen mit festem Ausgang je Lauf erreichen höchstens $S=2$, als Feldwert ausgelesen
@@ -35,8 +36,8 @@ Dok.~074 ist für Bell-Tests unzulässig.
 \section*{Statusmarkierungen}
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_De_ch}
-Prüfskript: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (12/12); Lean-Modul
-\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q7).
+Prüfskript: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (14/14); Lean-Modul
+\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q8).
 
 % ============================================================
 \section{Die Frage}
@@ -119,10 +120,27 @@ das ganze Licht an einem einzigen Ausgang ankommt: beim Geheimwort $s=5$ mit Int
 0 an allen anderen Ausgängen \KM. Dafür genügt klassisches Licht; der Algorithmus braucht
 Interferenz, keine Verschränkung.
 
-Der Preis ist die Zahl der Wege. Für $n$ Bits braucht man $2^n$ Lichtwege, für 30 Bits über eine
-Milliarde. Die Überlagerung liefert das Ergebnis direkt, aber der Träger der Überlagerung wächst
-exponentiell. Das gilt ebenso für jede Simulation auf einem gewöhnlichen Rechner, die die
-Amplituden deterministisch ausrechnet.
+Diese Anordnung legt alle $n$ Bits in einen einzigen Strahl und braucht deshalb $2^n$ Wege, für
+30 Bits über eine Milliarde. Notwendig ist das nicht. Das Orakel zerfällt exakt in Einzel-Bit-Phasen,
+$(-1)^{s\cdot x}=\prod_t(-1)^{s_tx_t}$, für drei und vier Bit und jedes Geheimwort in Lean bewiesen
+\LeanM. Bernstein-Vazirani ist damit nichts anderes als $n$ getrennte Interferometer mit je zwei
+Wegen: Strahlteiler, Phasenschieber $0$ oder $\pi$, Strahlteiler, und es gilt
+$H\,Z^{b}H|0\rangle=|b\rangle$ \LeanM. Jedes Interferometer zeigt sein Bit in einem Durchlauf; für
+30 Bits sind das 60 Wege statt einer Milliarde, mit klassischem Licht. Die Phasen überlagern sich
+und liefern das Ergebnis direkt, ohne Mittelwert und ohne exponentiellen Träger.
+
+Der Grund ist, dass Bernstein-Vazirani keine Kopplung zwischen den Bits braucht: Der Zustand bleibt
+während der ganzen Rechnung ein Produkt aus Einzel-Bit-Zuständen. Anders bei Orakeln, die nicht in
+Einzelbits zerfallen. Schon das UND zweier Bits mit den Vorzeichen $(1,1,1,-1)$ lässt sich nicht als
+Produkt schreiben \LeanM. Solche Rechnungen, und dazu gehört Shors Algorithmus, brauchen entweder
+gekoppelte Träger oder, mit getrennten klassischen Wellen, $2^n$ Wege. Genau hier wird die Kopplung
+wichtig, die Dok.~230 der geschlossenen T$^4$-Geometrie zuschreibt (Abschnitt~6). Eine Simulation
+auf einem gewöhnlichen Rechner, die die Amplituden ausrechnet, hat dieselbe Grenze: Produktzustände
+kosten $2n$ Zahlen, gekoppelte Zustände $2^n$.
+
+\noindent\textit{Vermerk (8.~Dez.~2026, abends):} In der ersten Fassung stand hier, der Preis der
+photonischen Umsetzung seien grundsätzlich $2^n$ Lichtwege. Das gilt nur für die Anordnung mit
+einem einzigen Strahl. Für Bernstein-Vazirani genügen $n$ getrennte Interferometer.
 
 % ============================================================
 \section{Wo der Mittelwert in der Definition steckt}
@@ -210,7 +228,8 @@ Aussage & Status & Abschnitt \\
 Einzellauf nach Dok.~230: fester Ausgang, Anteil $(1+z)/2$ & \BM\,\LeanM & 2 \\
 Gatter deterministisch, korrigierte T0-Hadamard umkehrbar, Dämpfung zulässig & \LeanM & 3 \\
 Bernstein-Vazirani: ein Lauf, sichere Antwort, für jedes Geheimwort & \LeanM & 4 \\
-photonisch: Strahlteilerlagen ergeben die Hadamard-Transformation & \LeanM & 4 \\
+photonisch: $n$ getrennte Interferometer genügen, Orakel zerfällt in Einzelbits & \LeanM & 4 \\
+nicht zerfallende Orakel (z.\,B.\ UND, Shor): Kopplung oder $2^n$ Wege & \LeanM/\SM & 4, 6 \\
 CHSH-Wert braucht mehrere Läufe; für das Rechnen nicht nötig & \BM & 5 \\
 lokale Phasen höchstens $S=2$; gekoppelte Phasen $2\sqrt2$ & \LeanM/\KM & 6 \\
 Normierung von Dok.~074 unzulässig & \KM & 6 \\

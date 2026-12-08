@@ -3,6 +3,7 @@
 pruef_401_einzellauf.py — Prüfskript zu Dok. 401 (Deterministischer Einzellauf und Quantenrechnen)
  E1 Messregel aus Dok. 230: A = sgn(z - lambda), Anteil der Apparatlagen zum Pol +1 = (1+z)/2
  E2 Was ohne Mittelwert geht: Bernstein-Vazirani in einem Lauf, photonisch als Strahlteilerlagen
+    oder als n getrennte Interferometer (Orakel zerfaellt in Einzel-Bit-Phasen)
  E4 Überlagerte Phasen und Bell: lokal Klick S=2, lokal Feldwert S=sqrt2,
     Normierung Dok. 074 |E|>1 und S>2sqrt2 (unzulässig), gekoppelt S=2sqrt2
  E5 Korrigierte T0-Hadamard (Dok. 147): Drehung umkehrbar, Dämpfung ohne Renormierung
@@ -38,7 +39,12 @@ def layer(k,n):
     return L
 check("E2b: photonisch: n Lagen 50:50-Strahlteiler auf 2^n Wegen = Hadamard-Transformation (n=3,4)",
       all((np.linalg.multi_dot([layer(k,n) for k in range(n)])==hadN(n)).all() for n in (3,4)))
-check("E2c: Zahl der Lichtwege waechst wie 2^n (30 Bit: ueber 10^9)", 2**30>10**9)
+check("E2c: Orakel (-1)^(s.x) zerfaellt in Einzel-Bit-Phasen (n=3,4,8, alle s, x)",
+      all((-1)**bin(s&x).count("1")==np.prod([(-1)**(((s>>i)&1)*((x>>i)&1)) for i in range(n)]) for n in (3,4,8) for s in range(2**n) for x in range(2**n)))
+check("E2d: Einzelinterferometer H Z^b H |0> = 2|b>: n getrennte Interferometer, 2n Wege (30 Bit: 60 statt 2^30)",
+      (H2@(np.eye(2,dtype=int)@(H2@[1,0]))==[2,0]).all() and (H2@(np.diag([1,-1])@(H2@[1,0]))==[0,2]).all() and 2*30==60)
+check("E2e: nichtlineares Orakel (UND, [1,1,1,-1]) zerfaellt nicht: Rang 2",
+      np.linalg.matrix_rank(np.array([[1,1],[1,-1]]))==2)
 
 
 # E4

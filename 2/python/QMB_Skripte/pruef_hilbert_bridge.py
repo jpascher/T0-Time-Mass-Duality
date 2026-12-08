@@ -14,7 +14,9 @@ Bedingungen:
   (B) Zylinderbedingung: z^2 + r^2 == 1
   (C) Bijektivität:      Hin- und Rücktransformation sind invers
   (D) Gatter sigma_z:    theta -> theta - pi  (nicht +pi)
-  (E) Gatter Hadamard:   (z,r,theta) -> (r,z,theta+pi/2) [aus Matrixrechnung]
+  (E) Gatter Hadamard:   Standardmatrix, Norm erhalten, H^2 = I
+  (F) Hadamard im Zylinder: (z,r,theta) -> (r cos theta, sqrt(z^2+r^2 sin^2 theta), atan2(-r sin theta, z))
+      (korrigiert 8.12.2026; die fruehere Kurzform (z,r)->(r,z) war nicht umkehrbar, Dok. 147, R171)
 """
 
 import numpy as np
@@ -137,6 +139,22 @@ for z0, r0, theta0, label in testpoints:
         errors += 1
     else:
         print(f"  OK  Hadamard {label}")
+
+print("\n[F] Hadamard im Zylinder: Formel aus Dok. 147 (korrigiert)")
+for z0, r0, theta0, label in testpoints:
+    if abs(z0**2 + r0**2 - 1) > 1e-10:
+        continue
+    a, b = forward(z0, r0, theta0)
+    z2, r2, t2 = backward(*gate_hadamard(a, b))
+    zf = r0 * np.cos(theta0)
+    rf = np.sqrt(z0**2 + r0**2 * np.sin(theta0)**2)
+    tf = np.arctan2(-r0 * np.sin(theta0), z0) % (2 * np.pi)
+    dt = abs((t2 - tf + np.pi) % (2 * np.pi) - np.pi) if rf > 1e-9 else 0.0
+    if abs(z2 - zf) > 1e-10 or abs(r2 - rf) > 1e-10 or dt > 1e-9:
+        print(f"  FEHLER Zylinderformel: {label}: z {z2:.6f}/{zf:.6f} r {r2:.6f}/{rf:.6f} dtheta {dt:.2e}")
+        errors += 1
+    else:
+        print(f"  OK  Zylinderformel {label}")
 
 print("\n" + "=" * 60)
 if errors == 0:

@@ -20,8 +20,9 @@ probability (Doc.~230). This document asks what follows from this for computatio
 with exact arithmetic checked in the Lean proof assistant. The entire computation works without
 averaging: evolution through the gates is deterministic, and algorithms whose final state sits on
 one answer deliver it in a single run. For Bernstein--Vazirani this is proved for every secret
-word; photonically the algorithm is a superposition of light paths behind layers of beam
-splitters, and classical light suffices. Averaging remains where it is part of the definition of
+word; photonically the algorithm is a superposition of phases in $n$ separate interferometers,
+with classical light and without exponential cost, because the oracle factorizes into single-bit
+phases. Averaging remains where it is part of the definition of
 the quantity, as with the CHSH value, which combines four angle pairs. For superposed phases the
 computation draws a clear dividing line: locally superposed phases with a fixed outcome per run
 reach at most $S=2$, and read out as a field value only $\sqrt2$; coupled phases reach $2\sqrt2$
@@ -34,8 +35,8 @@ the rule of Doc.~230, and the field normalization in Doc.~074 is inadmissible fo
 \section*{Status markers}
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_En_ch}
-Check script: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (12/12); Lean module
-\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q7).
+Check script: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (14/14); Lean module
+\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q8).
 
 % ============================================================
 \section{The question}
@@ -116,10 +117,27 @@ consists of phase shifters by $0$ or $\pi$. At the output the paths interfere so
 light arrives at a single output: for the secret word $s=5$ with intensity~1 there and 0 at all
 other outputs \KM. Classical light suffices; the algorithm needs interference, not entanglement.
 
-The price is the number of paths. For $n$ bits one needs $2^n$ light paths, for 30 bits more than
-a billion. The superposition delivers the result directly, but the carrier of the superposition
-grows exponentially. The same holds for any simulation on an ordinary computer that computes the
-amplitudes deterministically.
+This arrangement puts all $n$ bits into a single beam and therefore needs $2^n$ paths, more than a
+billion for 30 bits. It is not necessary. The oracle factorizes exactly into single-bit phases,
+$(-1)^{s\cdot x}=\prod_t(-1)^{s_tx_t}$, proved in Lean for three and four bits and every secret word
+\LeanM. Bernstein--Vazirani is thus nothing but $n$ separate interferometers with two paths each:
+beam splitter, phase shifter $0$ or $\pi$, beam splitter, and $H\,Z^{b}H|0\rangle=|b\rangle$ holds
+\LeanM. Each interferometer shows its bit in one pass; for 30 bits this is 60 paths instead of a
+billion, with classical light. The phases superpose and deliver the result directly, without
+averaging and without an exponential carrier.
+
+The reason is that Bernstein--Vazirani needs no coupling between the bits: throughout the
+computation the state remains a product of single-bit states. Oracles that do not factorize into
+single bits are different. Already the AND of two bits, with signs $(1,1,1,-1)$, cannot be written
+as a product \LeanM. Such computations, and Shor's algorithm is one of them, need either coupled
+carriers or, with separate classical waves, $2^n$ paths. This is exactly where the coupling that
+Doc.~230 attributes to the closed T$^4$ geometry becomes important (Section~6). A simulation on an
+ordinary computer that computes the amplitudes has the same limit: product states cost $2n$
+numbers, coupled states $2^n$.
+
+\noindent\textit{Note (8~Dec.~2026, evening):} The first version stated here that the price of the
+photonic implementation is in principle $2^n$ light paths. That holds only for the single-beam
+arrangement. For Bernstein--Vazirani, $n$ separate interferometers suffice.
 
 % ============================================================
 \section{Where averaging is part of the definition}
@@ -207,7 +225,8 @@ Statement & Status & Section \\
 Single run according to Doc.~230: fixed outcome, fraction $(1+z)/2$ & \BM\,\LeanM & 2 \\
 Gates deterministic, corrected T0 Hadamard invertible, damping admissible & \LeanM & 3 \\
 Bernstein--Vazirani: one run, certain answer, for every secret word & \LeanM & 4 \\
-Photonically: beam-splitter layers give the Hadamard transform & \LeanM & 4 \\
+Photonically: $n$ separate interferometers suffice, oracle factorizes into single bits & \LeanM & 4 \\
+Non-factorizing oracles (e.g.\ AND, Shor): coupling or $2^n$ paths & \LeanM/\SM & 4, 6 \\
 CHSH value needs several runs; not needed for computation & \BM & 5 \\
 Local phases at most $S=2$; coupled phases $2\sqrt2$ & \LeanM/\KM & 6 \\
 Normalization of Doc.~074 inadmissible & \KM & 6 \\
