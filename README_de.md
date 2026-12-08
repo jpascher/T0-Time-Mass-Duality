@@ -1,7 +1,7 @@
 # T0 Zeit-Masse-Dualität · FFGFT
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17390357.svg)](https://doi.org/10.5281/zenodo.17390357)
-**Version: v1.4.5** (8. Oktober 2026) — ersetzt v1.4.4
+**Version: v1.5.3** (8. Dezember 2026) — ersetzt v1.5.2 · Release Notes: [RELEASE_NOTES_v1_5_3_De.md](RELEASE_NOTES_v1_5_3_De.md)
 
 **FFGFT — Fraktale Feldgeometrische Fundamentaltheorie** zeigt:
 Alle Konstanten des Standardmodells folgen aus einem einzigen
@@ -258,7 +258,7 @@ Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korr
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.3.5 | [DOI 10.5281/zenodo.22180969](https://doi.org/10.5281/zenodo.22180969) (löst v1.3.4 ab) |
+| 📦 Zenodo v1.5.2 | [DOI 10.5281/zenodo.24561587](https://doi.org/10.5281/zenodo.24561587) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 

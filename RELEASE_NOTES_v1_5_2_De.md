@@ -1,6 +1,6 @@
 # Release Notes — v1.5.2 (26. November 2026)
 
-**DOI:** wird bei der Zenodo-Veröffentlichung vergeben — ersetzt v1.4.6 (v1.4.7 bis v1.5.1 wurden nur auf GitHub angelegt; ihre Archivierung auf Zenodo ist gescheitert, der Inhalt ist derselbe)
+**DOI:** [10.5281/zenodo.24561587](https://doi.org/10.5281/zenodo.24561587) — ersetzt v1.4.6 (v1.4.7 bis v1.5.1 wurden nur auf GitHub angelegt; ihre Archivierung auf Zenodo ist gescheitert, der Inhalt ist derselbe)
 Laufende Korrekturen: **[2/pdf/190_T0_Korrekturen_De.pdf](2/pdf/190_T0_Korrekturen_De.pdf)**
 Änderungsprotokoll: **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**
 Kurzfassung des Korpus: **[2/pdf/384_FFGFT_Kurzfassung_De.pdf](2/pdf/384_FFGFT_Kurzfassung_De.pdf)** (auch als [HTML](2/html/384_FFGFT_Kurzfassung_De.html))
