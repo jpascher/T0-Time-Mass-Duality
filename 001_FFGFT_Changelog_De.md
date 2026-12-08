@@ -1524,3 +1524,19 @@ Wenn die Rekursion nicht schließt: Die Nicht-Schließung sitzt nur in der ausge
 
 **Prüfskript:** 2/python/Dok399_Skripte/pruef_399_akkord_orbifold.py — 23/23 PASS
 **Register:** kein Eintrag.
+
+---
+
+## 8. Dezember 2026 — Dok. 400: Hyperladung aus Anomaliefreiheit
+
+### Dok. 400 — Die Hyperladung der geladenen Leptonen, die Wicklungszahl $n_4$ und das Higgs-Dublett (De/En, je 8 Seiten)
+
+Anlass: Dok. 347 beweist, auch formal in Lean, dass die Hyperladung durch das QR/NQR-Bit modulo 13 allein nicht festgelegt ist; die Hyperladung der geladenen Leptonen stand deshalb als offene Brücke im Register (R146).
+
+Das Dokument bestimmt sie auf anderem Weg. Eingänge sind der Darstellungsinhalt des Trägers mit Farbklasse (Dok. 321, 346) **[B]**, die Freiheit von Eichanomalien mit der chiralen Zuordnung der Dubletts **[E]** und die Neutralität aller Neutrinozustände aus der QR-Eigenschaft (Dok. 346) **[B]**. Die vier Anomaliegleichungen haben bis auf einen gemeinsamen Faktor eine Lösung und eine triviale Familie; die Neutralität schließt die triviale Familie aus und legt den Faktor fest. Es folgt $Y=-1$ für das Leptondublett und $Y=-2$ für das rechtshändige geladene Lepton **[B]**.
+
+Die daraus folgenden Ladungen reproduzieren die Klassifikation von Dok. 346, ohne sie als Eingang zu benutzen **[B]**. Die vierte Wicklungszahl aus Dok. 321 ist $n_4=3Y$, für das Leptondublett $-3$, und trägt modulo 3 genau die Farbklasse $N \bmod 3$ **[B]**. Antiteilchen tragen $-Y$, ein rechtshändiges Neutrino ist durch seine Neutralität festgelegt, und die Yukawa-Invarianz gibt dem Higgs-Dublett $Y=+1$ **[B]**.
+
+**Prüfskript:** 2/python/Dok400_Skripte/pruef_400_hyperladung_anomalie.py — 23/23 PASS
+**Register:** R168 (schließt R146; Dok. 347, 355, 356, 357, 345, 354, 384, 390 nachgezogen).
+
