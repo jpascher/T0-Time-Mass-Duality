@@ -25,3 +25,10 @@ jobs:
           build: true
           test: false
           lint: false
+      - name: Fehlerzeilen als Annotation (öffentlich sichtbar)
+        if: failure()
+        working-directory: 2/lean/Dok339_Pilot
+        run: |
+          lake build 2>&1 | grep -E "error" | head -20 | while IFS= read -r zeile; do
+            echo "::error::${zeile}"
+          done
