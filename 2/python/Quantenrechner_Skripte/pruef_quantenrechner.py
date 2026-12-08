@@ -142,5 +142,31 @@ S074=E175(0,22.5)-E175(0,67.5)+E175(45,22.5)+E175(45,67.5)
 check("Q5f: Dok. 074, Winkel 0/45/22,5/67,5 mit der Formel aus Dok. 175: |S| aendert sich um ~0,2 ppm, nicht 133 ppm",
       abs((abs(S074)-2.3889551651687704)/2.3889551651687704*1e6-0.1955)<0.001)
 
+# ---------- Q6 Bernstein-Vazirani, photonisch als Wegeueberlagerung ----------
+def hadN(n):
+    M=np.array([[1]])
+    for _ in range(n): M=np.kron(H2,M)
+    return M
+def bv_ok(n):
+    Hn=hadN(n); N=2**n; good=True
+    for sec in range(N):
+        v=np.array([(-1)**bin(sec&x).count("1") for x in range(N)])   # Phasenschieber 0 oder pi
+        out=Hn@v
+        good&= (out==np.array([N if y==sec else 0 for y in range(N)])).all()
+    return good
+check("Q6a: Bernstein-Vazirani n=3,4: fuer jedes Geheimwort s landet die ganze Amplitude auf |s> (ein Lauf, kein Mittelwert)", bv_ok(3) and bv_ok(4))
+def layer(k,n):
+    N=2**n; L=np.zeros((N,N),dtype=int)
+    for i in range(N):
+        for j in range(N):
+            if (i ^ j) & ~(1<<k) == 0: L[i,j]=H2[(i>>k)&1,(j>>k)&1]
+    return L
+check("Q6b: drei Lagen 50:50-Strahlteiler (je ein Bit) ergeben genau die Hadamard-Transformation auf 8 Wegen",
+      (layer(0,3)@layer(1,3)@layer(2,3)==hadN(3)).all())
+v=np.array([(-1)**bin(5&x).count("1") for x in range(8)])
+I=(hadN(3)@v/8.0)**2
+check("Q6c: klassisches Licht genuegt: Intensitaet am Ausgang s=5 ist 1, an allen anderen 0 (Interferenz, keine Verschraenkung)",
+      np.isclose(I[5],1) and np.allclose(np.delete(I,5),0))
+
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)}/{len(out)}")
 assert all(o.startswith('PASS') for o in out)

@@ -1547,20 +1547,21 @@ Ein Term $\mathcal{O}(\xipar\log N)$ folgt aus keinem Schritt; ein konstanter Fa
 	
 	return self
 	
-	def measure_deterministic(self) -> int:
+	def measure_deterministic(self, lam: float) -> int:
 	''''''
-	Deterministische Messung via Energie-Feld-Auslesung.
+	Deterministische Messung nach Dok. 230 (korrigiert 8.12.2026).
 	
-	Rückgabe: 0 wenn z > 0, sonst 1
+	A = sgn(z - lam) mit der Apparatlage lam in [-1, 1]:
+	Rückgabe 0 (Pol +1), wenn lam < z, sonst 1.
+	Der Anteil der Lagen mit Rückgabe 0 ist (1 + z)/2.
 	''''''
-	# Energie-Feld-Stärke
-	energy_field = self.z**2 - self.r**2
-	
-	if energy_field > 0:
-	return 0  # |0⟩-Zustand dominiert
+	if lam < self.z:
+	return 0  # Pol z = +1, |0⟩
 	else:
-	return 1  # |1⟩-Zustand dominiert
+	return 1  # Pol z = -1, |1⟩
 \end{lstlisting}
+
+\noindent\textit{Vermerk (8.~Dez.~2026):} Die frühere Auslese gab $0$ aus, wenn $z^2>r^2$, sonst $1$. Das ist nicht die Messregel von Dok.~230; für den Bell-Zustand lieferte sie in jedem Lauf denselben Ausgang, während die Messung in Abschnitt~\ref{sec:ibm_validation} etwa halb und halb zeigt. Die korrigierte Fassung folgt $A=\operatorname{sgn}(z-\lambda)$; jeder Lauf hat einen festen Ausgang, und der Anteil der Ausgänge ist $(1+z)/2$. Ausführlich in Dok.~401.
 
 \subsection{Fehleranalyse und Robustheit}
 \label{app:error_analysis}

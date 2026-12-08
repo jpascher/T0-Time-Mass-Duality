@@ -1,0 +1,244 @@
+% 401_Einzellauf_Quantenrechnen_De_ch.tex
+% Johann Pascher, 8. Dez. 2026
+% Deterministischer Einzellauf und Quantenrechnen: was ohne Mittelwert geht
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\LeanM}{}\renewcommand{\LeanM}{\textbf{[L]}}
+
+\chapter*{Deterministischer Einzellauf und Quantenrechnen}
+\addcontentsline{toc}{chapter}{Deterministischer Einzellauf und Quantenrechnen}
+
+\begin{abstract}
+In der FFGFT ist jede Messung ein deterministischer Einzelvorgang: Der Ausgang folgt fest aus der
+Lage des Qubits und einer Apparatgröße, und der Born-Wert ist ein geometrischer Anteil, keine
+Wahrscheinlichkeit (Dok.~230). Dieses Dokument fragt, was daraus für das Rechnen folgt, und
+beantwortet es mit exakter Arithmetik, die im Beweisassistenten Lean geprüft ist. Ohne Mittelwert
+geht die gesamte Rechnung: Die Entwicklung durch die Gatter ist deterministisch, und Algorithmen,
+deren Endzustand auf einer Antwort sitzt, liefern sie in einem einzigen Lauf. Für
+Bernstein-Vazirani ist das für jedes Geheimwort bewiesen; photonisch ist der Algorithmus eine
+Überlagerung von Lichtwegen hinter Lagen aus Strahlteilern, und klassisches Licht genügt. Der
+Mittelwert bleibt dort, wo er in der Definition der Größe steckt, etwa beim CHSH-Wert, der vier
+Winkelpaare kombiniert. Für überlagerte Phasen zeigt die Rechnung eine klare Trennlinie: Lokal
+überlagerte Phasen mit festem Ausgang je Lauf erreichen höchstens $S=2$, als Feldwert ausgelesen
+nur $\sqrt2$; gekoppelte Phasen erreichen $2\sqrt2$ bei festem Ausgang in jedem Lauf. Das ist die
+Kopplung, die Dok.~230 der geschlossenen T$^4$-Geometrie zuschreibt. Zugleich ergeben sich zwei
+Korrekturen: Die Auslese in Dok.~147 folgt nicht der Regel von Dok.~230, und die Feldnormierung in
+Dok.~074 ist für Bell-Tests unzulässig.
+\end{abstract}
+
+% ============================================================
+\section*{Statusmarkierungen}
+% ============================================================
+\input{../ch/000_Statusmarker_Legende_De_ch}
+Prüfskript: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (12/12); Lean-Modul
+\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q7).
+
+% ============================================================
+\section{Die Frage}
+% ============================================================
+
+Die FFGFT liest Quantenphänomene als Überlagerung von Phasenlagen auf dem Träger. Daraus liegt die
+Erwartung nahe, dass sich Ergebnisse ohne Mittelwertbildung berechnen lassen. Die Frage hat zwei
+Teile, die sich verschieden beantworten: ob die \emph{Rechnung} ohne Mittelwert auskommt, und ob
+jede \emph{gemessene Größe} ohne Mittelwert zugänglich ist. Die erste Antwort ist ja, die zweite
+hängt davon ab, wie die Größe definiert ist.
+
+% ============================================================
+\section{Der Einzellauf nach Dok.~230}
+% ============================================================
+
+Dok.~230 fasst die Messung als geometrischen Polübergang. Der Punkt $(z,r,\theta)$ des Qubits wird
+zu einem der Pole $z=\pm1$ getrieben; welcher Pol erreicht wird, entscheidet die Lage $\lambda$
+einer Apparatgröße auf derselben Achse:
+\begin{equation}
+  A(z,\lambda)=\operatorname{sgn}(z-\lambda),\qquad \lambda\in[-1,1].
+\end{equation}
+Jeder Lauf hat damit einen festen Ausgang $+1$ oder $-1$, auch wenn $\lambda$ nicht bekannt ist.
+Der Anteil der Apparatlagen, die zum Pol $+1$ führen, ist $(1+z)/2$, genau der Born-Wert
+$|\alpha|^2$ \BM; für eine diskrete Fassung mit zwölf Lagen ist das in Lean geprüft \LeanM. Als
+relative Häufigkeit erscheint dieser Anteil erst, wenn Messreihen mit nicht kontrolliertem
+$\lambda$ verglichen werden. Die Häufigkeit gehört also zur Prüfung, nicht zum Ablauf.
+
+Für ein einzelnes Qubit ist der Feldwert $z$ selbst der Erwartungswert $\langle Z\rangle$. Er ist
+deterministisch und ohne Mittelung gegeben; bei einem Polwinkel von $60^\circ$ ist $z=0{,}5$. Ein
+Detektor liefert aber in jedem Lauf $0$ oder $1$, nie $0{,}5$. Den Wert $0{,}5$ sieht man als
+Anteil vieler Klicks: 75\,\% Nullen, 25\,\% Einsen.
+
+% ============================================================
+\section{Die Gatter sind deterministisch}
+% ============================================================
+
+Wie sich der Zustand durch die Gatter entwickelt, ist exakt berechenbar, ohne Statistik. Die
+klassisch-deterministischen Gatter NOT, CNOT und Toffoli sind ihre eigene Umkehrung \LeanM. Das
+Hadamard-Gatter ist auf der Bloch-Kugel eine Drehung, $(x,y,z)\mapsto(z,-y,x)$: orthogonal,
+Determinante~1, ihr Quadrat ist die Identität \LeanM. Die Bell-Schaltung aus Hadamard und CNOT
+erzeugt $(|00\rangle+|11\rangle)/\sqrt2$ exakt \LeanM.
+
+Die T0-Hadamard von Dok.~147 ist seit R171 in dieser Form gefasst: als Hadamard-Drehung, gefolgt
+von einer Bell-Dämpfung, die den Bloch-Vektor um den Faktor $d=e^{-\xi\ln n/D_f}$ verkürzt, ohne
+Renormierung. Die Dämpfung vertauscht mit jeder Drehung und ist als Kanal vollständig positiv,
+also physikalisch zulässig \LeanM. Weil sich die Verkürzung durch keine Wahl der Messwinkel
+rückgängig machen lässt, gilt $S\le2\sqrt2\,d$ für alle Winkel. Die frühere Fassung tauschte nur
+$z$ und $r$; sie bildete $|{+}\rangle$ und $|{+}i\rangle$ auf denselben Zustand ab und war deshalb
+nicht umkehrbar \LeanM.
+
+% ============================================================
+\section{Was ohne Mittelwert geht}
+% ============================================================
+
+\subsection{Ein Lauf, eine sichere Antwort}
+
+Sitzt der Endzustand eines Algorithmus auf einem einzigen Basiszustand, also auf einem Pol, dann
+ist der Klick sicher und ein Lauf liefert die Antwort. Das ist bei Bernstein-Vazirani der Fall.
+Gesucht ist ein Geheimwort $s$ aus $n$ Bits, das in einem Orakel $x\mapsto(-1)^{s\cdot x}$
+verborgen ist. Nach Hadamard, Orakel und Hadamard gilt
+\begin{equation}
+  H^{\otimes n}\,U_s\,H^{\otimes n}|0\rangle=|s\rangle .
+\end{equation}
+Für $n=3$ und $n=4$ ist das in Lean für jedes der 8 bzw.\ 16 Geheimwörter bewiesen: Die ganze
+Amplitude liegt auf $|s\rangle$, auf allen anderen Ausgängen ist sie exakt null \LeanM. Ein
+einziger Lauf zeigt die Antwort, ohne Statistik und ohne Wiederholung.
+
+Bei Shors Algorithmus liefert ein Lauf einen Kandidaten, und ob er stimmt, prüft man klassisch: Ein
+Faktor teilt $N$ oder nicht. Das ist Wiederholen bis zum Treffer, kein Mitteln. Die Benchmark-Werte
+von Dok.~147 sind in Lean nachgerechnet, mit dem Vermerk, dass $N=33$ eine andere Basis als~2
+braucht \LeanM.
+
+\subsection{Photonisch: Überlagerung von Lichtwegen}
+
+Photonisch ist Bernstein-Vazirani genau eine Überlagerung. Jedes Bit entspricht einer Lage aus
+50:50-Strahlteilern, die je zwei Lichtwege mischt; $n$ Lagen auf $2^n$ Wegen ergeben die
+Hadamard-Transformation exakt, für drei Lagen auf acht Wegen ist das in Lean bewiesen \LeanM. Das
+Orakel besteht aus Phasenschiebern um $0$ oder $\pi$. Am Ausgang interferieren die Wege so, dass
+das ganze Licht an einem einzigen Ausgang ankommt: beim Geheimwort $s=5$ mit Intensität~1 dort und
+0 an allen anderen Ausgängen \KM. Dafür genügt klassisches Licht; der Algorithmus braucht
+Interferenz, keine Verschränkung.
+
+Der Preis ist die Zahl der Wege. Für $n$ Bits braucht man $2^n$ Lichtwege, für 30 Bits über eine
+Milliarde. Die Überlagerung liefert das Ergebnis direkt, aber der Träger der Überlagerung wächst
+exponentiell. Das gilt ebenso für jede Simulation auf einem gewöhnlichen Rechner, die die
+Amplituden deterministisch ausrechnet.
+
+% ============================================================
+\section{Wo der Mittelwert in der Definition steckt}
+% ============================================================
+
+Manche Größen sind selbst Häufigkeiten oder Korrelationen. Der CHSH-Wert
+$S=E(a,b)-E(a,b')+E(a',b)+E(a',b')$ kombiniert vier Winkelpaare. Ein Lauf misst aber nur ein
+Winkelpaar und liefert zwei Ausgänge $\pm1$; $S$ braucht also mindestens vier Läufe, und jedes $E$
+ist ein Anteil über viele. Hier ist der Mittelwert kein Rechentrick, sondern Teil der Definition.
+Für das Rechnen selbst braucht man den CHSH-Wert nicht: Er prüft, ob verschränkte Korrelationen
+vorliegen, und kein Algorithmus verwendet ihn.
+
+% ============================================================
+\section{Überlagerte Phasen und die Bell-Grenze}
+% ============================================================
+
+Die Frage, ob überlagerte Phasenlagen die gemessenen Korrelationen tragen, lässt sich direkt
+rechnen. Die Phase $\lambda$ läuft über den Kreis; jede Variante legt den Ausgang jedes Laufs fest.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.55\linewidth}lc@{}}
+\toprule
+Modell & $S$ & Status \\
+\midrule
+lokal, Klick fest aus der Phase: $A=\operatorname{sgn}\cos(a-\lambda)$, $B=-\operatorname{sgn}\cos(b-\lambda)$ & $2$ & \LeanM \\
+lokal, Feldwert statt Klick: $A=\cos(a-\lambda)$, $B=-\cos(b-\lambda)$ & $\sqrt2$ & \KM \\
+lokal, normiert wie Dok.~074: $\langle E_1E_2\rangle/(\langle|E_1|\rangle\langle|E_2|\rangle)$ & $3{,}49$ & \KM \\
+gekoppelt: $B$ hängt von der Einstellung bei $A$ ab, jeder Lauf fest & $2\sqrt2$ & \KM \\
+\midrule
+gemessen (Dok.~147, IBM Heron r2) & $2{,}74$ & \QM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lokal überlagerte Phasen bleiben bei $S=2$ oder darunter, gleich wie man sie überlagert; dass jede
+lokal-deterministische Zuordnung höchstens $|S|=2$ erreicht, ist in Lean für alle 16 Strategien
+bewiesen \LeanM. Den gemessenen Wert $2{,}74$ erreichen sie nicht. Mit gekoppelten Phasen ist jeder
+einzelne Lauf fest, und die Korrelation ist exakt $E=-\cos(a-b)$; die Arithmetik der Kopplung ist
+geprüft \LeanM, der Wert $2\sqrt2$ numerisch \KM.
+
+Die gekoppelte Variante ist die Lesart von Dok.~230: Für mehrere Qubits bleibt eine deterministische
+Beschreibung möglich, sie kann aber weder lokal noch nicht-kontextuell sein, und die Korrelation ist
+eine Eigenschaft der geschlossenen T$^4$-Geometrie. Die Tsirelson-Grenze folgt dort aus den
+geometrischen Anteilen; dynamische Synchronisation scheidet als Mechanismus aus, weil die Kopplung
+in der FFGFT viel schwächer ist als im Tröpfchenmodell (Dok.~397). Verschränkung im Rechnen,
+wie Shors Algorithmus sie braucht, setzt dieselbe Kopplung voraus.
+
+Die normierte Feldkorrelation von Dok.~074 liefert bei gleichen Winkeln $|E|=\pi^2/8\approx1{,}23$
+und $S\approx3{,}49$, also mehr als jede quantenmechanische Korrelation. Eine Korrelation zweier
+Ausgänge im Bereich $[-1,1]$ kann nie größer als 1 sein; diese Normierung ist für Bell-Tests
+unzulässig \KM.
+
+% ============================================================
+\section{Folgerungen für Dok.~147 und 074}
+% ============================================================
+
+Die Funktion \texttt{measure\_deterministic} in Dok.~147 gibt $0$ aus, wenn $z^2>r^2$, sonst $1$.
+Das ist nicht die Regel von Dok.~230. Für den Bell-Zustand gäbe sie in jedem Lauf denselben
+Ausgang, während die eigene Messung in Dok.~147 etwa halb und halb zeigt. Ersetzt wird sie durch
+$A=\operatorname{sgn}(z-\lambda)$ mit der Apparatlage $\lambda$; damit stimmt der Anteil der
+Ausgänge mit der Messung überein \BM. In Dok.~074 ist die Normierung der Feldkorrelation vermerkt.
+Beide Korrekturen sind in R171 geführt.
+
+% ============================================================
+\section{Was offen bleibt}
+% ============================================================
+
+Offen ist, wie die T$^4$-Geometrie die Kopplung im Einzelfall festlegt: eine ausgearbeitete
+Vorschrift, die für zwei Qubits aus der Feldkonfiguration und den beiden Apparatlagen das Paar der
+Ausgänge bestimmt und dabei genau $E=-\cos(a-b)$ ergibt \SM. Die Vorschrift für ein Qubit liegt vor
+(Dok.~230). Offen ist ebenso, wie die Verschränkung, die Shors Algorithmus braucht, im Feldbild
+getragen wird \SM, und die $\xi$-Dämpfung ist mit heutiger Hardware nicht messbar (Dok.~147).
+
+% ============================================================
+\section{Zusammenfassung}
+% ============================================================
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.72\linewidth}ll@{}}
+\toprule
+Aussage & Status & Abschnitt \\
+\midrule
+Einzellauf nach Dok.~230: fester Ausgang, Anteil $(1+z)/2$ & \BM\,\LeanM & 2 \\
+Gatter deterministisch, korrigierte T0-Hadamard umkehrbar, Dämpfung zulässig & \LeanM & 3 \\
+Bernstein-Vazirani: ein Lauf, sichere Antwort, für jedes Geheimwort & \LeanM & 4 \\
+photonisch: Strahlteilerlagen ergeben die Hadamard-Transformation & \LeanM & 4 \\
+CHSH-Wert braucht mehrere Läufe; für das Rechnen nicht nötig & \BM & 5 \\
+lokale Phasen höchstens $S=2$; gekoppelte Phasen $2\sqrt2$ & \LeanM/\KM & 6 \\
+Normierung von Dok.~074 unzulässig & \KM & 6 \\
+Kopplung im Einzelfall aus der T$^4$-Geometrie & \SM & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rechnen ohne Mittelwert ist in der FFGFT möglich: Die Rechnung ist deterministisch, und eine
+Antwort, auf der der Endzustand sitzt, erscheint in einem Lauf. Der Mittelwert bleibt nur dort, wo
+eine Größe selbst eine Häufigkeit ist. Damit überlagerte Phasen die gemessenen Korrelationen
+tragen, müssen sie gekoppelt sein; diese Kopplung ist die Eigenschaft der geschlossenen Geometrie,
+die Dok.~230 beschreibt.
+
+\section*{Vermerk zur Verwendung von KI-Assistenz}
+Erstellt mit Unterstützung von Claude (Anthropic). Physikalische Interpretationen und
+Schlussfolgerungen: Johann Pascher (ORCID 0009-0000-6518-4064).
+
+\begingroup\renewcommand{\chapter}[2]{}\small
+\begin{thebibliography}{9}
+\bibitem{Bell1964} J.~S.~Bell, \textit{On the Einstein Podolsky Rosen paradox}, Physics \textbf{1} (1964) 195--200.
+\bibitem{CHSH1969} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, \textit{Proposed experiment to test local hidden-variable theories}, Phys.\ Rev.\ Lett.\ \textbf{23} (1969) 880--884.
+\bibitem{Tsirelson1980} B.~S.~Cirel'son, \textit{Quantum generalizations of Bell's inequality}, Lett.\ Math.\ Phys.\ \textbf{4} (1980) 93--100.
+\bibitem{BV1997} E.~Bernstein, U.~Vazirani, \textit{Quantum complexity theory}, SIAM J.\ Comput.\ \textbf{26} (1997) 1411--1473.
+\bibitem{Reck1994} M.~Reck, A.~Zeilinger, H.~J.~Bernstein, P.~Bertani, \textit{Experimental realization of any discrete unitary operator}, Phys.\ Rev.\ Lett.\ \textbf{73} (1994) 58--61.
+\bibitem{Aerts1986} D.~Aerts, \textit{A possible explanation for the probabilities of quantum mechanics}, J.\ Math.\ Phys.\ \textbf{27} (1986) 202--210.
+\bibitem{P230} J.~Pascher, \textit{Dok.~230: Übersetzbarkeit FFGFT $\leftrightarrow$ Hilbertraum-QM}, FFGFT-Korpus (2026).
+\bibitem{P147} J.~Pascher, \textit{Dok.~147: Quantencomputing im T0-Rahmenwerk}, FFGFT-Korpus (korrigiert Dez.\ 2026).
+\bibitem{P397} J.~Pascher, \textit{Dok.~397: Bell-Verletzung durch Synchronisation}, FFGFT-Korpus (Nov.\ 2026).
+\end{thebibliography}
+\endgroup

@@ -1,0 +1,240 @@
+% 401_Einzellauf_Quantenrechnen_En_ch.tex
+% Johann Pascher, 8 Dec. 2026
+% Deterministic single run and quantum computing: what works without averaging
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\LeanM}{}\renewcommand{\LeanM}{\textbf{[L]}}
+
+\chapter*{Deterministic Single Run and Quantum Computing}
+\addcontentsline{toc}{chapter}{Deterministic Single Run and Quantum Computing}
+
+\begin{abstract}
+In FFGFT every measurement is a deterministic single event: the outcome follows fixedly from the
+position of the qubit and an apparatus quantity, and the Born value is a geometric fraction, not a
+probability (Doc.~230). This document asks what follows from this for computation, and answers
+with exact arithmetic checked in the Lean proof assistant. The entire computation works without
+averaging: evolution through the gates is deterministic, and algorithms whose final state sits on
+one answer deliver it in a single run. For Bernstein--Vazirani this is proved for every secret
+word; photonically the algorithm is a superposition of light paths behind layers of beam
+splitters, and classical light suffices. Averaging remains where it is part of the definition of
+the quantity, as with the CHSH value, which combines four angle pairs. For superposed phases the
+computation draws a clear dividing line: locally superposed phases with a fixed outcome per run
+reach at most $S=2$, and read out as a field value only $\sqrt2$; coupled phases reach $2\sqrt2$
+with a fixed outcome in every run. This is the coupling that Doc.~230 attributes to the closed
+T$^4$ geometry. Two corrections follow at the same time: the readout in Doc.~147 does not follow
+the rule of Doc.~230, and the field normalization in Doc.~074 is inadmissible for Bell tests.
+\end{abstract}
+
+% ============================================================
+\section*{Status markers}
+% ============================================================
+\input{../ch/000_Statusmarker_Legende_En_ch}
+Check script: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py} (12/12); Lean module
+\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q7).
+
+% ============================================================
+\section{The question}
+% ============================================================
+
+FFGFT reads quantum phenomena as a superposition of phase positions on the carrier. This suggests
+that results can be computed without averaging. The question has two parts with different
+answers: whether the \emph{computation} needs no averaging, and whether every \emph{measured
+quantity} is accessible without averaging. The first answer is yes; the second depends on how the
+quantity is defined.
+
+% ============================================================
+\section{The single run according to Doc.~230}
+% ============================================================
+
+Doc.~230 treats measurement as a geometric pole transition. The point $(z,r,\theta)$ of the qubit
+is driven to one of the poles $z=\pm1$; which pole is reached is decided by the position
+$\lambda$ of an apparatus quantity on the same axis:
+\begin{equation}
+  A(z,\lambda)=\operatorname{sgn}(z-\lambda),\qquad \lambda\in[-1,1].
+\end{equation}
+Every run thus has a fixed outcome $+1$ or $-1$, even if $\lambda$ is not known. The fraction of
+apparatus positions that lead to the pole $+1$ is $(1+z)/2$, exactly the Born value $|\alpha|^2$
+\BM; for a discrete version with twelve positions this is checked in Lean \LeanM. This fraction
+appears as a relative frequency only when measurement series with uncontrolled $\lambda$ are
+compared. Frequency therefore belongs to the test, not to the process.
+
+For a single qubit the field value $z$ itself is the expectation value $\langle Z\rangle$. It is
+deterministic and given without averaging; at a polar angle of $60^\circ$, $z=0.5$. A detector,
+however, delivers $0$ or $1$ in every run, never $0.5$. The value $0.5$ is seen as the fraction of
+many clicks: 75\,\% zeros, 25\,\% ones.
+
+% ============================================================
+\section{The gates are deterministic}
+% ============================================================
+
+How the state evolves through the gates can be computed exactly, without statistics. The
+classical deterministic gates NOT, CNOT and Toffoli are their own inverses \LeanM. On the Bloch
+sphere the Hadamard gate is a rotation, $(x,y,z)\mapsto(z,-y,x)$: orthogonal, determinant~1, and
+its square is the identity \LeanM. The Bell circuit of Hadamard and CNOT produces
+$(|00\rangle+|11\rangle)/\sqrt2$ exactly \LeanM.
+
+Since R171 the T0 Hadamard of Doc.~147 is stated in this form: as the Hadamard rotation, followed
+by a Bell damping that shortens the Bloch vector by the factor $d=e^{-\xi\ln n/D_f}$, without
+renormalization. The damping commutes with every rotation and is completely positive as a
+channel, hence physically admissible \LeanM. Because no choice of measurement angles can undo the
+shortening, $S\le2\sqrt2\,d$ holds for all angles. The earlier version only swapped $z$ and $r$; it
+sent $|{+}\rangle$ and $|{+}i\rangle$ to the same state and was therefore not invertible \LeanM.
+
+% ============================================================
+\section{What works without averaging}
+% ============================================================
+
+\subsection{One run, one certain answer}
+
+If the final state of an algorithm sits on a single basis state, i.e.\ on a pole, the click is
+certain and one run delivers the answer. This is the case for Bernstein--Vazirani. The task is to
+find a secret word $s$ of $n$ bits hidden in an oracle $x\mapsto(-1)^{s\cdot x}$. After Hadamard,
+oracle and Hadamard,
+\begin{equation}
+  H^{\otimes n}\,U_s\,H^{\otimes n}|0\rangle=|s\rangle .
+\end{equation}
+For $n=3$ and $n=4$ this is proved in Lean for each of the 8 and 16 secret words respectively:
+the entire amplitude lies on $|s\rangle$, and on all other outputs it is exactly zero \LeanM. A
+single run shows the answer, with no statistics and no repetition.
+
+In Shor's algorithm a run delivers a candidate, and whether it is correct is checked classically:
+a factor either divides $N$ or it does not. This is repeating until a hit, not averaging. The
+benchmark values of Doc.~147 are recomputed in Lean, with the note that $N=33$ needs a base other
+than~2 \LeanM.
+
+\subsection{Photonically: a superposition of light paths}
+
+Photonically, Bernstein--Vazirani is exactly a superposition. Each bit corresponds to a layer of
+50:50 beam splitters that mixes pairs of light paths; $n$ layers on $2^n$ paths give the Hadamard
+transform exactly, and for three layers on eight paths this is proved in Lean \LeanM. The oracle
+consists of phase shifters by $0$ or $\pi$. At the output the paths interfere so that all the
+light arrives at a single output: for the secret word $s=5$ with intensity~1 there and 0 at all
+other outputs \KM. Classical light suffices; the algorithm needs interference, not entanglement.
+
+The price is the number of paths. For $n$ bits one needs $2^n$ light paths, for 30 bits more than
+a billion. The superposition delivers the result directly, but the carrier of the superposition
+grows exponentially. The same holds for any simulation on an ordinary computer that computes the
+amplitudes deterministically.
+
+% ============================================================
+\section{Where averaging is part of the definition}
+% ============================================================
+
+Some quantities are themselves frequencies or correlations. The CHSH value
+$S=E(a,b)-E(a,b')+E(a',b)+E(a',b')$ combines four angle pairs. A single run, however, measures only
+one angle pair and delivers two outcomes $\pm1$; $S$ therefore needs at least four runs, and each
+$E$ is a fraction over many. Here averaging is not a computational device but part of the
+definition. Computation itself does not need the CHSH value: it tests whether entangled
+correlations are present, and no algorithm uses it.
+
+% ============================================================
+\section{Superposed phases and the Bell bound}
+% ============================================================
+
+Whether superposed phase positions carry the measured correlations can be computed directly. The
+phase $\lambda$ runs over the circle; each variant fixes the outcome of every run.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.55\linewidth}lc@{}}
+\toprule
+Model & $S$ & Status \\
+\midrule
+local, click fixed by the phase: $A=\operatorname{sgn}\cos(a-\lambda)$, $B=-\operatorname{sgn}\cos(b-\lambda)$ & $2$ & \LeanM \\
+local, field value instead of click: $A=\cos(a-\lambda)$, $B=-\cos(b-\lambda)$ & $\sqrt2$ & \KM \\
+local, normalized as in Doc.~074: $\langle E_1E_2\rangle/(\langle|E_1|\rangle\langle|E_2|\rangle)$ & $3.49$ & \KM \\
+coupled: $B$ depends on the setting at $A$, every run fixed & $2\sqrt2$ & \KM \\
+\midrule
+measured (Doc.~147, IBM Heron r2) & $2.74$ & \QM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Locally superposed phases stay at $S=2$ or below, however they are superposed; that every local
+deterministic assignment reaches at most $|S|=2$ is proved in Lean for all 16 strategies \LeanM.
+They do not reach the measured value $2.74$. With coupled phases every single run is fixed, and the
+correlation is exactly $E=-\cos(a-b)$; the arithmetic of the coupling is checked \LeanM, the value
+$2\sqrt2$ numerically \KM.
+
+The coupled variant is the reading of Doc.~230: for several qubits a deterministic description
+remains possible, but it can be neither local nor non-contextual, and the correlation is a
+property of the closed T$^4$ geometry. There the Tsirelson bound follows from the geometric
+fractions; dynamic synchronization is ruled out as a mechanism, because the coupling in FFGFT is
+much weaker than in the droplet model (Doc.~397). Entanglement in computation, as Shor's algorithm
+requires it, presupposes the same coupling.
+
+At the same angles, the normalized field correlation of Doc.~074 gives $|E|=\pi^2/8\approx1.23$ and
+$S\approx3.49$, more than any quantum mechanical correlation. A correlation of two outcomes in the
+range $[-1,1]$ can never exceed 1; this normalization is inadmissible for Bell tests \KM.
+
+% ============================================================
+\section{Consequences for Docs.~147 and 074}
+% ============================================================
+
+The function \texttt{measure\_deterministic} in Doc.~147 returns $0$ if $z^2>r^2$ and $1$
+otherwise. This is not the rule of Doc.~230. For the Bell state it would give the same outcome in
+every run, while the measurement in Doc.~147 itself shows roughly half and half. It is replaced by
+$A=\operatorname{sgn}(z-\lambda)$ with the apparatus position $\lambda$; with that, the fraction of
+outcomes agrees with the measurement \BM. In Doc.~074 the normalization of the field correlation is
+noted. Both corrections are recorded in R171.
+
+% ============================================================
+\section{What remains open}
+% ============================================================
+
+It is open how the T$^4$ geometry fixes the coupling in the individual case: a worked-out rule
+that, for two qubits, determines the pair of outcomes from the field configuration and the two
+apparatus positions and yields exactly $E=-\cos(a-b)$ \SM. The rule for one qubit exists
+(Doc.~230). It is likewise open how the entanglement that Shor's algorithm requires is carried in
+the field picture \SM, and the $\xi$ damping cannot be measured with present-day hardware
+(Doc.~147).
+
+% ============================================================
+\section{Summary}
+% ============================================================
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.72\linewidth}ll@{}}
+\toprule
+Statement & Status & Section \\
+\midrule
+Single run according to Doc.~230: fixed outcome, fraction $(1+z)/2$ & \BM\,\LeanM & 2 \\
+Gates deterministic, corrected T0 Hadamard invertible, damping admissible & \LeanM & 3 \\
+Bernstein--Vazirani: one run, certain answer, for every secret word & \LeanM & 4 \\
+Photonically: beam-splitter layers give the Hadamard transform & \LeanM & 4 \\
+CHSH value needs several runs; not needed for computation & \BM & 5 \\
+Local phases at most $S=2$; coupled phases $2\sqrt2$ & \LeanM/\KM & 6 \\
+Normalization of Doc.~074 inadmissible & \KM & 6 \\
+Coupling in the individual case from the T$^4$ geometry & \SM & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Computing without averaging is possible in FFGFT: the computation is deterministic, and an answer
+on which the final state sits appears in one run. Averaging remains only where a quantity is itself
+a frequency. For superposed phases to carry the measured correlations, they must be coupled; this
+coupling is the property of the closed geometry that Doc.~230 describes.
+
+\section*{Note on AI assistance}
+Prepared with support from Claude (Anthropic). Physical interpretations and conclusions: Johann
+Pascher (ORCID 0009-0000-6518-4064).
+
+\begingroup\renewcommand{\chapter}[2]{}\small
+\begin{thebibliography}{9}
+\bibitem{Bell1964} J.~S.~Bell, \textit{On the Einstein Podolsky Rosen paradox}, Physics \textbf{1} (1964) 195--200.
+\bibitem{CHSH1969} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, \textit{Proposed experiment to test local hidden-variable theories}, Phys.\ Rev.\ Lett.\ \textbf{23} (1969) 880--884.
+\bibitem{Tsirelson1980} B.~S.~Cirel'son, \textit{Quantum generalizations of Bell's inequality}, Lett.\ Math.\ Phys.\ \textbf{4} (1980) 93--100.
+\bibitem{BV1997} E.~Bernstein, U.~Vazirani, \textit{Quantum complexity theory}, SIAM J.\ Comput.\ \textbf{26} (1997) 1411--1473.
+\bibitem{Reck1994} M.~Reck, A.~Zeilinger, H.~J.~Bernstein, P.~Bertani, \textit{Experimental realization of any discrete unitary operator}, Phys.\ Rev.\ Lett.\ \textbf{73} (1994) 58--61.
+\bibitem{Aerts1986} D.~Aerts, \textit{A possible explanation for the probabilities of quantum mechanics}, J.\ Math.\ Phys.\ \textbf{27} (1986) 202--210.
+\bibitem{P230} J.~Pascher, \textit{Doc.~230: Translatability FFGFT $\leftrightarrow$ Hilbert-space QM}, FFGFT corpus (2026).
+\bibitem{P147} J.~Pascher, \textit{Doc.~147: Quantum Computing in the T0 Framework}, FFGFT corpus (corrected Dec.\ 2026).
+\bibitem{P397} J.~Pascher, \textit{Doc.~397: Bell Violation through Synchronization}, FFGFT corpus (Nov.\ 2026).
+\end{thebibliography}
+\endgroup

@@ -1540,3 +1540,18 @@ Die daraus folgenden Ladungen reproduzieren die Klassifikation von Dok. 346, ohn
 **Prüfskript:** 2/python/Dok400_Skripte/pruef_400_hyperladung_anomalie.py — 23/23 PASS
 **Register:** R168 (schließt R146; Dok. 347, 355, 356, 357, 345, 354, 384, 390 nachgezogen).
 
+
+---
+
+## 8. Dezember 2026 — Dok. 401: Deterministischer Einzellauf und Quantenrechnen
+
+### Dok. 401 — Was ohne Mittelwert geht, wo der Mittelwert in der Definition steckt, und warum überlagerte Phasen gekoppelt sein müssen (De/En, je 8 Seiten)
+
+Anlass: Die Frage, ob sich in der FFGFT Quantenrechnungen ohne Mittelwertbildung durchführen lassen, wenn Phasenlagen überlagert werden. Grundlage ist die Messregel von Dok. 230, nach der jeder Lauf einen festen Ausgang hat, $A=\operatorname{sgn}(z-\lambda)$, und der Born-Wert $(1+z)/2$ ein geometrischer Anteil ist **[B]**, diskret in Lean geprüft **[L]**.
+
+Ohne Mittelwert geht die gesamte Rechnung: Die Gatter sind deterministisch, die korrigierte T0-Hadamard ist eine Drehung, und die ξ-Dämpfung ist ein zulässiger eigener Schritt **[L]**. Algorithmen, deren Endzustand auf einer Antwort sitzt, liefern sie in einem Lauf; für Bernstein-Vazirani ist das für jedes Geheimwort mit drei und vier Bits bewiesen **[L]**. Photonisch ist der Algorithmus eine Überlagerung von Lichtwegen hinter Strahlteilerlagen, und klassisches Licht genügt **[L]**/**[K]**; der Preis sind $2^n$ Wege. Der Mittelwert bleibt dort, wo er in der Definition steckt, etwa beim CHSH-Wert, den das Rechnen selbst nicht braucht **[B]**.
+
+Kernaussage zu überlagerten Phasen: Lokal überlagert erreichen sie mit festem Ausgang je Lauf höchstens $S=2$ **[L]**, als Feldwert ausgelesen $\sqrt2$ **[K]**; gekoppelt erreichen sie $2\sqrt2$ bei festem Ausgang in jedem Lauf **[K]**. Das ist die Kopplung, die Dok. 230 der geschlossenen T⁴-Geometrie zuschreibt. Folgerungen: Die Auslese in Dok. 147 folgt jetzt der Regel von Dok. 230, und die Feldnormierung in Dok. 074 ist für Bell-Tests unzulässig ($|E|>1$) **[K]**. Offen: die Kopplungsvorschrift für zwei Qubits im Einzelfall und die Verschränkung für Shor im Feldbild **[S]**.
+
+**Prüfskript:** 2/python/Dok401_Skripte/pruef_401_einzellauf.py — 12/12 PASS; Lean: 2/lean/Dok339_Pilot/FfgftPilot/Quantenrechner.lean (Q1–Q7)
+**Register:** kein Eintrag für Dok. 401; die Korrekturen in Dok. 147, 074 und A165 laufen über R171.

@@ -26,6 +26,14 @@
   * Q5: Die korrigierte T0-Hadamard ist die Hadamard-Drehung; sie trennt |+⟩
     und |+i⟩. Die ξ-Dämpfung ist ein eigener Schritt v ↦ d·v, vertauscht mit der
     Drehung und ist als Kanal vollständig positiv (Choi-Matrix für d = 99/100).
+  * Q6: Bernstein-Vazirani liefert für n = 3 und 4 und jedes Geheimwort s in
+    einem einzigen Lauf genau |s⟩, ohne Mittelwert. Photonisch ist die
+    Hadamard-Transformation eine Folge von Lagen aus 50:50-Strahlteilern; drei
+    Lagen auf acht Lichtwegen ergeben sie exakt.
+  * Q7: Die Messregel A = sgn(z − λ) aus Dok. 230 gibt für jeden Lauf einen
+    festen Ausgang; der Anteil der Apparatlagen zum Pol +1 ist (1 + z)/2. Lokal
+    überlagerte Phasen mit festem Ausgang je Lauf erreichen an den optimalen
+    Winkeln |S| = 2; gekoppelte Phasen geben E = −cos(a − b) exakt.
 
   Nicht Gegenstand des Beweises: die Lesart von r² als Energiedichte, die
   deterministische Auslese, die ξ-Vorhersagen und die Hardware-Messungen.
@@ -308,6 +316,83 @@ theorem Kanal_zulaessig :
 
 /-- Mit gedämpften Korrelationen d·E ist S² = 8 d² < 8 für jedes d < 1 (hier 99/100). -/
 theorem CHSH_gedaempft : (8 * 99 * 99 : Int) < 8 * 100 * 100 := by
+  decide +kernel
+
+/-! ## Q6: Bernstein-Vazirani, photonisch als Überlagerung von Lichtwegen -/
+
+/-- Kronecker-Produkt H₂ ⊗ A für eine quadratische Matrix A. -/
+def kronH (A : Mat) : Mat :=
+  let m := A.length
+  (List.range (2 * m)).map (fun i => (List.range (2 * m)).map (fun j =>
+    eintrag H2 (i / m) (j / m) * eintrag A (i % m) (j % m)))
+
+/-- √(2ⁿ)·H^⊗n, ganzzahlig (Sylvester). -/
+def hadN : Nat → Mat
+  | 0 => [[1]]
+  | n + 1 => kronH (hadN n)
+
+def bit (x t : Nat) : Nat := (x / 2 ^ t) % 2
+/-- s·x mod 2 auf n Bits. -/
+def punkt (s x n : Nat) : Nat := ((List.range n).foldl (fun acc t => acc + bit s t * bit x t) 0) % 2
+
+/-- Nach H^⊗n|0⟩ und dem Orakel (Phasenschieber 0 oder π): Vorzeichen (−1)^(s·x). -/
+def orakel (s n : Nat) : List Int :=
+  (List.range (2 ^ n)).map (fun x => if punkt s x n == 0 then 1 else -1)
+
+/-- Ein einziger Lauf: H^⊗n · Orakel · H^⊗n |0⟩ = |s⟩ (mal 2ⁿ), für jedes s. -/
+def bvRichtig (n : Nat) : Bool :=
+  (List.range (2 ^ n)).all (fun s =>
+    mvN (2 ^ n) (hadN n) (orakel s n) ==
+      (List.range (2 ^ n)).map (fun y => if y == s then (2 ^ n : Int) else 0))
+
+theorem Bernstein_Vazirani_ein_Lauf : (bvRichtig 3 && bvRichtig 4) = true := by
+  decide +kernel
+
+/-- Lage k aus 50:50-Strahlteilern: mischt nur Wege, die sich im Bit k unterscheiden. -/
+def lage (k n : Nat) : Mat :=
+  (List.range (2 ^ n)).map (fun i => (List.range (2 ^ n)).map (fun j =>
+    if (List.range n).all (fun t => t == k || bit i t == bit j t)
+    then eintrag H2 (bit i k) (bit j k) else 0))
+
+/-- Drei Strahlteiler-Lagen auf acht Wegen ergeben genau die Hadamard-Transformation. -/
+theorem Strahlteiler_ergeben_Hadamard :
+    mmN 8 (lage 0 3) (mmN 8 (lage 1 3) (lage 2 3)) = hadN 3 := by
+  decide +kernel
+
+/-! ## Q7: Deterministischer Einzellauf nach Dok. 230 -/
+
+/-- Regel aus Dok. 230: A(z, λ) = sgn(z − λ). Mit N Apparatlagen λⱼ = (2j + 1 − N)/N
+    und z = (2m − N)/N führen genau m der N Lagen zum Pol +1, also der Anteil
+    (1 + z)/2 = m/N — ein geometrischer Anteil, für jeden Einzellauf fest. -/
+def anteilPlus (n m : Nat) : Nat := ((List.range n).filter (fun j => decide (2 * j + 1 < 2 * m))).length
+
+theorem Dok230_Anteil : (List.range 13).all (fun m => anteilPlus 12 m == m) = true := by
+  decide +kernel
+
+/-- Vorzeichen von cos x, x in halben Grad (720 = Vollkreis). -/
+def sgnCos (x : Int) : Int :=
+  let y := x % 720
+  if decide (y < 180) || decide (y > 540) then 1 else -1
+
+/-- Lokal überlagerte Phase, jeder Lauf fest: A = sgn cos(a − λ), B = −sgn cos(b − λ),
+    λ auf 360 Lagen. Summe über alle Läufe (S mal 360). -/
+def lokalSumme (a b : Int) : Int :=
+  ((List.range 360).map (fun j => (2 * (j : Int) + 1))).foldl
+    (fun acc l => acc + sgnCos (2 * a - l) * (-sgnCos (2 * b - l))) 0
+
+/-- An den optimalen Winkeln 0°/90°, 45°/135°: |S| = 2, nicht mehr. -/
+theorem Lokal_Phasen_S2 :
+    lokalSumme 0 45 - lokalSumme 0 135 + lokalSumme 90 45 + lokalSumme 90 135 = -720 := by
+  decide +kernel
+
+/-- Gekoppelte Phasen (Dok. 230: Korrelation als Eigenschaft der geschlossenen
+    Geometrie): B = −A in einem Anteil p = (1 + cos(a − b))/2 der Läufe, sonst B = A.
+    Mit vier festen Lagen μ und p = k/4 ist E = 1 − 2p = −cos(a − b) exakt, für
+    cos ∈ {1, ½, 0, −½, −1}. -/
+def gekoppeltB (k : Nat) : Nat := ((List.range 4).filter (fun i => decide (2 * i + 1 < 2 * k))).length
+
+theorem Gekoppelt_E :
+    (List.range 5).all (fun k => gekoppeltB k == k) = true := by
   decide +kernel
 
 end FfgftPilot.Quantenrechner

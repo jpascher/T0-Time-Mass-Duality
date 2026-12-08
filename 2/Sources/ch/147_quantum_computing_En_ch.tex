@@ -1522,20 +1522,21 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	
 	return self
 	
-	def measure_deterministic(self) -> int:
+	def measure_deterministic(self, lam: float) -> int:
 	''''''
-	Deterministic measurement via energy field readout.
+	Deterministic measurement following Doc. 230 (corrected 8 Dec. 2026).
 	
-	Returns: 0 if z > 0, else 1
+	A = sgn(z - lam) with the apparatus position lam in [-1, 1]:
+	returns 0 (pole +1) if lam < z, else 1.
+	The fraction of positions returning 0 is (1 + z)/2.
 	''''''
-	# Energy field strength
-	energy_field = self.z**2 - self.r**2
-	
-	if energy_field > 0:
-	return 0  # |0⟩ state dominates
+	if lam < self.z:
+	return 0  # pole z = +1, |0⟩
 	else:
-	return 1  # |1⟩ state dominates
+	return 1  # pole z = -1, |1⟩
 \end{lstlisting}
+
+\noindent\textit{Note (8~Dec.~2026):} The earlier readout returned $0$ if $z^2>r^2$ and $1$ otherwise. This is not the measurement rule of Doc.~230; for the Bell state it gave the same outcome in every run, while the measurement in Section~\ref{sec:ibm_validation} shows roughly half and half. The corrected version follows $A=\operatorname{sgn}(z-\lambda)$; every run has a fixed outcome, and the fraction of outcomes is $(1+z)/2$. In detail in Doc.~401.
 
 \subsection{Error Analysis and Robustness}
 \label{app:error_analysis}
