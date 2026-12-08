@@ -28,7 +28,7 @@ Eingänge ausschliesslich Galois-Gruppenordnungen:
     2  = |GF(3)*| = 3-1
     8  = |GF(9)*| = 3²-1
     27 = |GF(27)| = 3³
-    5  = min.prim(|GF(81)*|=80)
+    5  = neuer Primteiler(|GF(81)*|=80)
     12 = n_phi_mu * n_theta_e = 4*3 (Wicklungszahlen, Galois)
     K_frak = 74/75 (gesichert durch alpha selbst)
 
@@ -64,7 +64,7 @@ alpha_exp_inv = 137.035999084
 ord_GF3  = sp.Integer(2)   # |GF(3)*|  = 3-1
 ord_GF9  = sp.Integer(8)   # |GF(9)*|  = 3²-1
 card_GF27= sp.Integer(27)  # |GF(27)|  = 3³
-p5       = sp.Integer(5)   # min.prim(|GF(81)*|=80)
+p5       = sp.Integer(5)   # neuer Primteiler(|GF(81)*|=80)
 K_frak   = sp.Rational(74, 75)
 
 # Wicklungszahlen (Galois-Herkunft):
@@ -152,7 +152,7 @@ print(f"""
   Zähler: 3700 = 4 * 925 = 2² * 5² * 37
     Galois-Zerlegung:
     2² = ord_GF3²  = |GF(3)*|²              [K]
-    5² = p5²       = min.prim(|GF(81)*|)²   [K]
+    5² = p5²       = neuer Primteiler(|GF(81)*|)²   [K]
     37 = ?         [offen — kein offensichtlicher Galois-Ursprung]
 
   Nenner: 27 = 3³ = |GF(27)|               [K]

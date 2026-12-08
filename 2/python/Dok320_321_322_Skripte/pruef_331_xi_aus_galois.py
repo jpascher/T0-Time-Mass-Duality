@@ -23,15 +23,16 @@ HERLEITUNG der Faktoren:
   Galois-Seite:
     |GF(9)*|  = 3²-1 = 8
     |GF(27)|  = 3³   = 27  (alle Elemente)
-    5 = min. Primteiler von |GF(3^4)*| = 80
+    5 = einziger neuer Primteiler von |GF(3^4)*| = 80 (gegenüber 2, 8, 26;
+        der kleinste Primteiler von 80 ist 2)
 
   Wicklungszahlen vollständig aus GF(3^n):
     n_theta_1 = 3       = char(GF(3^n))
     n_phi_1   = 2       = |GF(3)*|
-    n_theta_2 = 3+2 = 5 = min. Primteiler |GF(3^4)*|  (Rekursion)
-    n_phi_2   = 4       = phi(5) = phi(min. Primteiler |GF(3^4)*|)
+    n_theta_2 = 3+2 = 5 = neuer Primteiler |GF(3^4)*|  (Rekursion)
+    n_phi_2   = 4       = phi(5) = phi(neuer Primteiler |GF(3^4)*|)
     n_theta_3 = 5+4 = 9 = char(GF)²                   (Rekursion)
-    n_phi_3   = 5       = min. Primteiler |GF(3^4)*|
+    n_phi_3   = 5       = neuer Primteiler |GF(3^4)*|
 
   => xi = (n_phi_mu/n_phi_e)⁴ · (n_theta_e/n_theta_mu)² 
             / (|GF(9)*|² · 5² · |GF(27)|)
@@ -41,7 +42,7 @@ HERLEITUNG der Faktoren:
         = 1/7500 = 4/30000
 
 Alle Faktoren sind Galois-Ordnungen oder deren Primteiler:
-  2 = |GF(3)*|, 3 = char, 4 = phi(5), 5 = min.prim(|GF(81)*|),
+  2 = |GF(3)*|, 3 = char, 4 = phi(5), 5 = neuer Primteiler(|GF(81)*|),
   8 = |GF(9)*|, 27 = |GF(27)|
 
 Status: [K] für alle Schritte
@@ -62,13 +63,16 @@ char_GF   = sp.Integer(3)          # Charakteristik
 ord_GF3   = sp.Integer(2)          # |GF(3)*|  = 3-1
 ord_GF9   = sp.Integer(8)          # |GF(9)*|  = 3²-1
 card_GF27 = sp.Integer(27)         # |GF(27)|  = 3³
-p_min_81  = sp.Integer(5)          # min. Primteiler |GF(81)*|=80=16*5
+# neuer Primteiler von |GF(81)*| = 80: Primteiler von 80, die 2, 8, 26 nicht teilen
+_neu_81   = [q for q in sp.primefactors(3**4 - 1)
+             if all((3**k - 1) % q != 0 for k in (1, 2, 3))]
+p_min_81  = sp.Integer(_neu_81[0]) # = 5, einziger neuer Primteiler (kleinster ist 2)
 phi_5     = sp.Integer(4)          # phi(5) = 5-1
 
 # Wicklungszahlen aus GF(3^n):
 n_theta_e   = char_GF              # = 3
 n_phi_e     = ord_GF3              # = 2
-n_theta_mu  = n_theta_e + n_phi_e  # = 5  (Rekursion + = min. Primteiler)
+n_theta_mu  = n_theta_e + n_phi_e  # = 5  (Rekursion = neuer Primteiler)
 n_phi_mu    = phi_5                # = 4  (phi(5))
 n_theta_tau = n_theta_mu + n_phi_mu  # = 9
 n_phi_tau   = p_min_81             # = 5
@@ -84,7 +88,7 @@ print("SCHRITT 1: Wicklungszahlen aus GF(3^n)")
 print("=" * 65)
 print(f"  char(GF(3^n))          = {char_GF}  [axiomatisch]")
 print(f"  |GF(3)*|               = {ord_GF3}  [= char-1]")
-print(f"  min. Primteiler |GF(81)*|=80 = {p_min_81}  [kleinste neue Primzahl]")
+print(f"  neuer Primteiler |GF(81)*|=80 = {p_min_81}  [einzige neue Primzahl]")
 print(f"  phi({p_min_81})                  = {phi_5}  [Euler-phi]")
 print()
 print(f"  n_theta_e   = char     = {n_theta_e}")
@@ -139,12 +143,12 @@ print(f"     = ({sp.Rational(n_phi_mu**2,n_theta_mu)})² / ({sp.Rational(n_phi_e
 print(f"     = {xi_full}")
 print()
 print(f"  Alle Faktoren aus GF(3^n):")
-print(f"    n_phi_mu={n_phi_mu}  = phi(5)         = phi(min.prim(|GF(81)*|))")
+print(f"    n_phi_mu={n_phi_mu}  = phi(5)         = phi(neuer Primteiler(|GF(81)*|))")
 print(f"    n_theta_mu={n_theta_mu} = char+|GF(3)*| = {char_GF}+{ord_GF3}")
 print(f"    n_phi_e={n_phi_e}    = |GF(3)*|")
 print(f"    n_theta_e={n_theta_e}  = char(GF)")
 print(f"    8={ord_GF9}          = |GF(9)*|")
-print(f"    5={p_min_81}          = min.prim(|GF(81)*|)")
+print(f"    5={p_min_81}          = neuer Primteiler(|GF(81)*|)")
 print(f"    27={card_GF27}         = |GF(27)|")
 
 # ============================================================
@@ -154,7 +158,7 @@ print("ASSERTIONS")
 print("=" * 65)
 
 assert n_theta_mu == p_min_81
-print(f"  [OK] n_theta_mu = {n_theta_mu} = min. Primteiler |GF(81)*|")
+print(f"  [OK] n_theta_mu = {n_theta_mu} = neuer Primteiler |GF(81)*|")
 
 assert n_phi_mu == phi_5
 print(f"  [OK] n_phi_mu = {n_phi_mu} = phi(5)")
@@ -174,8 +178,9 @@ print(f"  [OK] xi = {xi_derived} = 4/30000 exakt")
 assert xi_full == xi_ffgft
 print(f"  [OK] xi vollständig aus GF(3^n)-Größen: {xi_full}")
 
-assert sp.Rational(3**4-1).factors() == {2: 4, 5: 1}
-print(f"  [OK] |GF(81)*| = 80 = 2^4·5, min. Primteiler = 5")
+assert sp.factorint(3**4-1) == {2: 4, 5: 1}
+assert _neu_81 == [5] and min(sp.primefactors(80)) == 2
+print(f"  [OK] |GF(81)*| = 80 = 2^4·5, einziger neuer Primteiler = 5 (kleinster = 2)")
 
 assert sp.gcd(2,3) == 1
 print(f"  [OK] GF(9) ⊄ GF(27): ggT(2,3)=1")

@@ -320,10 +320,10 @@ Größe & Wert & Galois-Herkunft & & \\
 \midrule
 $n_{\theta,1}$ & 3 & $\text{char}(\text{GF}(3^n))$ & & axiomatisch \\
 $n_{\phi,1}$   & 2 & $|\text{GF}(3)^*|$ & & mult. Gruppe des Primkörpers \\
-$n_{\theta,2}$ & 5 & $n_{\theta,1}+n_{\phi,1}$ & & Rekursion; zugleich min.\ Primteiler $|\text{GF}(81)^*|=80$ \\
-$n_{\phi,2}$   & 4 & $\varphi(5)$ & & Euler-$\varphi$ des min.\ Primteilers \\
+$n_{\theta,2}$ & 5 & $n_{\theta,1}+n_{\phi,1}$ & & Rekursion; zugleich neuer Primteiler von $|\text{GF}(81)^*|=80$ \\
+$n_{\phi,2}$   & 4 & $\varphi(5)$ & & Euler-$\varphi$ des neuen Primteilers \\
 $n_{\theta,3}$ & 9 & $n_{\theta,2}+n_{\phi,2}$ & & Rekursion; zugleich $\text{char}^2$ \\
-$n_{\phi,3}$   & 5 & min.\ Primteiler $|\text{GF}(81)^*|$ & & \\
+$n_{\phi,3}$   & 5 & neuer Primteiler von $|\text{GF}(81)^*|$ & & \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -332,6 +332,18 @@ Rekursionsgesetz: $n_{\theta,g} = n_{\theta,g-1} + n_{\phi,g-1}$~\textbf{[K]}.
 Die Startbedingung $(3,2)$ folgt aus GF$(3)$ allein.
 GF$(3^4)^* = 80 = 2^4 \cdot 5$ liefert den ersten Primteiler~$>3$,
 der in keiner früheren Stufe auftritt.
+
+\noindent\textbf{Formale Prüfung}~\textbf{[L]}: Im Beweisassistenten Lean~4 (Modul
+\texttt{2/\allowbreak lean/\allowbreak Dok339\_Pilot/\allowbreak FfgftPilot/\allowbreak Dok317.lean}) werden die
+Wicklungszahlen dieser Tabelle aus ihren Galois-Herkünften berechnet (Charakteristik~3,
+$|\text{GF}(3)^*|=2$, Rekursionsgesetz, $\varphi(5)=4$ mit allgemein definierter
+Euler-Funktion, neuer Primteiler~5); bewiesen sind $(3,2)$, $(5,4)$, $(9,5)$ und
+$r_i = 4/3,\,16/5,\,25/9$. Dabei wurde eine Ungenauigkeit der früheren Fassung dieser
+Tabelle sichtbar: 5 ist nicht der kleinste Primteiler von 80 (das ist~2), sondern der
+einzige neue gegenüber 2, 8 und 26, also der kleinste Primteiler größer als~3; die
+Tabelle ist entsprechend korrigiert. Außerdem folgt $n_\phi$ keiner einheitlichen
+$\varphi$-Regel: $\varphi(n_{\theta,3}) = \varphi(9) = 6$, während $n_{\phi,3} = 5$ ist;
+die drei $n_\phi$ haben verschiedene Herkünfte, wie die Tabelle angibt.
 
 \subsection*{Kernidentität und $\xi$-Herleitung}
 
@@ -356,7 +368,7 @@ sondern eine einzige algebraische Gleichung, aus der~$\xi$ folgt:
 \end{equation}
 Alle Faktoren sind Galois-Ordnungen:
 $8=|\text{GF}(9)^*|$, $27=|\text{GF}(27)|$,
-$5=\text{min.Primteiler}(|\text{GF}(81)^*|)$.
+$5=$ einziger neuer Primteiler von $|\text{GF}(81)^*|$.
 Prüfskript: \texttt{pruef\_331\_xi\_aus\_galois.py}.
 
 \section{Offene Punkte}

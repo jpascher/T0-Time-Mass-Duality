@@ -12,6 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Kein sorry in den Lean-Quellen
+        run: |
+          if grep -rnw "sorry" 2/lean --include=*.lean; then
+            echo "Unvollständiger Beweis (sorry) gefunden"
+            exit 1
+          fi
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: 2/lean/Dok339_Pilot
