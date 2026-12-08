@@ -23,6 +23,10 @@
     ist in ℤ[ζ₈] exakt unitär, und periodische Zustände mit r | 8 geben Spitzen
     genau bei den Vielfachen von 8/r.
 
+  * Q5: Die korrigierte T0-Hadamard ist die Hadamard-Drehung; sie trennt |+⟩
+    und |+i⟩. Die ξ-Dämpfung ist ein eigener Schritt v ↦ d·v, vertauscht mit der
+    Drehung und ist als Kanal vollständig positiv (Choi-Matrix für d = 99/100).
+
   Nicht Gegenstand des Beweises: die Lesart von r² als Energiedichte, die
   deterministische Auslese, die ξ-Vorhersagen und die Hardware-Messungen.
   Die Tsirelson-Schranke im Allgemeinen, ‖[A₀,A₁]‖ ≤ 2 und die lineare
@@ -275,6 +279,35 @@ theorem DFT8_Spitzen :
     ([1, 2, 4, 8].all (fun r => (List.range 8).all (fun y =>
         (amp r y != [0, 0, 0, 0]) == (y % (8 / r) == 0))) &&
      decide (((List.range 8).filter (fun y => amp 3 y != [0, 0, 0, 0])).length > 3)) = true := by
+  decide +kernel
+
+/-! ## Q5: Korrigierte T0-Hadamard -/
+
+/-- Bloch-Vektoren von |+⟩ und |+i⟩. -/
+def bPlus : List Int := [1, 0, 0]
+def bPlusI : List Int := [0, 1, 0]
+
+/-- Die Hadamard-Drehung trennt |+⟩ und |+i⟩ und ist ihre eigene Umkehrung. -/
+theorem H_korrigiert_trennt :
+    (mvN 3 RH bPlus == [0, 0, 1] && mvN 3 RH bPlusI == [0, -1, 0] &&
+     mvN 3 RH (mvN 3 RH bPlus) == bPlus && mvN 3 RH (mvN 3 RH bPlusI) == bPlusI) = true := by
+  decide +kernel
+
+/-- Die Dämpfung v ↦ d·v (hier d = 99/100, mal 100) vertauscht mit der Drehung. -/
+theorem Daempfung_vertauscht : mmN 3 RH (einN 3 99) = mmN 3 (einN 3 99) RH := by
+  decide +kernel
+
+/-- Choi-Matrix des Dämpfungskanals für d = 99/100 (mal 100): Eigenvektoren
+    (1,0,0,1), (1,0,0,−1), e₁, e₂ mit Eigenwerten 397, 1, 1, 1 ≥ 0. Der Kanal ist
+    vollständig positiv, also physikalisch zulässig. -/
+def choi : Mat := [[199, 0, 0, 198], [0, 1, 0, 0], [0, 0, 1, 0], [198, 0, 0, 199]]
+theorem Kanal_zulaessig :
+    (mvN 4 choi [1, 0, 0, 1] == [397, 0, 0, 397] && mvN 4 choi [1, 0, 0, -1] == [1, 0, 0, -1] &&
+     mvN 4 choi [0, 1, 0, 0] == [0, 1, 0, 0] && mvN 4 choi [0, 0, 1, 0] == [0, 0, 1, 0]) = true := by
+  decide +kernel
+
+/-- Mit gedämpften Korrelationen d·E ist S² = 8 d² < 8 für jedes d < 1 (hier 99/100). -/
+theorem CHSH_gedaempft : (8 * 99 * 99 : Int) < 8 * 100 * 100 := by
   decide +kernel
 
 end FfgftPilot.Quantenrechner

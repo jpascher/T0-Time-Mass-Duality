@@ -110,5 +110,37 @@ check("Q4e: periodischer Zustand mit r | 8: Spitzen genau bei Vielfachen von 8/r
 st=np.array([1 if x%3==0 else 0 for x in range(Q)]); amp=Fm@st
 check("Q4f: r = 3 teilt 8 nicht: kein exaktes Spitzenmuster (Leckage)", sum(abs(amp)>1e-9)>3)
 
+# ---------- Q5 Korrigierte T0-Hadamard ----------
+def old_code(z,r,theta,n):   # Code aus Dok. 147 / A165
+    z,r=r,z; d=math.exp(-float(xi)*math.log(n)/float(D)); z*=d; r*=d
+    nrm=math.sqrt(z*z+r*r); return z/nrm, r/nrm, (theta+math.pi/2)%(2*math.pi)
+z0,r0=math.sqrt(0.3),math.sqrt(0.7)
+zz,rr,_=old_code(z0,r0,0.0,73)
+check("Q5a: alter Code: die Renormierung hebt die Daempfung vollstaendig auf (Ergebnis = reiner Tausch)",
+      abs(zz-r0)<1e-15 and abs(rr-z0)<1e-15)
+def h_new(z,r,th):   # Hadamard-Drehung (x,y,z)->(z,-y,x) in Zylinderkoordinaten
+    x,y=r*math.cos(th),r*math.sin(th); X,Y,Zz=z,-y,x
+    return Zz, math.hypot(X,Y), math.atan2(Y,X)
+def damp(z,r,th,d): return d*z,d*r,th
+pts=[(1,0,0),(0,1,0),(0,1,math.pi/2),(math.sqrt(.5),math.sqrt(.5),1.0)]
+ok=True
+for z,r,th in pts:
+    a=h_new(*h_new(z,r,th)); ok&= abs(a[0]-z)<1e-12 and abs(a[1]-r)<1e-12 and (r<1e-12 or abs((a[2]-th+math.pi)%(2*math.pi)-math.pi)<1e-12)
+check("Q5b: korrigierte T0-Hadamard: zweimal angewandt die Identitaet, |+> und |+i> bleiben verschieden",
+      ok and h_new(0,1,0)[0]==1 and abs(h_new(0,1,math.pi/2)[0])<1e-12)
+d=math.exp(-float(xi)*math.log(73)/float(D))
+zd,rd,_=damp(*h_new(0.6,0.8,0.3),d)
+check("Q5c: Daempfung ohne Renormierung: z^2+r^2 = d^2 < 1 (gemischter Zustand), vertauscht mit der Drehung",
+      abs(zd*zd+rd*rd-d*d)<1e-12 and d<1 and all(abs(u-v)<1e-12 for u,v in zip(damp(*h_new(.6,.8,.3),d),h_new(*damp(.6,.8,.3,d)))))
+check("Q5d: CHSH mit Gesamtfaktor d (n = 73): hoechstens 2 sqrt2 d = 2,827888, fuer jede Wahl der Winkel", abs(2*math.sqrt(2)*d-2.827888)<1e-6)
+J=np.array([[199,0,0,198],[0,1,0,0],[0,0,1,0],[198,0,0,199]])
+check("Q5e: Choi-Matrix des Kanals fuer d = 99/100 (mal 100): Eigenwerte 397, 1, 1, 1 >= 0, vollstaendig positiv",
+      (J@[1,0,0,1]==397*np.array([1,0,0,1])).all() and (J@[1,0,0,-1]==np.array([1,0,0,-1])).all() and (J@[0,1,0,0]==[0,1,0,0]).all() and (J@[0,0,1,0]==[0,0,1,0]).all())
+def E175(a,b):
+    dd=abs(a-b); return -math.cos(math.radians(dd))*(1-float(xi)*(math.radians(dd)/math.pi)**2/float(D))
+S074=E175(0,22.5)-E175(0,67.5)+E175(45,22.5)+E175(45,67.5)
+check("Q5f: Dok. 074, Winkel 0/45/22,5/67,5 mit der Formel aus Dok. 175: |S| aendert sich um ~0,2 ppm, nicht 133 ppm",
+      abs((abs(S074)-2.3889551651687704)/2.3889551651687704*1e6-0.1955)<0.001)
+
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)}/{len(out)}")
 assert all(o.startswith('PASS') for o in out)

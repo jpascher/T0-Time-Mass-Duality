@@ -64,7 +64,7 @@ Anders als Standard-Qubits, die als komplexe Vektoren $\alpha|0\rangle + \beta|1
 		\item $r \in [0, 1]$: Superpositionsamplitude (radialer Abstand von der z-Achse)
 		\item $\theta \in [0, 2\pi)$: Phase (Azimutwinkel)
 	\end{itemize}
-	mit Normalisierungsbedingung $z^2 + r^2 = 1$.
+	mit Normalisierungsbedingung $z^2 + r^2 = 1$ für reine Zustände; gemischte Zustände, etwa nach der Bell-Dämpfung, haben $z^2 + r^2 < 1$.
 \end{definition}
 
 \begin{remark}
@@ -287,17 +287,23 @@ und sollten in Betracht gezogen werden.
 % ================================================================	
 \subsection{Modifizierte Quantengatter}
 
-\begin{proposition}[T0 Hadamard-Gatter]
-	Das T0-Hadamard-Gatter mit Bell-Dämpfung für ein n-Qubit-System ist:
+\begin{proposition}[T0-Hadamard-Gatter, korrigiert am 8.~Dez.~2026]
+	Das T0-Hadamard-Gatter ist die Hadamard-Drehung der Bloch-Kugel, $(x,y,z)\mapsto(z,-y,x)$. Mit $x=r\cos\theta$, $y=r\sin\theta$ lautet es in Zylinderkoordinaten
 	\begin{equation}
-		H_{\text{T0}}^{(n)}: (z, r, \theta) \mapsto \left(r \cdot e^{-\xipar \ln(n)/\Df}, z \cdot e^{-\xipar \ln(n)/\Df}, \theta + \frac{\pi}{2}\right)
+		H_{\text{T0}}: (z, r, \theta) \mapsto \left(r\cos\theta,\ \sqrt{z^2+r^2\sin^2\theta},\ \operatorname{atan2}(-r\sin\theta,\, z)\right).
 		\label{eq:t0hadamard}
+	\end{equation}
+	Die Bell-Dämpfung für ein $n$-Qubit-System ist ein eigener Schritt, der den Bloch-Vektor verkürzt, ohne Renormierung:
+	\begin{equation}
+		\mathcal{D}_n: (z, r, \theta) \mapsto (d\,z,\ d\,r,\ \theta), \qquad d = e^{-\xipar \ln(n)/\Df}.
 	\end{equation}
 \end{proposition}
 
 \begin{proof}
-	Die Transformation $(z, r) \to (r, z)$ implementiert Basiswechsel. Der exponentielle Faktor $\exp(-\xipar \ln(n)/\Df)$ repräsentiert Bell-Dämpfung, die Multi-Qubit-Verschränkung stabilisiert (siehe Abschnitt~\ref{sec:bell}).
+	$H_{\text{T0}}$ ist eine Drehung um $\pi$ um die Achse $(x+z)/\sqrt2$: orthogonal, Determinante~1, ihr Quadrat ist die Identität, und $|{+}\rangle$ und $|{+}i\rangle$ bleiben getrennt \textbf{[L]}. $\mathcal{D}_n$ ist ein Depolarisationskanal; er vertauscht mit jeder Drehung und ist für $0\le d\le1$ vollständig positiv (Choi-Matrix für ein Beispiel-$d$ \textbf{[L]}, allgemein \textbf{[E]}). Nach $\mathcal{D}_n$ gilt $z^2+r^2=d^2<1$: Der Zustand ist gemischt. Weil sich die Verkürzung durch keine Wahl der Messwinkel rückgängig machen lässt, gilt $\CHSH\le2\sqrt2\,d$ für alle Winkel; die $\xi$-Vorhersage von Abschnitt~\ref{sec:bell} bleibt damit prüfbar. Eine kleine Drehung anstelle der Verkürzung leistete das nicht, weil sie sich durch Nachjustieren der Winkel ausgleichen ließe.
 \end{proof}
+
+\noindent\textit{Vermerk (8.~Dez.~2026):} Die frühere Fassung $(z,r,\theta)\mapsto(r\,d,\ z\,d,\ \theta+\pi/2)$ war nicht umkehrbar: $|{+}\rangle$ und $|{+}i\rangle$ gingen beide auf $|0\rangle$, und zweimal angewandt wurde $|{+}\rangle$ zu $|{-}\rangle$. Mit $d<1$ verletzte sie zudem die Normierung, und die Renormierung im Code hob die Dämpfung vollständig auf. Die Ergebnisse des Dokuments hängen davon nicht ab: Die Benchmarks stammen aus der klassischen Ordnungssuche, die Hardware-Läufe verwenden das Standard-Hadamard-Gatter (Prüfung: \texttt{2/lean/.../Quantenrechner.lean}, \texttt{2/python/Quantenrechner\_Skripte/pruef\_quantenrechner.py}) \textbf{[L]}.
 
 \section{Haupttheoretische Ergebnisse}
 \label{sec:maintheorem}
@@ -819,6 +825,8 @@ Wir bieten zwei Implementierungen:
 }
 \end{table}
 
+\noindent\textit{Vermerk (8.~Dez.~2026):} Die Tabelle nennt keine Basis $a$. Mit $a=2$ ergeben sich die Perioden für $N=15$, 35, 77 und 143. Für $N=33$ hat 2 zwar die Ordnung~10, aber $2^5\equiv-1\pmod{33}$, und der ggT liefert nur 1 und 33; mit $a=5$, ebenfalls Ordnung~10, folgen 3 und 11. Die Periode~2 für $N=21$ gehört etwa zu $a=8$. Alle Perioden liegen unter~100; die klassische Vorabsuche findet sie also stets \textbf{[L]}.
+
 \subsection{Code-Auszug: Ordnungssuche}
 
 \begin{lstlisting}
@@ -850,9 +858,9 @@ Der Faktor \texttt{xi\_modulation} ist streng monoton fallend in $r$ und verschi
 \subsection{Theoretische Implikationen}
 
 \begin{enumerate}
-	\item \textbf{Determinismus wiederhergestellt:} Energie-Feld-Qubits bieten deterministischen Rahmen kompatibel mit Quanteninterferenz
+	\item \textbf{Deterministische Deutung \textbf{[S]}:} Energie-Feld-Qubits als deterministischer Rahmen; nachgewiesen ist das nicht: Die 50-Lauf-Messung zeigt reine Shot-Noise, und lokal-deterministische Modelle erreichen höchstens $\CHSH=2$ \textbf{[L]}
 	\item \textbf{Keine lokale Schranke:} Die fraktale Dämpfung ändert CHSH nur weit unter dem Messrauschen; sie stellt keine lokale Schranke her, die Bell-Verletzung bleibt
-	\item \textbf{Messproblem gelöst:} Messung ist Feldauslesung, nicht probabilistischer Kollaps
+	\item \textbf{Messung als Feldauslesung \textbf{[S]}:} eine Deutung, kein gelöstes Messproblem; experimentell nicht von der Standard-Quantenmechanik unterschieden
 	\item \textbf{Verbesserte Stabilität:} $\xi$-Dämpfung bietet natürliche Dekohärenzunterdrückung
 \end{enumerate}
 
@@ -884,7 +892,7 @@ Wir haben einen theoretischen Rahmen und eine Hardware-Prüfung des Quantencompu
 
 \textbf{2. Neue physikalische Einsichten}
 \begin{itemize}
-	\item Energie-Feld-Qubits bieten deterministische Alternative zum probabilistischen Kollaps
+	\item Energie-Feld-Qubits als deterministische Deutung des Kollapses \textbf{[S]}
 	\item Korrelationsfelder beschreiben die Bell-Korrelationen; die fraktale Dämpfung stellt keine lokale Schranke her, die Bell-Verletzung bleibt
 	\item $\xi$-Dämpfung wirkt als natürliche Dekohärenzunterdrückung
 \end{itemize}
@@ -979,7 +987,7 @@ Das T0-Rahmenwerk macht präzise, falsifizierbare Vorhersagen:
 Das T0 Zeit-Masse-Dualitäts-Rahmenwerk bietet eine neue Sicht auf Quantencomputing. Durch Ersetzen probabilistischer Amplituden durch deterministische Energie-Felder erreichen wir:
 
 \begin{itemize}
-	\item \textbf{Konzeptionelle Klarheit:} Kein Messparadoxon, kein Wellenfunktionskollaps
+	\item \textbf{Konzeptionelle Klarheit \textbf{[S]}:} in der Deutung kein Messparadoxon und kein Wellenfunktionskollaps; experimentell nicht von der Standard-Quantenmechanik unterschieden
 	\item \textbf{Mathematischer Rahmen:} Äquivalenz mit Standard-Quantenalgorithmen als Beweisansatz formuliert, in der vorliegenden Form nicht bewiesen
 	\item \textbf{Experimentelle Unterstützung:} IBM-Tests bestätigen die Bell-Verletzung ($S = 2.74$); eine Validierung der $\xi$-Vorhersage auf 0.02 Prozent besteht nicht
 	\item \textbf{Praktischer Nutzen:} Natürliche Fehlerunterdrückung und Hardware-Optimierungsstrategien
@@ -1515,35 +1523,27 @@ Ein Term $\mathcal{O}(\xipar\log N)$ folgt aus keinem Schritt; ein konstanter Fa
 	
 	def apply_bell_damping(self, n_qubits: int):
 	''''''
-	Wendet Bell-Dämpfung für n-Qubit-System an.
+	Bell-Dämpfung für n-Qubit-System (korrigiert 8.12.2026).
 	
-	Die Dämpfung folgt: exp(-ξ·ln(n)/D_F)
+	Verkürzt den Bloch-Vektor um d = exp(-ξ·ln(n)/D_F), ohne
+	Renormierung: der Zustand wird gemischt, z^2 + r^2 = d^2.
 	''''''
 	damping = np.exp(-self.XI * np.log(n_qubits) / self.D_F)
 	self.z *= damping
 	self.r *= damping
-	# Renormalisierung
-	norm = np.sqrt(self.z**2 + self.r**2)
-	self.z /= norm
-	self.r /= norm
 	
 	def apply_hadamard_t0(self, n_qubits: int):
 	''''''
-	T0-Hadamard-Gatter mit Bell-Dämpfung.
-	
-	Transformation: (z, r, θ) → (r, z, θ + π/2)
+	T0-Hadamard (korrigiert 8.12.2026): Hadamard-Drehung
+	(x, y, z) -> (z, -y, x), danach Bell-Dämpfung.
 	''''''
-	# Basiswechsel
-	new_z = self.r
-	new_r = self.z
-	
-	# Bell-Dämpfung anwenden
+	x = self.r * np.cos(self.theta)
+	y = self.r * np.sin(self.theta)
+	new_x, new_y, new_z = self.z, -y, x
 	self.z = new_z
-	self.r = new_r
+	self.r = np.hypot(new_x, new_y)
+	self.theta = np.arctan2(new_y, new_x) % (2*np.pi)
 	self.apply_bell_damping(n_qubits)
-	
-	# Phasenverschiebung
-	self.theta = (self.theta + np.pi/2) % (2*np.pi)
 	
 	return self
 	

@@ -64,7 +64,7 @@ Unlike standard qubits, which are represented as complex vectors $\alpha|0\rangl
 		\item $r \in [0, 1]$: superposition amplitude (radial distance from the z-axis)
 		\item $\theta \in [0, 2\pi)$: phase (azimuthal angle)
 	\end{itemize}
-	with normalization condition $z^2 + r^2 = 1$.
+	with normalization condition $z^2 + r^2 = 1$ for pure states; mixed states, e.g.\ after the Bell damping, have $z^2 + r^2 < 1$.
 \end{definition}
 
 \begin{remark}
@@ -264,17 +264,23 @@ For future experiments with macroscopic qubits ($R/r < 10^6$), complete toroidal
 % ================================================================	
 \subsection{Modified Quantum Gates}
 
-\begin{proposition}[T0 Hadamard Gate]
-	The T0 Hadamard gate with Bell damping for an n-qubit system is:
+\begin{proposition}[T0 Hadamard Gate, corrected 8~Dec.~2026]
+	The T0 Hadamard gate is the Hadamard rotation of the Bloch sphere, $(x,y,z)\mapsto(z,-y,x)$. With $x=r\cos\theta$, $y=r\sin\theta$ it reads in cylindrical coordinates
 	\begin{equation}
-		H_{\text{T0}}^{(n)}: (z, r, \theta) \mapsto \left(r \cdot e^{-\xipar \ln(n)/\Df}, z \cdot e^{-\xipar \ln(n)/\Df}, \theta + \frac{\pi}{2}\right)
+		H_{\text{T0}}: (z, r, \theta) \mapsto \left(r\cos\theta,\ \sqrt{z^2+r^2\sin^2\theta},\ \operatorname{atan2}(-r\sin\theta,\, z)\right).
 		\label{eq:t0hadamard}
+	\end{equation}
+	The Bell damping for an $n$-qubit system is a separate step that shortens the Bloch vector, without renormalization:
+	\begin{equation}
+		\mathcal{D}_n: (z, r, \theta) \mapsto (d\,z,\ d\,r,\ \theta), \qquad d = e^{-\xipar \ln(n)/\Df}.
 	\end{equation}
 \end{proposition}
 
 \begin{proof}
-	The transformation $(z, r) \to (r, z)$ implements basis change. The exponential factor $\exp(-\xipar \ln(n)/\Df)$ represents Bell damping, which stabilizes multi-qubit entanglement (see Section~\ref{sec:bell}).
+	$H_{\text{T0}}$ is a rotation by $\pi$ about the axis $(x+z)/\sqrt2$: orthogonal, determinant~1, its square is the identity, and $|{+}\rangle$ and $|{+}i\rangle$ stay distinct \textbf{[L]}. $\mathcal{D}_n$ is a depolarizing channel; it commutes with every rotation and is completely positive for $0\le d\le1$ (Choi matrix for an example $d$ \textbf{[L]}, in general \textbf{[E]}). After $\mathcal{D}_n$ one has $z^2+r^2=d^2<1$: the state is mixed. Because no choice of measurement angles can undo the shortening, $\CHSH\le2\sqrt2\,d$ holds for all angles; the $\xi$ prediction of Section~\ref{sec:bell} thus remains testable. A small rotation in place of the shortening would not achieve this, since it could be compensated by readjusting the angles.
 \end{proof}
+
+\noindent\textit{Note (8~Dec.~2026):} The earlier version $(z,r,\theta)\mapsto(r\,d,\ z\,d,\ \theta+\pi/2)$ was not invertible: $|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$, and applied twice it turned $|{+}\rangle$ into $|{-}\rangle$. With $d<1$ it also violated the normalization, and the renormalization in the code cancelled the damping completely. The results of this document do not depend on it: the benchmarks come from the classical order search, and the hardware runs use the standard Hadamard gate (check: \texttt{2/lean/.../Quantenrechner.lean}, \texttt{2/python/Quantenrechner\_Skripte/pruef\_quantenrechner.py}) \textbf{[L]}.
 
 \section{Main Theoretical Results}
 \label{sec:maintheorem}
@@ -794,6 +800,8 @@ We provide two implementations:
 }
 \end{table}
 
+\noindent\textit{Note (8~Dec.~2026):} The table names no base $a$. With $a=2$ the periods for $N=15$, 35, 77 and 143 follow. For $N=33$, 2 does have order~10, but $2^5\equiv-1\pmod{33}$, and the gcd yields only 1 and 33; with $a=5$, also of order~10, one obtains 3 and 11. The period~2 for $N=21$ belongs, for example, to $a=8$. All periods lie below~100, so the classical pre-search always finds them \textbf{[L]}.
+
 \subsection{Code Snippet: Order Finding}
 
 \begin{lstlisting}
@@ -825,9 +833,9 @@ The factor \texttt{xi\_modulation} is strictly decreasing in $r$ and does not sh
 \subsection{Theoretical Implications}
 
 \begin{enumerate}
-	\item \textbf{Determinism restored:} Energy field qubits provide deterministic framework compatible with quantum interference
+	\item \textbf{Deterministic reading \textbf{[S]}:} energy field qubits as a deterministic framework; this is not demonstrated: the 50-run measurement shows pure shot noise, and local deterministic models reach at most $\CHSH=2$ \textbf{[L]}
 	\item \textbf{No local bound:} The fractal damping changes CHSH only far below the measurement noise; it establishes no local bound, and the Bell violation remains
-	\item \textbf{Measurement problem solved:} Measurement is field readout, not probabilistic collapse
+	\item \textbf{Measurement as field readout \textbf{[S]}:} an interpretation, not a solved measurement problem; experimentally not distinguished from standard quantum mechanics
 	\item \textbf{Improved stability:} $\xi$-damping provides natural decoherence suppression
 \end{enumerate}
 
@@ -859,7 +867,7 @@ We have presented a theoretical framework and a hardware test of quantum computi
 
 \textbf{2. New physical insights}
 \begin{itemize}
-	\item Energy field qubits provide deterministic alternative to probabilistic collapse
+	\item Energy field qubits as a deterministic reading of the collapse \textbf{[S]}
 	\item Correlation fields describe the Bell correlations; the fractal damping establishes no local bound, and the Bell violation remains
 	\item $\xi$-damping acts as natural decoherence suppression
 \end{itemize}
@@ -954,7 +962,7 @@ The T0 framework makes precise, falsifiable predictions:
 The T0 time-mass duality framework offers a new view of quantum computing. By replacing probabilistic amplitudes with deterministic energy fields, we achieve:
 
 \begin{itemize}
-	\item \textbf{Conceptual clarity:} No measurement paradox, no wavefunction collapse
+	\item \textbf{Conceptual clarity \textbf{[S]}:} in this reading no measurement paradox and no wavefunction collapse; experimentally not distinguished from standard quantum mechanics
 	\item \textbf{Mathematical framework:} Equivalence with standard quantum algorithms formulated as a proof attempt, not proven in its present form
 	\item \textbf{Experimental support:} IBM tests confirm the Bell violation ($S = 2.74$); a validation of the $\xi$ prediction to 0.02 percent does not exist
 	\item \textbf{Practical utility:} Natural error suppression and hardware optimization strategies
@@ -1490,35 +1498,27 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	
 	def apply_bell_damping(self, n_qubits: int):
 	''''''
-	Applies Bell damping for n-qubit system.
+	Bell damping for n-qubit system (corrected 8 Dec. 2026).
 	
-	Damping follows: exp(-ξ·ln(n)/D_F)
+	Shortens the Bloch vector by d = exp(-ξ·ln(n)/D_F), without
+	renormalization: the state becomes mixed, z^2 + r^2 = d^2.
 	''''''
 	damping = np.exp(-self.XI * np.log(n_qubits) / self.D_F)
 	self.z *= damping
 	self.r *= damping
-	# Renormalize
-	norm = np.sqrt(self.z**2 + self.r**2)
-	self.z /= norm
-	self.r /= norm
 	
 	def apply_hadamard_t0(self, n_qubits: int):
 	''''''
-	T0 Hadamard gate with Bell damping.
-	
-	Transformation: (z, r, θ) → (r, z, θ + π/2)
+	T0 Hadamard (corrected 8 Dec. 2026): Hadamard rotation
+	(x, y, z) -> (z, -y, x), followed by Bell damping.
 	''''''
-	# Basis change
-	new_z = self.r
-	new_r = self.z
-	
-	# Apply Bell damping
+	x = self.r * np.cos(self.theta)
+	y = self.r * np.sin(self.theta)
+	new_x, new_y, new_z = self.z, -y, x
 	self.z = new_z
-	self.r = new_r
+	self.r = np.hypot(new_x, new_y)
+	self.theta = np.arctan2(new_y, new_x) % (2*np.pi)
 	self.apply_bell_damping(n_qubits)
-	
-	# Phase shift
-	self.theta = (self.theta + np.pi/2) % (2*np.pi)
 	
 	return self
 	

@@ -321,17 +321,19 @@ def find_period_xi_resonance(a, N, max_r=100):
 \begin{verbatim}
 class T0Qubit:
     def apply_bell_damping(self, n_qubits):
+        # corrected 8 Dec 2026: shorten the Bloch vector, no renormalization
         d = exp(-self.XI * log(n_qubits) / self.D_F)
         self.z *= d; self.r *= d
-        norm = sqrt(self.z**2 + self.r**2)
-        self.z /= norm; self.r /= norm
 
     def apply_hadamard_t0(self, n_qubits):
-        # basis change: swap z,r
-        self.z, self.r = self.r, self.z
+        # corrected 8 Dec 2026: Hadamard rotation (x,y,z) -> (z,-y,x)
+        x, y = self.r * cos(self.theta), self.r * sin(self.theta)
+        nx, ny, nz = self.z, -y, x
+        self.z, self.r = nz, hypot(nx, ny)
+        self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
-        self.theta = (self.theta + pi/2) % (2*pi)
 \end{verbatim}
+\textit{Note (8~Dec.~2026):} The earlier version only swapped $z$ and $r$ and renormalized after the damping. It was not invertible ($|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$), and the renormalization cancelled the damping completely. Corrected following Doc.~147 (check: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}).
 
 \textbf{[K]} \textbf{CHSH calculation (Monte-Carlo loop).} For each of the four
 angle pairs $(a,b)\in\{(0°,22{.}5°),(0°,67{.}5°),(45°,22{.}5°),(45°,67{.}5°)\}$:

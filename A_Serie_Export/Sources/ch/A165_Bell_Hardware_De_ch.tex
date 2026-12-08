@@ -329,17 +329,19 @@ def find_period_xi_resonance(a, N, max_r=100):
 \begin{verbatim}
 class T0Qubit:
     def apply_bell_damping(self, n_qubits):
+        # korrigiert 8.12.2026: Bloch-Vektor verkuerzen, ohne Renormierung
         d = exp(-self.XI * log(n_qubits) / self.D_F)
         self.z *= d; self.r *= d
-        norm = sqrt(self.z**2 + self.r**2)
-        self.z /= norm; self.r /= norm
 
     def apply_hadamard_t0(self, n_qubits):
-        # Basiswechsel: z,r tauschen
-        self.z, self.r = self.r, self.z
+        # korrigiert 8.12.2026: Hadamard-Drehung (x,y,z) -> (z,-y,x)
+        x, y = self.r * cos(self.theta), self.r * sin(self.theta)
+        nx, ny, nz = self.z, -y, x
+        self.z, self.r = nz, hypot(nx, ny)
+        self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
-        self.theta = (self.theta + pi/2) % (2*pi)
 \end{verbatim}
+\textit{Vermerk (8.~Dez.~2026):} Die frühere Fassung tauschte nur $z$ und $r$ und renormierte nach der Dämpfung. Sie war nicht umkehrbar ($|{+}\rangle$ und $|{+}i\rangle$ gingen beide auf $|0\rangle$), und die Renormierung hob die Dämpfung vollständig auf. Korrigiert nach Dok.~147 (Prüfung: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}).
 
 \textbf{[K]} \textbf{CHSH-Berechnung (Monte-Carlo-Schleife).} Für jedes der
 vier Winkelpaare $(a,b)\in\{(0°,22{,}5°),(0°,67{,}5°),(45°,22{,}5°),(45°,67{,}5°)\}$:
