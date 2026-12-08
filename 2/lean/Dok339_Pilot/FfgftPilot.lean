@@ -11,3 +11,4 @@ import FfgftPilot.Z3Chiralitaet
 import FfgftPilot.Chiralitaet3
 import FfgftPilot.Chiralitaet4
 import FfgftPilot.Quantenrechner
+import FfgftPilot.Koide
