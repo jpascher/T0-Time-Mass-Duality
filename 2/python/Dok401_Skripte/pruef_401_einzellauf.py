@@ -8,7 +8,7 @@ pruef_401_einzellauf.py — Prüfskript zu Dok. 401 (Deterministischer Einzellau
     Normierung Dok. 074 |E|>1 und S>2sqrt2 (unzulässig), gekoppelt S=2sqrt2
  E5 Korrigierte T0-Hadamard (Dok. 147): Drehung umkehrbar, Dämpfung ohne Renormierung
  E6 Kopplungsvorschrift für zwei und mehr Qubits; Schusszahl für die xi-Dämpfung
- E7 Vergleich mit der probabilistischen Deutung; Fehlerkorrektur und Wiederholungen
+ E7 Vergleich mit der probabilistischen Deutung; Fehlerkorrektur, Einrasten und Wiederholungen
 Benötigt: numpy.
 """
 import numpy as np, math
@@ -124,6 +124,32 @@ check("E7d: Gauss-Phasenrauschen daempft auch in der Standardrechnung quadratisc
 d=np.exp(-1.333e-4*np.log(10)/2.94); v=np.array([0.3,0.2,0.8]); vn=0.97*v
 check("E7e: xi-Daempfung v->d*v (d<1) verkleinert den Bloch-Vektor auch nach dem Rauschen: sie fuegt Rauschen hinzu, unterdrueckt keines",
       d<1 and np.linalg.norm(d*vn)<np.linalg.norm(vn)<np.linalg.norm(v))
+
+# E7f-h Einrasten: wann es Fehler unterdrueckt (Dok. 393, 178, 188)
+c=np.exp(-10.0)
+check("E7f: Einrasten der Lage z an den Polen ist eine Messung: Treue von |+> faellt auf 1/2",
+      abs(0.5*(1+c)-0.5)<1e-4)
+R=np.array([[np.cos(2*np.pi/3),-np.sin(2*np.pi/3)],[np.sin(2*np.pi/3),np.cos(2*np.pi/3)]])
+A=np.zeros((4,4)); A[:2,:2]=R; A[2:,2:]=R
+pairs=[(i,j) for i in range(4) for j in range(i+1,4)]
+L2=np.array([[A[i,k]*A[j,l]-A[i,l]*A[j,k] for (k,l) in pairs] for (i,j) in pairs])
+b2inv=int(round(np.trace(sum(np.linalg.matrix_power(L2,m) for m in range(3)))/3))
+check("E7g: geschuetzte Sektoren (2-Zyklen): b2(T^4)=6, Z3-invariant auf T^4/Z3: 4; |det(1-A)|=9 Fixpunkte",
+      len(pairs)==6 and b2inv==4 and abs(abs(np.linalg.det(np.eye(4)-A))-9)<1e-9)
+rngI=np.random.default_rng(7)
+def life(Ls,T,tmax):
+    s=np.ones(Ls,int); N=s.size; d=len(Ls)
+    for t in range(1,tmax+1):
+        for _ in range(N):
+            i=tuple(rngI.integers(n) for n in Ls)
+            nb=sum(s[tuple((i[k]+e)%Ls[k] if k==a else i[k] for k in range(d))] for a in range(d) for e in (-1,1))
+            dE=2*s[i]*nb
+            if dE<=0 or rngI.random()<np.exp(-dE/T): s[i]*=-1
+        if s.sum()<0: return t
+    return tmax
+l1=np.median([life((16,),1.6,400) for _ in range(5)]); l2=np.median([life((6,6),1.6,1500) for _ in range(3)])
+check(f"E7h: klassisches Gegenstueck: Bit in Ising-Kette kippt nach {l1:.0f} Durchlaeufen (Barriere konstant), auf 2D-Torus 6x6 haelt es >= {l2:.0f} (Barriere waechst mit L)",
+      l1<60 and l2>=1000)
 
 print("\n".join(out)); print(f"{sum(o.startswith('PASS') for o in out)}/{len(out)}")
 assert all(o.startswith('PASS') for o in out)
