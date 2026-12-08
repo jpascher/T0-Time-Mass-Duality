@@ -1545,7 +1545,7 @@ Die daraus folgenden Ladungen reproduzieren die Klassifikation von Dok. 346, ohn
 
 ## 8. Dezember 2026 — Dok. 401: Deterministischer Einzellauf und Quantenrechnen
 
-### Dok. 401 — Was ohne Mittelwert geht, wo der Mittelwert in der Definition steckt, und warum überlagerte Phasen gekoppelt sein müssen (De/En, je 8 Seiten)
+### Dok. 401 — Was ohne Mittelwert geht, wo der Mittelwert in der Definition steckt, und warum überlagerte Phasen gekoppelt sein müssen (De/En, je 12 Seiten)
 
 Anlass: Die Frage, ob sich in der FFGFT Quantenrechnungen ohne Mittelwertbildung durchführen lassen, wenn Phasenlagen überlagert werden. Grundlage ist die Messregel von Dok. 230, nach der jeder Lauf einen festen Ausgang hat, $A=\operatorname{sgn}(z-\lambda)$, und der Born-Wert $(1+z)/2$ ein geometrischer Anteil ist **[B]**, diskret in Lean geprüft **[L]**.
 
@@ -1555,3 +1555,18 @@ Kernaussage zu überlagerten Phasen: Lokal überlagert erreichen sie mit festem 
 
 **Prüfskript:** 2/python/Dok401_Skripte/pruef_401_einzellauf.py — 26/26 PASS; Lean: 2/lean/Dok339_Pilot/FfgftPilot/Quantenrechner.lean (Q1–Q9)
 **Register:** kein Eintrag für Dok. 401; die Korrekturen in Dok. 147, 074 und A165 laufen über R171.
+
+---
+
+## 8. Dezember 2026 — Dok. 402: Die Koide-Amplitude als Gleichverteilung je reellem Sektor
+
+### Dok. 402 — Welche Zählweise $Q=2/3$ ergibt, warum die Massenart zählt, und wo $\sqrt2$ im Gitter liegt (De/En, je 8 Seiten)
+
+Anlass: Dok. 353 hatte die Koide-Bedingung auf gleiche Anteile von symmetrischer Mode und nicht-trivialem Paar zurückgeführt; offen blieb, warum je zur Hälfte (R148, R150).
+
+Die Koide-Größe ist $Q=1/(3p_{\mathrm{sym}})$ mit dem Anteil $p_{\mathrm{sym}}$ des $Z_3$-symmetrischen Sektors; $Q=2/3$ heißt $p_{\mathrm{sym}}=1/2$ **[B]**/**[L]**. Von vier naheliegenden Zählweisen einer Gleichverteilung geben nur gleiches Gewicht je reellem Sektor, also je Bahn der Sektorpaarung $k\mapsto-k$ (Dok. 336), und gleiches Gewicht je freier Amplitude bei festgelegter Phase (Dok. 367) die Koide-Bedingung; je komplexem Charakter oder je reellem Freiheitsgrad ergibt sich $Q=1$ **[B]**/**[L]**. Für $Z_N$ gibt dieselbe Regel $Q=r/N$ mit $r=\lfloor N/2\rfloor+1$ **[L]**. Mit den Polmassen nach PDG 2024 ist $p_{\mathrm{sym}}=1/2$ bis auf $0{,}012\,\xi$ **[K]**.
+
+Die Regel wird als motivierte Setzung für die Polmassen freier Teilchen geführt **[SETZUNG]**, ausdrücklich als Wahl aus wenigen Zählweisen und ohne Vorwärtsherleitung von $\sqrt2$. Die Massenart ist begründet: Die geladenen Leptonen erfüllen $Q=2/3$ mit Polmassen, mit laufenden Massen bei $M_Z$ dagegen nur bis auf $9\,\xi$; Quarks haben keine Polmasse, ihre Tripletts gleicher Ladung bleiben in allen geprüften Schemata weit von $2/3$, und die bekannten Koide-nahen gemischten Quark-Tripletts hängen am Schema **[K]**. Wie die QCD-Verkleidung eine Sektor-Gleichverteilung bei Quarks verschieben würde, ist offen **[S]**. Zusätzlich: $\sqrt2$ liegt nicht in der Eisenstein-Arithmetik von $Z_3$ (2 ist keine Norm in $\mathbb Z[\omega]$), wohl aber im Gitter D4, dessen Schalen der Norm 1 und 2 durch Multiplikation mit $1+i$ verbunden sind **[B]**/**[L]**; die Koide-Amplitude als Verhältnis dieser Schalen zu lesen, bleibt eine Lesart **[S]**.
+
+**Prüfskript:** 2/python/Dok353_Skripte/pruef_353b_sektoren.py — 13/13 PASS; Lean: 2/lean/Dok339_Pilot/FfgftPilot/Koide.lean (K1–K5)
+**Register:** R172 (Brückenliste: Koide-Amplitude auf die Sektor-Setzung zurückgeführt, Geltungsbereich Polmassen; Dok. 353 unverändert).

@@ -18,6 +18,10 @@ Prueft:
   S7  2 ist keine Eisenstein-Norm; a^2 = 2 N(b) ohne Loesung in Z[omega] (Abstieg)
   S8  Hurwitz-Gitter D4: 24 Elemente der Norm 1, 24 der Norm 2, (1+i) bildet
       die erste Schale auf die zweite ab
+  S9  Massenart: Leptonen erfuellen Q = 2/3 mit Polmassen, nicht mit laufenden
+      Massen bei M_Z; Quark-Tripletts gleicher Ladung bleiben in allen Schemata
+      weit von 2/3, gemischte Tripletts haengen am Schema
+Dokument: Dok. 402 (Koide-Amplitude als Sektor-Setzung)
 """
 import itertools
 import math
@@ -123,5 +127,28 @@ def qm(p, q):
 bild = {tuple(t // 2 for t in qm((2, 2, 0, 0), u)) for u in s1}
 check(len(s1) == 24 and len(s2) == 24 and bild == set(s2),
       "D4 (Hurwitz): 24 Elemente Norm 1, 24 Norm 2, (1+i)-Multiplikation bildet Schale 1 auf Schale 2 ab [B]")
+
+# S9 Massenart ----------------------------------------------------------
+# Polmassen PDG 2024 [Q]; laufende Massen MS-bar: Huang & Zhou, PRD 103, 016010 (2021) [Q];
+# leichte Quarks bei 2 GeV, m_c(m_c), m_b(m_b), Top-Polmasse nach PDG [Q]
+def Qf(m, sig=(1, 1, 1)):
+    m = np.array(m, float)
+    w = np.array(sig) * np.sqrt(m)
+    return m.sum() / w.sum() ** 2
+lep_pol = Qf([0.51099895, 105.6583755, 1776.93])
+lep_mz = Qf([0.48307, 101.766, 1728.56])
+down = [Qf([4.8, 95, 4180]), Qf([2.67, 53.16, 2839]), Qf([1.24, 24.76, 1194])]
+up = [Qf([2.16, 1275, 173150]), Qf([1.23, 620, 168260]), Qf([0.56, 283, 85070])]
+check(abs(lep_pol - 2/3) / xi < 0.05 and (lep_mz - 2/3) / xi > 5,
+      f"Leptonen: Q(Pol) - 2/3 = {(lep_pol-2/3)/xi:+.2f} xi, Q(laufend, M_Z) - 2/3 = {(lep_mz-2/3)/xi:+.1f} xi [K]")
+spanne = max(max(down) - min(down), max(up) - min(up))
+abstand = min(min(down), min(up)) - 2/3
+check(abstand > 0.06 and spanne < abstand,
+      f"Quarks gleicher Ladung: Q(d,s,b) = {min(down):.3f}..{max(down):.3f}, Q(u,c,t) = {min(up):.3f}..{max(up):.3f}; "
+      f"Schema-Spanne {spanne:.3f} < Abstand {abstand:.3f} [K]")
+gem = [(Qf([95, 1275, 4180], (-1, 1, 1)), Qf([53.16, 620, 2839], (-1, 1, 1))),
+       (Qf([1275, 4180, 173150]), Qf([620, 2839, 168260]))]
+check(all(abs(a - 2/3) < 0.01 and b - a > 0.02 for a, b in gem),
+      f"gemischte Tripletts: (-s,c,b) {gem[0][0]:.3f} -> {gem[0][1]:.3f}, (c,b,t) {gem[1][0]:.3f} -> {gem[1][1]:.3f} bei M_Z: schemaabhaengig [K]")
 
 print(f"\n=== pruef_353b_sektoren.py: {ok}/{ok} bestanden ===")

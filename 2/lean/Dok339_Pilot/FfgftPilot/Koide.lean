@@ -1,5 +1,5 @@
 /-
-  Koide-Amplitude d/c = √2 (Dok. 353) — Lean-Prüfung
+  Koide-Amplitude d/c = √2 (Dok. 353, 402) — Lean-Prüfung
 
   Bewiesen wird endliche Arithmetik:
   * K1: Für √m = (x₀, x₁, x₂) ist die Koide-Bedingung Q = 2/3, also 3q = 2s² mit
@@ -20,8 +20,7 @@
     Multiplikation mit 1 + i bildet die erste Schale genau auf die zweite ab.
 
   Nicht Gegenstand des Beweises: dass die Massen der geladenen Leptonen die
-  Gleichverteilung je reellem Sektor erfüllen sollen (das ist die Setzung, um
-  die es geht), die Messwerte und die Lesart der Gitterschalen.
+  Gleichverteilung je reellem Sektor erfüllen sollen (das ist die Setzung aus Dok. 402), die Messwerte und die Lesart der Gitterschalen.
 -/
 
 namespace FfgftPilot.Koide
