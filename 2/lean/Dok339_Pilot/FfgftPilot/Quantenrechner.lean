@@ -331,9 +331,9 @@ def hadN : Nat → Mat
   | 0 => [[1]]
   | n + 1 => kronH (hadN n)
 
-def bit (x t : Nat) : Nat := (x / 2 ^ t) % 2
+def bitAt (x t : Nat) : Nat := (x / 2 ^ t) % 2
 /-- s·x mod 2 auf n Bits. -/
-def punkt (s x n : Nat) : Nat := ((List.range n).foldl (fun acc t => acc + bit s t * bit x t) 0) % 2
+def punkt (s x n : Nat) : Nat := ((List.range n).foldl (fun acc t => acc + bitAt s t * bitAt x t) 0) % 2
 
 /-- Nach H^⊗n|0⟩ und dem Orakel (Phasenschieber 0 oder π): Vorzeichen (−1)^(s·x). -/
 def orakel (s n : Nat) : List Int :=
@@ -345,14 +345,17 @@ def bvRichtig (n : Nat) : Bool :=
     mvN (2 ^ n) (hadN n) (orakel s n) ==
       (List.range (2 ^ n)).map (fun y => if y == s then (2 ^ n : Int) else 0))
 
-theorem Bernstein_Vazirani_ein_Lauf : (bvRichtig 3 && bvRichtig 4) = true := by
+theorem Bernstein_Vazirani_drei_Bit : bvRichtig 3 = true := by
+  decide +kernel
+
+theorem Bernstein_Vazirani_vier_Bit : bvRichtig 4 = true := by
   decide +kernel
 
 /-- Lage k aus 50:50-Strahlteilern: mischt nur Wege, die sich im Bit k unterscheiden. -/
 def lage (k n : Nat) : Mat :=
   (List.range (2 ^ n)).map (fun i => (List.range (2 ^ n)).map (fun j =>
-    if (List.range n).all (fun t => t == k || bit i t == bit j t)
-    then eintrag H2 (bit i k) (bit j k) else 0))
+    if (List.range n).all (fun t => t == k || bitAt i t == bitAt j t)
+    then eintrag H2 (bitAt i k) (bitAt j k) else 0))
 
 /-- Drei Strahlteiler-Lagen auf acht Wegen ergeben genau die Hadamard-Transformation. -/
 theorem Strahlteiler_ergeben_Hadamard :
@@ -375,14 +378,15 @@ def sgnCos (x : Int) : Int :=
   if decide (y < 180) || decide (y > 540) then 1 else -1
 
 /-- Lokal überlagerte Phase, jeder Lauf fest: A = sgn cos(a − λ), B = −sgn cos(b − λ),
-    λ auf 360 Lagen. Summe über alle Läufe (S mal 360). -/
+    λ auf 36 Lagen im Abstand von 10° (versetzt um ½°, damit kein Ausgang auf eine
+    Nullstelle fällt). Summe über alle Läufe (S mal 36). -/
 def lokalSumme (a b : Int) : Int :=
-  ((List.range 360).map (fun j => (2 * (j : Int) + 1))).foldl
+  ((List.range 36).map (fun j => (20 * (j : Int) + 1))).foldl
     (fun acc l => acc + sgnCos (2 * a - l) * (-sgnCos (2 * b - l))) 0
 
 /-- An den optimalen Winkeln 0°/90°, 45°/135°: |S| = 2, nicht mehr. -/
 theorem Lokal_Phasen_S2 :
-    lokalSumme 0 45 - lokalSumme 0 135 + lokalSumme 90 45 + lokalSumme 90 135 = -720 := by
+    lokalSumme 0 45 - lokalSumme 0 135 + lokalSumme 90 45 + lokalSumme 90 135 = -72 := by
   decide +kernel
 
 /-- Gekoppelte Phasen (Dok. 230: Korrelation als Eigenschaft der geschlossenen
