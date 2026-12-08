@@ -382,7 +382,7 @@ def sgnCos (x : Int) : Int :=
     Nullstelle fällt). Summe über alle Läufe (S mal 36). -/
 def lokalSumme (a b : Int) : Int :=
   ((List.range 36).map (fun j => (20 * (j : Int) + 1))).foldl
-    (fun acc l => acc + sgnCos (2 * a - l) * (-sgnCos (2 * b - l))) 0
+    (fun (acc l : Int) => acc + sgnCos (2 * a - l) * (-sgnCos (2 * b - l))) (0 : Int)
 
 /-- An den optimalen Winkeln 0°/90°, 45°/135°: |S| = 2, nicht mehr. -/
 theorem Lokal_Phasen_S2 :
