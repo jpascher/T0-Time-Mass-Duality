@@ -7,6 +7,20 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 11. Dezember 2026 — Vermerk zu Dok. 264 (R177)
+
+Dok. 264 (Ferrotoroidizität und Quaternärspeicher) liegt nur als PDF vor und
+bleibt unverändert. Registereintrag R177: Die Lesart von `P'' = 0` als
+statischer Grundzustand des Universums und der Abschnitt zur Wegverlängerung im
+statischen Universum sind durch R174/R175 überholt (Massenlesart, Dok. 389/392;
+Wegverlängerung nur für die Achromasie, K6). Die Deutung der Formeln von
+Qureshi et al. bleibt gültig. Dok. 266 (Analyse von Onur Tekers Tests, Juni 2026)
+fehlt derzeit im Korpus; der Verweis in Dok. 267 ist sachlich richtig.
+
+**Register:** R177.
+
+---
+
 ## 11. Dezember 2026 — Quantengravitation: Realisierung zusammengefasst, A075 und A142 angeglichen
 
 Der Forschungsbeitrag zur Quantengravitation erhält einen neuen Abschnitt
