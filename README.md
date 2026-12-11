@@ -13,6 +13,22 @@ relation is **T̃ · m = 1** — intrinsic time and mass are inversely coupled.
 
 ---
 
+## Research on quantum gravity · 11 December 2026
+
+Do quantum mechanics and gravity follow from the same geometry?
+For a prescribed density, the ground state determines the positive
+mass profile in A142’s static equation up to normalization.
+How a single FFGFT action selects the mode spectrum, source rule,
+tensor sector and short-distance dynamics remains open.
+
+[English PDF](output/pdf/Quantengravitation_En.pdf) ·
+[German PDF](output/pdf/Quantengravitation_De.pdf) ·
+[Findings (German)](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
+[Verification report (German)](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
+[LaTeX, Python and Lean 4](Forschungsbeitrag_Quantengravitation/)
+
+---
+
 ## The Theory in Three Statements
 
 **1. One parameter carries everything**  

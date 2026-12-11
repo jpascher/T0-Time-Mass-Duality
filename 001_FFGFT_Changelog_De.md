@@ -6,6 +6,28 @@
 Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
+
+## 11. Dezember 2026 — Forschungsbeitrag zur Quantengravitation
+
+Das neue Kapitel untersucht, welche quantenmechanischen und gravitativen
+Grenzfälle aus der Zeit-Masse-Dualität und der kompakten Torusgeometrie folgen.
+Es erscheint als eigenständiger Beitrag ohne Dokumentnummer.
+Dok. 401 bleibt unverändert.
+
+- **[B] Statische Gleichung aus A142.** Bei vorgegebener glatter Dichte auf dem
+  kompakten Torus bestimmt der positive Grundzustand von `−Δ + 4πGρ` das
+  Massenprofil bis auf die Normierung und den Ausgleich `ΛT = −λ₀`.
+- **Reichweite.** Das reduzierte Wirkungsmodell enthält zusätzliche Annahmen.
+  Die gemeinsame Herleitung von Modenspektrum, Quellenregel, Tensorsektor
+  und UV-Dynamik aus einer einzigen FFGFT-Wirkung bleibt offen.
+
+[PDF Deutsch](output/pdf/Quantengravitation_De.pdf) ·
+[PDF Englisch](output/pdf/Quantengravitation_En.pdf) ·
+[Neue Erkenntnisse](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
+[Prüfbericht](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
+[Quellenprüfung](Forschungsbeitrag_Quantengravitation/Quellenpruefung.md) ·
+[LaTeX, Python und Lean 4](Forschungsbeitrag_Quantengravitation/)
+
 ---
 
 ## 15. September 2026 — v1.4.0: Quantenmechanik ist deterministisch (QMB-Buch)

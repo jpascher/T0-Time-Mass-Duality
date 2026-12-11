@@ -14,6 +14,22 @@ und Masse sind invers gekoppelt.
 
 ---
 
+## Forschungsbeitrag zur Quantengravitation · 11. Dezember 2026
+
+Folgen Quantenmechanik und Gravitation aus derselben Geometrie?
+Für eine vorgegebene Dichte bestimmt der Grundzustand das positive
+Massenprofil der statischen Gleichung aus A142 bis auf die Normierung.
+Offen bleibt, wie eine einzige FFGFT-Wirkung das Modenspektrum, die
+Quellenregel, den Tensorsektor und die Dynamik bei sehr kurzen Abständen festlegt.
+
+[PDF auf Deutsch](output/pdf/Quantengravitation_De.pdf) ·
+[PDF auf Englisch](output/pdf/Quantengravitation_En.pdf) ·
+[Neue Erkenntnisse](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
+[Prüfbericht](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
+[LaTeX, Python und Lean 4](Forschungsbeitrag_Quantengravitation/)
+
+---
+
 ## Die Theorie in drei Aussagen
 
 **1. Ein Parameter trägt alles**  
