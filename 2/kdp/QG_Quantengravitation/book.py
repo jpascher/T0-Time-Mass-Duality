@@ -57,7 +57,7 @@ Johann Pascher\par
 \clearpage
 '''
  body=source(main+'_ch')
- for n in ('Komplettierung_'+lang+'_ch','Gemeinsame_Wirkung_'+lang+'_ch','Quantengravitation_Literatur_En'):
+ for n in ('Komplettierung_'+lang+'_ch','Gemeinsame_Wirkung_'+lang+'_ch','Realisierung_'+lang+'_ch','Quantengravitation_Literatur_En'):
   if '\\input{'+n+'}' in body:body=body.replace('\\input{'+n+'}',source(n))
  body=body.replace('../2/Sources/ch/','').replace(r'\begin{abstract}',r'\section*{'+tr('Zusammenfassung','Abstract')+'}').replace(r'\end{abstract}','')
  body=body.replace(r'\section',r'\clearpage\section')

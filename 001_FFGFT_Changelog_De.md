@@ -7,6 +7,34 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 11. Dezember 2026 — Quantengravitation: Realisierung zusammengefasst, A075 und A142 angeglichen
+
+Der Forschungsbeitrag zur Quantengravitation erhält einen neuen Abschnitt
+„Wie die FFGFT Quantengravitation realisiert“ (De/En). Er setzt die Kette
+vom Träger bis zu den Grenzfällen zusammen und benennt die drei Stellen,
+an denen ein Quantenzustand eine gravitative Größe festlegen muss: den Takt
+einer Überlagerung (`⟨M⟩⟨M⁻¹⟩ ≥ 1`), die Quelle einer Überlagerung
+(operatorwertig verschränkt, Erwartungswertkopplung nicht) und den
+gemeinsamen Raumoperator (`a₆ = b₆`). Keine neue Rechnung; jede Aussage
+verweist auf ihren Abschnitt.
+
+- **A075 [K]/[B]/[S].** Alle Moden auf `L_T`; `|k|² = (2π/L_T)² n` linear in `n`;
+  Tabelle Myon/Tau korrigiert. `Φ(x)² = Σ mᵢ² φᵢ(x)² Pᵢ`. Tetraeder-Lesart
+  der Folge `2/3` zurückgenommen. Bindungsbild: Minimax-Schranke, Wasserstoff-
+  Analogie und „V̂ eindeutig bestimmt“ zurückgenommen. Begründung des
+  Nichtabschluss-Theorems aus der Orthogonalität zurückgenommen.
+- **A142 [B].** Punktquellenprofil, Uhrenrate (Exponent `1/2`, `β_PPN = 2`;
+  exakte Zuordnung `β = γ = 1`), `Λ_T = −λ₀` auf dem Torus, konforme Potenzen,
+  Dimensionsbilanz, Dirac-Verbindung und Normfaktor `1/2` nachgetragen.
+- **Buch.** `book.py` bindet den neuen Abschnitt ein.
+
+**Prüfskripte:** `pruefung.py`, `pruefung_symbolisch.py`, `pruefung_komplettierung.py`,
+`a075_bruecke.py`, `a075_modefunktionen.py`, `a130_alpha_kette.py`,
+`a142_gravitation_lagrange.py` (18/18) — alle Status 0.
+**Register:** R176.
+
+---
+
 ## 11. Dezember 2026 — Forschungsbeitrag zur Quantengravitation
 
 Das neue Kapitel untersucht, welche quantenmechanischen und gravitativen
