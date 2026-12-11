@@ -1,6 +1,6 @@
 @echo off
 chcp 65001
-cd /d %~dp0
+cd /d "%~dp0" || exit /b 1
 
 :: Überprüfe, ob .gitignore existiert, und erstelle eine, falls nicht vorhanden
 if not exist .gitignore (
@@ -14,26 +14,29 @@ if not exist .gitignore (
 :: Überprüfe Git-Status
 git status
 
-:: Stage alle Änderungen im gesamten Repository
-git add .
-
-:: Stelle sicher, dass das Unterverzeichnis explizit geaddet wird (inklusive neuer Dateien)
-git add 2/html/
-
-:: Prüfe, ob es gestagte Änderungen gibt
+:: Neue Änderungen bei Bedarf committen.
+git add . || goto :fehler
+git add 2/html/ || goto :fehler
 git diff --cached --quiet
-if %errorlevel%==1 (
-    :: Commit mit detaillierter Nachricht
-    git commit -m "Automatischer Commit: Änderungen im gesamten Repository und explizites Update für 2/html/ vom %date% %time%"
-    :: Push mit Fehlerbehandlung
-    git push origin main || (
-        echo Fehler beim Pushen zum Repository.
-        pause
-        exit /b 1
-    )
-    echo Änderungen erfolgreich committet und gepusht.
+if errorlevel 2 goto :fehler
+if errorlevel 1 (
+    git commit -m "Automatischer Commit: Änderungen im gesamten Repository und explizites Update für 2/html/ vom %date% %time%" || goto :fehler
 ) else (
-    echo Keine Änderungen zum Commit vorhanden.
+    echo Keine neuen Änderungen. Bereits erstellte Commits werden ebenfalls übertragen.
 )
 
+:: Auch bei sauberem Arbeitsverzeichnis ausstehende Commits pushen.
+git push origin main || goto :pushfehler
+echo Push erfolgreich. Alle lokalen Commits auf main sind auf GitHub.
 pause
+exit /b 0
+
+:fehler
+echo Fehler beim Vorbereiten des Commits. Push abgebrochen.
+pause
+exit /b 1
+
+:pushfehler
+echo Fehler beim Pushen zum Repository. Lokale Commits bleiben erhalten.
+pause
+exit /b 1
