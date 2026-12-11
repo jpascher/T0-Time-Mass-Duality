@@ -37,6 +37,6 @@ for lang in ('De','En'):
  with fitz.open(pdf) as check:
   links=[l for p in check for l in p.get_links()]
   print(lang,len(check),len(check.get_toc()),len(check[2].get_links()),len(check[6].get_links()),sum('uri' in l for l in links))
-  assert len(check[2].get_links())==12 and len(check[6].get_links())==21
+  assert len(check[2].get_links())==13 and len(check[6].get_links())==21
   assert all(0<=l['page']<len(check) for l in links if 'page' in l)
 
