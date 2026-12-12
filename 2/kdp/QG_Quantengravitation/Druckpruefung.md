@@ -4,14 +4,14 @@
 
 | Datei | Seiten | Breite × Höhe | Fehlende Schrifteinbettungen | Leere Textseiten |
 |---|---:|---|---:|---:|
-| Hardcover/De/Cover.pdf | 1 | 14.09257 × 10.41732 | 0 | 0 |
-| Hardcover/De/Interior.pdf | 146 | 6.00000 × 9.00000 | 0 | 0 |
-| Hardcover/En/Cover.pdf | 1 | 14.07005 × 10.41732 | 0 | 0 |
-| Hardcover/En/Interior.pdf | 136 | 6.00000 × 9.00000 | 0 | 0 |
-| Paperback/De/Cover.pdf | 1 | 12.57879 × 9.25000 | 0 | 0 |
-| Paperback/De/Interior.pdf | 146 | 6.00000 × 9.00000 | 0 | 0 |
-| Paperback/En/Cover.pdf | 1 | 12.55627 × 9.25000 | 0 | 0 |
-| Paperback/En/Interior.pdf | 136 | 6.00000 × 9.00000 | 0 | 0 |
+| Hardcover/De/Cover.pdf | 1 | 14.10383 × 10.41732 | 0 | 0 |
+| Hardcover/De/Interior.pdf | 151 | 6.00000 × 9.00000 | 0 | 0 |
+| Hardcover/En/Cover.pdf | 1 | 14.07906 × 10.41732 | 0 | 0 |
+| Hardcover/En/Interior.pdf | 140 | 6.00000 × 9.00000 | 0 | 0 |
+| Paperback/De/Cover.pdf | 1 | 12.59005 × 9.25000 | 0 | 0 |
+| Paperback/De/Interior.pdf | 151 | 6.00000 × 9.00000 | 0 | 0 |
+| Paperback/En/Cover.pdf | 1 | 12.56528 × 9.25000 | 0 | 0 |
+| Paperback/En/Interior.pdf | 140 | 6.00000 × 9.00000 | 0 | 0 |
 
 Die Satzprotokolle enthalten keine offenen Verweise, fehlenden Zeichen oder übervollen Boxen. Einzelne Schriftschnitte wurden durch verfügbare Varianten ersetzt. Sichtprüfung in Stichproben. Seite 7 enthält ein separates Verzeichnis der 21 Beispiele.
 

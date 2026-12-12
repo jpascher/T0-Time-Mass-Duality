@@ -44,6 +44,14 @@ Impulsintegral endet an der kleinsten Länge, der Tadpol wird endlich;
 Korrektur bei 14 TeV etwa 10⁻⁷⁵. Beide Punkte in `pruefung_komplettierung.py`
 nachgerechnet; Brückenliste in Dok. 190 angepasst.
 
+**Einordnung für den Leser:** Neuer Abschnitt „Zwei Ebenen: Torus und Bild“
+vor Abschnitt 1. Er erklärt, dass Moden Muster des ganzen T⁴ sind, die
+Zeitrichtung eingeschlossen; dass Takt und Ausbreitung erst im Bild entstehen;
+was im Bild instantan wirkt (Verschränkung, statischer Teil der Gravitation)
+und was mit c läuft. Dazu ein Wegweiser und vor jedem Rechenabschnitt ein
+Kasten „Einordnung“ mit Ebene, Frage und Verwendung des Ergebnisses.
+Abschnittsnummern unverändert.
+
 Alle Formeln erhalten (maschinell geprüft). **Register:** R178.
 
 ---
