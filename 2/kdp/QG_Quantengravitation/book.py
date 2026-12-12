@@ -45,7 +45,7 @@ FFGFT \quad / \quad 2026
 \clearpage\thispagestyle{empty}
 '''+tr('Erste Buchausgabe · Dezember 2026','First book edition · December 2026')+r'''\par
 Johann Pascher\par
-'''+tr('Grundlage ist der Forschungsbeitrag aus dem FFGFT-Korpus. Die Buchfassung ergänzt Rechenbeispiele, Diagramme und einen kommentierten Prüfanhang.','Based on the research contribution to the FFGFT corpus. This edition adds worked examples, diagrams and a guide to the verification code.')+r'''\par
+'''+tr('Grundlage ist der Forschungsbeitrag Dok. 403 aus dem FFGFT-Korpus. Die Buchfassung ergänzt Rechenbeispiele, Diagramme und einen kommentierten Prüfanhang.','Based on the research contribution Doc. 403 to the FFGFT corpus. This edition adds worked examples, diagrams and a guide to the verification code.')+r'''\par
 \bigskip
 '''+tr('Quellenstand','Source snapshot')+r''' \texttt{a786cebf} \par
 '''+tr('Begleitdateien','Companion files')+r''' \texttt{bd5a7ff0}\par

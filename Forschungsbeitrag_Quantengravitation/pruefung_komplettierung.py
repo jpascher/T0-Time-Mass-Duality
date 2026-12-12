@@ -106,9 +106,90 @@ def uv_scaling():
         close(integral, math.log(cutoff))
 
 
+def source_rule_on_torus():
+    """Self part of the quadratic source form on a periodic lattice.
+
+    Operator-valued rule: <psi|rho(x)rho(y)|psi> = delta_xy |psi(x)|^2 in the
+    one-particle sector, so the self energy is K(0)/2 for every state when K
+    depends only on x-y. Mean-field rule: depends on the configuration.
+    """
+    rng = np.random.default_rng(403)
+    size = 64
+    x = np.arange(size)
+    distance = np.minimum(x, size - x)
+    kernel = -1.0/np.sqrt(distance**2 + 1.0)        # smoothed attractive kernel
+    K = kernel[(x[:, None] - x[None, :]) % size]    # translation invariant
+    operator_values, mean_field_values = [], []
+    for _ in range(200):
+        psi = rng.normal(size=size) + 1j*rng.normal(size=size)
+        psi /= np.linalg.norm(psi)
+        density = np.abs(psi)**2
+        operator_values.append(0.5*np.sum(np.diag(K)*density))
+        mean_field_values.append(0.5*density @ K @ density)
+    for value in operator_values:
+        close(value, 0.5*kernel[0])
+    localized = np.zeros(size); localized[0] = 1.0
+    spread = np.full(size, 1.0/size)
+    assert abs(0.5*localized @ K @ localized - 0.5*spread @ K @ spread) > 0.1
+    assert np.ptp(mean_field_values) > 1e-3
+    print("Quellenregel auf dem Torus: Selbstanteil operatorwertig konstant "
+          f"({0.5*kernel[0]:.6f}), Erwartungswertkopplung konfigurationsabhängig "
+          f"(Spanne {np.ptp(mean_field_values):.3e}).")
+
+
+def lattice_deformation_tensor():
+    """Gravitational wave as deformation of the spatial period lattice.
+
+    A symmetric deformation eps of the lattice basis changes the metric by
+    h = 2 eps and every mode frequency by -h^{ab} k_a k_b (same rule for all
+    modes). Its transverse-traceless part has two independent components.
+    """
+    e = sp.symbols('e11 e12 e13 e22 e23 e33')
+    eps = sp.Matrix([[e[0], e[1], e[2]], [e[1], e[3], e[4]], [e[2], e[4], e[5]]])
+    t = sp.symbols('t')
+    basis = sp.eye(3) + t*eps
+    metric = basis.T*basis
+    assert sp.simplify(sp.diff(metric, t).subs(t, 0) - 2*eps).is_zero_matrix  # h = 2 eps
+    k = sp.Matrix(sp.symbols('k1 k2 k3'))
+    k_def = basis.inv().T*k                             # dual lattice
+    omega2 = (k_def.T*k_def)[0]
+    exact(sp.diff(omega2, t).subs(t, 0) + (k.T*(2*eps)*k)[0])
+    # TT projection along z: rank of the projector on symmetric matrices.
+    n = np.array([0.0, 0.0, 1.0])
+    P = np.eye(3) - np.outer(n, n)
+    basis_sym = []
+    for i in range(3):
+        for j in range(i, 3):
+            m = np.zeros((3, 3)); m[i, j] = m[j, i] = 1.0
+            basis_sym.append(m)
+    images = [(P @ m @ P - 0.5*P*np.trace(P @ m)).ravel() for m in basis_sym]
+    rank = np.linalg.matrix_rank(np.array(images))
+    assert rank == 2
+    # A single scalar (a delta + b kk) has no TT part.
+    scalar = 0.7*np.eye(3) + 1.3*np.outer(n, n)
+    assert np.allclose(P @ scalar @ P - 0.5*P*np.trace(P @ scalar), 0)
+    print("Periodengitter: h=2*eps, Frequenzaenderung -h^ab k_a k_b fuer alle "
+          f"Moden, TT-Anteil mit {rank} Polarisationen; Skalar ohne TT-Anteil.")
+
+
+def uv_scale_from_carrier():
+    """M* = E_P/xi equals 1/L0 and cuts the logarithmic tadpole."""
+    xi, E_P = sp.Rational(4, 30000), sp.symbols('E_P', positive=True)
+    L0 = xi/E_P                                         # xi * l_P, l_P = 1/E_P
+    exact(1/L0 - E_P/xi)
+    M_star = 1.220890e19*30000/4                        # GeV
+    tadpole = quad(lambda q: 1/q, 0.000510999/M_star, 1, limit=200)[0]
+    close(tadpole, math.log(M_star/0.000510999), 1e-8)
+    print(f"UV-Skala: M*=E_P/xi={M_star:.3e} GeV = 1/L0, Tadpol bis M* "
+          f"endlich, ln(M*/m_e)={tadpole:.2f}.")
+
+
 if __name__ == "__main__":
     torus_ground_state()
     mode_and_branch_models()
     weak_action()
     relativistic_models()
     uv_scaling()
+    source_rule_on_torus()
+    lattice_deformation_tensor()
+    uv_scale_from_carrier()

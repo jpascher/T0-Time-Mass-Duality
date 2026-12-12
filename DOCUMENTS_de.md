@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-321 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-10-28 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+328 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-12 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -36,7 +36,7 @@
 | 023b | Antwort und Analyse zum T0-Theorie-Framework im Kontext der Bellschen Ungleichungen | [PDF](2/pdf/023b_Bell-video_De.pdf) |
 | 024 | T0-Theorie: Netzwerkdarstellung und Dimensionsanalyse | [PDF](2/pdf/024_T0_netze_De.pdf) |
 | 025 | T0-Theorie: Kosmologie | [PDF](2/pdf/025_T0_Kosmologie_De.pdf) |
-| 026 | T0-Kosmologie: Rotverschiebung als geometrischer Pfad-Effekt in einem statischen Universum — Eine numerische Herleitung der Hubble-Konstante mittels Finite-Elem | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_De.pdf) |
+| 026 | T0-Kosmologie: Rotverschiebung als geometrischer Pfad-Effekt — Was die Wegverlängerung leistet, wo sie nicht reicht, und die Hubble-Konstante in der Grundform | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_De.pdf) |
 | 027 | Analyse des MNRAS-Papiers 544: Eine Falsifizierung modifizierter Gravitationsmodelle und eine indirekte Bestätigung der T0-Theorie | [PDF](2/pdf/027_T0_Analyse_MNRAS_Widerlegung_De.pdf) |
 | 028 | T0-Theorie: Die sieben Rätsel der Physik | [PDF](2/pdf/028_T0_7-fragen-3_De.pdf) |
 | 029 | Ein-Uhr-Metrologie und Drei-Uhren-Experiment | [PDF](2/pdf/029_T0_threeclock_De.pdf) |
@@ -334,3 +334,10 @@
 | 394 | Wie weit die fraktalen Korrekturen auseinanderliegen — Ein Maßstab für alle Korrekturen und was nach Abzug von Folgen, Anpassungen und Leiterrest bleibt | [PDF](2/pdf/394_Korrekturabstaende_De.pdf) |
 | 395 | Die Messkette als Kanal — Was die Nachrichtentechnik über Rekursion, Reste und Zahlentreffer lehrt | [PDF](2/pdf/395_Messkette_Kanal_De.pdf) |
 | 396 | Vorab-Festlegung zum LZ-Ereignis bei 248 keV — Was die FFGFT für den Xenon-Detektor erwartet und was sie widerlegen würde | [PDF](2/pdf/396_LZ_Vorabfestlegung_De.pdf) |
+| 397 | Bell-Verletzung durch Synchronisation — Was die Pilotwellen-Tröpfchen für die deterministische Lesart der FFGFT zeigen und was nicht | [PDF](2/pdf/397_Bell_Synchronisation_De.pdf) |
+| 398 | //^2 als Energiedichte und der Einwand der Selbstwechselwirkung — Schrödingers Ladungswolke, Gaos Argument und die Lesart der FFGFT | [PDF](2/pdf/398_Dichte_Selbstwechselwirkung_De.pdf) |
+| 399 | Akkordräume als Orbifolds und der Orbifold T^4/Z_3 — Dreiklangtorus, übermäßiger Dreiklang, Diesis und die neun Fixpunkte | [PDF](2/pdf/399_Akkord_Orbifold_De.pdf) |
+| 400 | Hyperladung aus Anomaliefreiheit — Die Hyperladung der geladenen Leptonen, die Wicklungszahl n_4 und das Higgs-Dublett | [PDF](2/pdf/400_Hyperladung_Anomalie_De.pdf) |
+| 401 | Deterministischer Einzellauf und Quantenrechnen — Was ohne Mittelwert geht, wo der Mittelwert in der Definition steckt, und warum überlagerte Phasen gekoppelt s | [PDF](2/pdf/401_Einzellauf_Quantenrechnen_De.pdf) |
+| 402 | Die Koide-Amplitude als Gleichverteilung je reellem Sektor — Welche Zählweise Q=2/3 ergibt, warum die Massenart zählt, und wo 2 im Gitter liegt | [PDF](2/pdf/402_Koide_Sektoren_De.pdf) |
+| 403 | Quantengravitation in der FFGFT — Gemeinsamer geometrischer Träger, effektive Dynamik und mathematische Konsistenz | [PDF](2/pdf/403_Quantengravitation_De.pdf) |

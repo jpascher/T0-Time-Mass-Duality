@@ -13,7 +13,7 @@ relation is **T̃ · m = 1** — intrinsic time and mass are inversely coupled.
 
 ---
 
-## Research on quantum gravity · 11 December 2026
+## Research on quantum gravity (Doc. 403) · 12 December 2026
 
 Do quantum mechanics and gravity follow from the same geometry?
 For a prescribed density, the ground state determines the positive

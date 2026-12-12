@@ -14,7 +14,7 @@ und Masse sind invers gekoppelt.
 
 ---
 
-## Forschungsbeitrag zur Quantengravitation · 11. Dezember 2026
+## Forschungsbeitrag zur Quantengravitation (Dok. 403) · 12. Dezember 2026
 
 Folgen Quantenmechanik und Gravitation aus derselben Geometrie?
 Für eine vorgegebene Dichte bestimmt der Grundzustand das positive

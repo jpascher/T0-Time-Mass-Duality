@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-320 numbered documents (English versions), generated automatically on 2026-10-28 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+327 numbered documents (English versions), generated automatically on 2026-12-12 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -36,7 +36,7 @@
 | 023b | Response and Analysis of the T0 Theory Framework in the Context of Bell's Inequalities | [PDF](2/pdf/023b_Bell-video_En.pdf) |
 | 024 | T0-Theory: Network Representation and Dimensional Analysis | [PDF](2/pdf/024_T0_netze_En.pdf) |
 | 025 | T0-Theory: Cosmology | [PDF](2/pdf/025_T0_Kosmologie_En.pdf) |
-| 026 | T0 Cosmology: Redshift as a Geometric Path Effect in a Static Universe | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_En.pdf) |
+| 026 | T0 Cosmology: Redshift as a Geometric Path Effect — What path lengthening achieves, where it falls short, and the Hubble constant in the basic form | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_En.pdf) |
 | 027 | Analysis of MNRAS Paper 544: A Refutation of Modified Gravity Models and an Indirect Confirmation of the T0-Theory | [PDF](2/pdf/027_T0_Analyse_MNRAS_Widerlegung_En.pdf) |
 | 028 | T0-Theory: The Seven Riddles of Physics | [PDF](2/pdf/028_T0_7-fragen-3_En.pdf) |
 | 029 | Single-Clock Metrology and the Three-Clock Experiment | [PDF](2/pdf/029_T0_threeclock_En.pdf) |
@@ -333,3 +333,10 @@
 | 394 | How Far Apart the Fractal Corrections Lie — One Scale for All Corrections and What Remains After Removing Consequences, Fits and the Ladder Residual | [PDF](2/pdf/394_Korrekturabstaende_En.pdf) |
 | 395 | The Measurement Chain as a Channel — What Communications Engineering Teaches About Recursion, Residuals and Numerical Hits | [PDF](2/pdf/395_Messkette_Kanal_En.pdf) |
 | 396 | Advance Commitment on the LZ Event at 248 keV — What FFGFT expects for the xenon detector and what would refute it | [PDF](2/pdf/396_LZ_Vorabfestlegung_En.pdf) |
+| 397 | Bell Violation through Synchronization — What the pilot-wave droplets show for the deterministic reading of the FFGFT, and what they do not | [PDF](2/pdf/397_Bell_Synchronisation_En.pdf) |
+| 398 | //^2 as Energy Density and the Self-Interaction Objection — Schrödinger's charge cloud, Gao's argument and the reading of the FFGFT | [PDF](2/pdf/398_Dichte_Selbstwechselwirkung_En.pdf) |
+| 399 | Chord Spaces as Orbifolds and the Orbifold T^4/Z_3 — Triad torus, augmented triad, diesis and the nine fixed points | [PDF](2/pdf/399_Akkord_Orbifold_En.pdf) |
+| 400 | Hypercharge from Anomaly Freedom — The hypercharge of the charged leptons, the winding number n_4 and the Higgs doublet | [PDF](2/pdf/400_Hyperladung_Anomalie_En.pdf) |
+| 401 | Deterministic Single Run and Quantum Computing — What works without averaging, where the average is part of the definition, and why superposed phases must be co | [PDF](2/pdf/401_Einzellauf_Quantenrechnen_En.pdf) |
+| 402 | The Koide Amplitude as Equal Weight per Real Sector — Which counting gives Q=2/3, why the kind of mass matters, and where 2 lies in the lattice | [PDF](2/pdf/402_Koide_Sektoren_En.pdf) |
+| 403 | Quantum Gravity in FFGFT — Common Geometric Carrier, Effective Dynamics and Mathematical Consistency | [PDF](2/pdf/403_Quantengravitation_En.pdf) |

@@ -7,6 +7,63 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 12. Dezember 2026 — Quantengravitation aus Sicht der FFGFT, Dok. 403 (R178)
+
+Der Forschungsbeitrag zur Quantengravitation (De/En) geht jetzt von der Sicht der
+FFGFT aus statt von der üblichen Sicht. Neu: eine Gegenüberstellung „übliche Sicht –
+FFGFT“ im Leseeinstieg, eine Liste dessen, was der Beitrag eindeutig zeigt, und die
+drei Antworten der FFGFT auf die Kernfragen der Quantengravitation (Abschnitt 10):
+jede Mode hat ihren eigenen Takt (Dok. 333/334); eine Mode ist eine Quelle ohne
+Selbstgravitation, das Feld folgt der realisierten Lage (Dok. 020/398), woraus für zwei
+Massen gravitativ erzeugte Verschränkung folgt; gleicher UV-Koeffizient `a₆ = b₆`. Zum UV:
+Ohne quantisierte Gravitation entfällt deren Renormierungsproblem (A140). „Antwort auf
+die Leitfrage“ führt das Eindeutige, die prüfbaren Aussagen und die nächsten Schritte.
+Zwei Punkte sind aus dem Korpus geschlossen: (1) Auswahl der Moden — der Torus lässt nur
+ganzzahlige Wicklungen zu, die Leptonen sind die einfachsten Resonanzen, `rᵢ = n_φ²/n_θ`
+(A110); die in R176 in A075 eingetragene Aussage, die `rᵢ` seien Eingabe, ist berichtigt.
+(2) Quellenregel aus dem Träger hergeleitet (Dok. 403, Abschnitt 8): Weil die Masse einer
+Mode durch ihre Wicklungszahlen festliegt und der flache Torus verschiebungsinvariant ist,
+ist der Selbstanteil der operatorwertigen Quelle konstant und steckt in der Masse; übrig
+bleibt die normalgeordnete Form; die Erwartungswertkopplung ist konfigurationsabhängig und
+ausgeschlossen. Dok. 398 nachgetragen; Gitterprobe in `pruefung_komplettierung.py`.
+
+**Nummer:** Der Forschungsbeitrag ist jetzt **Dok. 403** (Rahmen
+`2/Sources/wr_standalone_A4/403_Quantengravitation_{De,En}.tex`, PDF in `2/pdf/`);
+Verweise in A075, A142, Dok. 190, README und Buch nachgeführt. Die Lücke 266 bleibt frei,
+weil Dok. 266 laut Changelog existiert und im Repository fehlt.
+
+**Gravitationswellen in der flachen Darstellung:** Die Verformung des
+Periodengitters, h_ab = 2ε_ab, hat zwei transversal-spurlose Polarisationen
+und ändert jede Mode nach δω² = −h^ab k_a k_b (universelle Kopplung). Die
+Welle ist eine Schwingung der Torusform, keine neue Mode (Nichtschließung,
+kein Graviton). Die Wellengleichung übernimmt die Einstein-Hilbert-Form
+[SETZUNG]; ihre Ableitung aus der Gitterdynamik ist der nächste Schritt.
+
+**UV-Skala:** M_* = E_P/ξ = 1/L_0 [SETZUNG] nach Dok. 180. Das
+Impulsintegral endet an der kleinsten Länge, der Tadpol wird endlich;
+Korrektur bei 14 TeV etwa 10⁻⁷⁵. Beide Punkte in `pruefung_komplettierung.py`
+nachgerechnet; Brückenliste in Dok. 190 angepasst.
+
+Alle Formeln erhalten (maschinell geprüft). **Register:** R178.
+
+---
+
+## 12. Dezember 2026 — Quantengravitation: lesbare Fassung
+
+Der Forschungsbeitrag zur Quantengravitation (De/En) ist sprachlich überarbeitet.
+Jeder Abschnitt beginnt mit einer Einführung in Worten; zwischen den markierten
+Aussagen erläutern unmarkierte Absätze, was die Aussage bedeutet und warum sie
+gebraucht wird. Die Leseregel in Abschnitt 1 hält fest, dass solche Absätze keine
+eigene Behauptung hinzufügen. „Antwort auf die Leitfrage“ ist neu gegliedert
+(Annahmen, Nachgerechnetes, Fehlendes, Kurzfassung).
+
+Inhalt und Formeln sind unverändert: Alle Formeln (De 517, En 425), alle
+markierten Aussagen und alle Statusmarker des bisherigen Texts sind wörtlich
+erhalten, maschinell geprüft. Buch neu gesetzt: De 132, En 121 Seiten;
+Umschlagmaße in `Druckpruefung.md` nachgeführt.
+
+---
+
 ## 11. Dezember 2026 — Vermerk zu Dok. 264 (R177)
 
 Dok. 264 (Ferrotoroidizität und Quaternärspeicher) liegt nur als PDF vor und
