@@ -7,6 +7,71 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 12. Dezember 2026 — Formulierung R175/R177: statisches Universum bleibt Lesart
+
+R175 und R177 hatten die Lesart des statischen Universums als „durch die Massenlesart
+ersetzt“ bzw. „überholt“ bezeichnet. Das war zu scharf: Die Massenlesart ist selbst im
+statischen Rahmen formuliert (Massen laufen mit m(η) = m₀·a(η), 1+z = m_heute/m_Emission;
+Dok. 392, Wetterich) und für die konform flache kosmische Geometrie exakt äquivalent zur
+Expansion. Eingeschränkt ist nur die Wegverlängerung am Photon als alleiniger kosmischer
+Mechanismus (Lichtkurven, Hintergrundtemperatur, Tolman-Test) sowie die Exponentialform
+1+z = e^{ξx} als Entfernungsgesetz (R153). R175 und R177 in Dok. 190 (De/En) entsprechend
+umformuliert, Dok. 190 neu gebaut. Der Eintrag vom 11. Dezember („Vermerk zu Dok. 264“)
+ist in diesem Sinn zu lesen. Korpusdokumente und Buchquellen geprüft: keine weitere Stelle
+erklärt das statische Universum für überholt.
+
+---
+
+## 12. Dezember 2026 — v1.5.4 Release
+
+Release Notes: [RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md). Umfasst Dok. 403 (Quantengravitation), R172–R178 und die Bücher-Überarbeitung (Eintrag unten).
+
+---
+
+## 12. Dezember 2026 — Bücher-Überarbeitung (KDP), A-Serie und Gesamtausgabe angeglichen
+
+Alle Amazon-Bücher wurden vollständig (nicht nur ab einem Stichtag) gegen Dok. 190
+(R1–R178) und gegen den aktuellen Stand der Korpusdokumente geprüft; Quelldokumente
+wurden mit angepasst. Grundsatz der Formulierung: Einschränkungen moderat
+(„im ausgerollten Zustand noch nicht vollständig“, „Lesart“, „noch offen“).
+
+**α = 1 als Umdefinition der Ladung (Dok. 365, 366, R127, Dok. 386):** In
+Heaviside-Lorentz-Einheiten gilt `α = e²/(4π)` mit der historischen Ladung
+`e_hist = √(4πα_SI) ≈ 0,3028`, also α ≈ 1/137. FFGFT normiert die Ladung
+geometrisch, `e_geo = √(4π)`, damit `α_geo = 1`; der SI-Wert ist das Verhältnis
+`α_SI = (e_hist/e_geo)²`. Übernommen in 365, 366 (auch Kindle), A130, A267 und den
+betroffenen Büchern.
+
+**Statisches Universum** bleibt als Lesart stehen (nicht „überholt“). Die
+Exponentialform `1+z = e^{ξx}` ist als globales Entfernungsgesetz durch den
+Alcock–Paczyński-Test ausgeschlossen (R153); das Entfernungsgesetz aus der Struktur
+des Trägers ist offen. Vermerke in Dok. 156, A265, A283.
+
+**α-Formel aus ξ (Dok. 149 u. a.):** Die geschlossene Form ist im ausgerollten
+Zustand noch nicht vollständig (0,53 %); der energiebasierte Pfad trifft den Messwert
+über den Anker E₀ (R135).
+
+**Weitere Korpusvermerke (Dez. 2026):** 028, 029, 030, 036, 037, 038, 039 (Koide,
+K_SI/G, MOND/DE-DM als Lesart, T_CMB R70, Casimir R136, v/G_F-Kreis, Peratt
+R153/R174, Atominterferometrie), 146, 152 (R138).
+
+**Bücher neu gebaut (Druck + eBook, De/En):** Jenseits der Matrix (u. a. GF(9)⊄GF(27)
+R148, 3700 = 2²·5²·37, Weinberg R160, Higgs R165, G R141); Ikosaeder-Leptonmassen
+(exaktes Koide-Paar ausgeschlossen R121, √2-Setzung R150/R172); Felder in der FFGFT
+(366); Sieben Rätsel (T0_Anwendungen); Kosmisches Gehirn (157); Gott würfelt nicht
+(Xi_Narrative_Master, neuer Abschnitt „Zur überarbeiteten Fassung“); Von α=1 zur
+vollständigen Physik (Neutrinosumme ~64 meV Dok. 340, R178/R138, R141, CHSH);
+zuvor bereits QM deterministisch, Kein Anfang, Dunkle Materie, Teil 5. Altbestand
+(T0-Theorie Teil 1–3, FFGFT Band 4/5) erhält nur einen Hinweis auf die neuen Fassungen.
+
+**Gesamtausgabe:** Teil 3 (enthält 028–039, 146, 149, 152, 156) und Teil 8 (365, 366)
+in allen Formaten neu gebaut; Druckumschläge Teil 3 an die neue Seitenzahl angepasst.
+
+**A-Serie:** A130, A265, A267, A283 überarbeitet; Einzel-PDFs und Gesamtbuch (Kindle)
+neu gebaut.
+
+---
+
 ## 12. Dezember 2026 — Quantengravitation aus Sicht der FFGFT, Dok. 403 (R178)
 
 Der Forschungsbeitrag zur Quantengravitation (De/En) geht jetzt von der Sicht der

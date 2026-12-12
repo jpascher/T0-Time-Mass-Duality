@@ -1,4 +1,4 @@
-# KDP-Gesamtserie — Stand 7. Oktober 2026
+# KDP-Gesamtserie — Stand 12. Dezember 2026
 
 Serie „FFGFT oder T0-Theorie: Zeit-Masse-Dualität – Gesamtwerk" (KDP-Serie 6485K6G2SSF).
 
@@ -20,3 +20,9 @@ Teil 5 Hilbertraum, Informationsphysik, Feldtheorie, Erkenntnistheorie;
 Teil 6 Holografie, CMB, Struktur der Zeit, Fermionen;
 Teil 7 Galois-Theorie, Spektraltheorie, Weinberg-Winkel, Neutrinomassen;
 Teil 8 Standardmodell, Leptonmassen, Koide-Formel, Higgs.
+
+**12. Dezember 2026:** Teil 3 und Teil 8 nach der Bücher-Überarbeitung (Changelog
+001, Eintrag 12. Dez.) in allen Formaten neu gebaut (Teil 3: 428/399 S. Paperback,
+433/410 S. Hardcover; Teil 8: 420/395 bzw. 426/405 S.), Ränder geprüft. Umschläge
+Teil 3 Paperback En und Hardcover De/En neu erzeugt. KPFs Teil 3/8 neu aus Kindle
+Create; Upload auf KDP steht aus.

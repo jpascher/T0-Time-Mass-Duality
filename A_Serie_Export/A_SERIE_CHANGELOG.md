@@ -4,6 +4,22 @@ Alle wesentlichen Änderungen dieser Serie. Format: Datum · Dokument · Inhalt.
 
 ---
 
+## v1.5.1 — 2026-12-12
+
+- **A130** Feinstruktur: α = 1 als Umdefinition der Ladung formuliert —
+  `e_geo = √(4π)`, `α_geo = 1`; in Heaviside-Lorentz mit `e_hist ≈ 0,3028`
+  bleibt α ≈ 1/137; `α_SI = (e_hist/e_geo)²` (Dok. 386). Vorher hieß es, in
+  HL-Einheiten sei α = 1 „per Konstruktion“.
+- **A267** Alpha = 1: Absatz mit e_geo/e_hist-Terminologie ergänzt.
+- **A265** Rotverschiebung: Vermerk — `1+z = e^{ξx}` als globales
+  Entfernungsgesetz ausgeschlossen (R153, Dok. 156), nur Kleinz-Näherung
+  `z ≈ ξx`; Entfernungsgesetz aus der Trägerstruktur noch offen; statische
+  Lesart und Achromatizität unberührt.
+- **A283** Thermodynamik: Verweis auf R153 an beiden Stellen der Exponentialform.
+- Einzel-PDFs und Gesamtbuch (Kindle, De/En) neu gebaut.
+
+---
+
 ## v1.5 — 2026-10-02
 
 ### Neu: A125 φ-Skelett (De + En)

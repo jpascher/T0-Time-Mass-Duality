@@ -1,7 +1,7 @@
 # T0 Time-Mass Duality · FFGFT
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17390357.svg)](https://doi.org/10.5281/zenodo.17390357)
-**Version: v1.5.3** (8 December 2026) — supersedes v1.5.2 · Release notes: [RELEASE_NOTES_v1_5_3_En.md](RELEASE_NOTES_v1_5_3_En.md)
+**Version: v1.5.4** (12 December 2026) — supersedes v1.5.3 · Release notes: [RELEASE_NOTES_v1_5_4_En.md](RELEASE_NOTES_v1_5_4_En.md)
 
 **FFGFT — Fundamental Fractal-Geometric Field Theory** shows:
 All Standard Model constants follow from a single dimensionless
@@ -270,7 +270,7 @@ The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.5.3 | [DOI 10.5281/zenodo.24984823](https://doi.org/10.5281/zenodo.24984823) (all versions: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
+| 📦 Zenodo v1.5.4 | DOI assigned on deposit (previous v1.5.3: [DOI 10.5281/zenodo.24984823](https://doi.org/10.5281/zenodo.24984823)) (all versions: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 
@@ -322,7 +322,7 @@ T0-Time-Mass-Duality/
 ├── 001_FFGFT_Changelog_De.md  # laufend (ab v1.3.4)
 ├── 000_FFGFT_Changelog_De.md  # Archiv bis v1.3.3 (eingefroren)
 ├── DOCUMENTS.md               # vollständiges Dokumentenverzeichnis
-├── RELEASE_NOTES_v1_5_3_De/En.md  # current release notes (De/En)
+├── RELEASE_NOTES_v1_5_4_De/En.md  # current release notes (De/En)
 ├── release_notes_sicherung/   # earlier release notes
 ├── README.md
 └── README.md
@@ -504,7 +504,7 @@ Further single editions: *FFGFT Narrativ — Das Kosmische Gehirn*,
 
 ## Version history
 
-Release notes of the current version: **[RELEASE_NOTES_v1_5_3_En.md](RELEASE_NOTES_v1_5_3_En.md)**.
+Release notes of the current version: **[RELEASE_NOTES_v1_5_4_En.md](RELEASE_NOTES_v1_5_4_En.md)**.
 Earlier release notes are kept in [`release_notes_sicherung/`](release_notes_sicherung/); all versions with their DOIs are on
 [Zenodo](https://doi.org/10.5281/zenodo.17390357) and as [GitHub releases](https://github.com/jpascher/T0-Time-Mass-Duality/releases) · Changelog (German):
 **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**

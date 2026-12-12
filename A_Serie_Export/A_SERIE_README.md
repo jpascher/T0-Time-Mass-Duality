@@ -1,7 +1,7 @@
 # FFGFT A-Serie — Fraktale Feldgeometrische Fundamentaltheorie / T0 Zeit-Masse-Dualität
 
 **Autor:** Johann Pascher (ORCID: 0009-0000-6518-4064)  
-**Version:** 1.5 (2026-10-02)  
+**Version:** 1.5.1 (2026-12-12; Änderungen siehe A_SERIE_CHANGELOG.md)  
 **Zenodo DOI (Konzept, alle Versionen):** 10.5281/zenodo.20117635 — v1.4 erhält beim Deposit eine eigene Versions-DOI.  
 **Sprachen:** Deutsch (kanonisch) · Englisch (parallele Fassung)
 
