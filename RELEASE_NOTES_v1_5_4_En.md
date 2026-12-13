@@ -48,7 +48,7 @@ restricted), R178 documents Doc. 403.
 
 All books were checked in full against Doc. 190 and the current state of the corpus
 documents and rebuilt (print and eBook, De/En): Beyond the Matrix, Icosahedron lepton
-masses, Fields in FFGFT, Seven Riddles, Cosmic Brain, God does not play dice, From α=1 to
+masses, Fields in FFGFT, Seven Riddles, Cosmic Brain, God does not play dice, The Cosmic Brain, From α=1 to
 complete physics, Quantum Mechanics is Deterministic, No Beginning, Dark Matter and
 Part 5. The legacy titles (T0 Theory Parts 1–3, FFGFT Volumes 4/5) receive a note pointing
 to the new editions.

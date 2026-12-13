@@ -7,6 +7,27 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 13. Dezember 2026 — Kosmisches Gehirn überarbeitet, alle KDP-Ausgaben eingereicht
+
+**Das Kosmische Gehirn / The Cosmic Brain** (`2/narrative/FFGFT_Narrative_Master_{De,En}`) gegen
+Dok. 190 und den Korpus geprüft: neues Kapitel „Zur überarbeiteten Fassung (Dezember 2026)“
+(statisches Universum als Lesart in Form der Massenlesart; Hubble-Spannung und Ersatz der
+Dunklen Energie im ausgerollten Zustand noch nicht gedeckt, R174; Form ξ^{41/4} ausgeschlossen,
+R175; ξ fest, R162; ρ_vac = ξ²ρ_crit gibt nicht 0,7 ρ_crit; α_geo = 1 als Umdefinition der Ladung;
+„löst“ als vorgeschlagener Mechanismus [S]). Kapitel 1, 3, 4, 6, 7, 9, 11, 12, 13, 16, 19, 20, 26,
+30, 34, 36, 38, 42, 43 mit Vermerk; Stellen zu 41/4 und Hubble-Spannung in Kap. 7, 12, 16
+umformuliert; Kopfzeile FFGFT. Neu gebaut: De 254, En 256 Seiten.
+
+**Dok. 150:** Formelzeile (7500^{1/3}−1) auf zwei Zeilen umgebrochen (Randüberlauf);
+„Gott würfelt nicht“ En neu gebaut.
+
+**Von α=1:** Für den KDP-Upload Bilder verlustarm komprimiert (4,8 → 3,1 MB),
+abgelegt in `2/pdf/kdp_komprimiert/`.
+
+Alle KDP-Ausgaben (eBook, Taschenbuch, Hardcover, De/En) sind eingereicht.
+
+---
+
 ## 12. Dezember 2026 — Formulierung R175/R177: statisches Universum bleibt Lesart
 
 R175 und R177 hatten die Lesart des statischen Universums als „durch die Massenlesart

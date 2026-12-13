@@ -48,7 +48,7 @@ R177 vermerkt die Einschränkungen zu Dok. 264 (Formulierung am 12. Dez. korrigi
 Alle Bücher wurden vollständig gegen Dok. 190 und gegen den aktuellen Stand der
 Korpusdokumente geprüft und neu gebaut (Druck und eBook, De/En): Jenseits der Matrix,
 Ikosaeder-Leptonmassen, Felder in der FFGFT, Sieben Rätsel, Kosmisches Gehirn, Gott
-würfelt nicht, Von α=1 zur vollständigen Physik, Quantenmechanik ist deterministisch,
+würfelt nicht, Das Kosmische Gehirn, Von α=1 zur vollständigen Physik, Quantenmechanik ist deterministisch,
 Kein Anfang, Dunkle Materie und Teil 5. Der Altbestand (T0-Theorie Teil 1–3, FFGFT
 Band 4/5) erhält einen Hinweis auf die neuen Fassungen.
 
