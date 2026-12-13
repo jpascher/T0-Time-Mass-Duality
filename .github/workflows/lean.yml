@@ -32,3 +32,27 @@ jobs:
           lake build 2>&1 | grep -A6 -E "error" | head -40 | while IFS= read -r zeile; do
             echo "::error::${zeile}"
           done
+
+  ffgft-mathlib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Mathlib-Build zwischenspeichern
+        uses: actions/cache@v4
+        with:
+          path: 2/lean/FfgftMathlib/.lake
+          key: ffgft-mathlib-${{ hashFiles('2/lean/FfgftMathlib/lake-manifest.json', '2/lean/FfgftMathlib/lean-toolchain') }}
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 2/lean/FfgftMathlib
+          use-mathlib-cache: true
+          build: true
+          test: false
+          lint: false
+      - name: Fehlerzeilen als Annotation (öffentlich sichtbar)
+        if: failure()
+        working-directory: 2/lean/FfgftMathlib
+        run: |
+          lake build 2>&1 | grep -A6 -E "error" | head -40 | while IFS= read -r zeile; do
+            echo "::error::${zeile}"
+          done

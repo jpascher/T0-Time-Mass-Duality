@@ -7,6 +7,15 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 13. Dezember 2026 — Dok. 313: Vermerk „Little Red Dots“ (JWST)
+
+Dok. 313 (De/En), Abschnitt „Reichweite: Gleichgewichte an anderen Orten des Zyklus“: Vermerk zu
+den Little Red Dots ($4<z<8$) und zur dynamischen Massenmessung an Abell 2744-QSO1 ($z=7{,}04$,
+etwa $5\times10^7$ Sonnenmassen; Juodžbalis et al., Nature 653, 1017, 28. Mai 2026). Nur als
+Beobachtung festgehalten; die Einordnung in der Ortslesart ist offen [S]. Keine Festlegung.
+
+---
+
 ## 13. Dezember 2026 — Kosmisches Gehirn überarbeitet, alle KDP-Ausgaben eingereicht
 
 **Das Kosmische Gehirn / The Cosmic Brain** (`2/narrative/FFGFT_Narrative_Master_{De,En}`) gegen
