@@ -7,6 +7,27 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 13. Dezember 2026 — Dok. 404 neu: Dunkle Energie als Projektion (R179); Lean mit Mathlib
+
+**Dok. 404 (De/En, neu):** Die Größe des Dunkle-Energie-Terms ist lesartunabhängig: q₀ hängt nur an
+a(t), in der Massenlesart dieselbe Funktion (Dok. 392); ohne Anteil mit w < −1/3 keine
+Beschleunigung; flach q₀ = (1 − κ)/2 [B]. DESI DR2 (D_M/D_H) verlangt κ = 2,10 ± 0,05; Abschlussskala
+allein (κ = 1) und exponentielles Gesetz geben q₀ = 0 und sind ausgeschlossen. Die Halbzyklus-Bedingung
+(Dok. 313) gibt κ* = 2,03 bzw. 2,06 mit K_frak [K]. Lesart: Dunkle Energie ist im ausgerollten System
+real und gemessen, eingerollt entspricht ihr die Abschlussskala, keine eigenständige Energieform [S].
+Flachheit aus der Torus-Topologie [B, Voraussetzung S]; Halbzyklus nicht aus Symmetrie herleitbar [B],
+Bezugsskala über Epochen offen (P20). Prüfstein: |1 + w₀| < 0,015 in allen Fällen der
+Schließungsgabelung; die DESI-Bevorzugung veränderlicher Dunkler Energie ist nicht entschieden.
+
+**Dok. 190:** R179 eingetragen, offene Brücken Stand R179.
+
+**Prüfungen:** `2/python/DunkleEnergie_Skripte/` (15/15); Lean-Modul `FfgftPilot/DunkleEnergie.lean`;
+neues Lean-Projekt `2/lean/FfgftMathlib/` mit Mathlib (Modul `DunkleEnergiePi.lean`: w₀-Schranken
+mit π, Halbzyklus mit Ableitung); GitHub-Action „Lean-Prüfung“ um den Job `ffgft-mathlib` erweitert
+(Lauf #32 erfolgreich).
+
+---
+
 ## 13. Dezember 2026 — Dok. 313: Vermerk „Little Red Dots“ (JWST)
 
 Dok. 313 (De/En), Abschnitt „Reichweite: Gleichgewichte an anderen Orten des Zyklus“: Vermerk zu
