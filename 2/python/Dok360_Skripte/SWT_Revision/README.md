@@ -7,3 +7,7 @@ Der wichtigste Befund der Revision betrifft die Polar-H10-Aufnahmen vom 10. Sept
 Auch die Spontanaufnahme ist betroffen: Ein einzelner verpasster Schlag (1741 ms) hatte RMSSD von 19,0 ms auf 36,3 ms angehoben. Die Dateien `PolarH10_4min_A1_ECG.jsonl` und `PolarH10_4min_A2_ECG.jsonl` sind byte-identisch, es gibt also nur eine Aufnahme mit 4/min.
 
 Das Originalskript und die Ergebnisdateien vom September (`ERGEBNIS_PolarH10_Johann_20260910.md`, `ERGEBNIS_Atemfrequenz_Scan_20260910.md`) bleiben zur Nachvollziehbarkeit unverändert. Ihre Polar-Zahlen sind aber durch die Werte in `pruef_swt_revision_ergebnis.json` ersetzt.
+
+## Druckfahne (Dezember 2026)
+
+`swt_revision_figures.py` erzeugt die Abbildungen 1–3 der Druckfahne neu (Abb. 1 mit (a)/(b), Legende von (b) unter dem Diagramm). Ergebnis: `Fig1_detection.pdf`, `Fig2_spectra.pdf`, `Fig3_null.pdf` (Vektor); die 600-dpi-TIFFs für den Verlag liegen nicht im Repository.

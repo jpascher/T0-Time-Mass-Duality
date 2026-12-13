@@ -25,20 +25,20 @@ def spec(t,rr,fs=4):
 # ---- Fig 1 ----
 v=S.load_ecg(os.path.join(D,'PolarH10_5min_A2_ECG.jsonl'))
 rr_old,_,_,pk_old=S.detect_rpeaks(v); pk_new=nkbeats(v)
-fig,ax=plt.subplots(2,1,figsize=(6.5,4.6),gridspec_kw={'height_ratios':[1,1.1]})
+fig,ax=plt.subplots(2,1,figsize=(6.5,5.1),gridspec_kw={'height_ratios':[1,1.1]})
 t0,t1=60,90; s=slice(t0*FS,t1*FS); tt=np.arange(len(v))/FS
 ax[0].plot(tt[s],v[s]/1000,color=GR,lw=0.7)
 m=(pk_new>=t0*FS)&(pk_new<t1*FS); ax[0].plot(pk_new[m]/FS,v[pk_new[m]]/1000+0.25,'v',color=B,ms=5,label=f'Validated detector ({len(pk_new)} beats in record)')
 m=(pk_old>=t0*FS)&(pk_old<t1*FS); ax[0].plot(pk_old[m]/FS,v[pk_old[m]]/1000+0.55,'x',color=O,ms=5,mew=1.5,label=f'Original detector ({len(pk_old)} beats in record)')
 ax[0].set_xlabel('Time (s)'); ax[0].set_ylabel('ECG (mV)'); ax[0].set_ylim(-1.75,1.55); ax[0].legend(loc='upper center',fontsize=7.5,frameon=False,ncol=2,bbox_to_anchor=(0.5,1.0))
-ax[0].set_title('a  ECG excerpt, 5 breaths/min (recording 2)',loc='left',fontsize=9,color=INK)
+ax[0].set_title('(a)  ECG excerpt, 5 breaths/min (recording 2)',loc='left',fontsize=9,color=INK)
 tn=pk_new[1:]/FS; rn=np.diff(pk_new)/FS*1000
 ax[1].plot(tn/60,rn,color=B,lw=1.2,label='Corrected: beat times, true time axis')
 med=np.median(rr_old); ro=rr_old; to=np.cumsum(ro)/60000
 ax[1].plot(to,ro,color=O,lw=1.2,label='Original: retained RR concatenated (axis compressed)')
-ax[1].set_xlabel('Time (min)'); ax[1].set_ylabel('RR interval (ms)'); ax[1].legend(fontsize=7.5,frameon=False,loc='upper right')
-ax[1].set_title('b  Tachogram',loc='left',fontsize=9,color=INK)
-fig.tight_layout(); fig.savefig('Fig1_detection.png'); plt.close(fig)
+ax[1].set_xlabel('Time (min)'); ax[1].set_ylabel('RR interval (ms)'); ax[1].legend(fontsize=7.5,frameon=False,loc='upper center',bbox_to_anchor=(0.5,-0.30),ncol=1)
+ax[1].set_title('(b)  Tachogram',loc='left',fontsize=9,color=INK)
+fig.tight_layout(); [fig.savefig(f'Fig1_detection.{e}',dpi=600) for e in ('png','tif','pdf')]; plt.close(fig)
 # ---- Fig 2 ----
 recs=[('Spontaneous (supine, 21.9 min)',None,None),('4 breaths/min','PolarH10_4min_A1_ECG.jsonl',4/60),
       ('5 breaths/min (rec. 2)','PolarH10_5min_A2_ECG.jsonl',5/60),('6 breaths/min','PolarH10_6min_ECG.jsonl',6/60)]
@@ -63,7 +63,7 @@ for a in axs[:,0]: a.set_ylabel('PSD (×10³ ms²/Hz)')
 axs[0,0].text(0.095,0.92,'LF',transform=axs[0,0].get_xaxis_transform(),ha='center',color=MUT,fontsize=8)
 axs[0,0].text(0.275,0.92,'HF',transform=axs[0,0].get_xaxis_transform(),ha='center',color=MUT,fontsize=8)
 fig.text(0.5,0.005,'Dashed: metronome breathing frequency $f_R$;  dotted: $2f_R$',ha='center',fontsize=7.5,color=MUT)
-fig.tight_layout(rect=(0,0.03,1,1)); fig.savefig('Fig2_spectra.png'); plt.close(fig)
+fig.tight_layout(rect=(0,0.03,1,1)); [fig.savefig(f'Fig2_spectra.{e}',dpi=600) for e in ('png','tif','pdf')]; plt.close(fig)
 # ---- Fig 3 ----
 from math import gcd
 def sm(n):
@@ -86,5 +86,5 @@ for o in obs: ax.plot(o,np.searchsorted(d60,o/100)/len(x),'o',color=O,ms=6,mec='
 ax.plot([],[],'o',color=O,label='Observed LF/HF distances (re-analysis)')
 ax.set_xscale('log'); ax.set_xlabel('Tolerance |r/g − 1| (%)'); ax.set_ylabel('P(random LF/HF is a "hit")')
 ax.set_ylim(0,1.02); ax.legend(fontsize=7.5,frameon=False,loc='upper left')
-fig.tight_layout(); fig.savefig('Fig3_null.png'); plt.close(fig)
+fig.tight_layout(); [fig.savefig(f'Fig3_null.{e}',dpi=600) for e in ('png','tif','pdf')]; plt.close(fig)
 print('ok', obs)
