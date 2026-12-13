@@ -163,4 +163,33 @@ theorem keine_aenderung_am_beobachter (f : Int → Int) (M : Int)
   Topologie, die ohne Mathlib nicht formalisiert ist; sie steht hier
   als Literaturaussage. -/
 
+/-! ## 7. Wegverlängerung allein: die Lesarten W, T, M (Dok. 392)
+
+  Die Exponenten setzen sich aus Beiträgen zusammen, die mitgebucht
+  werden oder nicht: u = 1, wenn Uhren der Quelle mitlaufen, s = 1,
+  wenn Maßstäbe mitlaufen. Lichtkurve (1+z)^b mit b = u; Temperatur
+  T ∝ (1+z)^(1−β) mit β = 1 − u; Tolman (1+z)^(−k) mit
+  k = 1 (Photonenenergie) + u (Ankunftsrate) + 2s (Raumwinkel).
+  W: nur Photon (u = s = 0); T: mit Uhren; M: Massenlesart. -/
+
+def bExp (u _s : Nat) : Nat := u
+def betaExp (u _s : Nat) : Nat := 1 - u
+def kExp (u s : Nat) : Nat := 1 + u + 2 * s
+
+theorem lesart_W : bExp 0 0 = 0 ∧ betaExp 0 0 = 1 ∧ kExp 0 0 = 1 := by decide
+theorem lesart_T : bExp 1 0 = 1 ∧ betaExp 1 0 = 0 ∧ kExp 1 0 = 2 := by decide
+theorem lesart_M : bExp 1 1 = 1 ∧ betaExp 1 1 = 0 ∧ kExp 1 1 = 4 := by decide
+
+/-- Lichtkurven b = 1,003 ± 0,011: W (b = 0) liegt über 90 σ daneben,
+    1003/11 > 90. -/
+theorem W_lichtkurven : 90 * 11 < 1003 := by decide
+
+/-- Temperatur β = −0,007 ± 0,027: W (β = 1) liegt über 37 σ daneben,
+    (1000 + 7)/27 > 37. -/
+theorem W_temperatur : 37 * 27 < 1007 := by decide
+
+/-- Tolman k = 2,59 ± 0,17 (R-Band): auch 3 σ darunter noch über 2,
+    also über W (k = 1) und T (k = 2); nur M (k = 4) bleibt. -/
+theorem tolman_ueber_zwei : 200 < 259 - 3 * 17 ∧ kExp 1 0 * 100 < 259 - 3 * 17 := by decide
+
 end FfgftPilot.DunkleEnergie

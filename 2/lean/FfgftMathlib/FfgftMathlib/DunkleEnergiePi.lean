@@ -13,6 +13,7 @@
 import Mathlib.Data.Real.Pi.Bounds
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 open Real
 
@@ -95,5 +96,63 @@ theorem keine_aenderung_am_beobachter (f : ℝ → ℝ)
   have h := deriv_comp_neg (f := f) (x := 0)
   rw [hf, neg_zero] at h
   linarith
+
+/-! ## 4. Wegverlängerung als Entfernungsgesetz: Richtungen geprüft
+
+  Konstante Verlängerungsrate je Wegstück heißt 1+z = e^{ξx}; in der
+  Massenlesart a(η) = e^{Hη} in konformer Zeit. Mit dt = a dη folgt
+  t(η) = e^{Hη}/H, also a = H·t: linear in t, q = 0.
+  Richtung der Beschleunigung: q = −a·ä/ȧ² < 0 genau dann, wenn ä > 0,
+  d. h. die Rate ȧ (in der Massenlesart die Verlängerungsrate je
+  Wegstück, aH/c) wächst zur Gegenwart hin. Gegen die Rotverschiebung
+  aufgetragen, r(z) = E(z)/(1+z) mit E(0) = 1: r′(0) = E′(0) − 1 = q₀.
+  Beschleunigung (q₀ < 0) heißt also: r fällt mit z, ist heute größer. -/
+
+/-- dt/dη = a(η) für a = e^{Hη} und t = e^{Hη}/H. -/
+theorem kosmische_zeit_ableitung (H η : ℝ) (hH : H ≠ 0) :
+    HasDerivAt (fun η => Real.exp (H * η) / H) (Real.exp (H * η)) η := by
+  have h1 : HasDerivAt (fun η => H * η) H η := by
+    simpa using (hasDerivAt_id η).const_mul H
+  have h2 := (h1.exp).div_const H
+  convert h2 using 1
+  field_simp
+
+/-- a = H·t: der Skalenfaktor ist linear in der kosmischen Zeit. -/
+theorem exp_konform_ist_linear (H η : ℝ) (hH : H ≠ 0) :
+    Real.exp (H * η) = H * (Real.exp (H * η) / H) := by
+  field_simp
+
+/-- Bremsparameter q = −a·ä/ȧ². -/
+noncomputable def q (a : ℝ → ℝ) (t : ℝ) : ℝ :=
+  -(a t * deriv (deriv a) t) / (deriv a t) ^ 2
+
+/-- Linearer Verlauf a = k·t: q = 0 (weder gebremst noch beschleunigt). -/
+theorem q_linear (k t : ℝ) : q (fun t => k * t) t = 0 := by
+  have h1 : deriv (fun t : ℝ => k * t) = fun _ => k := by
+    funext x; simpa using (hasDerivAt_id x).const_mul k |>.deriv
+  simp [q, h1]
+
+/-- Richtung: Bei a > 0 und ȧ ≠ 0 ist q < 0 genau dann, wenn ä > 0. -/
+theorem beschleunigt_gdw_rate_waechst (A V B : ℝ) (hA : 0 < A) (hV : V ≠ 0) :
+    -(A * B) / V ^ 2 < 0 ↔ 0 < B := by
+  have hV2 : 0 < V ^ 2 := by positivity
+  rw [div_neg_iff]
+  constructor
+  · rintro (⟨h1, h2⟩ | ⟨h1, _⟩)
+    · nlinarith
+    · nlinarith
+  · intro hB
+    right; exact ⟨by nlinarith, hV2⟩
+
+/-- Rate gegen die Rotverschiebung: r(z) = E(z)/(1+z) mit E(0) = 1 hat
+    r′(0) = E′(0) − 1. Mit E′(0) = 1 + q₀ ist das q₀: Bei Beschleunigung
+    fällt r mit z, die Verlängerung je Wegstück ist heute am größten. -/
+theorem rate_ableitung (E : ℝ → ℝ) (e1 : ℝ) (hE : HasDerivAt E e1 0) (h0 : E 0 = 1) :
+    HasDerivAt (fun z => E z / (1 + z)) (e1 - 1) 0 := by
+  have hg : HasDerivAt (fun z : ℝ => 1 + z) 1 0 := by
+    simpa using (hasDerivAt_id (0:ℝ)).const_add 1
+  have h := hE.div hg (by norm_num)
+  convert h using 1
+  simp [h0]
 
 end FfgftMathlib.DunkleEnergie

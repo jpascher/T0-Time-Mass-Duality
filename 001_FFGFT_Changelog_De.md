@@ -21,7 +21,7 @@ Schließungsgabelung; die DESI-Bevorzugung veränderlicher Dunkler Energie ist n
 
 **Dok. 190:** R179 eingetragen, offene Brücken Stand R179.
 
-**Prüfungen:** `2/python/DunkleEnergie_Skripte/` (15/15); Lean-Modul `FfgftPilot/DunkleEnergie.lean`;
+**Prüfungen:** `2/python/DunkleEnergie_Skripte/` (28/28; Wegverlängerung: Lesarten W/T/M, Rate r′(0) = q₀, K_frak-Richtung π/K_frak); Lean-Modul `FfgftPilot/DunkleEnergie.lean`;
 neues Lean-Projekt `2/lean/FfgftMathlib/` mit Mathlib (Modul `DunkleEnergiePi.lean`: w₀-Schranken
 mit π, Halbzyklus mit Ableitung); GitHub-Action „Lean-Prüfung“ um den Job `ffgft-mathlib` erweitert
 (Lauf #32 erfolgreich).
