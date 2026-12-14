@@ -19,6 +19,7 @@ hbar   = 1.054571817e-34    # J*s
 m_e    = 9.1093837015e-31   # kg
 G      = 6.67430e-11        # m^3 kg^-1 s^-2
 kpc    = 3.08568e19         # m
+Mpc    = 1.0e3 * kpc        # m
 Msun   = 1.98892e30         # kg
 
 # --- FFGFT-Parameter (deklarierte Setzung, P33) ---
@@ -29,7 +30,7 @@ lambda_e_bar = hbar / (m_e * c)   # m
 
 # --- H0 aus xi^10-Kette (K6, Dok. 279) ---
 H0 = c * (math.pi / 2.0) * xi**10 / lambda_e_bar   # s^-1
-H0_kmsMpc = H0 * kpc / 1e3                          # km/s/Mpc
+H0_kmsMpc = H0 * Mpc / 1e3                         # km/s/Mpc
 
 # --- a_0 aus H0 ---
 a0_ffgft = c * H0 / (2.0 * math.pi)   # m/s^2
