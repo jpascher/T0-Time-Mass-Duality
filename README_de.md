@@ -28,6 +28,19 @@ Quellenregel, den Tensorsektor und die Dynamik bei sehr kurzen Abständen festle
 [Prüfbericht](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
 [LaTeX, Python und Lean 4](Forschungsbeitrag_Quantengravitation/)
 
+## Forschungsbeitrag: Massenlauf und Galaxien-/Kosmologieprüfungen (Dok. 405) · 14. Dezember 2026
+
+Dok. 405 bündelt bedingte Prüfungen von A142, rekonstruierte galaktische
+Massenprofile, die NGC-3198-H-I- und SPARC-Rotationsdaten sowie einfache
+kosmologische Projektionsregeln. A142 bildet eine vorgegebene Quelle auf ein
+Massenprofil ab, wählt die Quelle aber nicht selbst aus; die geprüfte
+Exponential-/Log-Spiral-Abbildung besteht den DESI-AP-Vergleich nicht.
+
+[PDF auf Deutsch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
+[PDF auf Englisch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
+[LaTeX-Quelle](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.tex) ·
+[Forschungsdossier und Prüfungen](Forschungsbeitrag_Quantengravitation/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
+
 ---
 
 ## Die Theorie in drei Aussagen

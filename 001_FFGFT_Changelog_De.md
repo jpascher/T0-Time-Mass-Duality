@@ -7,6 +7,21 @@ Neue Einträge werden hier oben eingefügt (neueste zuerst).
 
 ---
 
+## 14. Dezember 2026 — Dok. 405 neu: Massenlauf, Galaxienrotation und kosmologische Projektion
+
+Dok. 405 (De/En) bündelt Tests der Zeit-Masse-Rekursion, der A142-Vorwärtsgleichung
+bei vorgegebener Quelle, rückwärts rekonstruierter Galaxienprofile sowie der
+NGC-3198-H-I-Neuprojektion und des SPARC-Vollkurvenfits. Der feste stellare
+Profilfit bestimmt überwiegend das Produkt aus M/L-Normierung und
+Projektionsfaktor. Die geprüfte einfache Exponential-/Log-Spiral-Abbildung
+verfehlt den DESI-AP-Vergleich; daraus folgt keine Widerlegung anderer
+Projektionsregeln. Die Auswahl der galaktischen und kosmologischen Quellen,
+die Torus-zu-Raum-Abbildung und die vollständige Beobachterprojektion bleiben
+offen. PDFs und LaTeX-Dateien liegen unter `2/pdf/` und `2/Sources/`; Dossier,
+Quellenprüfung und Rechenjournal unter `Forschungsbeitrag_Quantengravitation/`.
+
+---
+
 ## 13. Dezember 2026 — Dok. 404 neu: Dunkle Energie als Projektion (R179); Lean mit Mathlib
 
 **Dok. 404 (De/En, neu):** Die Größe des Dunkle-Energie-Terms ist lesartunabhängig: q₀ hängt nur an

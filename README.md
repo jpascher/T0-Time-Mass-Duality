@@ -27,6 +27,18 @@ tensor sector and short-distance dynamics remains open.
 [Verification report (German)](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
 [LaTeX, Python and Lean 4](Forschungsbeitrag_Quantengravitation/)
 
+## Research contribution: mass running and galaxy/cosmology tests (Doc. 405) · 14 December 2026
+
+Doc. 405 collects conditional tests of A142, reconstructed galactic mass profiles,
+the NGC 3198 H I and SPARC rotation data, and simple cosmological projection rules.
+It finds that A142 maps a prescribed source to a mass profile but does not select
+the source; the tested exponential/log-spiral mapping fails the DESI AP comparison.
+
+[English PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
+[German PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
+[LaTeX source](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.tex) ·
+[Research dossier and checks](Forschungsbeitrag_Quantengravitation/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
+
 ---
 
 ## The Theory in Three Statements
