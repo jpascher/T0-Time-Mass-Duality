@@ -11,6 +11,7 @@ Eingereicht am 20. September 2026, seit 20. September 2026 live. Ikosaeder-Buch 
 
 Taschenbuch-Einstellungen: 6 × 9 Zoll, schwarz-weiß mit weißem Papier, kein Beschnitt, matt.
 Seiten: De 75 (Rücken 0,1712 in bei 76), En 73 (Rücken 0,1666 in bei 74) — kein Rückentext, da unter 79 Seiten.
+Ab Dezember 2026 (v2.1 mit Dok. 402 als Anhang): De 86, En 85 Seiten, Rücken je 0,1937 in (86 Seiten); Umschläge entsprechend verbreitert, weiterhin ohne Rückentext.
 Kein DRM. KI-Angaben: Texte und Übersetzungen „gesamtes Werk, mit umfangreicher Bearbeitung" (Claude), Bilder „ein oder nur wenige, minimal bearbeitet" (Gemini).
 
 Kategorien: De — Naturwissenschaften & Technik › Physik › Theoretische Physik, Mathematische Physik, Allgemein.

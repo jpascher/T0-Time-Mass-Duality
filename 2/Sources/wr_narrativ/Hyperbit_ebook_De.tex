@@ -10,6 +10,7 @@
 ]{geometry}
 \input{../pri-end/T0_preamble_De.tex}
 \input{../pri-end/T0_preamble_patches.tex}
+\usepackage{seqsplit}
 
 % tocloft: TOC-Formatierung
 \usepackage{tocloft}
@@ -52,6 +53,8 @@
 \newtcolorbox{merkbox}[1][Zum Merken]{breakable,enhanced,boxrule=0.6pt,arc=3pt,
   fonttitle=\bfseries\small,coltitle=white,top=4pt,bottom=4pt,left=6pt,right=6pt,
   colback=yellow!10,colframe=orange!70!black,colbacktitle=orange!70!black,title={#1}}
+% keyresult ist inzwischen auch in der Präambel definiert; hier die Buchfassung
+\let\keyresult\relax\let\endkeyresult\relax
 \newtcolorbox{keyresult}[1][Kernresultat]{breakable,enhanced,boxrule=0.6pt,arc=3pt,
   fonttitle=\bfseries\small,coltitle=white,top=4pt,bottom=4pt,left=6pt,right=6pt,
   colback=green!6,colframe=green!40!black,colbacktitle=green!40!black,title={#1}}
@@ -59,14 +62,18 @@
 \providecommand{\qedsq}{\raisebox{0.03em}{\framebox[0.62em]{\rule{0pt}{0.42em}}}}
 \raggedbottom\allowdisplaybreaks\hfuzz=5pt\vfuzz=5pt
 
-\newcommand{\lP}{\ell_{\mathrm{P}}}
-\newcommand{\mP}{m_{\mathrm{P}}}
+\providecommand{\lP}{}\renewcommand{\lP}{\ell_{\mathrm{P}}}
+\providecommand{\mP}{}\renewcommand{\mP}{m_{\mathrm{P}}}
 \newcommand{\TP}{T_{\mathrm{P}}}
 \newcommand{\Ebit}{E_{\mathrm{bit}}}
 \newcommand{\mbit}{m_{\mathrm{bit}}}
 \newcommand{\xsi}{\xi}
+\providecommand{\QQ}{\status{Q}}
+\providecommand{\SETZ}{\status{SETZUNG}}\providecommand{\BB}{\status{B}}\providecommand{\Skizze}{\status{S}}\providecommand{\HH}{\status{H}}
 
 \theoremstyle{plain}
+% theorem ist auch in der Präambel definiert; hier die Buchfassung
+\let\theorem\relax\let\endtheorem\relax\expandafter\let\csname c@theorem\endcsname\relax
 \newtheorem{theorem}{Satz}[chapter]
 
 \usepackage{epigraph}
@@ -170,5 +177,17 @@ Für alle, die das Bit\\nicht für selbstverständlich halten.
 \input{../ch/Hyperbit_app_literatur}
 \chapter{Verwendung von KI-Werkzeugen}
 \input{../ch/Hyperbit_app_ki_hinweis}
+
+
+% ════════════════════════════════════════════════════════════
+% Anhang: vollständige Dokumente
+% ════════════════════════════════════════════════════════════
+\input{../pri-end/T0_preamble_book_plus.tex}
+% Lange Pfade im schmalen Satzspiegel umbrechbar machen
+\renewcommand{\texttt}[1]{{\ttfamily\seqsplit{#1}}}
+% Abschnitte der Dokumente wie in der Einzelfassung zählen
+\makeatletter\def\FFGFT@origthesection{\arabic{section}}\makeatother
+\FFGFTdoc{Dok.~400 --- Hyperladung aus Anomaliefreiheit}{../ch/400_Hyperladung_Anomalie_De_ch}
+\FFGFTdoc{Dok.~399 --- Akkordräume als Orbifolds und der Orbifold $T^4/Z_3$}{../ch/399_Akkord_Orbifold_De_ch}
 
 \end{document}
