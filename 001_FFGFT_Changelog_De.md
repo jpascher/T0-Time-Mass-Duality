@@ -3,268 +3,7 @@
 **Grundlage:** Dok. 190 (Korrekturregister)  
 **Archiv bis v1.3.3:** [`000_FFGFT_Changelog_De.md`](000_FFGFT_Changelog_De.md)
 
-Neue Einträge werden hier oben eingefügt (neueste zuerst).
-
----
-
-## 14. Dezember 2026 — Dok. 405 neu: Massenlauf, Galaxienrotation und kosmologische Projektion
-
-Dok. 405 (De/En) bündelt Tests der Zeit-Masse-Rekursion, der A142-Vorwärtsgleichung
-bei vorgegebener Quelle, rückwärts rekonstruierter Galaxienprofile sowie der
-NGC-3198-H-I-Neuprojektion und des SPARC-Vollkurvenfits. Der feste stellare
-Profilfit bestimmt überwiegend das Produkt aus M/L-Normierung und
-Projektionsfaktor. Die geprüfte einfache Exponential-/Log-Spiral-Abbildung
-verfehlt den DESI-AP-Vergleich; daraus folgt keine Widerlegung anderer
-Projektionsregeln. Die Auswahl der galaktischen und kosmologischen Quellen,
-die Torus-zu-Raum-Abbildung und die vollständige Beobachterprojektion bleiben
-offen. PDFs und LaTeX-Dateien liegen unter `2/pdf/` und `2/Sources/`; Dossier,
-Quellenprüfung und Rechenjournal unter `Forschungsbeitrag_Quantengravitation/`.
-
----
-
-## 13. Dezember 2026 — Dok. 404 neu: Dunkle Energie als Projektion (R179); Lean mit Mathlib
-
-**Dok. 404 (De/En, neu):** Die Größe des Dunkle-Energie-Terms ist lesartunabhängig: q₀ hängt nur an
-a(t), in der Massenlesart dieselbe Funktion (Dok. 392); ohne Anteil mit w < −1/3 keine
-Beschleunigung; flach q₀ = (1 − κ)/2 [B]. DESI DR2 (D_M/D_H) verlangt κ = 2,10 ± 0,05; Abschlussskala
-allein (κ = 1) und exponentielles Gesetz geben q₀ = 0 und sind ausgeschlossen. Die Halbzyklus-Bedingung
-(Dok. 313) gibt κ* = 2,03 bzw. 2,06 mit K_frak [K]. Lesart: Dunkle Energie ist im ausgerollten System
-real und gemessen, eingerollt entspricht ihr die Abschlussskala, keine eigenständige Energieform [S].
-Flachheit aus der Torus-Topologie [B, Voraussetzung S]; Halbzyklus nicht aus Symmetrie herleitbar [B],
-Bezugsskala über Epochen offen (P20). Prüfstein: |1 + w₀| < 0,015 in allen Fällen der
-Schließungsgabelung; die DESI-Bevorzugung veränderlicher Dunkler Energie ist nicht entschieden.
-
-**Dok. 190:** R179 eingetragen, offene Brücken Stand R179.
-
-**Prüfungen:** `2/python/DunkleEnergie_Skripte/` (28/28; Wegverlängerung: Lesarten W/T/M, Rate r′(0) = q₀, K_frak-Richtung π/K_frak); Lean-Modul `FfgftPilot/DunkleEnergie.lean`;
-neues Lean-Projekt `2/lean/FfgftMathlib/` mit Mathlib (Modul `DunkleEnergiePi.lean`: w₀-Schranken
-mit π, Halbzyklus mit Ableitung); GitHub-Action „Lean-Prüfung“ um den Job `ffgft-mathlib` erweitert
-(Lauf #32 erfolgreich).
-
----
-
-## 13. Dezember 2026 — Dok. 313: Vermerk „Little Red Dots“ (JWST)
-
-Dok. 313 (De/En), Abschnitt „Reichweite: Gleichgewichte an anderen Orten des Zyklus“: Vermerk zu
-den Little Red Dots ($4<z<8$) und zur dynamischen Massenmessung an Abell 2744-QSO1 ($z=7{,}04$,
-etwa $5\times10^7$ Sonnenmassen; Juodžbalis et al., Nature 653, 1017, 28. Mai 2026). Nur als
-Beobachtung festgehalten; die Einordnung in der Ortslesart ist offen [S]. Keine Festlegung.
-
----
-
-## 13. Dezember 2026 — Kosmisches Gehirn überarbeitet, alle KDP-Ausgaben eingereicht
-
-**Das Kosmische Gehirn / The Cosmic Brain** (`2/narrative/FFGFT_Narrative_Master_{De,En}`) gegen
-Dok. 190 und den Korpus geprüft: neues Kapitel „Zur überarbeiteten Fassung (Dezember 2026)“
-(statisches Universum als Lesart in Form der Massenlesart; Hubble-Spannung und Ersatz der
-Dunklen Energie im ausgerollten Zustand noch nicht gedeckt, R174; Form ξ^{41/4} ausgeschlossen,
-R175; ξ fest, R162; ρ_vac = ξ²ρ_crit gibt nicht 0,7 ρ_crit; α_geo = 1 als Umdefinition der Ladung;
-„löst“ als vorgeschlagener Mechanismus [S]). Kapitel 1, 3, 4, 6, 7, 9, 11, 12, 13, 16, 19, 20, 26,
-30, 34, 36, 38, 42, 43 mit Vermerk; Stellen zu 41/4 und Hubble-Spannung in Kap. 7, 12, 16
-umformuliert; Kopfzeile FFGFT. Neu gebaut: De 254, En 256 Seiten.
-
-**Dok. 150:** Formelzeile (7500^{1/3}−1) auf zwei Zeilen umgebrochen (Randüberlauf);
-„Gott würfelt nicht“ En neu gebaut.
-
-**Von α=1:** Für den KDP-Upload Bilder verlustarm komprimiert (4,8 → 3,1 MB),
-abgelegt in `2/pdf/kdp_komprimiert/`.
-
-Alle KDP-Ausgaben (eBook, Taschenbuch, Hardcover, De/En) sind eingereicht.
-
----
-
-## 12. Dezember 2026 — Formulierung R175/R177: statisches Universum bleibt Lesart
-
-R175 und R177 hatten die Lesart des statischen Universums als „durch die Massenlesart
-ersetzt“ bzw. „überholt“ bezeichnet. Das war zu scharf: Die Massenlesart ist selbst im
-statischen Rahmen formuliert (Massen laufen mit m(η) = m₀·a(η), 1+z = m_heute/m_Emission;
-Dok. 392, Wetterich) und für die konform flache kosmische Geometrie exakt äquivalent zur
-Expansion. Eingeschränkt ist nur die Wegverlängerung am Photon als alleiniger kosmischer
-Mechanismus (Lichtkurven, Hintergrundtemperatur, Tolman-Test) sowie die Exponentialform
-1+z = e^{ξx} als Entfernungsgesetz (R153). R175 und R177 in Dok. 190 (De/En) entsprechend
-umformuliert, Dok. 190 neu gebaut. Der Eintrag vom 11. Dezember („Vermerk zu Dok. 264“)
-ist in diesem Sinn zu lesen. Korpusdokumente und Buchquellen geprüft: keine weitere Stelle
-erklärt das statische Universum für überholt.
-
----
-
-## 12. Dezember 2026 — v1.5.4 Release
-
-Release Notes: [RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md). Umfasst Dok. 403 (Quantengravitation), R172–R178 und die Bücher-Überarbeitung (Eintrag unten).
-
----
-
-## 12. Dezember 2026 — Bücher-Überarbeitung (KDP), A-Serie und Gesamtausgabe angeglichen
-
-Alle Amazon-Bücher wurden vollständig (nicht nur ab einem Stichtag) gegen Dok. 190
-(R1–R178) und gegen den aktuellen Stand der Korpusdokumente geprüft; Quelldokumente
-wurden mit angepasst. Grundsatz der Formulierung: Einschränkungen moderat
-(„im ausgerollten Zustand noch nicht vollständig“, „Lesart“, „noch offen“).
-
-**α = 1 als Umdefinition der Ladung (Dok. 365, 366, R127, Dok. 386):** In
-Heaviside-Lorentz-Einheiten gilt `α = e²/(4π)` mit der historischen Ladung
-`e_hist = √(4πα_SI) ≈ 0,3028`, also α ≈ 1/137. FFGFT normiert die Ladung
-geometrisch, `e_geo = √(4π)`, damit `α_geo = 1`; der SI-Wert ist das Verhältnis
-`α_SI = (e_hist/e_geo)²`. Übernommen in 365, 366 (auch Kindle), A130, A267 und den
-betroffenen Büchern.
-
-**Statisches Universum** bleibt als Lesart stehen (nicht „überholt“). Die
-Exponentialform `1+z = e^{ξx}` ist als globales Entfernungsgesetz durch den
-Alcock–Paczyński-Test ausgeschlossen (R153); das Entfernungsgesetz aus der Struktur
-des Trägers ist offen. Vermerke in Dok. 156, A265, A283.
-
-**α-Formel aus ξ (Dok. 149 u. a.):** Die geschlossene Form ist im ausgerollten
-Zustand noch nicht vollständig (0,53 %); der energiebasierte Pfad trifft den Messwert
-über den Anker E₀ (R135).
-
-**Weitere Korpusvermerke (Dez. 2026):** 028, 029, 030, 036, 037, 038, 039 (Koide,
-K_SI/G, MOND/DE-DM als Lesart, T_CMB R70, Casimir R136, v/G_F-Kreis, Peratt
-R153/R174, Atominterferometrie), 146, 152 (R138).
-
-**Bücher neu gebaut (Druck + eBook, De/En):** Jenseits der Matrix (u. a. GF(9)⊄GF(27)
-R148, 3700 = 2²·5²·37, Weinberg R160, Higgs R165, G R141); Ikosaeder-Leptonmassen
-(exaktes Koide-Paar ausgeschlossen R121, √2-Setzung R150/R172); Felder in der FFGFT
-(366); Sieben Rätsel (T0_Anwendungen); Kosmisches Gehirn (157); Gott würfelt nicht
-(Xi_Narrative_Master, neuer Abschnitt „Zur überarbeiteten Fassung“); Von α=1 zur
-vollständigen Physik (Neutrinosumme ~64 meV Dok. 340, R178/R138, R141, CHSH);
-zuvor bereits QM deterministisch, Kein Anfang, Dunkle Materie, Teil 5. Altbestand
-(T0-Theorie Teil 1–3, FFGFT Band 4/5) erhält nur einen Hinweis auf die neuen Fassungen.
-
-**Gesamtausgabe:** Teil 3 (enthält 028–039, 146, 149, 152, 156) und Teil 8 (365, 366)
-in allen Formaten neu gebaut; Druckumschläge Teil 3 an die neue Seitenzahl angepasst.
-
-**A-Serie:** A130, A265, A267, A283 überarbeitet; Einzel-PDFs und Gesamtbuch (Kindle)
-neu gebaut.
-
----
-
-## 12. Dezember 2026 — Quantengravitation aus Sicht der FFGFT, Dok. 403 (R178)
-
-Der Forschungsbeitrag zur Quantengravitation (De/En) geht jetzt von der Sicht der
-FFGFT aus statt von der üblichen Sicht. Neu: eine Gegenüberstellung „übliche Sicht –
-FFGFT“ im Leseeinstieg, eine Liste dessen, was der Beitrag eindeutig zeigt, und die
-drei Antworten der FFGFT auf die Kernfragen der Quantengravitation (Abschnitt 10):
-jede Mode hat ihren eigenen Takt (Dok. 333/334); eine Mode ist eine Quelle ohne
-Selbstgravitation, das Feld folgt der realisierten Lage (Dok. 020/398), woraus für zwei
-Massen gravitativ erzeugte Verschränkung folgt; gleicher UV-Koeffizient `a₆ = b₆`. Zum UV:
-Ohne quantisierte Gravitation entfällt deren Renormierungsproblem (A140). „Antwort auf
-die Leitfrage“ führt das Eindeutige, die prüfbaren Aussagen und die nächsten Schritte.
-Zwei Punkte sind aus dem Korpus geschlossen: (1) Auswahl der Moden — der Torus lässt nur
-ganzzahlige Wicklungen zu, die Leptonen sind die einfachsten Resonanzen, `rᵢ = n_φ²/n_θ`
-(A110); die in R176 in A075 eingetragene Aussage, die `rᵢ` seien Eingabe, ist berichtigt.
-(2) Quellenregel aus dem Träger hergeleitet (Dok. 403, Abschnitt 8): Weil die Masse einer
-Mode durch ihre Wicklungszahlen festliegt und der flache Torus verschiebungsinvariant ist,
-ist der Selbstanteil der operatorwertigen Quelle konstant und steckt in der Masse; übrig
-bleibt die normalgeordnete Form; die Erwartungswertkopplung ist konfigurationsabhängig und
-ausgeschlossen. Dok. 398 nachgetragen; Gitterprobe in `pruefung_komplettierung.py`.
-
-**Nummer:** Der Forschungsbeitrag ist jetzt **Dok. 403** (Rahmen
-`2/Sources/wr_standalone_A4/403_Quantengravitation_{De,En}.tex`, PDF in `2/pdf/`);
-Verweise in A075, A142, Dok. 190, README und Buch nachgeführt. Die Lücke 266 bleibt frei,
-weil Dok. 266 laut Changelog existiert und im Repository fehlt.
-
-**Gravitationswellen in der flachen Darstellung:** Die Verformung des
-Periodengitters, h_ab = 2ε_ab, hat zwei transversal-spurlose Polarisationen
-und ändert jede Mode nach δω² = −h^ab k_a k_b (universelle Kopplung). Die
-Welle ist eine Schwingung der Torusform, keine neue Mode (Nichtschließung,
-kein Graviton). Die Wellengleichung übernimmt die Einstein-Hilbert-Form
-[SETZUNG]; ihre Ableitung aus der Gitterdynamik ist der nächste Schritt.
-
-**UV-Skala:** M_* = E_P/ξ = 1/L_0 [SETZUNG] nach Dok. 180. Das
-Impulsintegral endet an der kleinsten Länge, der Tadpol wird endlich;
-Korrektur bei 14 TeV etwa 10⁻⁷⁵. Beide Punkte in `pruefung_komplettierung.py`
-nachgerechnet; Brückenliste in Dok. 190 angepasst.
-
-**Einordnung für den Leser:** Neuer Abschnitt „Zwei Ebenen: Torus und Bild“
-vor Abschnitt 1. Er erklärt, dass Moden Muster des ganzen T⁴ sind, die
-Zeitrichtung eingeschlossen; dass Takt und Ausbreitung erst im Bild entstehen;
-was im Bild instantan wirkt (Verschränkung, statischer Teil der Gravitation)
-und was mit c läuft. Dazu ein Wegweiser und vor jedem Rechenabschnitt ein
-Kasten „Einordnung“ mit Ebene, Frage und Verwendung des Ergebnisses.
-Abschnittsnummern unverändert.
-
-Alle Formeln erhalten (maschinell geprüft). **Register:** R178.
-
----
-
-## 12. Dezember 2026 — Quantengravitation: lesbare Fassung
-
-Der Forschungsbeitrag zur Quantengravitation (De/En) ist sprachlich überarbeitet.
-Jeder Abschnitt beginnt mit einer Einführung in Worten; zwischen den markierten
-Aussagen erläutern unmarkierte Absätze, was die Aussage bedeutet und warum sie
-gebraucht wird. Die Leseregel in Abschnitt 1 hält fest, dass solche Absätze keine
-eigene Behauptung hinzufügen. „Antwort auf die Leitfrage“ ist neu gegliedert
-(Annahmen, Nachgerechnetes, Fehlendes, Kurzfassung).
-
-Inhalt und Formeln sind unverändert: Alle Formeln (De 517, En 425), alle
-markierten Aussagen und alle Statusmarker des bisherigen Texts sind wörtlich
-erhalten, maschinell geprüft. Buch neu gesetzt: De 132, En 121 Seiten;
-Umschlagmaße in `Druckpruefung.md` nachgeführt.
-
----
-
-## 11. Dezember 2026 — Vermerk zu Dok. 264 (R177)
-
-Dok. 264 (Ferrotoroidizität und Quaternärspeicher) liegt nur als PDF vor und
-bleibt unverändert. Registereintrag R177: Die Lesart von `P'' = 0` als
-statischer Grundzustand des Universums und der Abschnitt zur Wegverlängerung im
-statischen Universum sind durch R174/R175 überholt (Massenlesart, Dok. 389/392;
-Wegverlängerung nur für die Achromasie, K6). Die Deutung der Formeln von
-Qureshi et al. bleibt gültig. Dok. 266 (Analyse von Onur Tekers Tests, Juni 2026)
-fehlt derzeit im Korpus; der Verweis in Dok. 267 ist sachlich richtig.
-
-**Register:** R177.
-
----
-
-## 11. Dezember 2026 — Quantengravitation: Realisierung zusammengefasst, A075 und A142 angeglichen
-
-Der Forschungsbeitrag zur Quantengravitation erhält einen neuen Abschnitt
-„Wie die FFGFT Quantengravitation realisiert“ (De/En). Er setzt die Kette
-vom Träger bis zu den Grenzfällen zusammen und benennt die drei Stellen,
-an denen ein Quantenzustand eine gravitative Größe festlegen muss: den Takt
-einer Überlagerung (`⟨M⟩⟨M⁻¹⟩ ≥ 1`), die Quelle einer Überlagerung
-(operatorwertig verschränkt, Erwartungswertkopplung nicht) und den
-gemeinsamen Raumoperator (`a₆ = b₆`). Keine neue Rechnung; jede Aussage
-verweist auf ihren Abschnitt.
-
-- **A075 [K]/[B]/[S].** Alle Moden auf `L_T`; `|k|² = (2π/L_T)² n` linear in `n`;
-  Tabelle Myon/Tau korrigiert. `Φ(x)² = Σ mᵢ² φᵢ(x)² Pᵢ`. Tetraeder-Lesart
-  der Folge `2/3` zurückgenommen. Bindungsbild: Minimax-Schranke, Wasserstoff-
-  Analogie und „V̂ eindeutig bestimmt“ zurückgenommen. Begründung des
-  Nichtabschluss-Theorems aus der Orthogonalität zurückgenommen.
-- **A142 [B].** Punktquellenprofil, Uhrenrate (Exponent `1/2`, `β_PPN = 2`;
-  exakte Zuordnung `β = γ = 1`), `Λ_T = −λ₀` auf dem Torus, konforme Potenzen,
-  Dimensionsbilanz, Dirac-Verbindung und Normfaktor `1/2` nachgetragen.
-- **Buch.** `book.py` bindet den neuen Abschnitt ein.
-
-**Prüfskripte:** `pruefung.py`, `pruefung_symbolisch.py`, `pruefung_komplettierung.py`,
-`a075_bruecke.py`, `a075_modefunktionen.py`, `a130_alpha_kette.py`,
-`a142_gravitation_lagrange.py` (18/18) — alle Status 0.
-**Register:** R176.
-
----
-
-## 11. Dezember 2026 — Forschungsbeitrag zur Quantengravitation
-
-Das neue Kapitel untersucht, welche quantenmechanischen und gravitativen
-Grenzfälle aus der Zeit-Masse-Dualität und der kompakten Torusgeometrie folgen.
-Es erscheint als eigenständiger Beitrag ohne Dokumentnummer.
-Dok. 401 bleibt unverändert.
-
-- **[B] Statische Gleichung aus A142.** Bei vorgegebener glatter Dichte auf dem
-  kompakten Torus bestimmt der positive Grundzustand von `−Δ + 4πGρ` das
-  Massenprofil bis auf die Normierung und den Ausgleich `ΛT = −λ₀`.
-- **Reichweite.** Das reduzierte Wirkungsmodell enthält zusätzliche Annahmen.
-  Die gemeinsame Herleitung von Modenspektrum, Quellenregel, Tensorsektor
-  und UV-Dynamik aus einer einzigen FFGFT-Wirkung bleibt offen.
-
-[PDF Deutsch](output/pdf/Quantengravitation_De.pdf) ·
-[PDF Englisch](output/pdf/Quantengravitation_En.pdf) ·
-[Neue Erkenntnisse](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
-[Prüfbericht](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
-[Quellenprüfung](Forschungsbeitrag_Quantengravitation/Quellenpruefung.md) ·
-[LaTeX, Python und Lean 4](Forschungsbeitrag_Quantengravitation/)
+Neue Einträge werden am Dateiende angehängt.
 
 ---
 
@@ -1830,3 +1569,275 @@ Die Regel wird als motivierte Setzung für die Polmassen freier Teilchen geführ
 
 **Prüfskript:** 2/python/Dok353_Skripte/pruef_353b_sektoren.py — 13/13 PASS; Lean: 2/lean/Dok339_Pilot/FfgftPilot/Koide.lean (K1–K5)
 **Register:** R172 (Brückenliste: Koide-Amplitude auf die Sektor-Setzung zurückgeführt, Geltungsbereich Polmassen; Dok. 353 unverändert).
+
+---
+
+## 11. Dezember 2026 — Forschungsbeitrag zur Quantengravitation
+
+Das neue Kapitel untersucht, welche quantenmechanischen und gravitativen
+Grenzfälle aus der Zeit-Masse-Dualität und der kompakten Torusgeometrie folgen.
+Es erscheint als eigenständiger Beitrag ohne Dokumentnummer.
+Dok. 401 bleibt unverändert.
+
+- **[B] Statische Gleichung aus A142.** Bei vorgegebener glatter Dichte auf dem
+  kompakten Torus bestimmt der positive Grundzustand von `−Δ + 4πGρ` das
+  Massenprofil bis auf die Normierung und den Ausgleich `ΛT = −λ₀`.
+- **Reichweite.** Das reduzierte Wirkungsmodell enthält zusätzliche Annahmen.
+  Die gemeinsame Herleitung von Modenspektrum, Quellenregel, Tensorsektor
+  und UV-Dynamik aus einer einzigen FFGFT-Wirkung bleibt offen.
+
+[PDF Deutsch](2/pdf/403_Quantengravitation_De.pdf) ·
+[PDF Englisch](2/pdf/403_Quantengravitation_En.pdf) ·
+[Prüfbericht](2/python/Dok403_Skripte/README.md) ·
+[Quellenprüfung](2/python/Dok403_Skripte/Quellenpruefung.md) ·
+[Prüfskripte](2/python/Dok403_Skripte/) ·
+[Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)
+
+---
+
+## 11. Dezember 2026 — Quantengravitation: Realisierung zusammengefasst, A075 und A142 angeglichen
+
+Der Forschungsbeitrag zur Quantengravitation erhält einen neuen Abschnitt
+„Wie die FFGFT Quantengravitation realisiert“ (De/En). Er setzt die Kette
+vom Träger bis zu den Grenzfällen zusammen und benennt die drei Stellen,
+an denen ein Quantenzustand eine gravitative Größe festlegen muss: den Takt
+einer Überlagerung (`⟨M⟩⟨M⁻¹⟩ ≥ 1`), die Quelle einer Überlagerung
+(operatorwertig verschränkt, Erwartungswertkopplung nicht) und den
+gemeinsamen Raumoperator (`a₆ = b₆`). Keine neue Rechnung; jede Aussage
+verweist auf ihren Abschnitt.
+
+- **A075 [K]/[B]/[S].** Alle Moden auf `L_T`; `|k|² = (2π/L_T)² n` linear in `n`;
+  Tabelle Myon/Tau korrigiert. `Φ(x)² = Σ mᵢ² φᵢ(x)² Pᵢ`. Tetraeder-Lesart
+  der Folge `2/3` zurückgenommen. Bindungsbild: Minimax-Schranke, Wasserstoff-
+  Analogie und „V̂ eindeutig bestimmt“ zurückgenommen. Begründung des
+  Nichtabschluss-Theorems aus der Orthogonalität zurückgenommen.
+- **A142 [B].** Punktquellenprofil, Uhrenrate (Exponent `1/2`, `β_PPN = 2`;
+  exakte Zuordnung `β = γ = 1`), `Λ_T = −λ₀` auf dem Torus, konforme Potenzen,
+  Dimensionsbilanz, Dirac-Verbindung und Normfaktor `1/2` nachgetragen.
+- **Buch.** `book.py` bindet den neuen Abschnitt ein.
+
+**Prüfskripte:** `pruefung.py`, `pruefung_symbolisch.py`, `pruefung_komplettierung.py`,
+`a075_bruecke.py`, `a075_modefunktionen.py`, `a130_alpha_kette.py`,
+`a142_gravitation_lagrange.py` (18/18) — alle Status 0.
+**Register:** R176.
+
+---
+
+## 11. Dezember 2026 — Vermerk zu Dok. 264 (R177)
+
+Dok. 264 (Ferrotoroidizität und Quaternärspeicher) liegt nur als PDF vor und
+bleibt unverändert. Registereintrag R177: Die Lesart von `P'' = 0` als
+statischer Grundzustand des Universums und der Abschnitt zur Wegverlängerung im
+statischen Universum sind durch R174/R175 überholt (Massenlesart, Dok. 389/392;
+Wegverlängerung nur für die Achromasie, K6). Die Deutung der Formeln von
+Qureshi et al. bleibt gültig. Dok. 266 (Analyse von Onur Tekers Tests, Juni 2026)
+fehlt derzeit im Korpus; der Verweis in Dok. 267 ist sachlich richtig.
+
+**Register:** R177.
+
+---
+
+## 12. Dezember 2026 — Quantengravitation: lesbare Fassung
+
+Der Forschungsbeitrag zur Quantengravitation (De/En) ist sprachlich überarbeitet.
+Jeder Abschnitt beginnt mit einer Einführung in Worten; zwischen den markierten
+Aussagen erläutern unmarkierte Absätze, was die Aussage bedeutet und warum sie
+gebraucht wird. Die Leseregel in Abschnitt 1 hält fest, dass solche Absätze keine
+eigene Behauptung hinzufügen. „Antwort auf die Leitfrage“ ist neu gegliedert
+(Annahmen, Nachgerechnetes, Fehlendes, Kurzfassung).
+
+Inhalt und Formeln sind unverändert: Alle Formeln (De 517, En 425), alle
+markierten Aussagen und alle Statusmarker des bisherigen Texts sind wörtlich
+erhalten, maschinell geprüft. Buch neu gesetzt: De 132, En 121 Seiten;
+Umschlagmaße in `Druckpruefung.md` nachgeführt.
+
+---
+
+## 12. Dezember 2026 — Dok. 403: Quantengravitation in der FFGFT
+
+### Dok. 403 — Gemeinsamer geometrischer Träger, effektive Dynamik und mathematische Konsistenz (De 33 / En 29 Seiten)
+
+Der Forschungsbeitrag zur Quantengravitation (De/En) geht jetzt von der Sicht der
+FFGFT aus statt von der üblichen Sicht. Neu: eine Gegenüberstellung „übliche Sicht –
+FFGFT“ im Leseeinstieg, eine Liste dessen, was der Beitrag eindeutig zeigt, und die
+drei Antworten der FFGFT auf die Kernfragen der Quantengravitation (Abschnitt 10):
+jede Mode hat ihren eigenen Takt (Dok. 333/334); eine Mode ist eine Quelle ohne
+Selbstgravitation, das Feld folgt der realisierten Lage (Dok. 020/398), woraus für zwei
+Massen gravitativ erzeugte Verschränkung folgt; gleicher UV-Koeffizient `a₆ = b₆`. Zum UV:
+Ohne quantisierte Gravitation entfällt deren Renormierungsproblem (A140). „Antwort auf
+die Leitfrage“ führt das Eindeutige, die prüfbaren Aussagen und die nächsten Schritte.
+Zwei Punkte sind aus dem Korpus geschlossen: (1) Auswahl der Moden — der Torus lässt nur
+ganzzahlige Wicklungen zu, die Leptonen sind die einfachsten Resonanzen, `rᵢ = n_φ²/n_θ`
+(A110); die in R176 in A075 eingetragene Aussage, die `rᵢ` seien Eingabe, ist berichtigt.
+(2) Quellenregel aus dem Träger hergeleitet (Dok. 403, Abschnitt 8): Weil die Masse einer
+Mode durch ihre Wicklungszahlen festliegt und der flache Torus verschiebungsinvariant ist,
+ist der Selbstanteil der operatorwertigen Quelle konstant und steckt in der Masse; übrig
+bleibt die normalgeordnete Form; die Erwartungswertkopplung ist konfigurationsabhängig und
+ausgeschlossen. Dok. 398 nachgetragen; Gitterprobe in `pruefung_komplettierung.py`.
+
+**Nummer:** Der Forschungsbeitrag ist jetzt **Dok. 403** (Rahmen
+`2/Sources/wr_standalone_A4/403_Quantengravitation_{De,En}.tex`, PDF in `2/pdf/`);
+Verweise in A075, A142, Dok. 190, README und Buch nachgeführt. Die Lücke 266 bleibt frei,
+weil Dok. 266 laut Changelog existiert und im Repository fehlt.
+
+**Gravitationswellen in der flachen Darstellung:** Die Verformung des
+Periodengitters, h_ab = 2ε_ab, hat zwei transversal-spurlose Polarisationen
+und ändert jede Mode nach δω² = −h^ab k_a k_b (universelle Kopplung). Die
+Welle ist eine Schwingung der Torusform, keine neue Mode (Nichtschließung,
+kein Graviton). Die Wellengleichung übernimmt die Einstein-Hilbert-Form
+[SETZUNG]; ihre Ableitung aus der Gitterdynamik ist der nächste Schritt.
+
+**UV-Skala:** M_* = E_P/ξ = 1/L_0 [SETZUNG] nach Dok. 180. Das
+Impulsintegral endet an der kleinsten Länge, der Tadpol wird endlich;
+Korrektur bei 14 TeV etwa 10⁻⁷⁵. Beide Punkte in `pruefung_komplettierung.py`
+nachgerechnet; Brückenliste in Dok. 190 angepasst.
+
+**Einordnung für den Leser:** Neuer Abschnitt „Zwei Ebenen: Torus und Bild“
+vor Abschnitt 1. Er erklärt, dass Moden Muster des ganzen T⁴ sind, die
+Zeitrichtung eingeschlossen; dass Takt und Ausbreitung erst im Bild entstehen;
+was im Bild instantan wirkt (Verschränkung, statischer Teil der Gravitation)
+und was mit c läuft. Dazu ein Wegweiser und vor jedem Rechenabschnitt ein
+Kasten „Einordnung“ mit Ebene, Frage und Verwendung des Ergebnisses.
+Abschnittsnummern unverändert.
+
+Alle Formeln erhalten (maschinell geprüft).
+
+**Prüfskript:** `2/python/Dok403_Skripte/pruefung.py`, `pruefung_symbolisch.py`, `pruefung_komplettierung.py` — alle bestanden (Status 0); Lean: `2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean` (11 Sätze)
+**Register:** R178.
+
+---
+
+## 12. Dezember 2026 — Bücher-Überarbeitung (KDP), A-Serie und Gesamtausgabe angeglichen
+
+Alle Amazon-Bücher wurden vollständig (nicht nur ab einem Stichtag) gegen Dok. 190
+(R1–R178) und gegen den aktuellen Stand der Korpusdokumente geprüft; Quelldokumente
+wurden mit angepasst. Grundsatz der Formulierung: Einschränkungen moderat
+(„im ausgerollten Zustand noch nicht vollständig“, „Lesart“, „noch offen“).
+
+**α = 1 als Umdefinition der Ladung (Dok. 365, 366, R127, Dok. 386):** In
+Heaviside-Lorentz-Einheiten gilt `α = e²/(4π)` mit der historischen Ladung
+`e_hist = √(4πα_SI) ≈ 0,3028`, also α ≈ 1/137. FFGFT normiert die Ladung
+geometrisch, `e_geo = √(4π)`, damit `α_geo = 1`; der SI-Wert ist das Verhältnis
+`α_SI = (e_hist/e_geo)²`. Übernommen in 365, 366 (auch Kindle), A130, A267 und den
+betroffenen Büchern.
+
+**Statisches Universum** bleibt als Lesart stehen (nicht „überholt“). Die
+Exponentialform `1+z = e^{ξx}` ist als globales Entfernungsgesetz durch den
+Alcock–Paczyński-Test ausgeschlossen (R153); das Entfernungsgesetz aus der Struktur
+des Trägers ist offen. Vermerke in Dok. 156, A265, A283.
+
+**α-Formel aus ξ (Dok. 149 u. a.):** Die geschlossene Form ist im ausgerollten
+Zustand noch nicht vollständig (0,53 %); der energiebasierte Pfad trifft den Messwert
+über den Anker E₀ (R135).
+
+**Weitere Korpusvermerke (Dez. 2026):** 028, 029, 030, 036, 037, 038, 039 (Koide,
+K_SI/G, MOND/DE-DM als Lesart, T_CMB R70, Casimir R136, v/G_F-Kreis, Peratt
+R153/R174, Atominterferometrie), 146, 152 (R138).
+
+**Bücher neu gebaut (Druck + eBook, De/En):** Jenseits der Matrix (u. a. GF(9)⊄GF(27)
+R148, 3700 = 2²·5²·37, Weinberg R160, Higgs R165, G R141); Ikosaeder-Leptonmassen
+(exaktes Koide-Paar ausgeschlossen R121, √2-Setzung R150/R172); Felder in der FFGFT
+(366); Sieben Rätsel (T0_Anwendungen); Kosmisches Gehirn (157); Gott würfelt nicht
+(Xi_Narrative_Master, neuer Abschnitt „Zur überarbeiteten Fassung“); Von α=1 zur
+vollständigen Physik (Neutrinosumme ~64 meV Dok. 340, R178/R138, R141, CHSH);
+zuvor bereits QM deterministisch, Kein Anfang, Dunkle Materie, Teil 5. Altbestand
+(T0-Theorie Teil 1–3, FFGFT Band 4/5) erhält nur einen Hinweis auf die neuen Fassungen.
+
+**Gesamtausgabe:** Teil 3 (enthält 028–039, 146, 149, 152, 156) und Teil 8 (365, 366)
+in allen Formaten neu gebaut; Druckumschläge Teil 3 an die neue Seitenzahl angepasst.
+
+**A-Serie:** A130, A265, A267, A283 überarbeitet; Einzel-PDFs und Gesamtbuch (Kindle)
+neu gebaut.
+
+---
+
+## 12. Dezember 2026 — v1.5.4 Release
+
+Release Notes: [RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md). Umfasst Dok. 403 (Quantengravitation), R172–R178 und die Bücher-Überarbeitung (Eintrag oben).
+
+---
+
+## 12. Dezember 2026 — Formulierung R175/R177: statisches Universum bleibt Lesart
+
+R175 und R177 hatten die Lesart des statischen Universums als „durch die Massenlesart
+ersetzt“ bzw. „überholt“ bezeichnet. Das war zu scharf: Die Massenlesart ist selbst im
+statischen Rahmen formuliert (Massen laufen mit m(η) = m₀·a(η), 1+z = m_heute/m_Emission;
+Dok. 392, Wetterich) und für die konform flache kosmische Geometrie exakt äquivalent zur
+Expansion. Eingeschränkt ist nur die Wegverlängerung am Photon als alleiniger kosmischer
+Mechanismus (Lichtkurven, Hintergrundtemperatur, Tolman-Test) sowie die Exponentialform
+1+z = e^{ξx} als Entfernungsgesetz (R153). R175 und R177 in Dok. 190 (De/En) entsprechend
+umformuliert, Dok. 190 neu gebaut. Der Eintrag vom 11. Dezember („Vermerk zu Dok. 264“)
+ist in diesem Sinn zu lesen. Korpusdokumente und Buchquellen geprüft: keine weitere Stelle
+erklärt das statische Universum für überholt.
+
+---
+
+## 13. Dezember 2026 — Kosmisches Gehirn überarbeitet, alle KDP-Ausgaben eingereicht
+
+**Das Kosmische Gehirn / The Cosmic Brain** (`2/narrative/FFGFT_Narrative_Master_{De,En}`) gegen
+Dok. 190 und den Korpus geprüft: neues Kapitel „Zur überarbeiteten Fassung (Dezember 2026)“
+(statisches Universum als Lesart in Form der Massenlesart; Hubble-Spannung und Ersatz der
+Dunklen Energie im ausgerollten Zustand noch nicht gedeckt, R174; Form ξ^{41/4} ausgeschlossen,
+R175; ξ fest, R162; ρ_vac = ξ²ρ_crit gibt nicht 0,7 ρ_crit; α_geo = 1 als Umdefinition der Ladung;
+„löst“ als vorgeschlagener Mechanismus [S]). Kapitel 1, 3, 4, 6, 7, 9, 11, 12, 13, 16, 19, 20, 26,
+30, 34, 36, 38, 42, 43 mit Vermerk; Stellen zu 41/4 und Hubble-Spannung in Kap. 7, 12, 16
+umformuliert; Kopfzeile FFGFT. Neu gebaut: De 254, En 256 Seiten.
+
+**Dok. 150:** Formelzeile (7500^{1/3}−1) auf zwei Zeilen umgebrochen (Randüberlauf);
+„Gott würfelt nicht“ En neu gebaut.
+
+**Von α=1:** Für den KDP-Upload Bilder verlustarm komprimiert (4,8 → 3,1 MB),
+abgelegt in `2/pdf/kdp_komprimiert/`.
+
+Alle KDP-Ausgaben (eBook, Taschenbuch, Hardcover, De/En) sind eingereicht.
+
+---
+
+## 13. Dezember 2026 — Dok. 313: Vermerk „Little Red Dots“ (JWST)
+
+Dok. 313 (De/En), Abschnitt „Reichweite: Gleichgewichte an anderen Orten des Zyklus“: Vermerk zu
+den Little Red Dots ($4<z<8$) und zur dynamischen Massenmessung an Abell 2744-QSO1 ($z=7{,}04$,
+etwa $5\times10^7$ Sonnenmassen; Juodžbalis et al., Nature 653, 1017, 28. Mai 2026). Nur als
+Beobachtung festgehalten; die Einordnung in der Ortslesart ist offen [S]. Keine Festlegung.
+
+---
+
+## 13. Dezember 2026 — Dok. 404: Dunkle Energie als Projektion
+
+### Dok. 404 — Was die Lesart ändert, was nicht, und wie es sich prüfen lässt (De/En, je 11 Seiten)
+
+Die Größe des Dunkle-Energie-Terms ist lesartunabhängig: q₀ hängt nur an
+a(t), in der Massenlesart dieselbe Funktion (Dok. 392); ohne Anteil mit w < −1/3 keine
+Beschleunigung; flach q₀ = (1 − κ)/2 [B]. DESI DR2 (D_M/D_H) verlangt κ = 2,10 ± 0,05; Abschlussskala
+allein (κ = 1) und exponentielles Gesetz geben q₀ = 0 und sind ausgeschlossen. Die Halbzyklus-Bedingung
+(Dok. 313) gibt κ* = 2,03 bzw. 2,06 mit K_frak [K]. Lesart: Dunkle Energie ist im ausgerollten System
+real und gemessen, eingerollt entspricht ihr die Abschlussskala, keine eigenständige Energieform [S].
+Flachheit aus der Torus-Topologie [B, Voraussetzung S]; Halbzyklus nicht aus Symmetrie herleitbar [B],
+Bezugsskala über Epochen offen (P20). Prüfstein: |1 + w₀| < 0,015 in allen Fällen der
+Schließungsgabelung; die DESI-Bevorzugung veränderlicher Dunkler Energie ist nicht entschieden.
+
+Neues Lean-Projekt `2/lean/FfgftMathlib/` mit Mathlib (Modul `DunkleEnergiePi.lean`: w₀-Schranken
+mit π, Halbzyklus mit Ableitung); GitHub-Action „Lean-Prüfung“ um den Job `ffgft-mathlib` erweitert
+(Lauf #32 erfolgreich).
+
+**Prüfskript:** `2/python/DunkleEnergie_Skripte/` — 28/28 PASS (Wegverlängerung: Lesarten W/T/M, Rate r′(0) = q₀, K_frak-Richtung π/K_frak); Lean: `2/lean/Dok339_Pilot/FfgftPilot/DunkleEnergie.lean`, `2/lean/FfgftMathlib/FfgftMathlib/DunkleEnergiePi.lean`
+**Register:** R179 (offene Brücken Stand R179).
+
+---
+
+## 14. Dezember 2026 — Dok. 405: Massenlauf, Galaxienrotation und kosmologische Projektion
+
+### Dok. 405 — Prüfungen und neue Zusammenhänge in der FFGFT (De 13 / En 12 Seiten)
+
+Dok. 405 bündelt Tests der Zeit-Masse-Rekursion, der A142-Vorwärtsgleichung
+bei vorgegebener Quelle, rückwärts rekonstruierter Galaxienprofile sowie der
+NGC-3198-H-I-Neuprojektion und des SPARC-Vollkurvenfits. Der feste stellare
+Profilfit bestimmt überwiegend das Produkt aus M/L-Normierung und
+Projektionsfaktor. Die geprüfte einfache Exponential-/Log-Spiral-Abbildung
+verfehlt den DESI-AP-Vergleich; daraus folgt keine Widerlegung anderer
+Projektionsregeln. Die Auswahl der galaktischen und kosmologischen Quellen,
+die Torus-zu-Raum-Abbildung und die vollständige Beobachterprojektion bleiben
+offen.
+
+**Prüfskript:** `2/python/Dok405_Skripte/` (24 Skripte mit Rechenjournal; alle Status 0, Ausgaben ohne n/n-Zählung); Quellenprüfung in `2/python/Dok403_Skripte/Quellenpruefung.md`
+**Register:** kein Eintrag.

@@ -21,11 +21,10 @@ mass profile in A142’s static equation up to normalization.
 How a single FFGFT action selects the mode spectrum, source rule,
 tensor sector and short-distance dynamics remains open.
 
-[English PDF](output/pdf/Quantengravitation_En.pdf) ·
-[German PDF](output/pdf/Quantengravitation_De.pdf) ·
-[Findings (German)](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
-[Verification report (German)](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
-[LaTeX, Python and Lean 4](Forschungsbeitrag_Quantengravitation/)
+[English PDF](2/pdf/403_Quantengravitation_En.pdf) ·
+[German PDF](2/pdf/403_Quantengravitation_De.pdf) ·
+[Verification report (German)](2/python/Dok403_Skripte/README.md) ·
+[LaTeX](2/Sources/wr_standalone_A4/403_Quantengravitation_En.tex) · [Python](2/python/Dok403_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)
 
 ## Research contribution: mass running and galaxy/cosmology tests (Doc. 405) · 14 December 2026
 
@@ -37,7 +36,7 @@ the source; the tested exponential/log-spiral mapping fails the DESI AP comparis
 [English PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
 [German PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
 [LaTeX source](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.tex) ·
-[Research dossier and checks](Forschungsbeitrag_Quantengravitation/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
+[Scripts, data and calculation journal](2/python/Dok405_Skripte/)
 
 ---
 

@@ -2,14 +2,19 @@ from pathlib import Path
 from charts import plot
 import re,sys,shutil,textwrap
 root=Path(__file__).resolve().parents[3]
-src=root/'Forschungsbeitrag_Quantengravitation'
+chdir=root/'2/Sources/ch'
+wrdir=root/'2/Sources/wr_standalone_A4'
+scripts=root/'2/python/Dok403_Skripte'
+leanfile=root/'2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean'
 base=Path(__file__).parent
 tmp=Path(sys.argv[1]).resolve()
 tmp.mkdir(exist_ok=True,parents=True)
 for lang in ['De','En']:
  de=lang=='De'
  def tr(a,b):return a if de else b
- def source(n):return (src/(n+'.tex')).read_text(encoding='utf-8-sig')
+ def source(n):
+  p=wrdir/('403_'+n+'.tex') if n=='Quantengravitation_'+lang else chdir/(('403_' if n.startswith('Quantengravitation') else '403_Quantengravitation_')+n+'.tex')
+  return p.read_text(encoding='utf-8-sig')
  for n in ('T0_preamble_'+lang,'T0_preamble_patches','T0_preamble_book_appendixfix'):
   shutil.copy(root/'2/Sources/pri-end'/(n+'.tex'),tmp)
  leg='000_Statusmarker_Legende_'+lang+'_ch'
@@ -58,8 +63,9 @@ Johann Pascher\par
 '''
  body=source(main+'_ch')
  for n in ('Komplettierung_'+lang+'_ch','Gemeinsame_Wirkung_'+lang+'_ch','Realisierung_'+lang+'_ch','Quantengravitation_Literatur_En'):
-  if '\\input{'+n+'}' in body:body=body.replace('\\input{'+n+'}',source(n))
- body=body.replace('../2/Sources/ch/','').replace(r'\begin{abstract}',r'\section*{'+tr('Zusammenfassung','Abstract')+'}').replace(r'\end{abstract}','')
+  k='403_'+n if n.startswith('Quantengravitation') else '403_Quantengravitation_'+n
+  if '\\input{../ch/'+k+'}' in body:body=body.replace('\\input{../ch/'+k+'}',source(n))
+ body=body.replace('../ch/','').replace(r'\begin{abstract}',r'\section*{'+tr('Zusammenfassung','Abstract')+'}').replace(r'\end{abstract}','')
  body=body.replace(r'\section',r'\clearpage\section')
  body=body.replace(r'\begin{align}',r'\[\begin{aligned}').replace(r'\end{align}',r'\end{aligned}\]')
  body=re.sub(r'\\\[(.*?)\\\]',lambda m:r'\par\smallskip\noindent\makebox[\linewidth]{\adjustbox{max width=\linewidth}{$\displaystyle '+m[1].strip()+r'$}}\par\smallskip',body,flags=re.S)
@@ -77,7 +83,7 @@ Johann Pascher\par
   book+=r'\clearpage\subsection{'+caption+r'}\texttt{'+n.replace('_',r'\_')+'}\n'
   if (base/(n+'.txt')).exists():book+=(base/(n+'.txt')).read_text(encoding='utf-8-sig').split('|')[0 if de else 1]+'\n'
   book+=r'\begin{Verbatim}[fontsize=\small,baselinestretch=1.08]'+'\n'
-  for l in (src/n).read_text(encoding='utf-8-sig').splitlines():
+  for l in (leanfile if n.endswith('.lean') else scripts/n).read_text(encoding='utf-8-sig').splitlines():
    book+='\n'.join(textwrap.wrap(l,46,subsequent_indent='   ',replace_whitespace=False,break_on_hyphens=False) or [''])+'\n'
   book+='\\end{Verbatim}\n'
  (tmp/(main+'.tex')).write_text(book+'\n\\end{document}\n',encoding='utf8')

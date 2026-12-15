@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[2]
 REVISION = "a786cebf91a8ef73a91fffeacfb25a4301da3ab0"
 TOPICS = {
     "Dualität": r"zeit.masse|time.mass|dualitäts",

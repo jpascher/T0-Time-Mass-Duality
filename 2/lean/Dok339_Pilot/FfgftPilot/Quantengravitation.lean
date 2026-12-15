@@ -1,5 +1,3 @@
-import Lean
-
 /-!
 # Formaler Begleiter zur FFGFT-Quantengravitation
 

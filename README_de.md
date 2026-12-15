@@ -22,11 +22,10 @@ Massenprofil der statischen Gleichung aus A142 bis auf die Normierung.
 Offen bleibt, wie eine einzige FFGFT-Wirkung das Modenspektrum, die
 Quellenregel, den Tensorsektor und die Dynamik bei sehr kurzen Abständen festlegt.
 
-[PDF auf Deutsch](output/pdf/Quantengravitation_De.pdf) ·
-[PDF auf Englisch](output/pdf/Quantengravitation_En.pdf) ·
-[Neue Erkenntnisse](Forschungsbeitrag_Quantengravitation/Neue_Erkenntnisse.md) ·
-[Prüfbericht](Forschungsbeitrag_Quantengravitation/Pruefbericht.md) ·
-[LaTeX, Python und Lean 4](Forschungsbeitrag_Quantengravitation/)
+[PDF auf Deutsch](2/pdf/403_Quantengravitation_De.pdf) ·
+[PDF auf Englisch](2/pdf/403_Quantengravitation_En.pdf) ·
+[Prüfbericht](2/python/Dok403_Skripte/README.md) ·
+[LaTeX](2/Sources/wr_standalone_A4/403_Quantengravitation_De.tex) · [Python](2/python/Dok403_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)
 
 ## Forschungsbeitrag: Massenlauf und Galaxien-/Kosmologieprüfungen (Dok. 405) · 14. Dezember 2026
 
@@ -39,7 +38,7 @@ Exponential-/Log-Spiral-Abbildung besteht den DESI-AP-Vergleich nicht.
 [PDF auf Deutsch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
 [PDF auf Englisch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
 [LaTeX-Quelle](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.tex) ·
-[Forschungsdossier und Prüfungen](Forschungsbeitrag_Quantengravitation/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
+[Prüfskripte, Daten und Rechenjournal](2/python/Dok405_Skripte/)
 
 ---
 

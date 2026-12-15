@@ -41,7 +41,7 @@ Dok. 190 und seine Archiv- und Neufassungen wurden gegen die laufende Chronik un
 | A145/Dok. 383, Gravitationskopplung | Natürliche Dimension `E⁻²`. Unabhängig nachgerechnet `G(e)=6,4995411 × 10⁻¹¹`, `G(v)=6,6432772 × 10⁻¹¹` in SI. Elektronenanker `−2,6184 %`, Myonanker `−1,6005 %`, Tauanker `+0,4531 %`, v-Anker `−0,4648 %`. |
 | Higgs-Matching nach R165 | Die algebraisch invertierte Beziehung ergibt mit `v=246,22 GeV` den bedingten Zahlenwert `126,650670 GeV`. |
 | A040, Korrekturfaktor | Mit `ξ=1/7500` und 100 exakt `74/75`. Gleiche Skalierungsgewichte kürzen sich. Gleichmäßige metrische Vergleichbarkeit erhält die Hausdorff-Dimension. |
-| Dok. 306/350, Singularitätsargument | Die Energieschranke setzt eine untere Zeitschranke voraus. Der Schwarzschild-Kretschmannskalar liefert bei endlicher Masse ein Gegenbeispiel zur behaupteten allgemeinen Krümmungsschranke. |
+| Dok. 306/350, Singularitätsargument | Die Energieschranke setzt eine untere Zeitschranke voraus. Der Schwarzschild-Kretschmannskalar divergiert bei endlicher Gesamtmasse; eine Schranke kann daher nur an der Konzentration hängen, wie Dok. 306 sie formuliert („Skalen, nicht Summen“). Bei begrenzter Dichte ρ_max bleibt der Kretschmannskalar unter (256π²/3)·G²ρ_max². Offen ist, ob der Kollaps an dieser Dichte endet: Oberhalb von etwa 6·10⁻¹⁷ kg liegt eine Kugel dieser Dichte innerhalb ihres Horizonts, statisch trägt sie dort nicht; das verlangt eine eigene Innendynamik. |
 | Dok. 141/327, UV | Für den glatten euklidischen Referenztorus liefert die Ableitung der Wärmespur numerisch `d_s=4` bei `s=0,008; 0,004; 0,002` in Einheitsperioden. Endliche Stufenzahl und Wärmespur-Endlichkeit sind unterschiedliche Eigenschaften. |
 
 ## Reproduzierbarkeit
@@ -66,17 +66,18 @@ Das Lean-Projekt `2/lean/Dok339_Pilot` bindet Module für rationale Arithmetik, 
 
 Für den Satz gilt das Setup aus dem Repository-Root (`bash setup_build_env.sh` unter Ubuntu/WSL mit den dafür erforderlichen Rechten). Es installiert die in `fonts/` gebündelten Schriften Inter, JetBrains Mono und Libertinus Math sowie die für die Korpus-Präambeln nötigen TeX-Pakete. Beide Wrapper binden die jeweiligen A4-Standalone-Präambeln aus `2/Sources/pri-end/` und danach `T0_preamble_patches.tex` ein.
 
-Aus diesem Verzeichnis können beide Fassungen wie im A-Serien-Workflow mit je drei LuaLaTeX-Läufen gesetzt werden:
+Beide Fassungen werden aus `2/Sources/wr_standalone_A4/` mit je drei LuaLaTeX-Läufen gesetzt:
 
 ```bash
+cd 2/Sources/wr_standalone_A4
 for lang in De En; do
   for run in 1 2 3; do
-    lualatex -interaction=nonstopmode -halt-on-error "Quantengravitation_${lang}.tex" || exit 1
+    lualatex -interaction=nonstopmode -halt-on-error "403_Quantengravitation_${lang}.tex" || exit 1
   done
 done
 ```
 
-Die englische Fassung hat eigene `_En_ch.tex`-Quelldateien. Sie verwendet englische Überschriften, Dezimalpunkte und die Übersetzung [STIPULATION] nach dem A-Serien-Workflow. Die offizielle englische Legende aus dem Korpus wird direkt eingebunden. Beide Fassungen bleiben Forschungsbeiträge ohne zugewiesene Dokumentnummer.
+Die Kapitelquellen liegen in `2/Sources/ch/403_Quantengravitation_*`; die englische Fassung hat eigene `_En_ch.tex`-Quelldateien. Sie verwendet englische Überschriften, Dezimalpunkte und die Übersetzung [STIPULATION] nach dem A-Serien-Workflow. Die offizielle englische Legende aus dem Korpus wird direkt eingebunden. Der Beitrag ist als Dok. 403 in den Korpus aufgenommen.
 
 ## Konstruktive Ergänzung
 
@@ -91,8 +92,9 @@ Die englische Fassung hat eigene `_En_ch.tex`-Quelldateien. Sie verwendet englis
 
 ```powershell
 py -B -X utf8 pruefung_komplettierung.py
-lean Quantengravitation.lean
 ```
+
+Die Lean-Datei ist das Modul `FfgftPilot/Quantengravitation.lean` des Lean-Projekts `2/lean/Dok339_Pilot` und wird mit diesem von der GitHub-Action geprüft.
 
 Die Ergänzungsrechnung verwendet NumPy, SymPy und SciPy. Der Lauf mit Lean 4.20.0 (Commit `77cfc4d1a4f6`) schloss für alle elf Sätze mit Status 0 ab. Die Axiomregister enthalten entweder keine Axiome oder die Standardgrundlagen `propext` und `Quot.sound`. `sorryAx` kommt im erfolgreichen Lauf nicht vor. Das Projekt braucht kein Mathlib.
 

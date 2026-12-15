@@ -21,7 +21,7 @@ for lang in De En; do
 done
 ```
 
-Der Generator liest den [Forschungsbeitrag](../../../Forschungsbeitrag_Quantengravitation/), die Buchpräambeln, die Statuslegenden und die Prüfskripte ein. Die 21 zweisprachigen Beispiele stehen in cases.txt. charts.py berechnet aus den Formeln die Kurven und Tabellen. Nur geprüfte Formelausdrücke verwenden.
+Der Generator liest Dok. 403 ([Kapitelquellen](../../Sources/ch/) `403_Quantengravitation_*`, [Prüfskripte](../../python/Dok403_Skripte/), [Lean-Modul](../../lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)), die Buchpräambeln, die Statuslegenden und die Prüfskripte ein. Die 21 zweisprachigen Beispiele stehen in cases.txt. charts.py berechnet aus den Formeln die Kurven und Tabellen. Nur geprüfte Formelausdrücke verwenden.
 
 Die Dateien in cover/ sind Vorderseitenentwürfe. cover.py erzeugt sie vom Repository-Stamm aus mit ReportLab und PyMuPDF neu und überschreibt die vorhandenen Vorderseiten.
 
