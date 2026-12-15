@@ -1588,6 +1588,7 @@ Dok. 401 bleibt unverändert.
 
 [PDF Deutsch](2/pdf/403_Quantengravitation_De.pdf) ·
 [PDF Englisch](2/pdf/403_Quantengravitation_En.pdf) ·
+[Neue Erkenntnisse](2/python/Dok403_Skripte/Neue_Erkenntnisse.md) ·
 [Prüfbericht](2/python/Dok403_Skripte/README.md) ·
 [Quellenprüfung](2/python/Dok403_Skripte/Quellenpruefung.md) ·
 [Prüfskripte](2/python/Dok403_Skripte/) ·
@@ -1839,5 +1840,5 @@ Projektionsregeln. Die Auswahl der galaktischen und kosmologischen Quellen,
 die Torus-zu-Raum-Abbildung und die vollständige Beobachterprojektion bleiben
 offen.
 
-**Prüfskript:** `2/python/Dok405_Skripte/` (24 Skripte mit Rechenjournal; alle Status 0, Ausgaben ohne n/n-Zählung); Quellenprüfung in `2/python/Dok403_Skripte/Quellenpruefung.md`
+**Prüfskript:** `2/python/Dok405_Skripte/` (24 Skripte mit Dossier und Rechenjournal; alle Status 0, Ausgaben ohne n/n-Zählung); Quellenprüfung in `2/python/Dok403_Skripte/Quellenpruefung.md`
 **Register:** kein Eintrag.

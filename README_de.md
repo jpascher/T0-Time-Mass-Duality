@@ -24,6 +24,7 @@ Quellenregel, den Tensorsektor und die Dynamik bei sehr kurzen Abständen festle
 
 [PDF auf Deutsch](2/pdf/403_Quantengravitation_De.pdf) ·
 [PDF auf Englisch](2/pdf/403_Quantengravitation_En.pdf) ·
+[Neue Erkenntnisse](2/python/Dok403_Skripte/Neue_Erkenntnisse.md) ·
 [Prüfbericht](2/python/Dok403_Skripte/README.md) ·
 [LaTeX](2/Sources/wr_standalone_A4/403_Quantengravitation_De.tex) · [Python](2/python/Dok403_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)
 
@@ -38,7 +39,7 @@ Exponential-/Log-Spiral-Abbildung besteht den DESI-AP-Vergleich nicht.
 [PDF auf Deutsch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
 [PDF auf Englisch](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
 [LaTeX-Quelle](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.tex) ·
-[Prüfskripte, Daten und Rechenjournal](2/python/Dok405_Skripte/)
+[Forschungsdossier und Prüfungen](2/python/Dok405_Skripte/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
 
 ---
 

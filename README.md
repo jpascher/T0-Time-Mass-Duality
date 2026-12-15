@@ -23,6 +23,7 @@ tensor sector and short-distance dynamics remains open.
 
 [English PDF](2/pdf/403_Quantengravitation_En.pdf) ·
 [German PDF](2/pdf/403_Quantengravitation_De.pdf) ·
+[Findings (German)](2/python/Dok403_Skripte/Neue_Erkenntnisse.md) ·
 [Verification report (German)](2/python/Dok403_Skripte/README.md) ·
 [LaTeX](2/Sources/wr_standalone_A4/403_Quantengravitation_En.tex) · [Python](2/python/Dok403_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Quantengravitation.lean)
 
@@ -36,7 +37,7 @@ the source; the tested exponential/log-spiral mapping fails the DESI AP comparis
 [English PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) ·
 [German PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) ·
 [LaTeX source](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.tex) ·
-[Scripts, data and calculation journal](2/python/Dok405_Skripte/)
+[Research dossier and checks](2/python/Dok405_Skripte/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
 
 ---
 
