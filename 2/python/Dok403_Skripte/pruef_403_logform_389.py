@@ -53,4 +53,19 @@ expr = sp.integrate(sp.diff(sp.sin(2 * sp.pi * x / L) + sp.cos(4 * sp.pi * x / L
 check("periodisch: Integral des Laplace-Terms = 0 (Quelle mittelwertfrei, Lambda_T = -4 pi G <rho>)",
       sp.simplify(expr) == 0)
 
+# Rueckfuehrung auf das Gaussche Gesetz (Dok. 389, Vermerk 15.12.2026):
+# a = -c^2 grad ln m  =>  div a = -c^2 lap ln m; log-Form <=> div a = -4 pi G rho
+x, y, z = sp.symbols("x y z")
+mf = sp.Function("m")(x, y, z)
+a_vec = [-sp.diff(sp.log(mf), v) for v in (x, y, z)]          # c = 1
+div_a = sum(sp.diff(a_vec[i], v) for i, v in enumerate((x, y, z)))
+lap_ln = sum(sp.diff(sp.log(mf), v, 2) for v in (x, y, z))
+check("div a = -lap(ln m) fuer a = -grad ln m", sp.simplify(div_a + lap_ln) == 0)
+# lineare (A142-)Form lap m / m = 4 pi G rho  <=>  div a = -4 pi G rho + |a|^2
+rho_s = sp.symbols("rho_s")
+lap_m_over_m = sum(sp.diff(mf, v, 2) for v in (x, y, z)) / mf
+a2 = sum(ai**2 for ai in a_vec)
+check("lineare Form entspricht div a = -4 pi G rho + |a|^2/c^2",
+      sp.simplify((-lap_m_over_m + a2) - div_a) == 0)
+
 print(f"\n{ok}/{tot} PASS")
