@@ -56,7 +56,7 @@ Johann Pascher\par
 '''+tr('Begleitdateien','Companion files')+r''' \texttt{bd5a7ff0}\par
 \url{https://github.com/jpascher/T0-Time-Mass-Duality}\par
 \vfill
-'''+tr('Text, Übersetzung und Satz wurden unter Einsatz von OpenAI-Werkzeugen erstellt. Die Modellrechnungen sind von experimentellen Befunden zu unterscheiden.','OpenAI tools were used to generate text, translation and typesetting. Model calculations are distinct from experimental findings.')+r'''
+'''+tr('Text, Übersetzung und Satz sind mit Unterstützung von KI-Werkzeugen entstanden. Die Modellrechnungen sind von experimentellen Befunden zu unterscheiden.','Text, translation and typesetting were produced with the assistance of AI tools. Model calculations are distinct from experimental findings.')+r'''
 \clearpage
 {\small\tableofcontents}
 \clearpage

@@ -1624,20 +1624,6 @@ verweist auf ihren Abschnitt.
 
 ---
 
-## 11. Dezember 2026 — Vermerk zu Dok. 264 (R177)
-
-Dok. 264 (Ferrotoroidizität und Quaternärspeicher) liegt nur als PDF vor und
-bleibt unverändert. Registereintrag R177: Die Lesart von `P'' = 0` als
-statischer Grundzustand des Universums und der Abschnitt zur Wegverlängerung im
-statischen Universum sind durch R174/R175 überholt (Massenlesart, Dok. 389/392;
-Wegverlängerung nur für die Achromasie, K6). Die Deutung der Formeln von
-Qureshi et al. bleibt gültig. Dok. 266 (Analyse von Onur Tekers Tests, Juni 2026)
-fehlt derzeit im Korpus; der Verweis in Dok. 267 ist sachlich richtig.
-
-**Register:** R177.
-
----
-
 ## 12. Dezember 2026 — Quantengravitation: lesbare Fassung
 
 Der Forschungsbeitrag zur Quantengravitation (De/En) ist sprachlich überarbeitet.
@@ -1758,21 +1744,6 @@ Release Notes: [RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md). Umfasst
 
 ---
 
-## 12. Dezember 2026 — Formulierung R175/R177: statisches Universum bleibt Lesart
-
-R175 und R177 hatten die Lesart des statischen Universums als „durch die Massenlesart
-ersetzt“ bzw. „überholt“ bezeichnet. Das war zu scharf: Die Massenlesart ist selbst im
-statischen Rahmen formuliert (Massen laufen mit m(η) = m₀·a(η), 1+z = m_heute/m_Emission;
-Dok. 392, Wetterich) und für die konform flache kosmische Geometrie exakt äquivalent zur
-Expansion. Eingeschränkt ist nur die Wegverlängerung am Photon als alleiniger kosmischer
-Mechanismus (Lichtkurven, Hintergrundtemperatur, Tolman-Test) sowie die Exponentialform
-1+z = e^{ξx} als Entfernungsgesetz (R153). R175 und R177 in Dok. 190 (De/En) entsprechend
-umformuliert, Dok. 190 neu gebaut. Der Eintrag vom 11. Dezember („Vermerk zu Dok. 264“)
-ist in diesem Sinn zu lesen. Korpusdokumente und Buchquellen geprüft: keine weitere Stelle
-erklärt das statische Universum für überholt.
-
----
-
 ## 13. Dezember 2026 — Kosmisches Gehirn überarbeitet, alle KDP-Ausgaben eingereicht
 
 **Das Kosmische Gehirn / The Cosmic Brain** (`2/narrative/FFGFT_Narrative_Master_{De,En}`) gegen
@@ -1791,15 +1762,6 @@ umformuliert; Kopfzeile FFGFT. Neu gebaut: De 254, En 256 Seiten.
 abgelegt in `2/pdf/kdp_komprimiert/`.
 
 Alle KDP-Ausgaben (eBook, Taschenbuch, Hardcover, De/En) sind eingereicht.
-
----
-
-## 13. Dezember 2026 — Dok. 313: Vermerk „Little Red Dots“ (JWST)
-
-Dok. 313 (De/En), Abschnitt „Reichweite: Gleichgewichte an anderen Orten des Zyklus“: Vermerk zu
-den Little Red Dots ($4<z<8$) und zur dynamischen Massenmessung an Abell 2744-QSO1 ($z=7{,}04$,
-etwa $5\times10^7$ Sonnenmassen; Juodžbalis et al., Nature 653, 1017, 28. Mai 2026). Nur als
-Beobachtung festgehalten; die Einordnung in der Ortslesart ist offen [S]. Keine Festlegung.
 
 ---
 
