@@ -1,0 +1,395 @@
+% 406_Nichtschliessung_Perioden_En_ch.tex
+% Johann Pascher, 20 Dec 2026
+% Non-closure and periods: the FFGFT spiral in the light of the Schanuel proof
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\LM}{\textbf{[L]}}
+
+\chapter*{Non-closure and periods}
+\addcontentsline{toc}{chapter}{Non-closure and periods}
+
+\begin{abstract}
+In December 2026 OpenAI published a proof of Schanuel's conjecture; the accompanying Lean code has
+been machine-checked by A.~Sutherland (MIT), while the paper itself has not yet been refereed. The
+proof reads every complex number $z$ as a period, the integral of $du/u$ along the path
+$u(s)=e^{sz}$ from $1$ to $e^z$, and distinguishes paths with the same endpoint by how often they
+wind around the origin. This document shows that the logarithmic spiral of FFGFT (A050, Doc.~295)
+is exactly such a path: one precession turn is the path from $1$ to $e$ with one winding, i.e.\
+the period $1+2\pi i$. The rolled-up $75$-winding and the unrolled spiral are the views on
+$\mathbb{C}^\times$ and on its covering $\mathbb{C}$; the accumulated defect $D(k)$ is the Riemann
+sum of the period integral. The document further separates three notions of non-closure --
+dynamical (A050), arithmetical (Schanuel), tabular (Doc.~193) --, places the other relevant parts
+of the corpus (Doc.~008 on $e$, the closure fork, the Euler spiral of just intonation, the Koide
+angle $2/9$), and draws one consequence for fine values: if the proof holds, agreement between a
+fraction built from $\xi$ and an expression in $\pi$ and $e$ can only be approximate, never exact.
+The proof thus supports the geometry of the FFGFT reading; it says nothing about the physical
+settings ($75$, $\xi$, the factor $100$).
+\end{abstract}
+
+% ============================================================
+\section*{Status markers}
+% ============================================================
+\input{../ch/000_Statusmarker_Legende_En_ch}
+Check script: \texttt{2/python/Dok406\_Skripte/pruef\_406\_spirale\_periodenweg.py} (15/15).
+Formal check: \texttt{2/lean/FfgftMathlib/FfgftMathlib/Periodenweg.lean} (with Mathlib, no open
+gaps, standard axioms only), built locally with \texttt{lake build} and included in the GitHub
+action \enquote{Lean-Prüfung}. Schanuel's
+theorem itself is not formalised there; whatever builds on it remains \BM, conditional.
+Statements about the Schanuel proof and its verification are \QM, as of 20~December 2026.
+
+% ============================================================
+\section*{Symbols}
+% ============================================================
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.3cm}p{10.2cm}@{}}
+\toprule
+$\xi=4/30000$ & the single parameter of FFGFT \\
+$K_{\mathrm{frak}}=1-100\xi=74/75$ & fractal correction factor (A040) \\
+$d=100\xi=1/75$ & closure defect per turn, frozen case (A050) \\
+$\xi_n$ & recursion $\xi_{n+1}=\xi_n(1-100\xi_n)$, $\xi_0=\xi$ (A050) \\
+$D(k)=\sum_{n\le k}100\xi_n$ & accumulated precession defect, in turns \\
+$\rho=k+75$, $\beta=2\pi D(k)$ & radius and precession angle of the FFGFT spiral (Doc.~295) \\
+$u$, $z$ & point in $\mathbb{C}^\times$ (\enquote{floor plan}) and value of the period integral, $u=e^z$ \\
+$\theta=2\pi i$ & loop period: integral of $du/u$ once around the origin \\
+$\operatorname{trdeg}_{\mathbb{Q}}$ & transcendence degree over $\mathbb{Q}$ \\
+$\operatorname{rk}_{\mathbb{Q}} z$ & dimension of the rational span of the entries of $z$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section{What this is about, and at which level}
+% ============================================================
+
+Non-closure is not a side issue in FFGFT. It appears in three places: as a winding that closes
+after exactly $75$ turns in the frozen case and becomes a logarithmic spiral when $\xi$ runs
+(A050, Doc.~295); as the closure comma from which the correction factor $K_{\mathrm{frak}}=74/75$
+takes its internal reading (A040); and as the failure of the admissible pairs $(r_i,p_i)$ to be
+closed under multiplication (Doc.~193).
+
+In December 2026 a mathematical result appeared that is also about non-closure, in a different
+sense: Schanuel's conjecture. Roughly, it says that numbers such as $\pi$ and $e$ satisfy no
+algebraic relations beyond the obvious ones, such as $e^{i\pi}=-1$. The proof uses a picture that
+comes very close to the FFGFT spiral.
+
+This document settles how close. The level is explicitly the \emph{mathematics of periods}, not
+physics. It shows which parts of the FFGFT reading coincide with the period reading of the proof,
+which only sound similar, and which consequence follows for the fine values of the theory.
+Outline: first the status of the proof (Section~2), then its period reading (3), then the proof
+that the FFGFT spiral is a period path (4, 5), the separation of notions (6), the links to the
+rest of the corpus (7), the consequence (8) and what remains open (9).
+
+% ============================================================
+\section{Status of the proof}
+% ============================================================
+
+\QM\ On 12~December 2026 OpenAI published the paper \enquote{Schanuel's conjecture} (21~pages,
+dated 9~December, edition of 11~December), produced according to the company by an unnamed
+internal model \cite{OAI-Schanuel,OAI-Repo}. It proves the complex conjecture in the form
+\begin{equation}
+  \operatorname{trdeg}_{\mathbb{Q}}\,\mathbb{Q}(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})
+  \;\ge\; \operatorname{rk}_{\mathbb{Q}}(z_1,\dots,z_m).
+\end{equation}
+Among the consequences the paper lists the algebraic independence of $e,\pi,\log\pi,e^\pi,\pi^e$
+-- so $\pi+e$ and $\pi e$ are transcendental --, the four exponentials conjecture and the
+decidability of the theory of the real exponential field. The proof relies substantially on a
+companion paper, \enquote{Monodromy and algebraic relations among periods} \cite{OAI-Monodromy},
+and on the arithmetic tensor geometry developed there.
+
+\QM\ A.~Sutherland (MIT) checked the accompanying Lean code \cite{Sutherland}: the build ran
+without errors, all theorems depend only on the standard axioms, and several independent kernels
+accepted every single theorem, among them \enquote{Schanuel} and \enquote{$e$ and $\pi$
+algebraically independent}. The whole-closure replay with Lean's own kernel ran out of memory
+without rejecting any step; the whole-closure replay with lean4lean passed.
+
+Two points are not yet settled, and Sutherland names them himself: whether the statements in the
+Lean files say exactly what the paper claims is not decided by the check; the comparison with the
+\emph{Formal Conjectures} project was made on the source text. And the paper and its companions
+have not yet been refereed. Everything below that builds on the proof is subject to this proviso.
+
+% ============================================================
+\section{The period reading of the proof}
+% ============================================================
+
+\EM\ The core of the picture is old and elementary. For every complex number $z$,
+\begin{equation}
+  z \;=\; \int_{1}^{e^z}\frac{du}{u}
+  \qquad\text{along}\qquad u(s)=e^{sz},\quad 0\le s\le 1 .
+\end{equation}
+The integral depends on the path, not only on the endpoint: a path that winds once more around the
+origin gives $z+2\pi i$ with the same endpoint. The quantity $\theta=2\pi i$ is the
+\emph{loop period}.
+
+Pictorially: the endpoint $u$ is the floor plan, the value $z$ is floor plan plus storey. The
+storey cannot be read off from $u$ alone; $e^1=e^{1+2\pi i}=e$.
+
+\QM\ The proof \cite{OAI-Schanuel} starts exactly here. It adjoins $\theta$ to the arguments and
+studies how the path integrals vary under the algebraic relations between the $z_j$ and
+$e^{z_j}$. If Schanuel's inequality failed, one could -- in simplified terms -- move a path to
+another storey without any algebraic equation noticing; the proof turns this into a contradiction
+via an affine group of scalings and translations ($\mathbb{G}_m\ltimes\mathbb{G}_a^s$), a residue
+argument and arithmetic estimates for periods. These details are not needed here. Only the
+picture is: the path $u(s)=e^{sz}$ and its windings.
+
+% ============================================================
+\section{The FFGFT spiral is a period path}
+% ============================================================
+
+For orientation: this section shows that the spiral of A050 and Doc.~295 does not merely look
+like the integration path of the proof but coincides with it in the limit.
+
+\LM\ For $z=1+2\pi i$ the path $u(s)=e^{s(1+2\pi i)}$ is given by
+\begin{equation}
+  |u(s)|=e^{s},\qquad \arg u(s)=2\pi s
+  \qquad\Longrightarrow\qquad
+  \ln|u| \;=\; \frac{\arg u}{2\pi}.
+\end{equation}
+It starts at $1$, winds once around the origin and ends at $e$. Its period integral is
+$1+2\pi i$, not $1$.
+
+\KM\ \LM\ The FFGFT spiral (Doc.~295, A050) reads
+\begin{equation}
+  \rho \;=\; 75\,e^{\beta/2\pi}
+  \qquad\Longleftrightarrow\qquad
+  \ln\frac{\rho}{75} \;=\; \frac{\beta}{2\pi}.
+\end{equation}
+This is the same relation, with the radius in units of $75$. In logarithmic coordinates
+$w=\ln(\rho/75)+i\beta$ the spiral is a straight line in the direction $1+2\pi i$, and the
+exponential map turns this line into the spiral. One precession turn ($\Delta\beta=2\pi$) is
+therefore the path from $1$ to $e$ (in units of $75$) with one winding: the period $1+\theta$.
+
+For the running recursion this holds asymptotically. The check script measures the increase of
+$\ln\rho$ per turn directly from $\xi_{n+1}=\xi_n(1-100\xi_n)$ and finds
+$1.00265,\ 1.00174,\ \dots,\ 1.00001$ -- the complex period per turn tends to $1+2\pi i$, the
+self-similarity ratio to $e$.
+
+This sharpens the statement in A050 that the ratio $e$ is \enquote{not assumed but arises}: it is
+the $e$ of the period integral, the base for which one turn covers exactly the unit of the
+logarithm in the radial direction.
+
+% ============================================================
+\section{Rolled up and unrolled: \texorpdfstring{$\mathbb{C}^\times$}{C*} and its covering}
+% ============================================================
+
+\BM\ A050 calls the closed $75$-winding the rolled-up and the spiral the unrolled reading
+\enquote{of the same object}. In the period reading this is precise: the rolled-up view is the
+one on $\mathbb{C}^\times$ (floor plan $u$ only), the unrolled view the one on the universal
+covering $\mathbb{C}$ (the value $z$ with storey). The exponential map
+$\mathbb{C}\to\mathbb{C}^\times$ is the projection from one to the other.
+
+\LM\ In the frozen case the rotation number $74/75$ is rational. Then $e^{2\pi i\cdot74/75}$ is a
+primitive $75$th root of unity, and after $75$ turns the floor plan returns to itself, and not earlier. In the
+language of Schanuel's conjecture this is a \emph{visible} relation -- of the type
+$e^{i\pi}=-1$ --, and exactly such relations are permitted by the conjecture.
+
+\KM\ The accumulated defect is the Riemann sum of the period integral:
+\begin{equation}
+  D(k)=\sum_{n\le k}100\,\xi_n\;\approx\;\sum_{n\le k}\frac{1}{n+75}
+  \;\approx\;\int_{75}^{75+k}\frac{du}{u}=\ln\Bigl(1+\frac{k}{75}\Bigr).
+\end{equation}
+The difference saturates at a bounded constant ($-6.7\cdot10^{-3}$ at $k=10^6$, change over the
+last decade below $10^{-4}$), in line with the tolerance correction in the check script for A050.
+
+% ============================================================
+\section{Three notions of non-closure}
+% ============================================================
+
+For orientation: the word is the same, the notions are not. Confusing them attributes to the
+Schanuel proof statements it does not make.
+
+\BM\ \emph{Dynamical} (A050): the recursion has the single fixed point $0$, decreases strictly and
+takes no value twice; with $\xi$ running, the rotation number drifts away from $74/75$ and the
+winding does not close. This is a statement about a sequence of rational numbers.
+
+\QM\ \emph{Arithmetical} (Schanuel): between the $z_j$ and $e^{z_j}$ there are no algebraic
+relations over $\mathbb{Q}$ other than those following from rational dependences among the $z_j$.
+This is a statement about fields, not about a dynamics.
+
+\BM\ \emph{Tabular} (Doc.~193): the finite set of admissible pairs $(r_i,p_i)$ is not closed under
+$(r_i r_j,\,p_i+p_j)$. This is a finding about a table.
+
+\SM\ The bridge between the first two is the rotation number: rational means closed and
+corresponds to a visible relation (a root of unity); a winding that does not close has no such
+relation. This bridge is a reading. The recursion itself works with rational quantities only
+($\xi=1/7500$, $75$, $74/75$); transcendence in Schanuel's sense does not yet enter it directly in
+the unrolled state. Doc.~193 resembles the arithmetical notion in spirit (\enquote{algebraically
+defined, but no relation in the model}), but it is not a statement about fields.
+
+% ============================================================
+\section{Links to the corpus}
+% ============================================================
+
+For orientation: the period reading touches more than A040, A050 and Doc.~295. A search of the
+chapter files for non-closure, spirals, rotation numbers and transcendence yields the following
+places. They are taken up only as far as the period reading or the Schanuel proof clarifies
+something about them.
+
+\subsection{Doc.~008: \texorpdfstring{$e$}{e} as translator}
+
+Doc.~008 calls $e$ the \enquote{natural translator between discrete geometric structure and
+continuous dynamical development} and places $\pi$ (geometry, topology), $e$ (growth, dynamics)
+and $\xi$ (coupling, scaling) side by side as a triad.
+
+\BM\ The period reading gives this division of roles a precise content. The exponential map
+$\mathbb{C}\to\mathbb{C}^\times$ \emph{is} the translator: it maps the unrolled view (continuous,
+with storey) to the rolled-up one (floor plan, discrete windings). In the direction $1+2\pi i$ of
+the FFGFT spiral both roles sit separately: the real part $1$ is the radial growth by the factor
+$e$, the imaginary part $2\pi i$ the loop period. $\xi$ enters as the defect that shifts the
+rotation number from $1$ to $74/75$.
+
+\SM\ On the \enquote{T0 extension} $e^{i\xi\pi}+1\approx\delta(\xi)$ in Doc.~008: in its present
+form $\delta$ is not written out, and for small $\xi$ the value of $e^{i\xi\pi}+1$ is close to
+$2$. A natural reading is the shortened half-turn of Doc.~295 (the equation itself \LM, its
+modulus \KM),
+\begin{equation}
+  e^{i\pi K_{\mathrm{frak}}}+1 \;=\; 1-e^{-i\pi/75},\qquad
+  \bigl|1-e^{-i\pi/75}\bigr| \;=\; 2\sin\frac{\pi}{150} \;=\; 0.0419 .
+\end{equation}
+Both forms have a rational exponent in units of $i\pi$; $e^{i\pi\cdot74/75}$ and $e^{i\pi\xi}$
+are roots of unity, hence algebraic. The extension therefore stays within the visible relations
+that Schanuel's conjecture permits.
+
+\subsection{The closure fork: Doc.~313, 333, 399, 394, 304}
+
+\BM\ Doc.~313 distinguishes three cases: A ($d=0$, closure after one turn), B ($\xi$ frozen,
+closure after $75$ turns because $\gcd(74,75)=1$), C ($\xi$ running, no closure, log spiral);
+Doc.~333, 399 and 304 take them up. In the period reading, A and B are the cases in which the floor
+plan returns after finitely many turns -- rotation number $1$ or $74/75$, root of unity, visible
+relation. C is the period path in the direction $1+2\pi i$ of Section~4. Doc.~394 finds that
+non-closure does not explain the residue studied there; the period reading does not change that.
+
+\subsection{The Euler spiral of just intonation: Doc.~315, 316, 384, 399}
+
+\EM\ Doc.~315 uses Euler's tone lattice as a control case: the spiral of fifths and thirds never
+closes, because $2^x3^y5^z=1$ has only the trivial integer solution; equivalently, $\log2$,
+$\log3$, $\log5$ are linearly independent over $\mathbb{Q}$. This follows from unique prime
+factorisation and needs no new proof.
+
+\QM\ The Schanuel paper sharpens this (Corollary~1.3 in \cite{OAI-Schanuel}): $\pi$ and the real
+logarithms of all primes are even \emph{algebraically} independent. For music this means: not
+only does no integer stack of intervals close, there is also no polynomial relation between the
+interval sizes and $\pi$. Tempering remains, as Doc.~316 says, the only way to close -- as a
+deliberate rational approximation, documented in the comma. This control case is thus the
+arithmetical counterpart of the dynamical non-closure of A050: there a rational step $1/75$, here
+irrational steps $\log_2(3/2)$, $\log_2(5/4)$.
+
+\subsection{The Koide angle \texorpdfstring{$\theta=2/9$}{theta=2/9}: A125, Doc.~367, 369, 282, 384}
+
+\EM\ The corpus already uses a transcendence result: $\cos(2/9)$ is transcendental, hence exact
+algebraic mass amplitudes cannot arise this way (A125, Doc.~367, 369, 384). The statement is
+correct. Its justification can be made more precise: A125 and Doc.~367 base it on
+$2/9\notin\pi\mathbb{Q}$, which only ensures that $e^{2i/9}$ is not a root of unity. What carries
+the statement is the Lindemann--Weierstrass theorem: for every algebraic $a\neq0$, $e^{ia}$ is
+transcendental, hence so is $\cos a$. Doc.~282 already cites it in this form.
+
+\BM\ (conditional on the Schanuel proof) What is new is an independence statement. The arguments
+$2i/9$ and $i\pi$ are linearly independent over $\mathbb{Q}$, with exponentials $e^{2i/9}$ and
+$-1$. Schanuel's inequality gives transcendence degree at least $2$ for
+$\mathbb{Q}(i,\pi,e^{2i/9})$; hence $\pi$ and $\cos(2/9)$ are algebraically independent. The
+Koide amplitudes therefore cannot be expressed exactly through $\pi$ either; the $\varphi$-forms
+of A125 remain approximations, and a formula expressing $\cos(2/9)$ exactly through $\pi$ and
+fractions built from $\xi$ is excluded.
+
+\subsection{Further places}
+
+\BM\ Doc.~286 and 291 read $\theta=2/9$ via rational rotation numbers, Arnold tongues and
+holonomies; locked rational rotation numbers are the closing cases there, consistent with
+Section~5. Doc.~340 describes a discrete spiral from $\mathbb{Z}_{13}\times\mathbb{Z}_{24}$; it is
+finite and belongs to the tabular notion. Doc.~202 and 206 carry the non-closure of Doc.~193
+further as a theorem on torus modes.
+
+\SM\ Doc.~207 and 243 use non-closure interpretively (openness of a system, non-closure
+$\varepsilon\approx0.001$ in the information formalism). The Schanuel proof says nothing about
+these readings; identifying them with the arithmetical notion would be a separate step, not taken
+here.
+
+% ============================================================
+\section{Consequence for fine values}
+% ============================================================
+
+For orientation: this is the most practical consequence for the corpus. It concerns every place
+where an expression in $\pi$, $e$ or logarithms is set against a value built from $\xi$.
+
+\BM\ (conditional on the Schanuel proof) If $e,\pi,\log\pi,e^\pi,\pi^e$ are algebraically
+independent, then an equation setting a fraction -- such as $\xi=4/30000$, $74/75$, $4/3$ --
+exactly equal to a non-trivial expression with rational coefficients in these numbers is
+impossible, unless it goes back to a visible relation such as $e^{2\pi i\cdot\text{rational}}$.
+Numerical closeness is then closeness, not identity. The standard example is
+$e^\pi-\pi=19.9991$: close to $20$, but not $20$. For $\pi$ and $e^\pi$ this was already known
+without Schanuel (Nesterenko 1996 \cite{Nesterenko}).
+
+\SM\ For the corpus this supports the stance A040 already takes. There the closure comma is said to
+show \enquote{consistency, not necessity}: the value $0.98650$ determined from $\alpha$ lies
+$1.7\cdot10^{-4}$ from $74/75$. Where such an agreement comes about through expressions in $\pi$
+and $e$, under Schanuel it is to be read as an approximation, not as a hidden exact equation. The
+same holds for fine-value comparisons in the fine-structure sector (A130). Conversely, Schanuel
+forbids nothing that works only with rational powers of $\xi$; and it says nothing about measured
+values themselves.
+
+% ============================================================
+\section{What remains open}
+% ============================================================
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Validity of the proof: refereeing of the paper and its companions, faithfulness of the Lean
+formulation to the statement, a complete run with Lean's own kernel \QM.
+\item The FFGFT-specific numbers -- $75$, $\xi$, the factor $100$ -- do not occur in the proof. It
+supports the geometry of the reading (spiral = period path, rolled-up/unrolled =
+$\mathbb{C}^\times/\mathbb{C}$), not the settings; their derivation remains booked in A040 and
+A050 \SM.
+\item Whether the bridge via the rotation number (Section~6) can be turned from a reading into a
+statement, for instance when the winding on $T^4$ is tied to a transcendental quantity, has not yet
+been fully examined in the unrolled state \SM.
+\item The search in Section~7 covers the places on non-closure, spirals, rotation numbers and
+transcendence. A targeted search for formulas that write expressions in $\pi$ and $e$ as exact
+equalities with fractions built from $\xi$ is still pending \SM.
+\item Basing the transcendence of $\cos(2/9)$ in A125 and Doc.~367 on Lindemann--Weierstrass is a
+small editorial correction \SM.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textit{Check script:} \texttt{2/python/Dok406\_Skripte/pruef\_406\_spirale\_periodenweg.py}
+(15/15) -- period path $e^{s(1+2\pi i)}$: spiral form, endpoint $e$, one winding, integral
+$1+2\pi i$; equal endpoints $e^1=e^{1+2\pi i}$; FFGFT spiral from the recursion: $\Delta\ln\rho$
+per turn $\to1$; $D(k)$ against $\ln(1+k/75)$; root of unity at $74/75$; $e^\pi-\pi$ and the gap
+between $74/75$ and $0.98650$; shortened half-turn $|1-e^{-i\pi/75}|=0.0419$.
+
+\noindent\textit{Lean:} \texttt{FfgftMathlib/Periodenweg.lean} -- $e^{1+2\pi i}=e^1$; polar
+form, modulus, start and end point of the period path; factor $e$ per turn of the FFGFT spiral;
+$e^{2\pi i\cdot74/75}$ a primitive $75$th root of unity (closure after $75$ turns, not earlier);
+shortened half-turn.
+
+\noindent\textit{References within the corpus:} A040 (closure comma), A050 (recursion,
+non-closure theorem, spiral), A125 ($\varphi$ skeleton), A130 (fine structure), Doc.~008 ($\xi$
+and $e$), Doc.~193 (non-closure of the pairs), Doc.~282, 286, 291 (holonomy, $\theta=2/9$),
+Doc.~295 (time as a logarithmic spiral), Doc.~313 (closure fork), Doc.~315, 316 (Euler spiral),
+Doc.~333, 340, 367, 369, 384, 394, 399.
+
+\section*{Tool and method}
+\addcontentsline{toc}{section}{Tool and method}
+
+Claude (Anthropic) was used as a tool for: reading the Schanuel paper and the verification page,
+searching the corpus, writing and running the check script and the Lean module, and preparing the \LaTeX\ sources
+according to the author's specifications. Every number in the text is backed by the check script
+named; values that only reproduce literature are marked \QM.
+
+\begin{thebibliography}{99}
+\bibitem{OAI-Schanuel} OpenAI, \textit{Schanuel's conjecture}, preprint, dated 9~December 2026,
+edition of 11~December 2026, published 12~December 2026;
+\url{https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}.
+\bibitem{OAI-Monodromy} OpenAI, \textit{Monodromy and algebraic relations among periods},
+preprint, December 2026, same archive.
+\bibitem{OAI-Repo} OpenAI, \textit{openai/math}, README and history.md;
+\url{https://github.com/openai/math}.
+\bibitem{Sutherland} A.~Sutherland, \textit{Schanuel's conjecture: verification status}, MIT,
+as of 19~December 2026; \url{https://math.mit.edu/~drew/schanuel/}.
+\bibitem{Lang} S.~Lang, \textit{Introduction to Transcendental Numbers}, Addison-Wesley 1966,
+pp.~30--31.
+\bibitem{Nesterenko} Yu.~V.~Nesterenko, \textit{Modular functions and transcendence questions},
+Sbornik: Mathematics \textbf{187} (1996) 1319--1348.
+\end{thebibliography}

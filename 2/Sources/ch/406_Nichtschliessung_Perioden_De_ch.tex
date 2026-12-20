@@ -1,0 +1,406 @@
+% 406_Nichtschliessung_Perioden_De_ch.tex
+% Johann Pascher, 20. Dez. 2026
+% Nichtschließung und Perioden: die FFGFT-Spirale im Licht des Schanuel-Beweises
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\LM}{\textbf{[L]}}
+
+\chapter*{Nichtschließung und Perioden}
+\addcontentsline{toc}{chapter}{Nichtschließung und Perioden}
+
+\begin{abstract}
+Im Dezember 2026 hat OpenAI einen Beweis der Schanuel-Vermutung vorgelegt; der zugehörige
+Lean-Code ist von A.~Sutherland (MIT) maschinell geprüft, der Aufsatz selbst ist noch nicht
+begutachtet. Der Beweis liest jede komplexe Zahl $z$ als Periode, als Integral von $du/u$ längs
+des Weges $u(s)=e^{sz}$ von $1$ nach $e^z$, und unterscheidet Wege mit gleichem Endpunkt durch
+ihre Umläufe um den Nullpunkt. Dieses Dokument zeigt, dass die logarithmische Spirale der FFGFT
+(A050, Dok.~295) genau ein solcher Weg ist: eine Präzessionsrunde ist der Weg von $1$ nach $e$
+mit einem Umlauf, also die Periode $1+2\pi i$. Die aufgerollte $75$-Windung und die entrollte
+Spirale sind die Ansicht auf $\mathbb{C}^\times$ bzw.\ auf seiner Überlagerung $\mathbb{C}$; der
+kumulierte Defekt $D(k)$ ist die Riemann-Summe des Periodenintegrals. Darüber hinaus trennt das
+Dokument drei Begriffe von Nichtschließung -- dynamisch (A050), arithmetisch (Schanuel),
+tabellarisch (Dok.~193) --, ordnet die übrigen Stellen des Korpus ein (Dok.~008 zu $e$, die
+Schließungsgabelung, die Euler-Spirale der reinen Stimmung, den Koide-Winkel $2/9$) und zieht eine
+Folgerung für Feinwerte: Hält der Beweis, kann eine
+Übereinstimmung zwischen einem Bruch aus $\xi$ und einem Ausdruck in $\pi$ und $e$ nur genähert,
+nicht exakt sein. Der Beweis stützt damit die Geometrie der FFGFT-Lesart; zu den physikalischen
+Setzungen ($75$, $\xi$, Faktor $100$) sagt er nichts.
+\end{abstract}
+
+% ============================================================
+\section*{Statusmarkierungen}
+% ============================================================
+\input{../ch/000_Statusmarker_Legende_De_ch}
+Prüfskript: \texttt{2/python/Dok406\_Skripte/pruef\_406\_spirale\_periodenweg.py} (15/15).
+Formale Prüfung: \texttt{2/lean/FfgftMathlib/FfgftMathlib/Periodenweg.lean} (mit Mathlib, ohne
+offene Beweislücken, nur Standardaxiome), lokal mit \texttt{lake build} gebaut und in die
+GitHub-Action \glqq Lean-Prüfung\grqq\ eingebunden.
+Der Schanuel-Satz selbst ist darin nicht formalisiert; was auf ihm aufbaut, bleibt \BM, bedingt.
+Aussagen über den Schanuel-Beweis und seine Prüfung sind \QM, Stand 20.~Dezember 2026.
+
+% ============================================================
+\section*{Formelzeichen}
+% ============================================================
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.3cm}p{10.2cm}@{}}
+\toprule
+$\xi=4/30000$ & einziger Parameter der FFGFT \\
+$K_{\mathrm{frak}}=1-100\xi=74/75$ & fraktaler Korrekturfaktor (A040) \\
+$d=100\xi=1/75$ & Schließungsdefekt je Umlauf, eingefrorener Fall (A050) \\
+$\xi_n$ & Rekursion $\xi_{n+1}=\xi_n(1-100\xi_n)$, $\xi_0=\xi$ (A050) \\
+$D(k)=\sum_{n\le k}100\xi_n$ & kumulierter Präzessionsdefekt, in Umläufen \\
+$\rho=k+75$, $\beta=2\pi D(k)$ & Radius und Präzessionswinkel der FFGFT-Spirale (Dok.~295) \\
+$u$, $z$ & Punkt in $\mathbb{C}^\times$ (\glqq Grundriss\grqq) und Wert des Periodenintegrals, $u=e^z$ \\
+$\theta=2\pi i$ & Schleifenperiode: Integral von $du/u$ einmal um den Nullpunkt \\
+$\operatorname{trdeg}_{\mathbb{Q}}$ & Transzendenzgrad über $\mathbb{Q}$ \\
+$\operatorname{rk}_{\mathbb{Q}} z$ & Dimension des rationalen Spanns der Einträge von $z$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section{Worum es geht und auf welcher Ebene}
+% ============================================================
+
+Die Nichtschließung ist in der FFGFT kein Randthema. Sie tritt an drei Stellen auf: als
+Windung, die im eingefrorenen Fall nach genau $75$ Umläufen schließt und bei laufendem $\xi$ zur
+logarithmischen Spirale wird (A050, Dok.~295); als Schließungskomma, aus dem der Korrekturfaktor
+$K_{\mathrm{frak}}=74/75$ seine interne Lesart bezieht (A040); und als Nichtabschluss der
+zulässigen Paare $(r_i,p_i)$ unter Multiplikation (Dok.~193).
+
+Im Dezember 2026 ist ein mathematisches Ergebnis erschienen, das ebenfalls von Nichtschließung
+handelt, in einem anderen Sinn: die Schanuel-Vermutung. Sie sagt grob, dass zwischen Zahlen wie
+$\pi$ und $e$ keine algebraischen Beziehungen bestehen außer den offensichtlichen, etwa
+$e^{i\pi}=-1$. Der vorgelegte Beweis benutzt dafür ein Bild, das der FFGFT-Spirale sehr nahe
+kommt.
+
+Dieses Dokument klärt, wie nahe. Die Ebene ist ausdrücklich die \emph{Mathematik der Perioden},
+nicht die Physik. Es wird gezeigt, welche Teile der FFGFT-Lesart mit der Periodenlesart des
+Beweises zusammenfallen, welche nur ähnlich klingen, und welche Folgerung sich für die Feinwerte
+der Theorie ergibt. Die Gliederung: zuerst der Stand des Beweises (Abschnitt~2), dann seine
+Periodenlesart (3), dann der Nachweis, dass die FFGFT-Spirale ein Periodenweg ist (4, 5), die
+Trennung der Begriffe (6), die Bezüge im übrigen Korpus (7), die Folgerung (8) und das Offene (9).
+
+% ============================================================
+\section{Der Stand des Beweises}
+% ============================================================
+
+\QM\ OpenAI hat am 12.~Dezember 2026 den Aufsatz \glqq Schanuel's conjecture\grqq\ veröffentlicht
+(21~Seiten, datiert 9.~Dezember, Ausgabe vom 11.~Dezember), nach Angabe der Firma erzeugt von einem
+nicht benannten internen Modell \cite{OAI-Schanuel,OAI-Repo}. Bewiesen wird die komplexe Vermutung
+in der Form
+\begin{equation}
+  \operatorname{trdeg}_{\mathbb{Q}}\,\mathbb{Q}(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})
+  \;\ge\; \operatorname{rk}_{\mathbb{Q}}(z_1,\dots,z_m).
+\end{equation}
+Als Folgerungen nennt der Aufsatz unter anderem die algebraische Unabhängigkeit von
+$e,\pi,\log\pi,e^\pi,\pi^e$ -- damit sind $\pi+e$ und $\pi e$ transzendent --, die
+Vier-Exponentialen-Vermutung und die Entscheidbarkeit der Theorie des reellen Exponentialkörpers.
+Der Beweis stützt sich wesentlich auf eine Begleitarbeit \glqq Monodromy and algebraic relations
+among periods\grqq\ \cite{OAI-Monodromy} und die dort entwickelte arithmetische Tensorgeometrie.
+
+\QM\ Den mitgelieferten Lean-Code hat A.~Sutherland (MIT) geprüft \cite{Sutherland}: Der Build
+lief ohne Fehler, alle Sätze hängen nur an den Standardaxiomen, mehrere unabhängige Prüfkerne
+haben jeden Einzelsatz angenommen, darunter \glqq Schanuel\grqq\ und \glqq $e$ und $\pi$
+algebraisch unabhängig\grqq. Die Gesamtprüfung mit Leans eigenem Kern brach aus Speichermangel ab,
+ohne einen Schritt abzulehnen; die Gesamtprüfung mit lean4lean wurde bestanden.
+
+Zwei Punkte sind damit noch nicht erledigt, und Sutherland nennt sie selbst: Ob die Aussagen in
+den Lean-Dateien genau das sagen, was der Aufsatz behauptet, ist durch die Prüfung nicht geklärt;
+der Abgleich mit dem Projekt \emph{Formal Conjectures} erfolgte über den Quelltext. Und den
+Aufsatz samt Begleitarbeiten haben Fachleute noch nicht begutachtet. Alles Folgende, was auf dem
+Beweis aufbaut, steht unter diesem Vorbehalt.
+
+% ============================================================
+\section{Die Periodenlesart des Beweises}
+% ============================================================
+
+\EM\ Der Kern des Bildes ist alt und elementar. Für jede komplexe Zahl $z$ ist
+\begin{equation}
+  z \;=\; \int_{1}^{e^z}\frac{du}{u}
+  \qquad\text{längs}\qquad u(s)=e^{sz},\quad 0\le s\le 1 .
+\end{equation}
+Das Integral hängt vom Weg ab, nicht nur vom Endpunkt: Ein Weg, der den Nullpunkt einmal mehr
+umläuft, liefert $z+2\pi i$ bei gleichem Endpunkt. Die Größe $\theta=2\pi i$ ist die
+\emph{Schleifenperiode}.
+
+Anschaulich: Der Endpunkt $u$ ist der Grundriss, der Wert $z$ ist Grundriss plus Stockwerk.
+Von $u$ allein lässt sich das Stockwerk nicht ablesen; $e^1=e^{1+2\pi i}=e$.
+
+\QM\ Der Beweis \cite{OAI-Schanuel} setzt genau hier an. Er nimmt $\theta$ zu den Argumenten hinzu
+und untersucht, wie die Wegintegrale unter den algebraischen Beziehungen zwischen den $z_j$ und
+$e^{z_j}$ variieren. Wäre die Schanuel-Ungleichung verletzt, so ließe sich -- vereinfacht
+gesagt -- ein Weg auf ein anderes Stockwerk verschieben, ohne dass eine algebraische Gleichung
+es bemerkt; der Beweis führt das über eine affine Gruppe aus Skalierung und Verschiebung
+($\mathbb{G}_m\ltimes\mathbb{G}_a^s$), ein Residuenargument und arithmetische Abschätzungen für
+Perioden zum Widerspruch. Diese Feinheiten werden hier nicht gebraucht. Gebraucht wird nur das
+Bild: Der Weg $u(s)=e^{sz}$ und seine Umläufe.
+
+% ============================================================
+\section{Die FFGFT-Spirale ist ein Periodenweg}
+% ============================================================
+
+Zur Orientierung: Dieser Abschnitt zeigt, dass die Spirale aus A050 und Dok.~295 nicht nur
+ähnlich aussieht wie der Integrationsweg des Beweises, sondern im Grenzfall mit ihm zusammenfällt.
+
+\LM\ Für $z=1+2\pi i$ ist der Weg $u(s)=e^{s(1+2\pi i)}$ durch
+\begin{equation}
+  |u(s)|=e^{s},\qquad \arg u(s)=2\pi s
+  \qquad\Longrightarrow\qquad
+  \ln|u| \;=\; \frac{\arg u}{2\pi}
+\end{equation}
+gegeben. Er beginnt bei $1$, umläuft den Nullpunkt genau einmal und endet bei $e$. Sein
+Periodenintegral ist $1+2\pi i$, nicht $1$.
+
+\KM\ \LM\ Die FFGFT-Spirale (Dok.~295, A050) lautet
+\begin{equation}
+  \rho \;=\; 75\,e^{\beta/2\pi}
+  \qquad\Longleftrightarrow\qquad
+  \ln\frac{\rho}{75} \;=\; \frac{\beta}{2\pi}.
+\end{equation}
+Das ist dieselbe Beziehung, mit dem Radius in Einheiten von $75$. In logarithmischen
+Koordinaten $w=\ln(\rho/75)+i\beta$ ist die Spirale eine Gerade in Richtung $1+2\pi i$, und die
+Exponentialabbildung macht aus dieser Geraden die Spirale. Eine Präzessionsrunde
+($\Delta\beta=2\pi$) ist damit der Weg von $1$ nach $e$ (in Einheiten von $75$) mit einem
+Umlauf: die Periode $1+\theta$.
+
+Für die laufende Rekursion gilt das asymptotisch. Das Prüfskript misst den Zuwachs von $\ln\rho$
+je Runde direkt aus $\xi_{n+1}=\xi_n(1-100\xi_n)$ und findet
+$1{,}00265,\ 1{,}00174,\ \dots,\ 1{,}00001$ -- die komplexe Periode je Runde läuft gegen
+$1+2\pi i$, das Selbstähnlichkeitsverhältnis gegen $e$.
+
+Das schärft die Aussage aus A050, das Verhältnis $e$ sei \glqq nicht angesetzt, sondern
+anfallend\grqq: Es ist das $e$ des Periodenintegrals, die Basis, für die eine Runde in
+Radialrichtung genau die Einheit des Logarithmus zurücklegt.
+
+% ============================================================
+\section{Aufgerollt und entrollt: \texorpdfstring{$\mathbb{C}^\times$}{C*} und seine Überlagerung}
+% ============================================================
+
+\BM\ A050 nennt die geschlossene $75$-Windung die aufgerollte, die Spirale die entrollte Lesart
+\glqq desselben Objekts\grqq. In der Periodenlesart ist das präzise: Die aufgerollte Ansicht ist
+die auf $\mathbb{C}^\times$ (nur der Grundriss $u$), die entrollte die auf der universellen
+Überlagerung $\mathbb{C}$ (der Wert $z$ mit Stockwerk). Die Exponentialabbildung
+$\mathbb{C}\to\mathbb{C}^\times$ ist die Projektion von der einen auf die andere.
+
+\LM\ Im eingefrorenen Fall ist die Rotationszahl $74/75$ rational. Dann ist
+$e^{2\pi i\cdot74/75}$ eine primitive $75$-te Einheitswurzel, und nach $75$ Umläufen kehrt der
+Grundriss auf sich zurück, und nicht früher. In der Sprache der Schanuel-Vermutung ist das eine \emph{sichtbare}
+Relation -- von der Art $e^{i\pi}=-1$ --, und genau solche Relationen lässt die Vermutung zu.
+
+\KM\ Der kumulierte Defekt ist die Riemann-Summe des Periodenintegrals:
+\begin{equation}
+  D(k)=\sum_{n\le k}100\,\xi_n\;\approx\;\sum_{n\le k}\frac{1}{n+75}
+  \;\approx\;\int_{75}^{75+k}\frac{du}{u}=\ln\Bigl(1+\frac{k}{75}\Bigr).
+\end{equation}
+Die Differenz sättigt bei einer beschränkten Konstanten ($-6{,}7\cdot10^{-3}$ bei $k=10^6$,
+Änderung über die letzte Dekade unter $10^{-4}$); das deckt sich mit der Toleranzkorrektur im
+Prüfskript zu A050.
+
+% ============================================================
+\section{Drei Begriffe von Nichtschließung}
+% ============================================================
+
+Zur Orientierung: Das Wort ist dasselbe, die Begriffe sind es nicht. Wer sie verwechselt,
+überträgt dem Schanuel-Beweis Aussagen, die er nicht macht.
+
+\BM\ \emph{Dynamisch} (A050): Die Rekursion hat den einzigen Fixpunkt $0$, fällt streng monoton
+und nimmt keinen Wert zweimal an; bei laufendem $\xi$ läuft die Rotationszahl von $74/75$ weg,
+die Windung schließt nicht. Das ist eine Aussage über eine Folge rationaler Zahlen.
+
+\QM\ \emph{Arithmetisch} (Schanuel): Zwischen $z_j$ und $e^{z_j}$ bestehen keine algebraischen
+Beziehungen über $\mathbb{Q}$ außer denen, die aus rationalen Abhängigkeiten der $z_j$ folgen.
+Das ist eine Aussage über Körper, nicht über eine Dynamik.
+
+\BM\ \emph{Tabellarisch} (Dok.~193): Die endliche Menge der zulässigen Paare $(r_i,p_i)$ ist
+unter $(r_i r_j,\,p_i+p_j)$ nicht abgeschlossen. Das ist ein Befund über eine Tabelle.
+
+\SM\ Die Brücke zwischen den ersten beiden ist die Rotationszahl: rational heißt geschlossen und
+entspricht einer sichtbaren Relation (Einheitswurzel); eine Windung, die nicht schließt, hat keine
+solche Relation. Diese Brücke ist eine Lesart. Die Rekursion selbst arbeitet nur mit rationalen
+Größen ($\xi=1/7500$, $75$, $74/75$); Transzendenz im Sinne Schanuels tritt in ihr im ausgerollten
+Zustand noch nicht direkt auf. Dok.~193 ähnelt dem arithmetischen Begriff im Geist
+(\glqq algebraisch definiert, aber keine Relation im Modell\grqq), ist aber keine Körperaussage.
+
+% ============================================================
+\section{Bezüge im Korpus}
+% ============================================================
+
+Zur Orientierung: Die Periodenlesart berührt nicht nur A040, A050 und Dok.~295. Eine Durchsicht
+der Kapiteldateien nach Nichtschließung, Spiralen, Rotationszahlen und Transzendenz ergibt die
+folgenden Stellen. Sie werden hier nur so weit aufgenommen, wie die Periodenlesart oder der
+Schanuel-Beweis etwas an ihnen klärt.
+
+\subsection{Dok.~008: \texorpdfstring{$e$}{e} als Übersetzer}
+
+Dok.~008 nennt $e$ den \glqq natürlichen Übersetzer zwischen diskreter geometrischer Struktur und
+kontinuierlicher dynamischer Entwicklung\grqq\ und stellt $\pi$ (Geometrie, Topologie), $e$
+(Wachstum, Dynamik) und $\xi$ (Kopplung, Skalierung) als Dreiheit nebeneinander.
+
+\BM\ Die Periodenlesart gibt dieser Rollenverteilung einen genauen Inhalt. Die
+Exponentialabbildung $\mathbb{C}\to\mathbb{C}^\times$ \emph{ist} der Übersetzer: Sie bildet die
+entrollte Ansicht (kontinuierlich, mit Stockwerk) auf die aufgerollte (Grundriss, diskrete
+Windungen) ab. In der Richtung $1+2\pi i$ der FFGFT-Spirale sitzen beide Rollen getrennt: der
+Realteil $1$ ist der radiale Zuwachs um den Faktor $e$, der Imaginärteil $2\pi i$ die
+Schleifenperiode. $\xi$ tritt als Defekt hinzu, der die Rotationszahl von $1$ auf $74/75$
+verschiebt.
+
+\SM\ Zur \glqq T0-Erweiterung\grqq\ $e^{i\xi\pi}+1\approx\delta(\xi)$ in Dok.~008: In der
+vorliegenden Form ist $\delta$ nicht ausgeschrieben, und für kleines $\xi$ ist $e^{i\xi\pi}+1$
+nahe $2$. Als Lesart bietet sich die verkürzte Halbdrehung aus Dok.~295 an (die Gleichung
+selbst \LM, ihr Betrag \KM),
+\begin{equation}
+  e^{i\pi K_{\mathrm{frak}}}+1 \;=\; 1-e^{-i\pi/75},\qquad
+  \bigl|1-e^{-i\pi/75}\bigr| \;=\; 2\sin\frac{\pi}{150} \;=\; 0{,}0419 .
+\end{equation}
+Beide Formen haben einen rationalen Exponenten in Einheiten von $i\pi$; $e^{i\pi\cdot74/75}$ und
+$e^{i\pi\xi}$ sind Einheitswurzeln, also algebraisch. Die Erweiterung bleibt damit im Bereich der
+sichtbaren Relationen, die die Schanuel-Vermutung zulässt.
+
+\subsection{Die Schließungsgabelung: Dok.~313, 333, 399, 394, 304}
+
+\BM\ Dok.~313 führt drei Fälle: A ($d=0$, Schließung nach einem Umlauf), B ($\xi$ eingefroren,
+Schließung nach $75$ Umläufen wegen $\operatorname{ggT}(74,75)=1$), C ($\xi$ läuft, keine
+Schließung, Log-Spirale); Dok.~333, 399 und 304 nehmen sie auf. In der Periodenlesart sind A und B
+die Fälle, in denen der Grundriss nach endlich vielen Umläufen zurückkehrt -- Rotationszahl $1$
+bzw.\ $74/75$, Einheitswurzel, sichtbare Relation. C ist der Periodenweg in Richtung $1+2\pi i$
+aus Abschnitt~4. Dok.~394 stellt fest, dass die Nichtschließung den dort untersuchten Rest nicht
+erklärt; daran ändert die Periodenlesart nichts.
+
+\subsection{Die Euler-Spirale der reinen Stimmung: Dok.~315, 316, 384, 399}
+
+\EM\ Dok.~315 benutzt Eulers Tonnetz als Kontrollfall: Die Spirale aus Quinten und Terzen
+schließt nie, weil $2^x3^y5^z=1$ nur die triviale ganzzahlige Lösung hat; gleichwertig sind
+$\log2$, $\log3$, $\log5$ über $\mathbb{Q}$ linear unabhängig. Das folgt aus der eindeutigen
+Primzerlegung und braucht keinen neuen Beweis.
+
+\QM\ Der Schanuel-Aufsatz verschärft das (Korollar~1.3 in \cite{OAI-Schanuel}): $\pi$ und die
+reellen Logarithmen aller Primzahlen sind sogar \emph{algebraisch} unabhängig. Für die Musik
+heißt das: Nicht nur kein ganzzahliger Stapel von Intervallen schließt, auch keine polynomiale
+Beziehung zwischen den Intervallgrößen und $\pi$ besteht. Die Temperierung bleibt, wie Dok.~316
+sagt, die einzige Weise zu schließen -- als bewusste rationale Näherung, dokumentiert im Komma.
+Dieser Kontrollfall ist damit das arithmetische Gegenstück zur dynamischen Nichtschließung von
+A050: dort ein rationaler Schritt $1/75$, hier irrationale Schritte $\log_2(3/2)$, $\log_2(5/4)$.
+
+\subsection{Der Koide-Winkel \texorpdfstring{$\theta=2/9$}{theta=2/9}: A125, Dok.~367, 369, 282, 384}
+
+\EM\ Der Korpus benutzt bereits ein Transzendenzergebnis: $\cos(2/9)$ ist transzendent, daher
+können exakte algebraische Massenamplituden auf diesem Weg nicht entstehen (A125, Dok.~367, 369,
+384). Die Aussage ist richtig. Ihre Begründung lässt sich präzisieren: A125 und Dok.~367 führen
+sie auf $2/9\notin\pi\mathbb{Q}$ zurück; das sichert nur, dass $e^{2i/9}$ keine Einheitswurzel
+ist. Tragend ist der Satz von Lindemann--Weierstraß: Für jede algebraische Zahl $a\neq0$ ist
+$e^{ia}$ transzendent, also auch $\cos a$. Dok.~282 zitiert ihn bereits in dieser Form.
+
+\BM\ (bedingt auf den Schanuel-Beweis) Neu ist eine Unabhängigkeitsaussage. Die Argumente $2i/9$
+und $i\pi$ sind über $\mathbb{Q}$ linear unabhängig, ihre Exponentialwerte sind $e^{2i/9}$ und
+$-1$. Die Schanuel-Ungleichung gibt Transzendenzgrad mindestens $2$ für
+$\mathbb{Q}(i,\pi,e^{2i/9})$; also sind $\pi$ und $\cos(2/9)$ algebraisch unabhängig. Die
+Koide-Amplituden lassen sich damit auch nicht exakt durch $\pi$ ausdrücken; die $\varphi$-Formen
+von A125 bleiben Näherungen, und eine Formel, die $\cos(2/9)$ über $\pi$ und Brüche aus $\xi$
+exakt darstellen wollte, ist ausgeschlossen.
+
+\subsection{Weitere Stellen}
+
+\BM\ Dok.~286 und 291 lesen $\theta=2/9$ über rationale Rotationszahlen, Arnold-Zungen und
+Holonomien; eingerastete rationale Rotationszahlen sind dort die schließenden Fälle, im Einklang
+mit Abschnitt~5. Dok.~340 beschreibt eine diskrete Spirale aus
+$\mathbb{Z}_{13}\times\mathbb{Z}_{24}$; sie ist endlich und gehört zum tabellarischen Begriff.
+Dok.~202 und 206 führen den Nichtabschluss von Dok.~193 als Theorem der Torusmoden weiter.
+
+\SM\ Dok.~207 und 243 benutzen Nichtabschluss interpretierend (Offenheit eines Systems,
+Nichtabschluss $\varepsilon\approx0{,}001$ im Informationsformalismus). Zu diesen Lesarten sagt
+der Schanuel-Beweis nichts; die Gleichsetzung mit dem arithmetischen Begriff wäre ein eigener
+Schritt, der hier nicht gemacht wird.
+
+% ============================================================
+\section{Folgerung für Feinwerte}
+% ============================================================
+
+Zur Orientierung: Dies ist die praktisch wichtigste Konsequenz für den Korpus. Sie betrifft jede
+Stelle, an der ein Ausdruck in $\pi$, $e$ oder Logarithmen einem Wert aus $\xi$ gegenübergestellt
+wird.
+
+\BM\ (bedingt auf den Schanuel-Beweis) Sind $e,\pi,\log\pi,e^\pi,\pi^e$ algebraisch unabhängig,
+so gilt: Eine Gleichung, die einen Bruch -- etwa $\xi=4/30000$, $74/75$, $4/3$ -- exakt einem
+nichttrivialen Ausdruck mit rationalen Koeffizienten in diesen Zahlen gleichsetzt, ist
+unmöglich, es sei denn, sie geht auf eine sichtbare Relation wie $e^{2\pi i\cdot\text{rational}}$
+zurück. Numerische Nähe ist dann Nähe, keine Identität. Das Standardbeispiel ist
+$e^\pi-\pi=19{,}9991$: nahe an $20$, aber nicht $20$. Für $\pi$ und $e^\pi$ war das bereits ohne
+Schanuel bekannt (Nesterenko 1996 \cite{Nesterenko}).
+
+\SM\ Für den Korpus bedeutet das eine Stütze für die Haltung, die A040 bereits einnimmt. Dort
+heißt es, das Schließungskomma zeige \glqq Konsistenz, keine Notwendigkeit\grqq: Der aus $\alpha$
+bestimmte Wert $0{,}98650$ liegt $1{,}7\cdot10^{-4}$ neben $74/75$. Wo eine solche Übereinstimmung
+über Ausdrücke in $\pi$ und $e$ zustande kommt, ist sie unter Schanuel als Näherung zu lesen,
+nicht als verborgene exakte Gleichung. Dasselbe gilt für Feinwertvergleiche im
+Feinstruktursektor (A130). Umgekehrt verbietet Schanuel nichts, was nur mit rationalen Potenzen
+von $\xi$ arbeitet; und über Messwerte selbst sagt die Vermutung nichts.
+
+% ============================================================
+\section{Was offen bleibt}
+% ============================================================
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Die Gültigkeit des Beweises: Begutachtung des Aufsatzes und der Begleitarbeiten, Treue der
+Lean-Formulierung zur Aussage, vollständiger Lauf mit Leans eigenem Prüfkern \QM.
+\item Die FFGFT-spezifischen Zahlen -- $75$, $\xi$, der Faktor $100$ -- kommen im Beweis nicht vor.
+Er stützt die Geometrie der Lesart (Spirale = Periodenweg, aufgerollt/entrollt =
+$\mathbb{C}^\times/\mathbb{C}$), nicht die Setzungen; ihre Herleitung bleibt in A040 und A050
+gebucht \SM.
+\item Ob sich die Brücke über die Rotationszahl (Abschnitt~6) über eine Lesart hinaus zu einer
+Aussage machen lässt, etwa wenn die Windung auf $T^4$ mit einer transzendenten Größe verknüpft
+wird, ist im ausgerollten Zustand noch nicht vollständig untersucht \SM.
+\item Die Durchsicht in Abschnitt~7 erfasst die Stellen zu Nichtschließung, Spiralen,
+Rotationszahlen und Transzendenz. Eine gezielte Durchsicht auf Formeln, die Ausdrücke in $\pi$
+und $e$ als exakte Gleichheit mit Brüchen aus $\xi$ schreiben, steht noch aus \SM.
+\item Die Begründung der Transzendenz von $\cos(2/9)$ in A125 und Dok.~367 auf
+Lindemann--Weierstraß umzustellen, ist eine kleine redaktionelle Korrektur \SM.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textit{Prüfskript:} \texttt{2/python/Dok406\_Skripte/pruef\_406\_spirale\_periodenweg.py}
+(15/15) -- Periodenweg $e^{s(1+2\pi i)}$: Spiralform, Endpunkt $e$, ein Umlauf,
+Integral $1+2\pi i$; Gleichheit der Endpunkte $e^1=e^{1+2\pi i}$; FFGFT-Spirale aus der Rekursion:
+$\Delta\ln\rho$ je Runde $\to1$; $D(k)$ gegen $\ln(1+k/75)$; Einheitswurzel bei $74/75$;
+$e^\pi-\pi$ und der Abstand $74/75$ gegen $0{,}98650$; verkürzte Halbdrehung
+$|1-e^{-i\pi/75}|=0{,}0419$.
+
+\noindent\textit{Lean:} \texttt{FfgftMathlib/Periodenweg.lean} -- $e^{1+2\pi i}=e^1$;
+Polarform, Betrag, Anfangs- und Endpunkt des Periodenweges; Faktor $e$ je Runde der FFGFT-Spirale;
+$e^{2\pi i\cdot74/75}$ primitive $75$-te Einheitswurzel (Schließung nach $75$ Umläufen, nicht
+früher); verkürzte Halbdrehung.
+
+\noindent\textit{Verweise:} A040 (Schließungskomma), A050 (Rekursion, Nichtschließungssatz,
+Spirale), A125 ($\varphi$-Skelett), A130 (Feinstruktur), Dok.~008 ($\xi$ und $e$), Dok.~193
+(Nichtabschluss der Paare), Dok.~282, 286, 291 (Holonomie, $\theta=2/9$), Dok.~295 (Zeit als
+logarithmische Spirale), Dok.~313 (Schließungsgabelung), Dok.~315, 316 (Euler-Spirale),
+Dok.~333, 340, 367, 369, 384, 394, 399.
+
+\section*{Werkzeug und Methode}
+\addcontentsline{toc}{section}{Werkzeug und Methode}
+
+Claude (Anthropic) wurde als Werkzeug eingesetzt für: Lesen des Schanuel-Aufsatzes und der
+Prüfseite, Durchsuchen des Korpus, Schreiben und Ausführen des Prüfskripts und des Lean-Moduls, Ausarbeiten der
+\LaTeX-Quellen nach den Vorgaben des Autors. Jede Zahl im Text ist durch das genannte Prüfskript
+abgesichert; Angaben, die nur Literatur wiedergeben, sind als \QM\ markiert.
+
+\begin{thebibliography}{99}
+\bibitem{OAI-Schanuel} OpenAI, \textit{Schanuel's conjecture}, Preprint, datiert 9.~Dezember 2026,
+Ausgabe vom 11.~Dezember 2026, veröffentlicht 12.~Dezember 2026;
+\url{https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}.
+\bibitem{OAI-Monodromy} OpenAI, \textit{Monodromy and algebraic relations among periods}, Preprint,
+Dezember 2026, im selben Archiv.
+\bibitem{OAI-Repo} OpenAI, \textit{openai/math}, README und history.md;
+\url{https://github.com/openai/math}.
+\bibitem{Sutherland} A.~Sutherland, \textit{Schanuel's conjecture: verification status}, MIT,
+Stand 19.~Dezember 2026; \url{https://math.mit.edu/~drew/schanuel/}.
+\bibitem{Lang} S.~Lang, \textit{Introduction to Transcendental Numbers}, Addison-Wesley 1966,
+S.~30--31.
+\bibitem{Nesterenko} Yu.~V.~Nesterenko, \textit{Modular functions and transcendence questions},
+Sbornik: Mathematics \textbf{187} (1996) 1319--1348.
+\end{thebibliography}
