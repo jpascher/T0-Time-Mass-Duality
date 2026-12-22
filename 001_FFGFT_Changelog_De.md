@@ -1842,3 +1842,23 @@ eine Lesart oder eine Setzung als Beweis geführt war.
 **Bücher:** Teil 2–5 und das A-Serie-Gesamtbuch enthalten geänderte Kapitel; KDP-Fassungen bei
 Gelegenheit neu bauen.
 **Register:** R180–R186 (offene Brücken Stand R186).
+
+---
+
+## 22. Dezember 2026 — Dok. 407: Eine Dreiheit, zwei Händigkeiten
+
+### Dok. 407 — Was aus dem D4-Gitter der FFGFT allein folgt (De 9 / En 9 Seiten)
+
+Dok. 407 geht nur vom Träger T⁴ mit dem D4-Gitter und der Z₃-Wirkung aus, ohne Messwerte. Jede Wirkung
+vom Typ τ ist auf genau eine Weise das Produkt einer linken und einer rechten Hälfte vom Typ A [B].
+Die zweite Hälfte ordnet die neun Fixpunkte der ersten zu drei gemeinsamen Punkten (Ursprung und ein
+Paar) und zwei Dreiergruppen [B]; die Lesart als Neutrino-Orte ist [S].
+
+Die 24 Wurzeln und vier Richtungen bilden mit einem Vorzeichen, das vorausgesetzt ist [SETZUNG], eine
+Algebra der Dimension 28. Unter A bleibt davon genau su(3), für jede Phasenwahl [B]; von den sechs
+Drehungen des Trägers bleibt su(2)+u(1) [B]. Die gemeinsame Lesart ist [S], SU(2)_L ist damit nicht
+hergeleitet.
+
+**Prüfskript:** `2/python/Dok407_Skripte/pruef_407_zwei_haelften.py` (31/31)
+**Lean:** `2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean`, Lauf der Lean-Prüfung noch zu bestätigen.
+**Register:** kein Eintrag.

@@ -1,0 +1,234 @@
+% 407_Eine_Dreiheit_zwei_Haendigkeiten_En_ch.tex
+% Johann Pascher, 22 Dec. 2026
+% One triad, two handednesses: what follows from the D4 lattice alone
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+
+\chapter*{One Triad, Two Handednesses}
+\addcontentsline{toc}{chapter}{One Triad, Two Handednesses}
+
+\begin{abstract}
+This document starts only from the carrier of FFGFT, the torus $T^4=\mathbb{R}^4/D_4$ with a
+$\mathbb{Z}_3$ action, and asks what follows from it without further input. Measured values and units
+do not appear. There are four results. First, the two $\mathbb{Z}_3$ actions of the corpus are not
+independent. There is one basic form $A$ in two handednesses, and every action of type $\tau$ is, in
+exactly one way, the product of a left half and a right half. Second, the second half arranges the nine
+fixed points of the first into three fixed points and two groups of three; the three fixed ones are the
+origin and a pair $p,-p$. Third, the $24$ shortest lattice vectors together with the four directions
+form an algebra of dimension $28$, and under $A$ exactly $\mathfrak{su}(3)$ remains of it, for every
+choice of phases. Fourth, of the six rotations of the carrier, $\mathfrak{su}(2)\oplus\mathfrak{u}(1)$
+remains under the same action. The calculations are proven; the physical assignment is kept separate as
+a reading.
+\end{abstract}
+
+\section*{Status markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+Check script: \texttt{2/python/Dok407\_Skripte/pruef\_407\_zwei\_haelften.py} (31/31). A Lean module for
+Sections~2 to~4 is included
+(\texttt{2/lean/Dok339\_Pilot/FfgftPilot/ZweiHaelften.lean}); as long as its run has not been
+confirmed, no statement in this document carries the marker \textbf{[L]}.
+
+\section*{Symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.1cm}@{}}
+\toprule
+$D_4$ & lattice of the integer vectors in $\mathbb{R}^4$ with even coordinate sum \\
+roots & the $24$ shortest vectors $\pm e_i\pm e_j$ of $D_4$ \\
+$A$, $B$ & lattice rotations of order~3 with trace $-2$, of different handedness \\
+$\tau$ & permutation $x_1\to x_2\to x_3\to x_1$ (Doc.~321); type $\tau$: order~3, trace~$1$ \\
+$E_\alpha$, $H_i$ & shift mode for the root $\alpha$; direction $i=1,\dots,4$ \\
+$\varepsilon(\alpha,\beta)=\pm1$ & sign when two shifts are composed \\
+$\mathfrak{so}(n)$, $\mathfrak{su}(n)$, $\mathfrak{u}(1)$, $\mathfrak g_2$ & Lie algebras of dimension
+$\tfrac{n(n-1)}2$, $n^2-1$, $1$, $14$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Starting point}
+
+The carrier $T^4$ with the lattice $D_4$ and the order~3 of the action are stipulated \SetzM\
+(Doc.~314, 330). Everything else in Sections~2 and~3 is calculation. The yardstick here is not
+closeness to a measured value but whether a result follows without any freedom of choice. Where a
+choice remains, it is named and counted.
+
+Of the $1152$ lattice rotations, $80$ have order~3: $16$ with trace $-2$ (type~$A$, nine isolated fixed
+points) and $64$ with trace~$1$ (type~$\tau$, a whole fixed plane). Until now the two kinds stood side
+by side as two different actions (Doc.~190, R180).
+
+\section{One basic form in two handednesses}
+
+Every rotation of $\mathbb{R}^4$ can be written with quaternions as $x\mapsto q\,x\,p$, with a left and
+a right factor \EM. Type~$A$ has only one of them: either $x\mapsto q\,x$ or $x\mapsto x\,p$, with
+$q^3=1$ or $p^3=1$ respectively. The $16$ rotations therefore split into eight of one handedness and
+eight of the other, and because left and right multiplication know nothing of each other, each of the
+one kind commutes with each of the other \BM.
+
+\begin{quote}
+\textbf{Theorem A} \BM. The $8\cdot8=64$ products of a left and a right rotation of type~$A$ are
+exactly the $64$ rotations of type~$\tau$, and each occurs exactly once.
+\end{quote}
+
+In particular, the coordinate permutation of Doc.~321 is such a product, $\tau=A\cdot B$. The matrix
+$A$ of Doc.~330 and 349 is, in its coordinates, not itself the half of $\tau$, but a lattice rotation
+turns it into that half; all $16$ of type~$A$ are equivalent \BM.
+
+This also makes clear where the fixed plane comes from. $A$ turns every direction by $120^\circ$ and
+leaves none fixed. When the second half is added, the angles add up in one plane and cancel in the plane
+perpendicular to it. The fixed plane of $\tau$, from which Doc.~321 obtains the invariant direction
+$x_4$ and $U(1)_Y$, is thus a balance of two handednesses and not an additional ingredient. The same
+shows on spinors: $A$ and $B$ each act on only one handedness (Doc.~349, Theorem~F), $\tau$ acts on both
+alike.
+
+\section{Nine points, three of them distinguished}
+
+Because $A$ and $B$ commute, $B$ maps the nine fixed points of $A$ onto themselves.
+
+\begin{quote}
+\textbf{Theorem B} \BM. For each of the $64$ pairs, the second half keeps exactly three of the nine
+fixed points of the first fixed and arranges the remaining six into two groups of three. The three fixed
+ones are the origin and two points $p,-p$.
+\end{quote}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25,>=stealth]
+\foreach \y in {1,2}{\draw[->,gray] (0.12,\y) -- (0.88,\y); \draw[->,gray] (1.12,\y) -- (1.88,\y);
+  \draw[->,gray] (1.9,\y+0.12) to[bend right=28] (0.1,\y+0.12);}
+\foreach \x in {0,1,2} \foreach \y in {1,2} \fill[gray] (\x,\y) circle (2.2pt);
+\foreach \x in {0,1,2} \fill (\x,0) circle (3.2pt);
+\node[below] at (0,-0.1) {$-p$}; \node[below] at (1,-0.1) {$0$}; \node[below] at (2,-0.1) {$p$};
+\node[right] at (2.4,0) {fixed under $A$ and $B$}; \node[right] at (2.4,1) {group of three under $B$};
+\node[right] at (2.4,2) {group of three under $B$};
+\end{tikzpicture}
+
+\small The nine fixed points of $A$, arranged by the second half $B$ (schematic).
+\end{center}
+
+The nine points form a plane over the field with three elements. Which three points are distinguished
+depends on the partner $B$: there are exactly four possibilities, the four lines through the origin, and
+any two of them share only the origin. All eight partners together move the eight points other than the
+origin in a single orbit, so the lattice prefers none of the four \BM. The arrangement $1+2$ follows
+without choice; its position is one choice out of four.
+
+For the open bridge of neutrino localisation (Doc.~190, R180) this means: among the nine fixed points
+there are three that both halves have in common. The points $F_2$ and $F_7$ named earlier (Doc.~320)
+belong to no action of type~$A$ \BM. To read the three common points as the places of the three neutrinos
+suggests itself, but it is a reading \SM; the masses of Doc.~340 do not follow from it.
+
+\section{What remains of the shifts under \texorpdfstring{$A$}{A}}
+
+\subsection*{The algebra of the lattice}
+
+Each of the $24$ roots $\alpha$ has a shift mode $E_\alpha$; the four directions $H_i$ are added. Two
+modes combine to the sum of their vectors, up to a sign $\varepsilon$ that depends on the order,
+$\varepsilon(\alpha,\beta)=(-1)^{\alpha\cdot\beta}\varepsilon(\beta,\alpha)$:
+\[
+[H_i,E_\alpha]=\alpha_i E_\alpha,\qquad
+[E_\alpha,E_\beta]=\varepsilon(\alpha,\beta)\,E_{\alpha+\beta}\ \ (\alpha+\beta\text{ a root}),\qquad
+[E_\alpha,E_{-\alpha}]=\varepsilon(\alpha,-\alpha)\,\alpha\cdot H .
+\]
+This gives a closed algebra of dimension $24+4=28$, namely $\mathfrak{so}(8)$ \BM; the construction is
+known \cite{FrenkelKac} \EM. That the shifts on the carrier of FFGFT carry this sign is assumed here
+\SetzM. Ordinary waves $e^{ik\cdot x}$ commute under multiplication and do not produce it; it would have
+to come from the interplay of wave and winding. That derivation is still outstanding \SM.
+
+\subsection*{The action of the triad}
+
+$A$ keeps no root fixed but arranges the $24$ into eight orbits of three. None of the four directions
+remains either. What is left is therefore exactly the eight orbit sums.
+
+\begin{quote}
+\textbf{Theorem C} \BM. The eight orbit sums form a subalgebra, and it is $\mathfrak{su}(3)$. This holds
+for every choice of the phases with which $A$ is transferred to the modes.
+\end{quote}
+
+The first part follows from the calculation: the eight are closed under the bracket, their Killing form
+is non-degenerate, and the only semisimple algebra of dimension~8 is $\mathfrak{su}(3)$ (the compact
+form, because $A$ commutes with the corresponding involution). The second part has a simple reason:
+because $A$ leaves no direction fixed, $1-A$ is invertible, and every other choice of phases arises from
+the first by mere relabelling. The connection between $\mathfrak{so}(8)$, order~3 and
+$\mathfrak{su}(3)$ is known in mathematics \cite{Kac} \EM. What matters for FFGFT is that the action $A$,
+which it uses anyway, is exactly this case.
+
+This sharpens a point of R180. The sector construction in Doc.~321 yields $\mathfrak{su}(n)$ for any
+number $n$ of sectors; there the three sits in the input. Here no number of sectors is put in. From $D_4$
+and $A$ one particular algebra follows, and it is $\mathfrak{su}(3)$. The stipulations $D_4$, order~3 and
+the sign $\varepsilon$ remain prerequisites.
+
+The other $20$ modes are the two remaining sectors of $A$ with ten each; under $\mathfrak{su}(3)$ they
+form a decuplet and its counterpart, $28=8+10+\overline{10}$ \BM.
+
+\subsection*{The second half and the products}
+
+If $B$ acts in addition, with order~3 and commuting with $A$, there are nine choices of phases, as many
+as $A$ has fixed points. For three of them $\mathfrak{su}(2)\oplus\mathfrak{u}(1)$ remains in common, for
+the other six only $\mathfrak{u}(1)\oplus\mathfrak{u}(1)$ \BM. The division $3+6$ is the same as in
+Theorem~B: the three choices differ exactly by the three common fixed points.
+
+For these three choices the product $A\cdot B$ leaves an algebra of dimension~10, whereas the product
+$A\cdot B^{-1}$ leaves $\mathfrak g_2$ with dimension~14 \BM. Type~$\tau$ thus splits into two halves of
+$32$ each, which already differ on the lattice: in one half no root lies in the fixed plane, in the other
+six lie there, a regular hexagon. The permutation $\tau$ of Doc.~321 belongs to the first.
+
+\section{The same question put to the rotations}
+
+So far the subject was shifts. The carrier also has six independent rotations, $\mathfrak{so}(4)$. Four
+of them commute with $A$, $\mathfrak{su}(2)\oplus\mathfrak{u}(1)$ (Doc.~349, F5): the $\mathfrak{su}(2)$
+is the entire other handedness, the $\mathfrak{u}(1)$ is the rotation about the axis of $A$ itself. Only
+two commute with $\tau$ \BM.
+
+\begin{quote}
+\textbf{Summary} \BM. The single question ``What remains under $A$?'' has two answers: of the $28$ shift
+modes eight, $\mathfrak{su}(3)$; of the six rotations four, $\mathfrak{su}(2)\oplus\mathfrak{u}(1)$.
+\end{quote}
+
+Together these are $8+3+1$ generators from a single action. To read them so that $\mathfrak{su}(3)$
+carries the inner structure and the other handedness the weak part is a reading \SM. It has a clear
+limit: according to Doc.~349 the rotations are preferably rotations of space and time, and as a pure
+isospin projection the action is excluded there. Moreover, the continuous rotations do not hold on the
+lattice itself but only for the orientation (spinors). So this is not a derivation of $SU(2)_L$.
+
+The calculation does say, however, where to look and where not to. Among the $28$ shift modes not a single
+element commutes with all of $\mathfrak{su}(3)$ \BM. A separate second factor cannot lie there; the
+$\mathfrak{su}(2)$ of Section~4 sits inside $\mathfrak{su}(3)$, as R180 already states for the pairing of
+the sectors. If the structure stays within the carrier, the second factor must come from the handedness.
+
+\section{What remains open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Deriving the sign $\varepsilon$ of the shifts from wave and winding on the carrier. Theorem~C
+depends on it in the physical reading, not as mathematics \SM.
+\item What singles out the partner $B$ and hence one of the four lines. The lattice does not; a candidate
+is the mass direction $x_4$, which $\tau$ keeps fixed \SM.
+\item Whether the three common fixed points carry the three neutrinos, and how the arrangement $1+2$ fits
+the orbits of Doc.~340 \SM.
+\item How shifts and handedness are joined into one common action (Doc.~349, F5c) \SM.
+\item What role $10+\overline{10}$ plays in the two other sectors \SM.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textit{Check script:} \texttt{2/python/Dok407\_Skripte/pruef\_407\_zwei\_haelften.py} (31/31):
+enumeration of the lattice rotations and products, fixed points and orbits for all $64$ pairs, Jacobi
+identity for all triples of the $28$ modes, remaining algebras, choices of phases, commutants.
+
+\noindent\textit{References within the corpus:} Doc.~190 (R180), 314 ($D_4$ and triality), 320, 322
+(earlier fixed points), 321 ($\tau$, sectors), 330 (action $A$), 340 (neutrino masses), 349 (handedness,
+Theorem~F), 363, 399.
+
+\section*{Tools and method}
+\addcontentsline{toc}{section}{Tools and method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus, calculations, writing and running the
+check script, drafting the Lean module and preparing the \LaTeX\ sources. The question of obtaining
+results from the system itself is the author's.
+
+\begin{thebibliography}{9}
+\bibitem{FrenkelKac} I.~B.~Frenkel, V.~G.~Kac, \textit{Basic representations of affine Lie algebras and
+dual resonance models}, Invent.\ Math.\ \textbf{62} (1980) 23--66.
+\bibitem{Kac} V.~G.~Kac, \textit{Infinite-dimensional Lie algebras}, 3rd ed., Cambridge University Press
+1990, Ch.~8.
+\end{thebibliography}

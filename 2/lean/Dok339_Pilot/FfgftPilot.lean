@@ -19,3 +19,4 @@ import FfgftPilot.Ikosaeder
 import FfgftPilot.CliffordGF9
 import FfgftPilot.Harmonik
 import FfgftPilot.GF9
+import FfgftPilot.ZweiHaelften
