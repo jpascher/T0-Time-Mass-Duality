@@ -65,6 +65,22 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Drei Generationen und ihre Mischung (Dok. 411) · 22. Dezember 2026
+
+Dok. 411 führt die drei Generationen auf drei Fixpunkte des Trägers zurück. Verschiebt man von einem zum nächsten, tauschen die drei
+Kopien des Farbtripletts reihum die Plätze, und ein Massenoperator aus solchen Verschiebungen hat von selbst die Koide-Form.
+
+Quarks und geladene Leptonen mischen dann in der Grundform nicht. Die Neutrinos sitzen an den Punkten selbst, und daraus folgt das
+bekannte Muster großer Mischungswinkel. Mit dem kleinen Reaktorwinkel aus Dok. 340 ergibt sich sin²θ₁₂ = 0,318; gemessen sind
+0,309 ± 0,009. Die CP-Phase liegt nahe bei ±90° und ist damit prüfbar.
+
+Zwei ältere Aussagen sind berichtigt: die Neutrino-Orte aus Dok. 409 und der gemeinsame Punkt aller drei Kopplungen aus Dok. 323.
+Offen bleiben der Cabibbo-Winkel und die Frage, warum die Spiegelung gerade so gebrochen ist.
+
+[PDF auf Deutsch](2/pdf/411_Generationen_Mischung_De.pdf) ·
+[PDF auf Englisch](2/pdf/411_Generationen_Mischung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_De.tex) · [Python](2/python/Dok411_Skripte/)
+
 ## Farbe, Kraftfeld und Wirkung (Dok. 410) · 22. Dezember 2026
 
 Dok. 410 beantwortet drei Fragen, die Dok. 409 und das Register offen gelassen haben. Die Farbe kommt aus den neun Fixpunkten

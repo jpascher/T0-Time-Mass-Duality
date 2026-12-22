@@ -1960,3 +1960,23 @@ Nachgezogen sind Dok. 321, 349, 384, 388, 389, 403, 408 und 409.
 
 **Prüfskript:** `2/python/Dok410_Skripte/pruef_410_farbe_wirkung.py` (49/49)
 **Register:** R188 (Brücken geschlossen).
+
+## 22. Dezember 2026 — Dok. 411: Drei Generationen und ihre Mischung
+
+### Dok. 411 — Koide-Form und Neutrinomischung aus den drei gemeinsamen Fixpunkten (De/En, je 10 Seiten)
+
+Dok. 411 prüft, ob die drei Kopien des Farbtripletts aus Dok. 410 die drei Generationen sind. Unter der Verschiebung zwischen
+den drei gemeinsamen Fixpunkten tragen sie dieselbe Darstellung wie die Frobenius-Orbits aus Dok. 348 [B]; die Zuordnung zu
+den Generationen ist [SETZUNG]. Ein Massenoperator aus solchen Verschiebungen hat die Koide-Form [B].
+
+Quarks und geladene Leptonen mischen in der Grundform nicht [B]. Sitzen die Neutrinos an den Orten [SETZUNG], folgt
+sin²θ₁₂ = 1/3, sin²θ₂₃ = 1/2, θ₁₃ = 0 [B]. Mit θ₁₃ aus Dok. 340 wird sin²θ₁₂ = 0,3181, +1,0 σ gegen JUNO [K]; mit θ₂₃ aus
+Dok. 372 folgt δ = 104°/256° oder 76°/284° [K]. Die Art der Brechung wählt die Messung, sie ist nicht hergeleitet [S].
+
+Berichtigt: ν₃ im Ursprung aus Dok. 409 ist ausgeschlossen [X]; ein gemeinsamer Punkt aller drei Kopplungen aus Dok. 323 ist
+um 15 % verfehlt [X]; eine reine Konstante in der statischen Wirkung aus Dok. 410 ist ausgeschlossen [X].
+
+Nachgezogen sind Dok. 320, 323, 340, 348, 372, 384, 407, 409 und 410.
+
+**Prüfskript:** `2/python/Dok411_Skripte/pruef_411_generationen.py` (38/38)
+**Register:** R189 (Brücken geschlossen, zwei Aussagen berichtigt).

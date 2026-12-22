@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-334 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+335 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -347,3 +347,4 @@
 | 408 | From Rolled-Up to Unrolled — Three routes of translation and the closing phase | [PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) |
 | 409 | Closing Open Bridges — Gauss's law, the sign of the shifts and SU(2)_L from duality and triad | [PDF](2/pdf/409_Offene_Bruecken_En.pdf) |
 | 410 | Colour, Force Field and Action — Colour triplets from the fixed points, weak rotation and static action from the duality | [PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) |
+| 411 | Three Generations and Their Mixing — Koide form and neutrino mixing from the three common fixed points | [PDF](2/pdf/411_Generationen_Mischung_En.pdf) |

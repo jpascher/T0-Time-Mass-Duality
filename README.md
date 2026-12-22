@@ -63,6 +63,22 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Three generations and their mixing (Doc. 411) · 22 December 2026
+
+Doc. 411 traces the three generations back to three fixed points of the carrier. Shifting from one to the next makes the three copies of
+the colour triplet change places in turn, and a mass operator made of such shifts has the Koide form by itself.
+
+Quarks and charged leptons then do not mix in the basic form. The neutrinos sit at the points themselves, and this yields the known
+pattern of large mixing angles. With the small reactor angle of Doc. 340 the result is sin²θ₁₂ = 0.318; the measured value is
+0.309 ± 0.009. The CP phase lies close to ±90° and is therefore testable.
+
+Two older statements are corrected: the neutrino places of Doc. 409 and the common point of all three couplings of Doc. 323. The Cabibbo
+angle remains open, as does the question why the reflection is broken in just this way.
+
+[English PDF](2/pdf/411_Generationen_Mischung_En.pdf) ·
+[German PDF](2/pdf/411_Generationen_Mischung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_En.tex) · [Python](2/python/Dok411_Skripte/)
+
 ## Colour, force field and action (Doc. 410) · 22 December 2026
 
 Doc. 410 answers three questions that Doc. 409 and the register had left open. Colour comes from the nine fixed points of the
