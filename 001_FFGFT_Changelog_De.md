@@ -1807,6 +1807,27 @@ offen.
 
 ---
 
+## 20. Dezember 2026 — Dok. 406: Nichtschließung und Perioden
+
+### Dok. 406 — Die FFGFT-Spirale im Licht des Schanuel-Beweises (De 12 / En 11 Seiten)
+
+Der im Dezember 2026 vorgelegte Beweis der Schanuel-Vermutung liest jede komplexe Zahl als Periode,
+als Integral von du/u längs eines Weges um den Nullpunkt [Q]. Dok. 406 zeigt, dass die logarithmische
+Spirale der FFGFT (A050, Dok. 295) genau ein solcher Weg ist: Eine Präzessionsrunde ist die Periode
+1 + 2πi, die aufgerollte 75-Windung und die entrollte Spirale sind die Ansicht auf ℂ* bzw. auf seiner
+Überlagerung, und der kumulierte Defekt D(k) ist die Riemann-Summe des Periodenintegrals [B].
+
+Das Dokument trennt drei Begriffe von Nichtschließung (dynamisch nach A050, arithmetisch nach Schanuel,
+tabellarisch nach Dok. 193) und ordnet weitere Stellen des Korpus ein. Folgerung für Feinwerte: Hält
+der Beweis, kann ein Bruch aus ξ mit einem Ausdruck in π und e nur genähert, nicht exakt
+übereinstimmen [B, bedingt]. Zu den Setzungen 75, ξ und Faktor 100 sagt der Beweis nichts.
+
+**Prüfskript:** `2/python/Dok406_Skripte/pruef_406_spirale_periodenweg.py` (15/15)
+**Lean:** `2/lean/FfgftMathlib/FfgftMathlib/Periodenweg.lean` (mit Mathlib, ohne offene Beweislücken; Schanuel-Satz selbst nicht formalisiert)
+**Register:** kein Eintrag.
+
+---
+
 ## 22. Dezember 2026 — Neulektüre mit Lean: Präzisierungen R180–R186
 
 ### Korpus neu gelesen, Mathematik in Lean nachgeprüft, Befunde eingearbeitet (De+En)
@@ -1860,5 +1881,25 @@ Drehungen des Trägers bleibt su(2)+u(1) [B]. Die gemeinsame Lesart ist [S], SU(
 hergeleitet.
 
 **Prüfskript:** `2/python/Dok407_Skripte/pruef_407_zwei_haelften.py` (31/31)
-**Lean:** `2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean`, Lauf der Lean-Prüfung noch zu bestätigen.
+**Lean:** `2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean`, Lean-Prüfung grün (Lauf zu 3a0504cf); in Dok. 407 tragen die dort erfassten Sätze jetzt zusätzlich [L].
+**Register:** kein Eintrag.
+
+---
+
+## 22. Dezember 2026 — Dok. 408: Vom Eingerollten zum Ausgerollten
+
+### Dok. 408 — Drei Wege der Übersetzung und die Schließungsphase (De/En, je 10 Seiten)
+
+Dok. 408 gibt eine Übersetzung an, die die ganze ausgerollte Zeit erfasst und umkehrbar ist: Lässt man zum
+Kreis eine Schließungsphase φ zu, sind alle Phasen zusammen genau die ausgerollte Linie (Bloch, Zak) [E].
+Eine Frequenz trägt Modenzahl und Phase zugleich [B]. Verloren geht beim Messakt nur die nicht
+aufgezeichnete Phase; damit passen Dok. 270/330 und Dok. 285/333 zusammen.
+
+Der Defekt d = 1/75 als Schließungsphase gibt der Grundmode die Frequenz 74/75 = K_frak, ohne Änderung am
+Operator [B]; die Zuordnung zur Teilchenmasse ist [S]. Der Faktor 100 bleibt [SETZUNG]. Weitere Wege: Summe
+über Moden gleich Summe über Umläufe [E], laufender Defekt in logarithmischer Skala [B]. Die Nichtschließung
+bleibt erhalten, die Phase ist ihr Maß [B]. Der Halbzyklus erscheint als Rand der eindeutigen Karte [B],
+warum die heutige Epoche dort liegt, ist offen [S].
+
+**Prüfskript:** `2/python/Dok408_Skripte/pruef_408_einrollen_ausrollen.py` (32/32)
 **Register:** kein Eintrag.

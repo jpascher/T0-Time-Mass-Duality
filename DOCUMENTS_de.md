@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-328 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-12 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+333 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -341,3 +341,8 @@
 | 401 | Deterministischer Einzellauf und Quantenrechnen — Was ohne Mittelwert geht, wo der Mittelwert in der Definition steckt, und warum überlagerte Phasen gekoppelt s | [PDF](2/pdf/401_Einzellauf_Quantenrechnen_De.pdf) |
 | 402 | Die Koide-Amplitude als Gleichverteilung je reellem Sektor — Welche Zählweise Q=2/3 ergibt, warum die Massenart zählt, und wo 2 im Gitter liegt | [PDF](2/pdf/402_Koide_Sektoren_De.pdf) |
 | 403 | Quantengravitation in der FFGFT — Gemeinsamer geometrischer Träger, effektive Dynamik und mathematische Konsistenz | [PDF](2/pdf/403_Quantengravitation_De.pdf) |
+| 404 | Dunkle Energie als Projektion — Was die Lesart ändert, was nicht, und wie es sich prüfen lässt | [PDF](2/pdf/404_Dunkle_Energie_Projektion_De.pdf) |
+| 405 | Massenlauf, Galaxienrotation und kosmologische Projektion — Prüfungen und neue Zusammenhänge in der FFGFT | [PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.pdf) |
+| 406 | Nichtschließung und Perioden — Die FFGFT-Spirale im Licht des Schanuel-Beweises | [PDF](2/pdf/406_Nichtschliessung_Perioden_De.pdf) |
+| 407 | Eine Dreiheit, zwei Händigkeiten — Was aus dem D_4-Gitter der FFGFT allein folgt | [PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) |
+| 408 | Vom Eingerollten zum Ausgerollten — Drei Wege der Übersetzung und die Schließungsphase | [PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) |

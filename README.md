@@ -39,6 +39,41 @@ the source; the tested exponential/log-spiral mapping fails the DESI AP comparis
 [LaTeX source](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.tex) ·
 [Research dossier and checks](2/python/Dok405_Skripte/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
 
+## Non-closure and periods (Doc. 406) · 20 December 2026
+
+The proof of Schanuel's conjecture presented in December 2026 reads every complex number as the period
+of a path around the origin. Doc. 406 shows that the logarithmic spiral of FFGFT is exactly such a
+path: one precession turn is the period 1 + 2πi, and the rolled-up winding and the unrolled spiral are
+two views of the same path. If the proof holds, agreements between a fraction built from ξ and
+expressions in π and e can only be approximate; about the stipulations of FFGFT it says nothing.
+
+[English PDF](2/pdf/406_Nichtschliessung_Perioden_En.pdf) ·
+[German PDF](2/pdf/406_Nichtschliessung_Perioden_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/406_Nichtschliessung_Perioden_En.tex) · [Python](2/python/Dok406_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Periodenweg.lean)
+
+## One triad, two handednesses (Doc. 407) · 22 December 2026
+
+Doc. 407 starts only from the carrier T⁴ with the D4 lattice, without measured values. Every action of
+type τ is in exactly one way the product of a left and a right threefold rotation; the fixed plane of
+τ is therefore a balance of two handednesses. Under one half, exactly su(3) remains of the
+28-dimensional algebra of lattice shifts. The sign of this algebra is still stipulated, and SU(2)_L is
+therefore not derived.
+
+[English PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
+[German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
+
+## From rolled-up to unrolled (Doc. 408) · 22 December 2026
+
+Doc. 408 shows how the rolled-up circle can be translated completely and invertibly into unrolled time: a
+closing phase belongs to the circle, and all phases together are the unrolled line. If the circle carries the
+defect 1/75 as its phase, its fundamental mode has the frequency 74/75, that is K_frak. Non-closure is
+preserved, and the phase is its measure. The size of the defect is still stipulated.
+
+[English PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
+[German PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_En.tex) · [Python](2/python/Dok408_Skripte/)
+
 ---
 
 ## The Theory in Three Statements
@@ -701,7 +736,7 @@ of the fourth Frobenius orbit in ℤ₁₃:
 
 - **Δm²_atm = (11²−1)·m_ν² = 2.476×10⁻³ eV²** (dev. 1.0 %) [K]
 - **Δm²_sol = (11/3)·m_ν² = 7.565×10⁻⁵ eV²** (dev. 0.46 %) [B]
-- Orbit₃ {4,10,12} self-inverse → Majorana character; Σ(Orbit₃) = 26 = |GF(27)*| [B]
+- Orbit₃ {4,10,12} self-inverse [B], read as Majorana character [S] (R183); Σ(Orbit₃) = 26 = |GF(27)*| [B]
 - Neutrino masses (normal hierarchy): m₁=4.54 meV, m₃=9.81 meV, m₂=49.96 meV [K]
 - Venting amplitude p_vent = 5/24 proven algebraically; SICC formula ≡ standard
   oscillation formula (no free parameter) [K]
@@ -812,12 +847,12 @@ Dok. 322). Offen [S]: Graukörper-Faktoren, Fixpunkt-Rückreaktion.
 
 ### Doc. 326 — Black holes from hyperbits and from FFGFT (DE+EN, 10 pp. each)
 
-Vergleich mit Matzkes Hyperbit-Framework — Schwerpunkt Landauer und Bitwerte.
-Konvergenzen: Fermion-Generation = algebraische Grundeinheit, N_c = 3 erzwungen,
-r_s ohne ART. Divergenz: universeller Bitwert [SETZUNG] vs. systemabhängige
-Bit-Energie E_bit = ħc/L [K]. T_H(Matzke)/T_H(KMS) = 1,000000 — der universelle
-Bitwert ist eine Umparametrisierung. n_thresh = 6,41 als universelle Zahl: [X].  
-→ [DE](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf) · [EN](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf)
+Comparison with Matzke's hyperbit framework — focus on Landauer and bit values.
+Convergences: fermion generation = algebraic base unit, N_c = 3 without a free parameter
+(from the choice of ℤ₃, R180), r_s without GR. Divergence: universal bit value [SETZUNG] vs.
+system-dependent bit energy E_bit = ħc/L [K]. T_H(Matzke)/T_H(KMS) = 1.000000 — the universal
+bit value is a reparametrisation. n_thresh = 6.41 as a universal number: [X].  
+→ [DE](2/pdf/326_Matzke_FFGFT_Vergleich_De.pdf) · [EN](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf)
 
 **Korrekturen:** R84 (Casimir-Herleitung von ξ), R85 (Hawking-Mechanismus [S]→[K]/[B]).
 Check scripts: 69 Assertions, alle OK. Details: [Release v1.3.2](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.2)
@@ -884,12 +919,13 @@ Neutrinomassen aus Orbifold-Fixpunkten; Δm²₂₁ = 8,16×10⁻⁵ eV² (+8,3 
 
 ### Doc. 321 — Algebraic derivation of SU(3)_c gauge structure (DE+EN, 11/8 pp.)
 
-Schließt die in Dok. 319/320/322 als [S] offene Brücke. Acht Gell-Mann-Operatoren aus
-drei ℤ₃-Eigensektoren von L²(T⁴): 𝔰𝔲(3)-Kommutatorrelationen bewiesen [B].
-N_c = 3 algebraisch notwendig. Confinement = Trialitäts-Selektion T_R = 0.
-U(1)_Y aus vierter Torus-Richtung [B]. SU(2)_L aus ℤ₂-Paarung [B].
-sin²θ_W|_GUT = 3/8 aus Spurformel [B].  
-→ [DE](2/pdf/321_SU3_Z3_Emergenz_En.pdf) · [EN](2/pdf/321_SU3_Z3_Emergenz_En.pdf)
+Closes the bridge left open as [S] in Docs. 319/320/322. Eight Gell-Mann operators from
+three ℤ₃ eigensectors of L²(T⁴): 𝔰𝔲(3) commutation relations proved [B].
+N_c = 3 follows from the choice of ℤ₃ (R180). Confinement = triality selection T_R = 0.
+U(1)_Y from the fourth torus direction [B]. The 𝔰𝔲(2) of the ℤ₂ pairing lies inside 𝔰𝔲(3);
+SU(2)_L as a factor of its own is still open [S] (R180).
+sin²θ_W|_GUT = 3/8 from the trace formula [B].  
+→ [DE](2/pdf/321_SU3_Z3_Emergenz_De.pdf) · [EN](2/pdf/321_SU3_Z3_Emergenz_En.pdf)
 
 ### Doc. 322 — Spectral theory and Hilbert space mapping (DE+EN, 12/8 pp.)
 
@@ -911,7 +947,7 @@ Exponent p = 19/12 = p_e + 1/(4N_c) geometrisch begründet.
 
 **R79** (22. Aug.): SU(3)_c-Emergenz aus ℤ₃-Trialität [B]. → Dok. 321
 
-**R80** (22. Aug.): SU(2)_L, U(1)_Y, sin²θ_W|_GUT = 3/8 [B]. → Dok. 321
+**R80** (22 Aug.): SU(2)_L, U(1)_Y, sin²θ_W|_GUT = 3/8 [B]. → Doc. 321 (SU(2)_L clarified by R180: still open [S])
 
 **R81** (22. Aug.): Weinberg-Winkel sin²θ_W(M_Z) = 0,2308 [K], −0,19 %. Schließt R78. → Dok. 323
 

@@ -34,14 +34,20 @@ Seitenverhältnis $R/r\sim2{,}5\times10^{18}$ -- die Näherung ist im Grenzfall
 exakt. Numerische Vergleiche zylindrischer und toroidaler Berechnungen weichen
 für $R/r>10^{12}$ um weniger als $0{,}02\,\%$ voneinander ab.
 
-\textbf{[K]} Das modifizierte Hadamard-Gatter mit Bell-Dämpfung für ein $n$-Qubit-System:
+\textbf{[L]} Das T0-Hadamard-Gatter ist die Hadamard-Drehung der Bloch-Kugel,
+$(x,y,z)\mapsto(z,-y,x)$. Mit $x=r\cos\theta$, $y=r\sin\theta$ lautet es in Zylinderkoordinaten
 \[
-  H_{\text{T0}}^{(n)}:\; (z,r,\theta)\;\mapsto\;
-  \bigl(r\cdot e^{-\xi\ln(n)/D_f},\;z\cdot e^{-\xi\ln(n)/D_f},\;
-  \theta+\tfrac\pi2\bigr).
+  H_{\text{T0}}:\; (z,r,\theta)\;\mapsto\;
+  \bigl(r\cos\theta,\;\sqrt{z^2+r^2\sin^2\theta},\;\operatorname{atan2}(-r\sin\theta,\,z)\bigr).
 \]
-Die Transformation $(z,r)\to(r,z)$ implementiert den Basiswechsel; der
-Dämpfungsfaktor $\exp(-\xi\ln(n)/D_f)$ stabilisiert die Multi-Qubit-Verschränkung.
+Es ist eine Drehung um $\pi$, umkehrbar, und sein Quadrat ist die Identität. Die
+Bell-Dämpfung für ein $n$-Qubit-System ist ein eigener Schritt ohne Renormierung,
+\[
+  \mathcal D_n:\; (z,r,\theta)\;\mapsto\;(d\,z,\;d\,r,\;\theta),\qquad d=e^{-\xi\ln(n)/D_f}.
+\]
+\textbf{[B]} $\mathcal D_n$ ist ein Depolarisationskanal: Er verkürzt den Bloch-Vektor, der
+Zustand wird gemischt, und es gilt $\mathrm{CHSH}\le2\sqrt2\,d$ für alle Messwinkel. Eine
+Stabilisierung der Verschränkung folgt daraus nicht (Abschnitt zur Dekohärenz unten).
 
 \section{Die \texorpdfstring{$\phi$}{phi}-hierarchische QFT}
 
@@ -69,16 +75,12 @@ $|y/Q-s/r|<1/(2r^2)$. (3) Die Bell-Dämpfung erhöht das Signal-zu-Rausch-Verhä
 $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 was $P_{\phi\text{-QFT}}\ge P_\text{std}$ sichert.
 
-\textbf{[K]} \textbf{Dekohärenzunterdrückung.} Unter Phasenrauschen
-$\epsilon\cdot\sigma_z$ mit $\epsilon\sim\mathcal N(0,\sigma^2)$ gilt für
-$\epsilon<0{,}1$:
-\[
-  \text{Fidelity}_{\phi\text{-QFT}}
-  = \text{Fidelity}_\text{std}\cdot\exp\!\bigl(\xi\epsilon^2/D_f\bigr)
-  > \text{Fidelity}_\text{std}.
-\]
-Der Fehlerterm ist quadratisch in $\epsilon$ statt linear -- das ist der
-strukturelle Stabilitätsvorteil.
+\textbf{[X]} \textbf{Keine Dekohärenzunterdrückung.} Die $\xi$-Dämpfung ist ein
+Kontraktionskanal $v\mapsto d\,v$ mit $d<1$; sie verkleinert den Bloch-Vektor zusätzlich
+zum Rauschen und unterdrückt keines. Auch der Vergleich mit einer linearen Degradation
+trägt nicht: Gaußsches Phasenrauschen $\epsilon\cdot\sigma_z$ mit
+$\epsilon\sim\mathcal N(0,\sigma^2)$ dämpft schon in der Standardrechnung quadratisch, mit
+$e^{-\sigma^2/2}$, bei $\sigma=0{,}1$ also auf $0{,}995$.
 
 \section{Bell-Test-Modifikationen und CHSH-Skalierung}
 
@@ -302,21 +304,16 @@ und $r=4$ verfehlen die Fehler $0{,}382$ und $0{,}236$ die Schranke $1/(2r^2)\le
 \textbf{[L]} (\texttt{2/\allowbreak lean/\allowbreak Dok339\_Pilot/\allowbreak FfgftPilot/\allowbreak Quantenrechner.lean}). Der Äquivalenzsatz oben hängt an beiden Schritten. Richtig bleibt die
 Pisot-Eigenschaft: Der Abstand von $\phi^k$ zur nächsten ganzen Zahl geht gegen null.
 
-\section{Dekohärenz-Unterdrückung: vollständiger Beweis}
+\section{Dekohärenz: warum die Bell-Dämpfung nichts unterdrückt}
 
-\textbf{[K]} Unter Phasenrauschen $\epsilon\sim\mathcal N(0,\sigma^2)$ gilt für
-Standard-QFT: $|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)+O(\epsilon^2)$
-(lineare Degradation). Für $\phi$-QFT mit Bell-Dämpfung
-$\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$:
-\[
-  |\alpha_\phi(y)|\;\to\;|\alpha_\phi(y)|\cdot
-  \exp\!\Bigl(-\frac\xi{D_f}\epsilon^2\Bigr)
-  \;\approx\;|\alpha_\phi(y)|\cdot\Bigl(1-\frac\xi{D_f}\epsilon^2\Bigr).
-\]
-Da $\xi\epsilon/D_f\ll1$ für $\epsilon<0{,}1$ ist $1-\xi\epsilon^2/D_f>1-\epsilon$.
-Der Fehlerterm ist quadratisch in $\epsilon$ statt linear. Für $\sigma=0{,}1$:
-Fehler Standard-QFT $\approx10\,\%$, Fehler $\phi$-QFT
-$\approx\xi\sigma^2/D_f\approx4{,}4\times10^{-7}$.
+\textbf{[X]} Die frühere Rechnung setzte für die Standard-QFT eine lineare Degradation
+$|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)$ an und für die
+$\phi$-QFT mit Bell-Dämpfung $\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$ einen
+quadratischen Fehler $\xi\epsilon^2/D_f$. Beides trägt nicht. Gaußsches Phasenrauschen
+mittelt in beiden Fällen zu $e^{-\sigma^2/2}$, also quadratisch; die Bell-Dämpfung
+multipliziert diesen Faktor zusätzlich mit $d<1$. Der Bloch-Vektor wird kürzer, nicht
+länger: Die $\xi$-Dämpfung fügt Rauschen hinzu. Eine natürliche Fehlerunterdrückung
+durch Einrasten wäre ein anderer Mechanismus und ist hier nicht behandelt \textbf{[S]}.
 
 \section{Implementierung: Schlüsselcode}
 
@@ -437,7 +434,9 @@ der Abschnitt „Kosmische Korrekturen für Quantencomputing" aus Dok.~147 (Tage
 außerhalb des A-Serien-Rahmens A010). Die englischen Appendix-Duplikate aus
 Dok.~147 sind ebenfalls nicht übernommen.
 Bezüge: Die Korrektur der T0-Hadamard-Abbildung folgt Dok.~147 (Vermerk vom 8.~Dez.~2026); dort
-sind auch Lemma und Hauptsatz der $\phi$-QFT korrigiert, hier am 22.~Dez.~2026 nachgezogen (R182).
+sind auch Lemma und Hauptsatz der $\phi$-QFT korrigiert, hier am 22.~Dez.~2026 nachgezogen (R182),
+ebenso die Dekohärenzunterdrückung nach dem Korollar zur Stabilität in Dok.~147 [X];
+zur Fehlerunterdrückung durch Einrasten Dok.~401, Abschnitt~10.
 Begriffsklärung $f$ nach Dok.~190, R147.
 
 \section{Verwendung von KI-Werkzeugen}

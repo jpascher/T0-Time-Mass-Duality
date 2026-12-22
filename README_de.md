@@ -41,6 +41,41 @@ Exponential-/Log-Spiral-Abbildung besteht den DESI-AP-Vergleich nicht.
 [LaTeX-Quelle](2/Sources/wr_standalone_A4/405_FFGFT_Massenlauf_Galaxien_Kosmologie_De.tex) ·
 [Forschungsdossier und Prüfungen](2/python/Dok405_Skripte/Gesamtdossier_FFGFT_Massenlauf_Galaxien_Kosmologie.md)
 
+## Nichtschließung und Perioden (Dok. 406) · 20. Dezember 2026
+
+Der im Dezember 2026 vorgelegte Beweis der Schanuel-Vermutung liest jede komplexe Zahl als Periode
+eines Weges um den Nullpunkt. Dok. 406 zeigt, dass die logarithmische Spirale der FFGFT genau ein
+solcher Weg ist: Eine Präzessionsrunde ist die Periode 1 + 2πi, aufgerollte Windung und entrollte
+Spirale sind zwei Ansichten desselben Weges. Hält der Beweis, können Übereinstimmungen zwischen einem
+Bruch aus ξ und Ausdrücken in π und e nur genähert sein; zu den Setzungen der FFGFT sagt er nichts.
+
+[PDF auf Deutsch](2/pdf/406_Nichtschliessung_Perioden_De.pdf) ·
+[PDF auf Englisch](2/pdf/406_Nichtschliessung_Perioden_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/406_Nichtschliessung_Perioden_De.tex) · [Python](2/python/Dok406_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Periodenweg.lean)
+
+## Eine Dreiheit, zwei Händigkeiten (Dok. 407) · 22. Dezember 2026
+
+Dok. 407 geht nur vom Träger T⁴ mit dem D4-Gitter aus, ohne Messwerte. Jede Wirkung vom Typ τ ist
+auf genau eine Weise das Produkt einer linken und einer rechten Dreierdrehung; die Fixebene von τ ist
+damit ein Ausgleich zweier Händigkeiten. Unter einer Hälfte bleibt von der 28-dimensionalen Algebra
+der Gitterverschiebungen genau su(3). Das Vorzeichen dieser Algebra ist noch gesetzt, und SU(2)_L
+ist damit nicht hergeleitet.
+
+[PDF auf Deutsch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
+[PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
+
+## Vom Eingerollten zum Ausgerollten (Dok. 408) · 22. Dezember 2026
+
+Dok. 408 zeigt, wie sich der eingerollte Kreis vollständig und umkehrbar in die ausgerollte Zeit übersetzen
+lässt: Zum Kreis gehört eine Schließungsphase, und alle Phasen zusammen sind die ausgerollte Linie. Trägt der
+Kreis den Defekt 1/75 als Phase, hat seine Grundmode die Frequenz 74/75, also K_frak. Die Nichtschließung
+bleibt dabei erhalten, die Phase ist ihr Maß. Die Größe des Defekts ist weiterhin gesetzt.
+
+[PDF auf Deutsch](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
+[PDF auf Englisch](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_De.tex) · [Python](2/python/Dok408_Skripte/)
+
 ---
 
 ## Die Theorie in drei Aussagen
@@ -53,7 +88,7 @@ minimale Längenskala L₀ = ξ · ℓ_P — ohne freie Parameter, ohne
 SI-Anpassung auf dieser Ebene.
 
 **2. Zeit und Masse sind dasselbe Objekt**  
-T̃ · m = 1 ist keine Postulat über Uhren, sondern eine
+T̃ · m = 1 ist kein Postulat über Uhren, sondern eine
 Kompaktifizierungsrelation auf T⁴: einer von vier Kreisen trägt
 gleichzeitig Masse und Zeit. Daraus folgt, dass ħ und c
 SI-Umrechnungsfaktoren sind — nicht ontologische Primitive.
@@ -706,8 +741,8 @@ Element des vierten Frobenius-Orbits in ℤ₁₃:
 
 - **Δm²_atm = 120·m_ν² = (11²−1)·m_ν² = 2.476×10⁻³ eV²** (Abw. 1.0 %) [K]
 - **Δm²_sol = (11/3)·m_ν² = (|ℤ₁₃|−2)/3·m_ν² = 7.565×10⁻⁵ eV²** (Abw. 0.46 %) [B]
-- Orbit₄ = 2⁻¹·Orbit₁ in ℤ₁₃ [B]; Orbit₃ {4,10,12} selbstinvers → Majorana-Charakter;
-  Σ(Orbit₃) = 26 = |GF(27)*| [B]
+- Orbit₄ = 2⁻¹·Orbit₁ in ℤ₁₃ [B]; Orbit₃ {4,10,12} selbstinvers [B], als Majorana-Charakter
+  gelesen [S] (R183); Σ(Orbit₃) = 26 = |GF(27)*| [B]
 - Neutrinomassen (normale Hierarchie): m₁ = 4.54 meV, m₃ = 9.81 meV, m₂ = 49.96 meV;
   Σmᵢ = 64.3 meV < 120 meV (Planck 2018) [K]
 - Kohärente Venting-Amplitude **p_vent = 5/24 = |A₅:A₄| / Kissing(D₄)**, algebraisch
@@ -833,7 +868,7 @@ Dok. 322). Offen [S]: Graukörper-Faktoren, Fixpunkt-Rückreaktion.
 ### Dok. 326 — Schwarze Löcher aus Hyperbits und aus FFGFT (DE+EN, je 10 S.)
 
 Vergleich mit Matzkes Hyperbit-Framework — Schwerpunkt Landauer und Bitwerte.
-Konvergenzen: Fermion-Generation = algebraische Grundeinheit, N_c = 3 erzwungen,
+Konvergenzen: Fermion-Generation = algebraische Grundeinheit, N_c = 3 ohne freien Parameter (aus der Wahl von ℤ₃, R180),
 r_s ohne ART. Divergenz: universeller Bitwert [SETZUNG] vs. systemabhängige
 Bit-Energie E_bit = ħc/L [K]. T_H(Matzke)/T_H(KMS) = 1,000000 — der universelle
 Bitwert ist eine Umparametrisierung. n_thresh = 6,41 als universelle Zahl: [X].  
@@ -906,8 +941,9 @@ Neutrinomassen aus Orbifold-Fixpunkten; Δm²₂₁ = 8,16×10⁻⁵ eV² (+8,3 
 
 Schließt die in Dok. 319/320/322 als [S] offene Brücke. Acht Gell-Mann-Operatoren aus
 drei ℤ₃-Eigensektoren von L²(T⁴): 𝔰𝔲(3)-Kommutatorrelationen bewiesen [B].
-N_c = 3 algebraisch notwendig. Confinement = Trialitäts-Selektion T_R = 0.
-U(1)_Y aus vierter Torus-Richtung [B]. SU(2)_L aus ℤ₂-Paarung [B].
+N_c = 3 folgt aus der Wahl von ℤ₃ (R180). Confinement = Trialitäts-Selektion T_R = 0.
+U(1)_Y aus vierter Torus-Richtung [B]. Die 𝔰𝔲(2) der ℤ₂-Paarung liegt in 𝔰𝔲(3);
+SU(2)_L als eigener Faktor ist noch offen [S] (R180).
 sin²θ_W|_GUT = 3/8 aus Spurformel [B].  
 → [DE](2/pdf/321_SU3_Z3_Emergenz_De.pdf) · [EN](2/pdf/321_SU3_Z3_Emergenz_En.pdf)
 
@@ -931,7 +967,7 @@ Exponent p = 19/12 = p_e + 1/(4N_c) geometrisch begründet.
 
 **R79** (22. Aug.): SU(3)_c-Emergenz aus ℤ₃-Trialität [B]. → Dok. 321
 
-**R80** (22. Aug.): SU(2)_L, U(1)_Y, sin²θ_W|_GUT = 3/8 [B]. → Dok. 321
+**R80** (22. Aug.): SU(2)_L, U(1)_Y, sin²θ_W|_GUT = 3/8 [B]. → Dok. 321 (SU(2)_L präzisiert durch R180: noch offen [S])
 
 **R81** (22. Aug.): Weinberg-Winkel sin²θ_W(M_Z) = 0,2308 [K], −0,19 %. Schließt R78. → Dok. 323
 

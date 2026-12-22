@@ -34,14 +34,20 @@ ratio is $R/r\sim2{.}5\times10^{18}$ -- the approximation is exact in the limit.
 Numerical comparisons of cylindrical and toroidal calculations deviate by less
 than $0{.}02\,\%$ for $R/r>10^{12}$.
 
-\textbf{[K]} The modified Hadamard gate with Bell damping for an $n$-qubit system:
+\textbf{[L]} The T0 Hadamard gate is the Hadamard rotation of the Bloch sphere,
+$(x,y,z)\mapsto(z,-y,x)$. With $x=r\cos\theta$, $y=r\sin\theta$ it reads in cylindrical coordinates
 \[
-  H_{\text{T0}}^{(n)}:\; (z,r,\theta)\;\mapsto\;
-  \bigl(r\cdot e^{-\xi\ln(n)/D_f},\;z\cdot e^{-\xi\ln(n)/D_f},\;
-  \theta+\tfrac\pi2\bigr).
+  H_{\text{T0}}:\; (z,r,\theta)\;\mapsto\;
+  \bigl(r\cos\theta,\;\sqrt{z^2+r^2\sin^2\theta},\;\operatorname{atan2}(-r\sin\theta,\,z)\bigr).
 \]
-The transform $(z,r)\to(r,z)$ implements the basis change; the damping factor
-$\exp(-\xi\ln(n)/D_f)$ stabilises the multi-qubit entanglement.
+It is a rotation by $\pi$, invertible, and its square is the identity. The Bell damping for an
+$n$-qubit system is a separate step without renormalisation,
+\[
+  \mathcal D_n:\; (z,r,\theta)\;\mapsto\;(d\,z,\;d\,r,\;\theta),\qquad d=e^{-\xi\ln(n)/D_f}.
+\]
+\textbf{[B]} $\mathcal D_n$ is a depolarising channel: it shortens the Bloch vector, the state
+becomes mixed, and $\mathrm{CHSH}\le2\sqrt2\,d$ holds for all measurement angles. A stabilisation
+of the entanglement does not follow from it (section on decoherence below).
 
 \section{The \texorpdfstring{$\phi$}{phi}-Hierarchical QFT}
 
@@ -69,16 +75,12 @@ $|y/Q-s/r|<1/(2r^2)$. (3) Bell damping increases the signal-to-noise ratio:
 $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 ensuring $P_{\phi\text{-QFT}}\ge P_\text{std}$.
 
-\textbf{[K]} \textbf{Decoherence suppression.} Under phase noise
-$\epsilon\cdot\sigma_z$ with $\epsilon\sim\mathcal N(0,\sigma^2)$, for
-$\epsilon<0{.}1$:
-\[
-  \text{Fidelity}_{\phi\text{-QFT}}
-  = \text{Fidelity}_\text{std}\cdot\exp\!\bigl(\xi\epsilon^2/D_f\bigr)
-  > \text{Fidelity}_\text{std}.
-\]
-The error term is quadratic in $\epsilon$ instead of linear -- this is the
-structural stability advantage.
+\textbf{[X]} \textbf{No decoherence suppression.} The $\xi$ damping is a contraction
+channel $v\mapsto d\,v$ with $d<1$; it shortens the Bloch vector in addition to the noise and
+suppresses none. The comparison with a linear degradation does not hold either: Gaussian
+phase noise $\epsilon\cdot\sigma_z$ with $\epsilon\sim\mathcal N(0,\sigma^2)$ already damps
+quadratically in the standard calculation, with $e^{-\sigma^2/2}$, i.e.\ to $0{.}995$ at
+$\sigma=0{.}1$.
 
 \section{Bell-Test Modifications and CHSH Scaling}
 
@@ -295,21 +297,16 @@ errors $0.382$ and $0.236$ miss the bound $1/(2r^2)\le1/8$ \textbf{[L]} (\texttt
 theorem above depends on both steps. The Pisot property remains correct: the distance of $\phi^k$ to
 the nearest integer tends to zero.
 
-\section{Decoherence Suppression: Complete Proof}
+\section{Decoherence: Why the Bell Damping Suppresses Nothing}
 
-\textbf{[K]} Under phase noise $\epsilon\sim\mathcal N(0,\sigma^2)$, for
-Standard-QFT: $|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)+O(\epsilon^2)$
-(linear degradation). For $\phi$-QFT with Bell damping
-$\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$:
-\[
-  |\alpha_\phi(y)|\;\to\;|\alpha_\phi(y)|\cdot
-  \exp\!\Bigl(-\frac\xi{D_f}\epsilon^2\Bigr)
-  \;\approx\;|\alpha_\phi(y)|\cdot\Bigl(1-\frac\xi{D_f}\epsilon^2\Bigr).
-\]
-Since $\xi\epsilon/D_f\ll1$ for $\epsilon<0{.}1$, we have $1-\xi\epsilon^2/D_f>1-\epsilon$.
-The error term is quadratic in $\epsilon$ instead of linear. For $\sigma=0{.}1$:
-error standard-QFT $\approx10\,\%$, error $\phi$-QFT
-$\approx\xi\sigma^2/D_f\approx4{.}4\times10^{-7}$.
+\textbf{[X]} The earlier calculation assumed a linear degradation
+$|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)$ for the standard QFT
+and, for the $\phi$-QFT with Bell damping $\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$,
+a quadratic error $\xi\epsilon^2/D_f$. Neither holds. Gaussian phase noise averages to
+$e^{-\sigma^2/2}$ in both cases, i.e.\ quadratically; the Bell damping multiplies this factor
+additionally by $d<1$. The Bloch vector becomes shorter, not longer: the $\xi$ damping adds
+noise. A natural error suppression through locking would be a different mechanism and is not
+treated here \textbf{[S]}.
 
 \section{Implementation: Key Code}
 
@@ -430,7 +427,9 @@ outside the A-series framework A010). The English appendix duplicates from
 Doc.~147 are also not adopted.
 References: the correction of the T0 Hadamard map follows Doc.~147 (note of 8~Dec.~2026); the
 lemma and the main theorem of the $\phi$-QFT are corrected there as well and are updated here on
-22~Dec.~2026 (R182). Clarification of $f$ per Doc.~190, R147.
+22~Dec.~2026 (R182), as is the decoherence suppression following the corollary on stability
+in Doc.~147 [X]; on error suppression through locking see Doc.~401, Section~10. Clarification of
+$f$ per Doc.~190, R147.
 
 \section{Use of AI Tools}
 

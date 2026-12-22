@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-327 numbered documents (English versions), generated automatically on 2026-12-12 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+332 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -340,3 +340,8 @@
 | 401 | Deterministic Single Run and Quantum Computing — What works without averaging, where the average is part of the definition, and why superposed phases must be co | [PDF](2/pdf/401_Einzellauf_Quantenrechnen_En.pdf) |
 | 402 | The Koide Amplitude as Equal Weight per Real Sector — Which counting gives Q=2/3, why the kind of mass matters, and where 2 lies in the lattice | [PDF](2/pdf/402_Koide_Sektoren_En.pdf) |
 | 403 | Quantum Gravity in FFGFT — Common Geometric Carrier, Effective Dynamics and Mathematical Consistency | [PDF](2/pdf/403_Quantengravitation_En.pdf) |
+| 404 | Dark Energy as a Projection — What the reading changes, what it does not, and how to test it | [PDF](2/pdf/404_Dunkle_Energie_Projektion_En.pdf) |
+| 405 | Mass Running, Galaxy Rotation, and Cosmological Projection — Tests and New Connections in FFGFT | [PDF](2/pdf/405_FFGFT_Massenlauf_Galaxien_Kosmologie_En.pdf) |
+| 406 | Non-closure and Periods — The FFGFT spiral in the light of the Schanuel proof | [PDF](2/pdf/406_Nichtschliessung_Perioden_En.pdf) |
+| 407 | One Triad, Two Handednesses — What follows from the D_4 lattice of FFGFT alone | [PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) |
+| 408 | From Rolled-Up to Unrolled — Three routes of translation and the closing phase | [PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) |
