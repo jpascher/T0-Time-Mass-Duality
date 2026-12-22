@@ -14,3 +14,8 @@ import FfgftPilot.Quantenrechner
 import FfgftPilot.Koide
 import FfgftPilot.DunkleEnergie
 import FfgftPilot.Quantengravitation
+import FfgftPilot.GitterD4
+import FfgftPilot.Ikosaeder
+import FfgftPilot.CliffordGF9
+import FfgftPilot.Harmonik
+import FfgftPilot.GF9
