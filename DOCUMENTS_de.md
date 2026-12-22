@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-336 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+337 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -349,3 +349,4 @@
 | 409 | Offene Brücken schließen — Gaußsches Gesetz, Vorzeichen der Verschiebungen und SU(2)_L aus Dualität und Dreiheit | [PDF](2/pdf/409_Offene_Bruecken_De.pdf) |
 | 410 | Farbe, Kraftfeld und Wirkung — Farbtripletts aus den Fixpunkten, schwache Drehung und statische Wirkung aus der Dualität | [PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) |
 | 411 | Drei Generationen und ihre Mischung — Koide-Form und Neutrinomischung aus den drei gemeinsamen Fixpunkten | [PDF](2/pdf/411_Generationen_Mischung_De.pdf) |
+| 412 | Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen — Bremsgesetz, kleinste Masse mit Horizont und die Rolle der rechten Drehung | [PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) |

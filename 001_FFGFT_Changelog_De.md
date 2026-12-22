@@ -1980,3 +1980,22 @@ Nachgezogen sind Dok. 320, 323, 340, 348, 372, 384, 407, 409 und 410.
 
 **Prüfskript:** `2/python/Dok411_Skripte/pruef_411_generationen.py` (38/38)
 **Register:** R189 (Brücken geschlossen, zwei Aussagen berichtigt).
+
+## 22. Dezember 2026 — Dok. 412: Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen
+
+### Dok. 412 — Bremsgesetz, kleinste Masse mit Horizont und die Rolle der rechten Drehung (De/En, je 9 Seiten)
+
+Dok. 412 leitet die in Dok. 403 offene Bremsfunktion aus der kleinsten Zeit T₀ = ξ·t_P ab: f = 1 − ρ/ρ_max mit
+ρ_max = 3/(8π ξ²) Planckdichten [B]; gesetzt ist, dass die Rate nur über ihre Phase je Schritt T₀ zählt [SETZUNG]. Der
+Außenraum erhält einen Zusatzterm 4T₀²G²M²/r⁴ [B], ein Horizont entsteht ab M_min = 8ξ/(3√3) m_P = 4,5·10⁻¹² kg [B].
+
+Die drei Kopplungen treffen sich bei 5·10¹⁶ GeV, wenn die rechte Drehung oberhalb von M_R ≈ 10⁹ bis 10¹¹ GeV frei ist [K];
+M_R ist nicht aus ξ abgeleitet [S].
+
+Ausgeschlossen sind die Dichtegrenze ξ⁻⁴ aus Dok. 403, ein Anteil der Verschiebung X bei den Neutrinos und eine gleichmäßige
+Verschiebung Z als Ursache der Quarkmischung [X].
+
+Nachgezogen sind Dok. 323, 350, 403, 410 und 411.
+
+**Prüfskript:** `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (25/25)
+**Register:** R190 (Brücken geschlossen, Dichtegrenze berichtigt).

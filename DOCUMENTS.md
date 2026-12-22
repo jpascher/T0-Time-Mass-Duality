@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-335 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+336 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -348,3 +348,4 @@
 | 409 | Closing Open Bridges — Gauss's law, the sign of the shifts and SU(2)_L from duality and triad | [PDF](2/pdf/409_Offene_Bruecken_En.pdf) |
 | 410 | Colour, Force Field and Action — Colour triplets from the fixed points, weak rotation and static action from the duality | [PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) |
 | 411 | Three Generations and Their Mixing — Koide form and neutrino mixing from the three common fixed points | [PDF](2/pdf/411_Generationen_Mischung_En.pdf) |
+| 412 | Collapse with a Smallest Time and the Meeting Point of the Couplings — Braking law, smallest mass with a horizon and the role of the right-handed rotation | [PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) |

@@ -65,6 +65,22 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen (Dok. 412) · 22. Dezember 2026
+
+Dok. 412 schließt den Kollaps für gleichmäßige Dichte. Weil es in der FFGFT nichts Kürzeres als T₀ = ξ·t_P gibt, kann ein Körper nur mit
+begrenzter Rate zusammenfallen. Er kehrt um, bevor etwas unendlich wird. Ein Horizont entsteht erst ab 1,54·ξ Planckmassen; leichtere
+Schwarze Löcher gibt es nicht.
+
+Die drei Kopplungen verfehlen sich im Standardmodell. In der FFGFT hält die Dreiheit die rechte Drehung bei kleinen Energien fest. Ist sie
+oberhalb von etwa 10⁹ bis 10¹¹ GeV wieder frei, treffen sich alle drei bei 5·10¹⁶ GeV. Aus ξ abgeleitet ist diese Schwelle noch nicht.
+
+Berichtigt ist die Dichtegrenze aus Dok. 403, die der kleinsten Zeit widersprach. Festgehalten sind auch zwei Erklärungen für die Mischung
+von Neutrinos und Quarks, die nicht funktionieren.
+
+[PDF auf Deutsch](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
+[PDF auf Englisch](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_De.tex) · [Python](2/python/Dok412_Skripte/)
+
 ## Drei Generationen und ihre Mischung (Dok. 411) · 22. Dezember 2026
 
 Dok. 411 führt die drei Generationen auf drei Fixpunkte des Trägers zurück. Verschiebt man von einem zum nächsten, tauschen die drei

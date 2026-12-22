@@ -63,6 +63,22 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Collapse with a smallest time and the meeting point of the couplings (Doc. 412) · 22 December 2026
+
+Doc. 412 closes the collapse for uniform density. Because in FFGFT there is nothing shorter than T₀ = ξ·t_P, a body can contract only at a
+limited rate. It turns around before anything becomes infinite. A horizon forms only from 1.54·ξ Planck masses upwards; lighter black holes
+do not exist.
+
+In the Standard Model the three couplings miss each other. In FFGFT the triad holds the right-handed rotation fixed at low energies. If it is
+free again above about 10⁹ to 10¹¹ GeV, all three meet at 5·10¹⁶ GeV. This threshold is not yet derived from ξ.
+
+The density bound of Doc. 403, which contradicted the smallest time, is corrected. Two explanations for the mixing of neutrinos and quarks
+that do not work are recorded as well.
+
+[English PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
+[German PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_En.tex) · [Python](2/python/Dok412_Skripte/)
+
 ## Three generations and their mixing (Doc. 411) · 22 December 2026
 
 Doc. 411 traces the three generations back to three fixed points of the carrier. Shifting from one to the next makes the three copies of
