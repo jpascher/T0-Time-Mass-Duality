@@ -1888,7 +1888,7 @@ hergeleitet.
 
 ## 22. Dezember 2026 — Dok. 408: Vom Eingerollten zum Ausgerollten
 
-### Dok. 408 — Drei Wege der Übersetzung und die Schließungsphase (De/En, je 10 Seiten)
+### Dok. 408 — Drei Wege der Übersetzung und die Schließungsphase (De/En, je 12 Seiten)
 
 Dok. 408 gibt eine Übersetzung an, die die ganze ausgerollte Zeit erfasst und umkehrbar ist: Lässt man zum
 Kreis eine Schließungsphase φ zu, sind alle Phasen zusammen genau die ausgerollte Linie (Bloch, Zak) [E].
@@ -1896,10 +1896,23 @@ Eine Frequenz trägt Modenzahl und Phase zugleich [B]. Verloren geht beim Messak
 aufgezeichnete Phase; damit passen Dok. 270/330 und Dok. 285/333 zusammen.
 
 Der Defekt d = 1/75 als Schließungsphase gibt der Grundmode die Frequenz 74/75 = K_frak, ohne Änderung am
-Operator [B]; die Zuordnung zur Teilchenmasse ist [S]. Der Faktor 100 bleibt [SETZUNG]. Weitere Wege: Summe
-über Moden gleich Summe über Umläufe [E], laufender Defekt in logarithmischer Skala [B]. Die Nichtschließung
-bleibt erhalten, die Phase ist ihr Maß [B]. Der Halbzyklus erscheint als Rand der eindeutigen Karte [B],
-warum die heutige Epoche dort liegt, ist offen [S].
+Operator [B]; die Zuordnung zur Teilchenmasse ist [S]. Die Größe des Defekts kommt aus A040, der Faktor 100 ist
+die motivierte Setzung mit den drei Stützen aus R167 [SETZUNG]. Eine feste Phase kann nur auf einer Richtung
+sitzen, die die Dreiheit festhält: Mit der Vertauschung τ ist längs S¹_m jeder Wert verträglich, mit der Drehung
+A nur Drittel in neun Klassen und längs S¹_m allein gar keiner [B]. Das bestätigt den Ort, an den Dok. 333 den
+Faktor setzt. Obertöne desselben Kreises führt der Korpus nicht, der Faktor kürzt sich aus allen Verhältnissen
+(A040) [B].
 
-**Prüfskript:** `2/python/Dok408_Skripte/pruef_408_einrollen_ausrollen.py` (32/32)
-**Register:** kein Eintrag.
+Teilchen und Antiteilchen liegen auf den Kreisen zu φ und −φ. Dort ist die Frequenz selbstadjungiert, die
+Verschiebung um einen Umlauf dagegen normal, mit derselben Gestalt wie F̂ auf geladenen Paaren; das stimmt mit
+R145 überein [B], die Deutung der Kosinus-Form als Kosinus der Phasen je Umlauf ist [S].
+
+Weitere Wege: Summe über Moden gleich Summe über Umläufe [E], laufender Defekt in logarithmischer Skala [B]. Die
+Nichtschließung bleibt erhalten, die Phase ist ihr Maß [B]; der Nichtabschluss aus Dok. 193 ist davon unabhängig,
+weil er auch im geschlossenen Fall A besteht [B]. Der Halbzyklus ist der Rand der eindeutigen ausgerollten Karte,
+der Antipode, ohne Symmetrieannahme und auch im Fall C [B]; mit dem Anfang als Antipode (Dok. 313) füllt die
+Geschichte ihn [S]. Offen bleibt die Bezugsskala über Epochen (P20, P39) [S]. Dok. 404 (Halbzyklus, offene
+Punkte) verweist auf Dok. 408.
+
+**Prüfskript:** `2/python/Dok408_Skripte/pruef_408_einrollen_ausrollen.py` (47/47)
+**Register:** kein Eintrag (Brückenliste in Dok. 190 angepasst).

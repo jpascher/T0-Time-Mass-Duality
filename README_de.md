@@ -69,8 +69,14 @@ ist damit nicht hergeleitet.
 
 Dok. 408 zeigt, wie sich der eingerollte Kreis vollständig und umkehrbar in die ausgerollte Zeit übersetzen
 lässt: Zum Kreis gehört eine Schließungsphase, und alle Phasen zusammen sind die ausgerollte Linie. Trägt der
-Kreis den Defekt 1/75 als Phase, hat seine Grundmode die Frequenz 74/75, also K_frak. Die Nichtschließung
-bleibt dabei erhalten, die Phase ist ihr Maß. Die Größe des Defekts ist weiterhin gesetzt.
+Kreis den Defekt 1/75 als Phase, hat seine Grundmode die Frequenz 74/75, also K_frak; der Faktor 100 dahinter
+bleibt die motivierte Setzung aus R167. Eine solche Phase kann nur auf einer Richtung sitzen, die die Dreiheit
+festhält, und das ist der Massenkreis, genau die Stelle, an die Dok. 333 den Faktor setzt.
+
+Die Nichtschließung bleibt erhalten, die Phase ist ihr Maß; der tabellarische Nichtabschluss aus Dok. 193 ist
+davon unabhängig. Der Halbzyklus erweist sich als Rand der eindeutigen ausgerollten Karte, als Antipode, ohne
+jede Symmetrieannahme. Offen bleibt die Bezugsskala, mit der die Geschichte diesen Rand in jeder Epoche trifft
+(P20).
 
 [PDF auf Deutsch](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
 [PDF auf Englisch](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·

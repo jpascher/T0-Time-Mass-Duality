@@ -2,7 +2,9 @@
 """Dok. 408 - Wege vom Eingerollten zum Ausgerollten.
 Prueft: (1) Zerlegung der Linie nach Schliessungsphasen, (2) Summe ueber Moden = Summe ueber
 Umlaeufe, auch auf D4 mit Z3, (3) Schliessungsdefekt als Phase: K_frak = 74/75 als Eigenwert,
-(4) laufender Defekt in logarithmischer Skala, (5) kuerzestes Bild und Halbzyklus."""
+(4) laufender Defekt in logarithmischer Skala, (5) kuerzestes Bild und Halbzyklus,
+(6) wo eine feste Schliessungsphase sitzen kann (tau gegen A), (7) Kreise zu phi und -phi und F,
+(8) Produkte: Zusammensetzen, ein Kreis, Verhaeltnisse, (9) fernster Ort und Fall C."""
 from fractions import Fraction as F
 from itertools import product
 import numpy as np
@@ -83,7 +85,7 @@ check("3d schliesst nach genau 75 Umlaeufen", min(k for k in range(1, 200) if (k
 check("3e Obertoene: Verschiebung fest, Faktor (n-1/75)/n nicht K_frak", [freq(n)/n for n in (1, 2, 3)] == [F(74,75), F(149,150), F(224,225)])
 check("3f gleiche Phase, Gegenrichtung n=-1: 76/75", abs(freq(-1)) == F(76, 75))
 check("3g Gegenrichtung mit gespiegelter Phase: wieder 74/75", abs(freq(-1, d)) == K)
-check("3h 25 Umlaeufe geben die Z3-Phase 1/3", 25*d == F(1, 3))
+check("3h 25 Umlaeufe sammeln 1/3 (Teilbarkeit 75 = 3*25)", 25*d == F(1, 3))
 check("3i Massenverhaeltnisse zweier Grundmoden unveraendert", (K*F(7))/(K*F(3)) == F(7, 3))
 
 # Nichtschliessung: Produkte und Schliessungszahl
@@ -117,5 +119,77 @@ th = np.linspace(-20, 20, 40001)
 dist = np.min([abs(th - 2*np.pi*w) for w in range(-6, 7)], axis=0)
 check("5a kuerzester Weg auf dem Kreis hoechstens pi", np.isclose(dist.max(), np.pi, atol=2e-3), f"{dist.max():.4f}")
 check("5b Phase am halben Umlauf: pi*74/75; Phase pi erst bei pi/K_frak", K*F(1, 2) == F(37, 75) and F(1, 2)/K == F(75, 148))
+
+# ---------- 6  Schliessungsphasen auf T^4/Z3: welche sind mit A, welche mit tau vertraeglich
+Ah = .5*np.array([[-1,1,-1,-1],[-1,-1,1,-1],[1,-1,-1,-1],[1,1,1,-1]])   # Spalten wie hA in ZweiHaelften.lean
+check("6a A hat Ordnung 3, Spur -2, erhaelt D4, 1+A+A^T=0", np.allclose(np.linalg.matrix_power(Ah,3), np.eye(4)) and np.isclose(np.trace(Ah), -2)
+      and np.allclose(np.eye(4)+Ah+Ah.T, 0))
+def in_D4s(v):                     # duales Gitter Z^4 u (Z^4 + 1/2)
+    v = np.asarray(v, float); return np.allclose(v, np.round(v)) or np.allclose(v-.5, np.round(v-.5))
+def red(v):                        # kanonischer Vertreter modulo D4* = Z^4 u (Z^4 + (1/2,1/2,1/2,1/2))
+    k1 = tuple(np.round(np.mod(v, 1.0)*6).astype(int) % 6)
+    k2 = tuple(np.round(np.mod(v + .5, 1.0)*6).astype(int) % 6)
+    return min(k1, k2)
+kl = set()
+for w in product(range(6), repeat=4):
+    w = np.array(w)/6
+    if in_D4s((np.eye(4)-Ah.T)@w): kl.add(red(w))
+basisD4 = [np.array(b) for b in ([1,-1,0,0],[0,1,-1,0],[0,0,1,-1],[0,0,1,1])]
+drittel = all(abs(3*np.dot(np.array(c)/6, b) - round(3*np.dot(np.array(c)/6, b))) < 1e-9 for c in kl for b in basisD4)
+check("6b mit A vertraegliche Schliessungsphasen: genau 9 Klassen, alle Phasen in Dritteln", len(kl) == 9 and drittel, f"{len(kl)} Klassen")
+w75 = np.array([0, 0, 0, 1/150])                 # Phase 1/75 laengs (0,0,0,2)
+vielf = [k for k in range(1, 301) if in_D4s((np.eye(4)-Ah.T)@(k*w75))]
+check("6c Phase laengs S1_m allein: mit A nur vertraeglich, wenn sie verschwindet (k*w nur fuer k = 0 mod 150)",
+      vielf == [150, 300] and np.isclose(150*np.dot(w75, [0,0,1,1]) % 1, 0) and np.isclose(np.dot(w75, [0,0,0,2]), 1/75),
+      f"vertraeglich fuer k = {vielf}")
+check("6d (1-A)(2+A) = 3: jede mit A vertraegliche Phase hat dritte Potenz 1", np.allclose((np.eye(4)-Ah)@(2*np.eye(4)+Ah), 3*np.eye(4)))
+tau = np.array([[0,0,1,0],[1,0,0,0],[0,1,0,0],[0,0,0,1]], float)   # Dok. 321: x1->x2->x3, x4 fest
+check("6e tau haelt x4 fest: jede Phase laengs S1_m ist mit tau vertraeglich",
+      all(in_D4s((np.eye(4)-tau.T)@np.array([0,0,0,s])) for s in (1/150, .123, np.pi/10)))
+
+# ---------- 7  Kreise zu phi und -phi: Selbstadjungiertheit und Spiegelung
+def lap(phase, N=60):
+    L = np.zeros((N, N), complex)
+    for i in range(N):
+        L[i, i] = 2; L[i, (i+1) % N] -= 1; L[(i+1) % N, i] -= 1
+    L[N-1, 0] = -np.exp(1j*phase); L[0, N-1] = -np.exp(-1j*phase)   # Sprung um den Umlauf
+    return L*N**2
+ph = -2*np.pi/75
+Lp, Lm = lap(ph), lap(-ph)
+check("7a Laplace mit Schliessungsphase ist hermitesch, fuer phi und -phi", np.allclose(Lp, Lp.conj().T) and np.allclose(Lm, Lm.conj().T))
+check("7b Spektren zu phi und -phi gleich (Spiegelung durch komplexe Konjugation)",
+      np.allclose(np.sort(np.linalg.eigvalsh(Lp)), np.sort(np.linalg.eigvalsh(Lm))) and np.allclose(Lp.conj(), Lm))
+r = np.array([.6, .3, .1]); th = np.array([.4, -.2, .9])          # Gewichte r_n, Phasen theta_n (Dok. 327)
+fk = (r*np.exp(1j*th)).sum()
+check("7c Realteil auf dem Paar = Kosinus-Form sum r_n cos theta_n", np.isclose(fk.real, (r*np.cos(th)).sum())
+      and np.isclose(np.linalg.norm(np.diag([fk, np.conj(fk)]) - np.diag([fk, np.conj(fk)]).conj().T, 2), 2*abs(fk.imag)))
+Fp = np.diag([fk, np.conj(fk)]); J = lambda M: np.array([[0,1],[1,0]]) @ M.conj() @ np.array([[0,1],[1,0]])
+T = np.diag([np.exp(1j*ph), np.exp(-1j*ph)])
+check("7d F auf einem geladenen Paar: normal, mit J vertauschbar, nicht hermitesch, wie die Verschiebung um einen Umlauf",
+      np.allclose(Fp@Fp.conj().T, Fp.conj().T@Fp) and np.allclose(J(Fp), Fp) and not np.allclose(Fp, Fp.conj().T)
+      and np.allclose(J(T), T) and not np.allclose(T, T.conj().T))
+
+# ---------- 8  Produkte und Verhaeltnisse: Phase 2 phi und 0
+phi = -d
+Ri, Rj = F(3, 7), F(5, 11)                       # zwei Kreise (Perioden), Grundmoden mit Faktor K je Kreis
+nu_prod = K/Ri + K/Rj                            # Frequenzen addieren sich beim Produkt
+Rij = 1/(1/Ri + 1/Rj)                            # Kreis zur Summe der Massen (1/R ~ m)
+check("8a Zusammensetzen: Produkt der Grundmoden zweier Kreise = Grundmode zur Summe der Massen, wieder Phase phi",
+      nu_prod*Rij == K and nu_prod*Rij - 1 == phi)
+check("8b Verhaeltnisse frei vom Defekt: (K m_i)/(K m_j) = m_i/m_j", (K/Ri)/(K/Rj) == Rj/Ri)
+check("8c k Grundmoden desselben Kreises: Phase k phi, gleich phi nur fuer k = 1 + 75 m",
+      [k for k in range(1, 200) if (k*phi - phi) % 1 == 0] == [1, 76, 151])
+check("8d zwei Quanten 2 - 2/75 gegen Oberton 2 - 1/75: verschieden nur mit Defekt",
+      2*K != 2 - d and 2*(1 - F(0)) == 2 - F(0))
+
+# ---------- 9  Halbzyklus: fernster Ort und Fall C
+Lk = lambda n: 1 - 100*xs[n]
+check("9a fernster Ort auf dem Kreis: halber Umfang, jenseits davon spiegeln sich die Abstaende",
+      np.isclose(dist.max(), np.pi, atol=2e-3) and np.allclose(np.min([abs((np.pi+.7) - 2*np.pi*w) for w in range(-3,4)]),
+                                                              np.min([abs((np.pi-.7) - 2*np.pi*w) for w in range(-3,4)])))
+drift = max(abs(np.pi/Lk(n) - np.pi/Lk(n+1)) for n in range(0, 2000))
+check("9b Fall C: die Richtung bleibt ein Winkel, der Antipode wandert je Umlauf um weniger als 1e-3 gegen pi",
+      drift < 1e-3 and abs(np.pi/Lk(100000) - np.pi) < 1e-4 < abs(np.pi/Lk(0) - np.pi),
+      f"pi/K: {np.pi/Lk(0):.5f} -> {np.pi/Lk(1000):.5f} -> {np.pi/Lk(100000):.6f}")
 print(f"\nErgebnis: {ok}/{tot}")
 raise SystemExit(0 if ok == tot else 1)

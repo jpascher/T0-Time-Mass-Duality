@@ -67,8 +67,13 @@ therefore not derived.
 
 Doc. 408 shows how the rolled-up circle can be translated completely and invertibly into unrolled time: a
 closing phase belongs to the circle, and all phases together are the unrolled line. If the circle carries the
-defect 1/75 as its phase, its fundamental mode has the frequency 74/75, that is K_frak. Non-closure is
-preserved, and the phase is its measure. The size of the defect is still stipulated.
+defect 1/75 as its phase, its fundamental mode has the frequency 74/75, that is K_frak; the factor 100 behind it
+remains the motivated stipulation of R167. Such a phase can only sit on a direction that the triad leaves fixed,
+which is the mass circle, the very place where Doc. 333 puts the factor.
+
+Non-closure is preserved, and the phase is its measure; the tabular non-closure of Doc. 193 is independent of it.
+The half cycle turns out to be the edge of the unambiguous unrolled map, the antipode, without any symmetry
+assumption. What remains open is the reference scale that makes the history meet this edge in every epoch (P20).
 
 [English PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
 [German PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
