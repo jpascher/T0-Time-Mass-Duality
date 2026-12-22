@@ -2058,22 +2058,26 @@ Nachgezogen sind Dok. 025, 313, 404, 408, 409 und 414.
 **Prüfskript:** `2/python/Dok415_Skripte/pruef_415_massenlauf_dual.py` (18/18)
 **Register:** R193 (Ableitung der Friedmann-Gleichung berichtigt, Aussagen zu dunklen Bestandteilen eingeschränkt).
 
-## 22. Dezember 2026 — Dok. 416: Galaxien im Gleichgewicht
+## 22. Dezember 2026 — Dok. 416: Galaxien im Gleichgewicht (überarbeitet am 23. Dezember 2026)
 
-### Dok. 416 — Ein Medium, dessen Menge die sichtbare Masse festlegt (De/En, je 11 Seiten)
+### Dok. 416 — Masseseite und Zeitseite halten sich die Waage (De/En, je 11 Seiten)
 
-Ein Medium, das im Gleichgewicht mit seiner eigenen Schwerkraft steht und auf jede Kugel um eine Masse M mit derselben Kraft F drückt, gibt genau
-a² = a_N² + a_N a₀ mit a₀ = 2F/M [B]. Gesetzt ist F = M a_bg mit a_bg aus Dok. 308 [SETZUNG]; der Faktor 2 folgt dann [B]. Der Druck ist das
-gemischte Glied der beiden Feldenergien und bleibt gleich, wenn man sie tauscht [B].
+Die erste Fassung beschrieb das Gleichgewicht als ein Medium mit eigener Masse. Das war nicht nötig und ist ersetzt. An jedem Ort ziehen zwei Seiten, die Masse
+und der geschlossene Raum um sie. Gesetzt ist, dass ihr Produkt fest ist wie in T̃·m = 1 und dass die sichtbare Masse ihren Mittelwert um Newtons Wert hebt
+[SETZUNG]. Dann ist die halbe Differenz a = √(a_N² + a_N a₀) mit a₀ = 2 a_bg, also das Gesetz aus Dok. 308 samt dem Faktor 2 [B]. Die Feldgleichung dazu hat zu jeder
+Massenverteilung genau eine Lösung [B], und in der Rechnung stellt sie sich von vier verschiedenen Anfängen her ein [K].
 
-Simulation mit 40 000 Teilchen: Einmal erreicht, bleibt das Gleichgewicht bestehen. Es stellt sich von zu wenig und von zu viel her ein, wenn die Menge
-sich anpassen kann, nicht aber durch Wärme allein [K]. 147 Galaxien aus SPARC, a₀ aus ξ, nichts angepasst: gemessene Beschleunigung im Mittel um 3 %
-(M/L = 0,6) oder 15 % (M/L = 0,5) größer als gerechnet, Streuung 0,14 dex; die Kraft je Masse hängt über vier Zehnerpotenzen nicht von der Masse ab
-und beträgt 1,03 oder 1,17 a_bg [K]. Ein Medium, das nur einfällt (v³ ∝ M), ist ausgeschlossen [X].
+147 Galaxien aus SPARC, a_bg aus ξ, nichts angepasst: gemessene Beschleunigung im Mittel um 4 % (M/L = 0,6) oder 15 % (M/L = 0,5) größer als gerechnet, Streuung
+0,14 oder 0,13 dex; der Hintergrund hängt über vier Zehnerpotenzen nicht von der Masse ab [K]. Milchstraße bei der Sonne 203 statt 229 km/s [K].
 
-Offen: woraus das Medium besteht und wie es sich austauscht; in Galaxienhaufen fehlt die Hälfte; Galaxien ohne Medium; Wachstum der Strukturen [S].
+Planeten und Sternhaufen folgen Newton, wenn eine Masse für die Zeitseite nur geglättet zählt [SETZUNG]. Pal 4, Pal 14 und die Zwerggalaxien verlangen dafür eine Länge
+von etwa 50 bis 250 pc [K]; ξ²R_H = 80 pc liegt darin, ist aber nicht hergeleitet [S]. Für das Wachstum der Strukturen genügt die sichtbare Materie, bei 100 Mpc
+ist es eher zu stark [K].
 
-Nachgezogen sind Dok. 308 und 414.
+Nicht gelöst: Galaxienhaufen (3,7- statt 6,7-fach), der Bullet Cluster (Linsenbild am falschen Ort), nahe Begleiter der Milchstraße sowie DF2, DF4 und DF9 [K]. Die Aussage
+der ersten Fassung, der Ort des Linsenbilds passe, war falsch.
 
-**Prüfskript:** `2/python/Dok416_Skripte/pruef_416_gleichgewicht.py` (21/21), Simulation `sim_416.c`, Abbildung `abb_416.py`
-**Register:** R194 (Kraftgesetz aus Dok. 308 als Gleichgewicht, Aussagen in Dok. 308 und 414 eingeschränkt).
+Nachgezogen sind Dok. 308, 414 und 415.
+
+**Prüfskript:** `2/python/Dok416_Skripte/pruef_416_gleichgewicht.py` (26/26), Simulation `sim_416.c`, Abbildung `abb_416.py`
+**Register:** R194 (Kraftgesetz aus Dok. 308 folgt aus dem Gleichgewicht von Masse und Zeit; Aussagen in Dok. 308 und 414 berichtigt).

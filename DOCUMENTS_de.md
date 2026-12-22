@@ -353,4 +353,4 @@
 | 413 | Wie Schwarze Löcher enden — Stoßwelle, Lebensdauer und eine Vorhersage für kleine Löcher | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) |
 | 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a₀, zwei Berichtigungen und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
 | 415 | Massenlauf ohne dunkle Bestandteile — Wo das Λ-Modell hereinkam, und was Dualität und geschlossener Raum stattdessen geben | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
-| 416 | Galaxien im Gleichgewicht — Ein Medium, dessen Menge die sichtbare Masse festlegt | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
+| 416 | Galaxien im Gleichgewicht — Masseseite und Zeitseite halten sich die Waage | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |

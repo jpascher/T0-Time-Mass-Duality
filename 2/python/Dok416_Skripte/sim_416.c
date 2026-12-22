@@ -1,4 +1,4 @@
-/* Dok. 416: Medium um eine Galaxie, kugelsymmetrisch, stossfreie Teilchen mit eigener Schwerkraft.
+/* Dok. 416, Abschnitt 6: ein Stoff um eine Galaxie, kugelsymmetrisch, stossfreie Teilchen mit eigener Schwerkraft.
    Einheiten G = M = a0 = 1: Laenge r_M = sqrt(GM/a0), Geschwindigkeit (GMa0)^(1/4), Zeit t0 = (GM/a0^3)^(1/4).
    Aufruf durch pruef_416_gleichgewicht.py --gross; einzeln:
      gcc -O3 -march=native -ffast-math sim_416.c -o sim_416 -lm
@@ -17,7 +17,7 @@ static double U(void){sd^=sd<<13;sd^=sd>>7;sd^=sd<<17;return (sd>>11)*(1.0/90071
 static double Ga(void){return sqrt(-2*log(U()+1e-300))*cos(6.283185307179586*U());}
 static double T(const double*t,double r){double x=(log(r)-lr0)/dlr;if(x<0)return t[0];int i=(int)x;if(i>=NT-1)return t[NT-1];double f=x-i;return t[i]*(1-f)+t[i+1]*f;}
 static int N;static double *r,*vr,*vt,*m,*a,H[NB+2],C[NB+2],l0,dl,rmin=0.02,fb;
-static void kraft(void){                       /* Masse innerhalb r: Medium gezaehlt, sichtbare Masse aus der Tabelle */
+static void kraft(void){                       /* Masse innerhalb r: Stoff gezaehlt, sichtbare Masse aus der Tabelle */
   for(int k=0;k<=NB;k++)H[k]=0;
   for(int i=0;i<N;i++){int k=r[i]<=rmin?-1:(int)((log(r[i])-l0)/dl);if(k>=NB)k=NB-1;H[k+1]+=m[i];}
   C[0]=0;for(int k=0;k<=NB;k++)C[k+1]=C[k]+H[k];

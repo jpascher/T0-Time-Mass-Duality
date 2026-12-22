@@ -65,17 +65,17 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
-## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026
+## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026, überarbeitet am 23. Dezember
 
-Warum ziehen sich Massen in Galaxien stärker an, als ihre sichtbare Materie es zulässt? Dok. 416 rechnet das als Gleichgewicht durch. Umgibt jede
-Galaxie ein Medium, das sein eigenes Gewicht trägt und auf jede Kugel mit derselben Kraft drückt, dann folgt genau das Gesetz aus Dok. 308. Planeten
-spüren davon nichts, weil das Medium an einem einzelnen Stern vorbeiströmt.
+Warum ziehen sich Massen in Galaxien stärker an, als ihre sichtbare Materie es zulässt? Nach Dok. 416 ist es ein Gleichgewicht. An jedem Ort
+ziehen zwei Seiten, die Masse und der geschlossene Raum um sie herum, und beide sind Kehrwerte voneinander wie in T̃·m = 1. Daraus folgt genau das Gesetz
+aus Dok. 308. Dunkle Materie als eigener Stoff kommt darin nicht vor.
 
-In der Simulation stellt sich das Gleichgewicht ein, wenn das Medium entstehen und vergehen kann. In 147 gemessenen Galaxien ist die Kraft je Masse im
-Mittel überall gleich, über vier Zehnerpotenzen der Masse, und ihr Wert passt zu dem aus ξ.
+Das Gleichgewicht ist eindeutig, und in der Rechnung stellt es sich von jedem Anfang her ein. In 147 gemessenen Galaxien trifft es die Beschleunigungen im
+Mittel auf 4 bis 15 %, mit dem Hintergrund aus ξ und ohne Anpassung. Auch für das Wachstum der Strukturen genügt damit die sichtbare Materie.
 
-Damit braucht die FFGFT für die Galaxien etwas, das Masse hat und nicht leuchtet. Seine Menge ist aber keine freie Zahl mehr. Offen sind, woraus es
-besteht, die Galaxienhaufen und das Wachstum der Strukturen.
+Damit Planeten und Sternhaufen stimmen, darf eine Masse für die Zeitseite nur geglättet zählen, über etwa 50 bis 250 Parsec. Woher diese Länge kommt, ist
+offen. Nicht gelöst sind Galaxienhaufen, der Bullet Cluster und einige Zwerggalaxien.
 
 [PDF auf Deutsch](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·

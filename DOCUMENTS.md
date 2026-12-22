@@ -352,4 +352,4 @@
 | 413 | How Black Holes End — Shock wave, lifetime and a prediction for small holes | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) |
 | 414 | Dark Matter as the Charge of the Time Cycle — Transition at a₀, two corrections and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
 | 415 | Mass Drift Without Dark Components — Where the Λ model came in, and what duality and the closed space give instead | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
-| 416 | Galaxies in Equilibrium — A medium whose amount is determined by the visible mass | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |
+| 416 | Galaxies in Equilibrium — The mass side and the time side balance each other | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |

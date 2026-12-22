@@ -1,33 +1,33 @@
 #!/usr/bin/env python3
-"""Abbildung zu Dok. 416 (De/En). Daten: abb_416_daten.json, erzeugt mit sim_416.c und pruef_416_gleichgewicht.py:
-v bei r = 4 (Einheiten G = M = a0 = 1) gegen die Zeit; je Galaxie log10 der sichtbaren Masse und Kraft je Masse in a_bg (M/L = 0,6).
+"""Abbildung zu Dok. 416 (De/En). Links die zwei Seiten um eine Galaxie nach dem Satz in Abschnitt 1 (sichtbare Masse als
+Plummer-Kugel mit Halbmesser 0,5 r_M, r_M^2 = GM/a0); rechts gemessene Beschleunigung gegen die nach Newton aus SPARC
+(abb_416_daten.json: log10 von a_N und a in m/s^2, M/L = 0,6, 2696 Punkte aus 147 Galaxien).
 Aufruf: python3 abb_416.py [Zielordner]; schreibt 416_gleichgewicht_De.pdf und 416_gleichgewicht_En.pdf. numpy, matplotlib."""
 import json, os, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"abb_416_daten.json")))
-T={"De":dict(x="Zeit in $t_0$",y="Umlaufgeschwindigkeit / Sollwert",viel="4-fache Menge",wenig="0,03-fache Menge",wachs="wachsende Galaxie",mit="mit Austausch:",o3="3-fache Menge, ohne Austausch",o03="0,3-fache Menge, ohne Austausch",
-             mx="sichtbare Masse in Sonnenmassen",my="Kraft je Masse in $a_{\\mathrm{bg}}$",g="einzelne Galaxie",md="Median mit Fehler",xi="Wert aus $\\xi$",v3="Medium, das nur einfällt"),
-   "En":dict(x="Time in $t_0$",y="Orbital velocity / target value",viel="4 times the amount",wenig="0.03 times the amount",wachs="growing galaxy",mit="with exchange:",o3="3 times the amount, no exchange",o03="0.3 times the amount, no exchange",
-             mx="Visible mass in solar masses",my="Force per mass in $a_{\\mathrm{bg}}$",g="single galaxy",md="median with error",xi="value from $\\xi$",v3="medium that only falls in")}
+AB=1.033e-10/2; D=np.array(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"abb_416_daten.json")))["log_aN_a"])
+T={"De":dict(x="Abstand in $r_M$",y="Beschleunigung in $a_{\\mathrm{bg}}$",m="Masseseite $a_+$",t="Zeitseite $a_-$",a="Anziehung $a$",n="Newton $a_N$",x2="nach Newton $a_N$ in m/s$^2$",y2="gemessen $a$ in m/s$^2$",p="Messpunkt",md="Median, 16 bis 84 %",z="zwei Seiten",nn="Newton"),
+   "En":dict(x="Distance in $r_M$",y="Acceleration in $a_{\\mathrm{bg}}$",m="mass side $a_+$",t="time side $a_-$",a="attraction $a$",n="Newton $a_N$",x2="Newton $a_N$ in m/s$^2$",y2="measured $a$ in m/s$^2$",p="data point",md="median, 16 to 84 %",z="two sides",nn="Newton")}
 STIL={"font.family":"DejaVu Sans","mathtext.fontset":"dejavusans","font.size":7.5,"axes.labelsize":8,"xtick.labelsize":7,"ytick.labelsize":7,"legend.fontsize":7,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"legend.frameon":False,"axes.linewidth":.7}
 def bild(l):
-    t=T[l]; fig,(a,b)=plt.subplots(1,2,figsize=(6.3,2.75),layout="constrained"); z=np.array(D["t"]); v=lambda k:np.array(D["v4"][k])/D["v4_soll"]
+    t=T[l]; fig,(a,b)=plt.subplots(1,2,figsize=(6.3,2.85),layout="constrained")
+    r=np.geomspace(.12,40,400); aN=2*r/(r*r+.25)**1.5; g=np.sqrt(aN**2+2*aN); mi=1+aN     # Einheiten a_bg; a0 = 2 a_bg
     a.axhline(1,color="#9a9a9a",lw=.8,zorder=0)
-    for k,c,ls,n in(("4","#1f4e9c","-",t["viel"]),("0,03","#1f4e9c",(0,(4,1.6)),t["wenig"]),("wachsend","#c8641b",(0,(1.2,1.2)),t["wachs"])): a.plot(z,v(k),color=c,ls=ls,lw=1.5,label=n)
-    for k,n,y in(("3 ohne",t["o3"],2.42),("0,3 ohne",t["o03"],.40)): a.plot(z,v(k),color="#6B6B6B",lw=1.1); a.text(99,y,n,ha="right",va="center",fontsize=7,color="#555555")
-    a.legend(title=t["mit"],title_fontsize=7,loc="center right",bbox_to_anchor=(1.0,.60),alignment="left",handlelength=2.6,labelspacing=.3); a.set(xlabel=t["x"],ylabel=t["y"],xlim=(-2,102),ylim=(.25,2.6),yticks=[.5,1,1.5,2,2.5])
-    M,F=np.array(D["galaxien"]).T; b.plot(10**M,F,"o",ms=2.8,mfc="#9db4d6",mec="none",label=t["g"],zorder=2)
-    rg=np.random.default_rng(1); gr=np.quantile(M,np.linspace(0,1,7)); xs=[];ys=[];e=[]
-    for i in range(6):
-        j=(M>=gr[i])&(M<=gr[i+1]); q=[np.median(F[j][rg.integers(0,j.sum(),j.sum())]) for _ in range(1000)]; xs.append(10**np.median(M[j])); ys.append(np.median(F[j])); e.append(np.percentile(q,[16,84]))
-    e=np.array(e).T; b.errorbar(xs,ys,yerr=[ys-e[0],e[1]-ys],fmt="D",ms=4,color="#1f4e9c",capsize=2,lw=1.1,label=t["md"],zorder=4)
-    x=np.array([7.4,11.8]); b.axhline(1,color="#222222",lw=1,zorder=1,label=t["xi"]); b.plot(10**x,np.median(F)*10**((x-np.median(M))/3),color="#c8641b",ls=(0,(4,1.6)),lw=1.2,zorder=1,label=t["v3"])
-    b.set(xscale="log",yscale="log",xlabel=t["mx"],ylabel=t["my"],xlim=(10**7.35,10**11.85),ylim=(.05,40),yticks=[.1,.3,1,3,10],yticklabels=["0,1","0,3","1","3","10"] if l=="De" else ["0.1","0.3","1","3","10"]); b.minorticks_off()
-    b.legend(loc="upper left",ncols=2,columnspacing=1.,handlelength=2.2,labelspacing=.3,borderaxespad=0)
-    for ax,k in((a,"a"),(b,"b")): ax.text(-.17,1.02,k,transform=ax.transAxes,fontweight="bold",fontsize=10)
-    if l=="De": a.yaxis.set_major_formatter(lambda y,_:f"{y:.1f}".replace(".",","))
+    a.plot(r,mi+g,color="#1f4e9c",lw=1.6); a.plot(r,mi-g,color="#c8641b",lw=1.6,ls=(0,(4,1.6))); a.plot(r,g,color="#222222",lw=1.6); a.plot(r,aN,color="#6B6B6B",lw=1.2,ls=(0,(1.2,1.2)))
+    for x,y,s,c,ha in((3.,2.75,t["m"],"#1f4e9c","left"),(.16,.33,t["t"],"#a34f12","left"),(12.5,.235,t["a"],"#222222","left"),(4.4,.05,t["n"],"#555555","right")): a.text(x,y,s,color=c,fontsize=7.5,ha=ha,va="center")
+    a.set(xscale="log",yscale="log",xlabel=t["x"],ylabel=t["y"],xlim=(.12,42),ylim=(.02,20),xticks=[.2,1,5,20],yticks=[.03,.1,.3,1,3,10]); f=(lambda v,_:f"{v:g}".replace(".",",")) if l=="De" else (lambda v,_:f"{v:g}")
+    a.xaxis.set_major_formatter(f); a.yaxis.set_major_formatter(f); a.minorticks_off()
+    x,y=D.T; b.plot(10**x,10**y,".",ms=1.8,color="#9db4d6",mew=0,zorder=1,label=t["p"]); q=np.logspace(-12.3,-8,200)
+    b.plot(q,q,color="#6B6B6B",lw=1.2,ls=(0,(1.2,1.2)),zorder=2,label=t["nn"]); b.plot(q,np.sqrt(q*q+2*AB*q),color="#222222",lw=1.5,zorder=3,label=t["z"])
+    gr=np.quantile(x,np.linspace(0,1,11)); xs,ys,lo,hi=[],[],[],[]
+    for i in range(10):
+        j=(x>=gr[i])&(x<=gr[i+1]); xs.append(np.median(x[j])); m,u,o=np.percentile(y[j]-x[j],[50,16,84]); ys.append(xs[-1]+m); lo.append(xs[-1]+u); hi.append(xs[-1]+o)
+    X,Y,L,H=(10**np.array(v) for v in(xs,ys,lo,hi)); b.errorbar(X,Y,yerr=[Y-L,H-Y],fmt="D",ms=3.4,color="#1f4e9c",capsize=1.8,lw=1,zorder=4,label=t["md"])
+    b.set(xscale="log",yscale="log",xlabel=t["x2"],ylabel=t["y2"],xlim=(3e-13,1.2e-8),ylim=(2e-12,1.2e-8),xticks=[1e-12,1e-11,1e-10,1e-9],yticks=[1e-11,1e-10,1e-9]); b.minorticks_off()
+    h,k=b.get_legend_handles_labels(); o=[k.index(s) for s in(t["p"],t["md"],t["z"],t["nn"])]; b.legend([h[i] for i in o],[k[i] for i in o],loc="upper left",handlelength=2.2,labelspacing=.3,borderaxespad=0,markerscale=1.3)
+    for ax,s in((a,"a"),(b,"b")): ax.text(-.17,1.02,s,transform=ax.transAxes,fontweight="bold",fontsize=10)
     return fig
 if __name__=="__main__":
     ziel=sys.argv[1] if len(sys.argv)>1 else "."

@@ -63,17 +63,17 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
-## Galaxies in equilibrium (Doc. 416) · 22 December 2026
+## Galaxies in equilibrium (Doc. 416) · 22 December 2026, revised 23 December
 
-Why do masses in galaxies attract each other more strongly than their visible matter allows? Doc. 416 calculates this as an equilibrium. If every galaxy
-is surrounded by a medium that supports its own weight and presses on every sphere with the same force, exactly the law from Doc. 308 follows. Planets
-do not notice it, because the medium streams past a single star.
+Why do masses in galaxies attract each other more strongly than their visible matter allows? According to Doc. 416 it is an equilibrium. Two sides
+pull at every place, the mass and the closed space around it, and the two are reciprocal to each other as in T̃·m = 1. Exactly the law from Doc. 308
+follows from this. Dark matter as a substance of its own does not occur in it.
 
-In the simulation the equilibrium establishes itself if the medium can form and vanish. In 147 measured galaxies the force per mass is the same
-everywhere on average, over four powers of ten in mass, and its value agrees with the one from ξ.
+The equilibrium is unique, and in the calculation it establishes itself from every starting point. In 147 measured galaxies it matches the accelerations to 4
+to 15 % on average, with the background from ξ and without fitting. The visible matter is then also sufficient for the growth of structure.
 
-FFGFT thus needs something in galaxies that has mass and does not shine. Its amount, however, is no longer a free number. What it consists of, galaxy
-clusters and the growth of structure remain open.
+For planets and star clusters to come out right, a mass may count for the time side only in smoothed form, over about 50 to 250 parsecs. Where this length
+comes from is open. Galaxy clusters, the Bullet Cluster and some dwarf galaxies remain unsolved.
 
 [English PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
