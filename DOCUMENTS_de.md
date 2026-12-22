@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-333 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+334 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -346,3 +346,4 @@
 | 406 | Nichtschließung und Perioden — Die FFGFT-Spirale im Licht des Schanuel-Beweises | [PDF](2/pdf/406_Nichtschliessung_Perioden_De.pdf) |
 | 407 | Eine Dreiheit, zwei Händigkeiten — Was aus dem D_4-Gitter der FFGFT allein folgt | [PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) |
 | 408 | Vom Eingerollten zum Ausgerollten — Drei Wege der Übersetzung und die Schließungsphase | [PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) |
+| 409 | Offene Brücken schließen — Gaußsches Gesetz, Vorzeichen der Verschiebungen und SU(2)_L aus Dualität und Dreiheit | [PDF](2/pdf/409_Offene_Bruecken_De.pdf) |

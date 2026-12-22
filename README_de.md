@@ -65,18 +65,34 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Offene Brücken schließen (Dok. 409) · 22. Dezember 2026
+
+Dok. 409 löst mehrere Punkte aus der Liste offener Brücken im Korrekturregister. Das exakte Gaußsche Gesetz für den
+freien Fall folgt aus der Dualität von Zeit und Masse: Eine Gleichung, die nur von Verhältnissen abhängt und beide Seiten
+gleich behandelt, lässt nichts anderes zu. Bisher war es gesetzt.
+
+Die Dreiheit des Trägers liefert das Vorzeichen der Verschiebungen selbst und lässt genau die Algebren von SU(3), SU(2) und
+U(1) übrig. Die SU(2) ist ein eigener Faktor und wirkt nur links, weil die Dreiheit die rechte Seite besetzt. Wie daraus
+ein Kraftfeld wird, bleibt offen.
+
+Außerdem bringt der Lauf mit zwei Schleifen die starke Kopplung bei der Z-Masse von 7 % auf 1 % an den Messwert heran, und
+die beiden Restpunkte der Hawking-Rechnung sind erledigt.
+
+[PDF auf Deutsch](2/pdf/409_Offene_Bruecken_De.pdf) ·
+[PDF auf Englisch](2/pdf/409_Offene_Bruecken_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_De.tex) · [Python](2/python/Dok409_Skripte/)
+
 ## Vom Eingerollten zum Ausgerollten (Dok. 408) · 22. Dezember 2026
 
 Dok. 408 zeigt, wie sich der eingerollte Kreis vollständig und umkehrbar in die ausgerollte Zeit übersetzen
-lässt: Zum Kreis gehört eine Schließungsphase, und alle Phasen zusammen sind die ausgerollte Linie. Trägt der
-Kreis den Defekt 1/75 als Phase, hat seine Grundmode die Frequenz 74/75, also K_frak; der Faktor 100 dahinter
-bleibt die motivierte Setzung aus R167. Eine solche Phase kann nur auf einer Richtung sitzen, die die Dreiheit
-festhält, und das ist der Massenkreis, genau die Stelle, an die Dok. 333 den Faktor setzt.
+lässt: Man führt je Umlauf eine Schließungsphase mit, und alle Phasen zusammen sind die ausgerollte Linie.
+Eingerollt gibt es nur ganze Windungen. Der Defekt 1/75 entsteht erst am durchlaufenen Weg und gibt der Grundmode
+die Frequenz 74/75, also K_frak: 74 ganze Windungen auf 75 Umläufe. Der Faktor 100 dahinter ist die motivierte
+Setzung aus R167.
 
-Die Nichtschließung bleibt erhalten, die Phase ist ihr Maß; der tabellarische Nichtabschluss aus Dok. 193 ist
-davon unabhängig. Der Halbzyklus erweist sich als Rand der eindeutigen ausgerollten Karte, als Antipode, ohne
-jede Symmetrieannahme. Offen bleibt die Bezugsskala, mit der die Geschichte diesen Rand in jeder Epoche trifft
-(P20).
+Die Nichtschließung bleibt erhalten, die Phase ist ihr Maß. Der Halbzyklus ist der Rand der eindeutigen
+ausgerollten Karte und gehört zu einer bestimmten Epoche nahe bei heute. Die Bezugsskala dafür ist die
+Abschlusslänge, gemessen am mitlaufenden Kammerton. Gesetzt bleibt ihr Zahlenwert, der kosmische Anker.
 
 [PDF auf Deutsch](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
 [PDF auf Englisch](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·

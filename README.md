@@ -63,17 +63,33 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Closing open bridges (Doc. 409) · 22 December 2026
+
+Doc. 409 solves several points from the list of open bridges in the register of corrections. The exact Gauss law for
+free fall follows from the duality of time and mass: an equation that depends only on ratios and treats both sides alike
+admits nothing else. Until now it had been stipulated.
+
+The triad of the carrier supplies the sign of the shifts itself and leaves exactly the algebras of SU(3), SU(2) and U(1). The
+SU(2) is a factor of its own and acts only on the left, because the triad occupies the right side. How this becomes a force
+field remains open.
+
+In addition, running with two loops brings the strong coupling at the Z mass from 7 % to 1 % of the measured value, and the
+two remaining points of the Hawking calculation are settled.
+
+[English PDF](2/pdf/409_Offene_Bruecken_En.pdf) ·
+[German PDF](2/pdf/409_Offene_Bruecken_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_En.tex) · [Python](2/python/Dok409_Skripte/)
+
 ## From rolled-up to unrolled (Doc. 408) · 22 December 2026
 
-Doc. 408 shows how the rolled-up circle can be translated completely and invertibly into unrolled time: a
-closing phase belongs to the circle, and all phases together are the unrolled line. If the circle carries the
-defect 1/75 as its phase, its fundamental mode has the frequency 74/75, that is K_frak; the factor 100 behind it
-remains the motivated stipulation of R167. Such a phase can only sit on a direction that the triad leaves fixed,
-which is the mass circle, the very place where Doc. 333 puts the factor.
+Doc. 408 shows how the rolled-up circle can be translated completely and invertibly into unrolled time: a closing
+phase is kept for each turn, and all phases together are the unrolled line. In the rolled-up state there are only
+integer windings. The defect 1/75 arises only along the traversed path and gives the fundamental mode the frequency
+74/75, that is K_frak: 74 whole windings in 75 turns. The factor 100 behind it is the motivated stipulation of R167.
 
-Non-closure is preserved, and the phase is its measure; the tabular non-closure of Doc. 193 is independent of it.
-The half cycle turns out to be the edge of the unambiguous unrolled map, the antipode, without any symmetry
-assumption. What remains open is the reference scale that makes the history meet this edge in every epoch (P20).
+Non-closure is preserved, and the phase is its measure. The half cycle is the edge of the unambiguous unrolled map
+and belongs to one particular epoch close to today. The reference scale for it is the closure length, measured
+against the co-running reference tone. Its numerical value, the cosmic anchor, remains stipulated.
 
 [English PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
 [German PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·

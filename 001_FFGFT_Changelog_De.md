@@ -1888,31 +1888,50 @@ hergeleitet.
 
 ## 22. Dezember 2026 — Dok. 408: Vom Eingerollten zum Ausgerollten
 
-### Dok. 408 — Drei Wege der Übersetzung und die Schließungsphase (De/En, je 12 Seiten)
+### Dok. 408 — Drei Wege der Übersetzung und die Schließungsphase (De/En, je 13 Seiten)
 
 Dok. 408 gibt eine Übersetzung an, die die ganze ausgerollte Zeit erfasst und umkehrbar ist: Lässt man zum
 Kreis eine Schließungsphase φ zu, sind alle Phasen zusammen genau die ausgerollte Linie (Bloch, Zak) [E].
 Eine Frequenz trägt Modenzahl und Phase zugleich [B]. Verloren geht beim Messakt nur die nicht
 aufgezeichnete Phase; damit passen Dok. 270/330 und Dok. 285/333 zusammen.
 
-Der Defekt d = 1/75 als Schließungsphase gibt der Grundmode die Frequenz 74/75 = K_frak, ohne Änderung am
-Operator [B]; die Zuordnung zur Teilchenmasse ist [S]. Die Größe des Defekts kommt aus A040, der Faktor 100 ist
-die motivierte Setzung mit den drei Stützen aus R167 [SETZUNG]. Eine feste Phase kann nur auf einer Richtung
-sitzen, die die Dreiheit festhält: Mit der Vertauschung τ ist längs S¹_m jeder Wert verträglich, mit der Drehung
-A nur Drittel in neun Klassen und längs S¹_m allein gar keiner [B]. Das bestätigt den Ort, an den Dok. 333 den
-Faktor setzt. Obertöne desselben Kreises führt der Korpus nicht, der Faktor kürzt sich aus allen Verhältnissen
-(A040) [B].
+Der eingerollte Zustand hat Phase 0 und ganze Windungen, wie Dok. 314 verlangt. Der Defekt d = 1/75 entsteht erst
+am durchlaufenen Weg und gibt der Grundmode die Frequenz 74/75 = K_frak. Auf der 75-fachen Überlagerung ist das
+wieder eine ganze Windung, 74 [B]; die Zuordnung zur Masse ist [S]. Der Faktor 100 ist die motivierte Setzung aus
+R167 [SETZUNG]. Abrollen lässt sich nur eine Richtung, die die Dreiheit festhält: mit τ der Massenkreis, mit A keine [B].
 
-Teilchen und Antiteilchen liegen auf den Kreisen zu φ und −φ. Dort ist die Frequenz selbstadjungiert, die
-Verschiebung um einen Umlauf dagegen normal, mit derselben Gestalt wie F̂ auf geladenen Paaren; das stimmt mit
-R145 überein [B], die Deutung der Kosinus-Form als Kosinus der Phasen je Umlauf ist [S].
+F̂ ist auf dem ganzen Raum genau bei reellen Sektorwerten selbstadjungiert. Für reelle Felder ist der Realteil
+erzwungen und keine Setzung mehr [B]. Der Defekt steckt nicht in den Phasen θ von F̂; deren Werte bleiben frei [S].
 
-Weitere Wege: Summe über Moden gleich Summe über Umläufe [E], laufender Defekt in logarithmischer Skala [B]. Die
-Nichtschließung bleibt erhalten, die Phase ist ihr Maß [B]; der Nichtabschluss aus Dok. 193 ist davon unabhängig,
-weil er auch im geschlossenen Fall A besteht [B]. Der Halbzyklus ist der Rand der eindeutigen ausgerollten Karte,
-der Antipode, ohne Symmetrieannahme und auch im Fall C [B]; mit dem Anfang als Antipode (Dok. 313) füllt die
-Geschichte ihn [S]. Offen bleibt die Bezugsskala über Epochen (P20, P39) [S]. Dok. 404 (Halbzyklus, offene
-Punkte) verweist auf Dok. 408.
+Der Halbzyklus ist der Rand der eindeutigen Karte [B] und gilt in einer Epoche. In jeder Epoche kann er nicht gelten,
+das verlangte q₀ = 1/π und ist durch DESI ausgeschlossen [X]. Die Bezugsskala ist die Abschlusslänge
+R* = (2/π)ξ⁻¹⁰λ̄_e, fest zum mitlaufenden Kammerton [K]; fest im statischen Rahmen ist sie ausgeschlossen [X]. Mit dem
+gemessenen Verlauf statt der Friedmann-Form ergibt sich η₀H₀/c = 3,12 ± 0,05 bzw. 2,98 ± 0,12, verträglich mit π [K].
+Die beobachtete Zeit ist linear; der Logarithmus gehört zur Rekursionstiefe [B]. Gesetzt bleibt der kosmische Anker
+(P20, P39). Dok. 327 und 404 sind angeglichen.
 
-**Prüfskript:** `2/python/Dok408_Skripte/pruef_408_einrollen_ausrollen.py` (47/47)
+**Prüfskript:** `2/python/Dok408_Skripte/pruef_408_einrollen_ausrollen.py` (66/66)
 **Register:** kein Eintrag (Brückenliste in Dok. 190 angepasst).
+
+## 22. Dezember 2026 — Dok. 409: Offene Brücken schließen
+
+### Dok. 409 — Gaußsches Gesetz, Vorzeichen der Verschiebungen und SU(2)_L aus Dualität und Dreiheit (De/En, je 10 Seiten)
+
+Dok. 409 löst Punkte aus der Brückenliste in Dok. 190. Das exakte Gaußsche Gesetz für die Fallbeschleunigung folgt aus
+der Dualität: Eine lokale Gleichung zweiter Ordnung, die nur von Massenverhältnissen abhängt und m und T̃ gleich behandelt,
+lautet ∇² ln m = 0, also β = 1 [B]. Zusammen mit Dok. 408 ist damit das kosmische Entfernungsgesetz angegeben [K].
+
+Das Vorzeichen der Verschiebungen aus Dok. 407 liefert die Dreiheit selbst, ε(α,β) = (−1)^(α·Aβ), ohne Wahl [B]. Unter A
+bleiben su(3) ⊕ su(2)_L ⊕ u(1) als direkte Summe [B]. Die su(2) liegt im Spinorindex der Seite, die A frei lässt; das erklärt
+die linke Händigkeit [B]. Das Kraftfeld und das Verhältnis zur Raumzeitdrehung bleiben offen [S].
+
+Die Masserichtung bestimmt den Partner B eindeutig, und die drei Neutrinos passen bis auf ein Vorzeichen auf genau eine
+Weise zu den gemeinsamen Fixpunkten [B], die Deutung ist [S]. Der Kosinus der Phasen von F̂ ist 1 oder −1/2 [B], sofern sie
+Gitterphasen sind [S]. Mit zwei Schleifen und Schwelle wird α_s(M_Z) = 0,1192 statt 0,1265 [K]. Graukörper-Leistungen sind
+gerechnet [K], die neun Fixpunkte überstehen die Rückreaktion [B].
+
+Nachgezogen sind Dok. 320, 321, 323, 325, 349, 389, 407 und 408, dazu die ausstehenden Vermerke aus R159 bis R162 in
+Dok. 078, 336, 340, 372, 373, 384 und 393.
+
+**Prüfskript:** `2/python/Dok409_Skripte/pruef_409_offene_bruecken.py` (41/41)
+**Register:** R187 (Brücken geschlossen).

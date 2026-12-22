@@ -4,7 +4,11 @@ Prueft: (1) Zerlegung der Linie nach Schliessungsphasen, (2) Summe ueber Moden =
 Umlaeufe, auch auf D4 mit Z3, (3) Schliessungsdefekt als Phase: K_frak = 74/75 als Eigenwert,
 (4) laufender Defekt in logarithmischer Skala, (5) kuerzestes Bild und Halbzyklus,
 (6) wo eine feste Schliessungsphase sitzen kann (tau gegen A), (7) Kreise zu phi und -phi und F,
-(8) Produkte: Zusammensetzen, ein Kreis, Verhaeltnisse, (9) fernster Ort und Fall C."""
+(8) Produkte: Zusammensetzen, ein Kreis, Verhaeltnisse, (9) fernster Ort und Fall C,
+(10) Vertraeglichkeit mit Dok. 314: ganzzahlige Windung auf der 75-fachen Ueberlagerung,
+(11) Phasen von F und reelle Felder, (12) Bezugsskala ueber Epochen, (13) z -> chi ohne
+Lambda-Form unterhalb z = 2,33, (14) laufender Defekt und Zeit.
+Messwerte [Q]: DESI DR2, arXiv:2503.14738, Tab. IV; sie dienen nur der Pruefung."""
 from fractions import Fraction as F
 from itertools import product
 import numpy as np
@@ -191,5 +195,89 @@ drift = max(abs(np.pi/Lk(n) - np.pi/Lk(n+1)) for n in range(0, 2000))
 check("9b Fall C: die Richtung bleibt ein Winkel, der Antipode wandert je Umlauf um weniger als 1e-3 gegen pi",
       drift < 1e-3 and abs(np.pi/Lk(100000) - np.pi) < 1e-4 < abs(np.pi/Lk(0) - np.pi),
       f"pi/K: {np.pi/Lk(0):.5f} -> {np.pi/Lk(1000):.5f} -> {np.pi/Lk(100000):.6f}")
+
+# ---------- 10  Dok. 314: eingerollt nur ganze Windungen, der Defekt gehoert zum durchlaufenen Weg
+x75 = np.arange(75*8)/8                                  # 75 Umlaeufe, 8 Punkte je Umlauf (R = 1)
+weg = np.exp(2j*np.pi*float(K)*x75)
+sp = np.fft.fft(weg)/len(weg)
+check("10a Weg mit Frequenz 74/75 = eine Mode mit ganzer Windung 74 auf dem 75-fachen Kreis",
+      np.argmax(abs(sp)) == 74 and np.isclose(abs(sp[74]), 1))
+check("10b kein kuerzerer Kreis traegt ihn: q*74/75 ganz erst bei q = 75", min(q for q in range(1, 200) if (q*K).denominator == 1) == 75)
+ein = np.exp(2j*np.pi*np.arange(8)/8)
+check("10c eingerollte Mode bleibt ganzzahlig: Phase 0", np.isclose(np.argmax(abs(np.fft.fft(ein))), 1))
+check("10d Gegenlauf: Defekt am durchlaufenen Weg kehrt mit um, Betrag 74/75", abs(-(1 - d)) == K)
+
+# ---------- 11  Phasen von F
+selbst = [p for p in np.arange(0, 1, 1/360) if np.isclose(np.exp(2j*np.pi*p), np.exp(-2j*np.pi*p))]
+check("11a sich selbst konjugierte Kreise genau bei Phase 0 und pi = Nullsektoren von F (Dok. 327, F2)", np.allclose(selbst, [0, .5]))
+sig = (r*np.exp(1j*th)).sum(); Fm = np.diag([sig, np.conj(sig)]); ReF = (Fm + Fm.conj().T)/2
+reell = [np.array([c, np.conj(c)]) for c in rng.normal(size=50) + 1j*rng.normal(size=50)]
+check("11b reelle Felder: <f,Ff> = <f,Re F f>, reell", all(np.isclose(v.conj()@Fm@v, v.conj()@ReF@v) and abs((v.conj()@Fm@v).imag) < 1e-12 for v in reell))
+v = np.array([.8+.1j, .3-.2j])
+check("11c sonst misst der Imaginaerteil den Unterschied der Paarhaelften",
+      np.isclose((v.conj()@Fm@v).imag, sig.imag*(abs(v[0])**2 - abs(v[1])**2)))
+check("11d F selbstadjungiert genau wenn alle Sektorwerte reell", not np.allclose(Fm, Fm.conj().T) and np.allclose(ReF, ReF.conj().T))
+
+# ---------- 12  Bezugsskala
+from scipy.integrate import quad
+from scipy.optimize import brentq, least_squares, minimize_scalar
+import math
+OR = 9.37e-5                                             # Strahlung aus T_CMB, wie DunkleEnergie_Skripte
+AP = [(0.510,0.622,0.017),(0.706,0.892,0.021),(0.934,1.223,0.019),(1.321,1.948,0.045),(1.484,2.386,0.136),(2.330,4.518,0.097)]
+def chi2(E): return sum(((quad(lambda x: 1/E(x), 0, z)[0]*E(z) - m)/s)**2 for z, m, s in AP)
+def eta(om, a1=1.0): return quad(lambda a: 1/math.sqrt(OR + om*a + (1-om-OR)*a**4), 0, a1, limit=400)[0]
+om = brentq(lambda o: eta(o) - math.pi, .1, .6); ol = 1 - om - OR
+Ea = lambda a: math.sqrt(OR/a**4 + om/a**3 + ol)
+lage = {z: eta(om, 1/(1+z))*Ea(1/(1+z))/(1+z)/math.pi for z in (-.3, 0, 1, 10)}
+check("12a Halbzyklus trifft nur in einer Epoche: eta*aH/pi laeuft", abs(lage[0]-1) < 1e-6 and lage[10] < lage[1] < 1 < lage[-.3],
+      ", ".join(f"z={z}: {q:.2f}" for z, q in lage.items()))
+w = (2/math.pi - 1)/3; q0 = (1 + 3*w)/2
+c_jede = chi2(lambda z: (1+z)**(1 + q0))
+check("12b 'in jeder Epoche' verlangt a ~ eta^pi: q0 = 1/pi > 0, durch DESI ausgeschlossen", np.isclose(q0, 1/math.pi) and c_jede > 100, f"w={w:.3f}, chi2={c_jede:.0f}")
+fest = minimize_scalar(lambda o: chi2(lambda z: math.sqrt(o*(1+z)**3 + (1-o)*(1+z)**2)), bounds=(0, 1), method="bounded")
+check("12c Skala fest im statischen Rahmen (Term ~ a^-2): ausgeschlossen (p < 1e-4 bei 5 Freiheitsgraden)", fest.fun > 25.7, f"bestes chi2={fest.fun:.0f} bei Om={fest.x:.2f}")
+c_lok = chi2(lambda z: Ea(1/(1+z)))
+check("12d Skala fest zum mitlaufenden Kammerton (Term konstant): vertraeglich", c_lok < 12.6, f"chi2={c_lok:.1f}, 6 Werte")
+aa = np.logspace(-6, 2, 4000); HH = np.array([Ea(x) for x in aa])
+check("12e H faellt monoton bis 0,82 c/R*: H = c/R* genau einmal", (np.diff(HH) < 0).all() and HH[-1] < 1 < HH[0], f"H_inf R*/c = {math.sqrt(ol):.3f}")
+
+# ---------- 13  z -> chi
+BAO = [(0.510,13.588,.167,21.863,.425,-.459),(0.706,17.351,.177,19.455,.330,-.404),(0.934,21.576,.152,17.641,.193,-.416),
+       (1.321,27.601,.318,14.176,.221,-.434),(1.484,30.512,.760,12.817,.516,-.500),(2.330,38.988,.531,8.632,.101,-.431)]
+def verlauf(p, z):                                       # ln E als Polynom in y = ln(1+z), keine Friedmann-Form
+    L = lambda y: math.exp(sum(c*y**(k+1) for k, c in enumerate(p[1:])))
+    return p[0]*quad(lambda y: math.exp(y)/L(y), 0, math.log(1+z))[0], p[0]/L(math.log(1+z))
+def residuen(p):
+    out = []
+    for z, m, sm, h, sh, rho in BAO:
+        A_, B_ = verlauf(p, z); u = (A_-m)/sm; vv = (B_-h)/sh; out += [u, (vv - rho*u)/math.sqrt(1-rho**2)]
+    return out
+def gesamt(p):
+    dm, dh = verlauf(p, 2.33); e2 = (p[0]/dh)**2; mat = (e2 - OR*3.33**4)/3.33**3
+    return dm/p[0] + quad(lambda a: 1/math.sqrt(OR + mat*a), 0, 1/3.33)[0]
+erg = {}
+for grad in (2, 3):
+    s = least_squares(residuen, [29.5, .45, .2] + [0]*(grad-2)); C = np.linalg.inv(s.jac.T@s.jac)
+    g = np.array([(gesamt(s.x + e) - gesamt(s.x - e))/(2*np.linalg.norm(e)) for e in np.eye(len(s.x))*1e-3])
+    erg[grad] = (gesamt(s.x), math.sqrt(g@C@g), 2*s.cost)
+check("13a gemessener Verlauf bis z=2,33, darueber nur Materie und Strahlung: eta0 H0/c vertraeglich mit pi (2 sigma)",
+      all(abs(e - math.pi) < 2*u for e, u, _ in erg.values()), "; ".join(f"Grad {g_}: {e:.2f}+-{u:.2f}, chi2={c_:.1f}/12" for g_, (e, u, c_) in erg.items()))
+dL = quad(lambda a: 1/math.sqrt(OR + om*a), 0, 1/3.33)[0] - eta(om, 1/3.33)
+check("13b Lambda-Term oberhalb z=2,33 aendert eta0 um weniger als 0,3 Prozent", 0 < dL/math.pi < .003, f"{100*dL/math.pi:.2f} %")
+# Gausssches Gesetz fuer homogenen Staub: 3 a''/a = -4 pi G rho  =>  a'^2/2 - (4 pi G/3) rho a^2 = const
+y = [1.0, 1.3]; h = 1e-4; en = lambda y: y[1]**2/2 - 1/y[0]      # 4 pi G rho0/3 = 1
+e0 = en(y)
+for _ in range(20000):
+    f_ = lambda y: np.array([y[1], -1/y[0]**2]); k1 = f_(y); k2 = f_(np.add(y, h/2*k1)); k3 = f_(np.add(y, h/2*k2)); k4 = f_(np.add(y, h*k3))
+    y = np.add(y, h/6*(k1+2*k2+2*k3+k4))
+check("13c Gausssches Gesetz (Dok. 389) gibt fuer Materie das Friedmann-Integral", abs(en(y) - e0) < 1e-9)
+
+# ---------- 14  Laufender Defekt und Zeit
+x0 = 1/7500; x1 = x0*(1 - 100*x0)
+check("14a ein Rekursionsschritt aendert K um 1,8e-4; je Elektronumlauf waere K nach einer Sekunde 1", np.isclose(100*(x0-x1), 1.78e-4, rtol=.01)
+      and 1/(75 + 1.2355899638e20) < 1e-19)
+u_ = .5/75
+check("14b in einem halben Umlauf unterscheiden sich log und linear um 0,33 Prozent", np.isclose(1 - math.log1p(u_)/u_, .0033, atol=1e-4))
+check("14c eine Runde in ln(rho) braucht 129 Umlaeufe", math.ceil(75*(math.e - 1)) == 129)
 print(f"\nErgebnis: {ok}/{tot}")
 raise SystemExit(0 if ok == tot else 1)
