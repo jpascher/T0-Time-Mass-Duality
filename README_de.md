@@ -65,6 +65,22 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Wie Schwarze Löcher enden (Dok. 413) · 22. Dezember 2026
+
+Dok. 413 rechnet den Kollaps eines Körpers, der nicht überall gleich dicht ist. Seine Schichten kehren zu verschiedenen Zeiten um und stoßen
+zusammen. Daraus entsteht eine Stoßwelle, die langsam nach außen läuft und das Loch auflöst, sobald sie den Horizont erreicht. Die Zeit dafür
+wächst mit dem Quadrat der Masse, und ξ legt den Vorfaktor fest.
+
+Schwarze Löcher aus Sternen leben damit weit länger als das heutige Alter der Welt. Löcher aus der Frühzeit unter 2,5·10²⁰ kg wären dagegen
+schon verschwunden. Das trifft genau das Massenfenster, in dem sie noch die dunkle Materie sein könnten. Wird dort eines gefunden, ist diese
+Aussage widerlegt.
+
+Gesetzt ist, wie sich die Gleichung über den Stoß hinweg fortsetzt. Offen sind Druck, Drehung und die Form, in der die Energie austritt.
+
+[PDF auf Deutsch](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) ·
+[PDF auf Englisch](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_De.tex) · [Python](2/python/Dok413_Skripte/)
+
 ## Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen (Dok. 412) · 22. Dezember 2026
 
 Dok. 412 schließt den Kollaps für gleichmäßige Dichte. Weil es in der FFGFT nichts Kürzeres als T₀ = ξ·t_P gibt, kann ein Körper nur mit

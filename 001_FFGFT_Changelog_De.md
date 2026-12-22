@@ -1999,3 +1999,20 @@ Nachgezogen sind Dok. 323, 350, 403, 410 und 411.
 
 **Prüfskript:** `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (25/25)
 **Register:** R190 (Brücken geschlossen, Dichtegrenze berichtigt).
+
+## 22. Dezember 2026 — Dok. 413: Wie Schwarze Löcher enden
+
+### Dok. 413 — Stoßwelle, Lebensdauer und eine Vorhersage für kleine Löcher (De/En, je 9 Seiten)
+
+Dok. 413 rechnet den ungleichmäßigen Kollaps, den Dok. 412 offen gelassen hat. Nachbarschichten stoßen nach der Umkehr zusammen, sobald
+dt_b/d ln m > (2/3) T₀ ist [B], also bei jedem wirklichen Körper. Die Stoßwelle erreicht den Horizont nach τ = 8π/(3ξ)·(M/m_P)²·t_P [B];
+gesetzt ist der Erhaltungssatz für x²b über den Stoß hinweg [SETZUNG]. Eine Simulation nähert sich dem Wert an [K].
+
+Schwarze Löcher aus der Frühzeit unter 2,5·10²⁰ kg wären heute verschwunden, das Asteroidenfenster als dunkle Materie entfällt [K], prüfbar.
+
+Berichtigt an Dok. 412: das weitere Außengebiet und der kalte Rest nach der Verdampfung [X].
+
+Nachgezogen sind Dok. 313, 350 und 412.
+
+**Prüfskript:** `2/python/Dok413_Skripte/pruef_413_ende_schwarzer_loecher.py` (16/16)
+**Register:** R191 (Brücke geschlossen, zwei Aussagen aus Dok. 412 ersetzt).

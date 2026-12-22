@@ -63,6 +63,22 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## How black holes end (Doc. 413) · 22 December 2026
+
+Doc. 413 computes the collapse of a body whose density is not the same everywhere. Its layers turn around at different times and collide. This
+gives rise to a shock wave that slowly runs outwards and dissolves the hole as soon as it reaches the horizon. The time for this grows with the
+square of the mass, and ξ fixes the prefactor.
+
+Black holes from stars thus live far longer than the present age of the world. Holes from the early period below 2.5·10²⁰ kg, by contrast, would
+already have disappeared. This covers exactly the mass window in which they could still be the dark matter. If one is found there, this statement
+is refuted.
+
+What is stipulated is how the equation continues across the shock. Pressure, rotation and the form in which the energy emerges remain open.
+
+[English PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) ·
+[German PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_En.tex) · [Python](2/python/Dok413_Skripte/)
+
 ## Collapse with a smallest time and the meeting point of the couplings (Doc. 412) · 22 December 2026
 
 Doc. 412 closes the collapse for uniform density. Because in FFGFT there is nothing shorter than T₀ = ξ·t_P, a body can contract only at a
