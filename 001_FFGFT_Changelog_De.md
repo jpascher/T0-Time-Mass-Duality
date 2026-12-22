@@ -1804,3 +1804,41 @@ offen.
 
 **Prüfskript:** `2/python/Dok405_Skripte/` (24 Skripte mit Dossier und Rechenjournal; alle Status 0, Ausgaben ohne n/n-Zählung); Quellenprüfung in `2/python/Dok403_Skripte/Quellenpruefung.md`
 **Register:** kein Eintrag.
+
+---
+
+## 22. Dezember 2026 — Neulektüre mit Lean: Präzisierungen R180–R186
+
+### Korpus neu gelesen, Mathematik in Lean nachgeprüft, Befunde eingearbeitet (De+En)
+
+Grundlage sind 21 neue Lean-Module (329 Sätze) in `2/lean/FfgftMathlib/` und
+`2/lean/Dok339_Pilot/`, eine Zahlenprüfung über 3011 Gleichungsketten und ein Lauf aller
+Prüfskripte. Die Rechnungen des algebraischen Kerns stimmen; präzisiert sind Stellen, an denen
+eine Lesart oder eine Setzung als Beweis geführt war.
+
+- **Eich- und Orbifoldsektor (R180):** Die $\mathfrak{su}(2)$ der Paarung in Dok. 321 liegt in
+  $\mathfrak{su}(3)$; $SU(2)_L$ als eigener Faktor ist noch nicht vollständig hergeleitet [S],
+  Dok. 400 führt ihn im Eingang (i) als übernommen. $N_c = 3$ folgt aus der Wahl von $\mathbb{Z}_3$.
+  Zwei nicht konjugierte $\mathbb{Z}_3$-Wirkungen ($\tau$, Spur 1; $A$, Spur −2) sind benannt; die
+  Neutrino-Fixpunkte in Dok. 320, 322, 330 sind eine Lesart.
+- **Einzelne Sätze (R181):** Dok. 343 Satz C ($k \in \mathbb{Z}$, auch $s = 0$), Dok. 344 Satz B
+  (Beweisweg) und F (Vorzeichen in $P$), Dok. 363 (komplexe Kodimension 2, Lefschetz [E]),
+  Dok. 368 (Zwischenzeile $7+3\sqrt5$), Dok. 372 ($Q\cdot n = 1$ exakt nur bei gleichen Massen).
+- **Herleitungsansprüche (R182):** A165 Lemma/Hauptsatz [X]; A040 und Dok. 133 an R167 angeglichen
+  (Faktor 100 als Setzung, die zwei Wege zu $m_e/m_\mu$ sind einer); Dok. 357 $d/c = \sqrt2$ [S];
+  Dok. 354/355 $\langle\Phi\rangle \neq 0$ bedingt durch die Setzung einer endlichen Vakuum-Eigenzeit.
+- **Spannungen (R183):** Neutrinomassen nach Dok. 340, selbstinverse Orbits 1 und 3, Majorana als
+  Lesart, diskrete Achsenwahl für 2/9, [Q] in Dok. 359, Bezugsmasse in Dok. 350,
+  $K^{-36} \approx 16/\pi^2$, Phase von $R_5$.
+- **Statusmarker auf Lesarten (R184):** Dok. 182, 337, 344, 354; A160, A192, A230, A260.
+- **Zahlen (R185):** Dok. 073, 149, 155, 168, 175, 351.
+- **Form (R186):** Statusmarker-Legenden, [SETZUNG] in Dok. 403/405 (En), Dok. 390 an R127,
+  A-Serie-Formprüfung (Verweise nach „Ersetzt“, Pflichtabschnitte, A280-Wrapper).
+
+**Prüfskripte:** `pruef_344_furey_galg.py` rechnet jetzt in Cl(6)/GF(9) (17/17);
+`pruef_statusmarker.py` 0 Befunde, `pruef_390_puzzleteile.py` 59/59,
+`pruef_maxwell_status_korpus.py` 8/8, `pruef_a_serie.py` bestanden, `audit_a_serie.py` ohne Befund,
+`pruef_190_de_en_abgleich.py` synchron (R186). Angepasste Prüfregeln sind im Skript kommentiert (R186).
+**Bücher:** Teil 2–5 und das A-Serie-Gesamtbuch enthalten geänderte Kapitel; KDP-Fassungen bei
+Gelegenheit neu bauen.
+**Register:** R180–R186 (offene Brücken Stand R186).

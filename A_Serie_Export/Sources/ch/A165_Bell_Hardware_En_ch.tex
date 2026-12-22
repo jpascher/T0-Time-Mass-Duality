@@ -53,7 +53,8 @@ of $2\pi/2^k$, with $\phi=(1+\sqrt5)/2$:
   \qquad Q_\phi=\phi^n.
 \]
 
-\textbf{[B]} \textbf{Equivalence theorem.} For Shor's algorithm for factoring
+\textbf{[X]} \textbf{Equivalence theorem} (classification of 22~Dec.~2026; it depends on the
+lemma and the main theorem below, see the note there). For Shor's algorithm for factoring
 $N<2^{20}$ with error probability $\delta<10^{-6}$:
 \begin{align}
   &P_{\text{success}}(\text{Standard-QFT}) \notag\\
@@ -91,7 +92,7 @@ with $f(n,l,j)=(n/\phi)^l\cdot(1+\xi j/\pi)$. For photon-like qubits
 
 Note on notation: here $f(n,l,j)$ is the quantum-number factor in the damping
 term of the Bell correlation, not a frequency and not the base winding number
-$f = 1/\xi$. Cf.\ Doc.~190, R147.
+$f = 1/\xi$.
 
 \textbf{[K]} \textbf{CHSH scaling formula.} For $n$ entangled qubits:
 \[
@@ -242,7 +243,7 @@ for $d=1000\,\text{km}$. Falsified if $|\Delta t|<50\,\text{ns}$.
 
 \section{Proof of \texorpdfstring{$\phi$}{phi}-QFT Equivalence: Complete Derivation}
 
-\textbf{[B]} \textbf{Lemma (Period coverage by $\phi$-powers).} For every period
+\textbf{[X]} \textbf{Lemma (Period coverage by $\phi$-powers).} For every period
 $r\in[2,N]$ with $N<2^{20}$ there exist $k\in\mathbb Z$ and a rational number $c$
 with small denominator such that $|r-\phi^k\cdot c|<1/(2r^2)$.
 
@@ -257,7 +258,7 @@ a rational approximation $c$ with the required error $<1/(2r^2)$.
 For $N<2^{20}$, $k$ values up to $\lceil20/\log_2\phi\rceil=29$ suffice
 (since $\log_2\phi=0.694$, $20/0.694=28.8$).
 
-\textbf{[B]} \textbf{Main theorem.} The proof proceeds in five parts:
+\textbf{[X]} \textbf{Main theorem.} The proof proceeds in five parts:
 
 \textbf{(A) Signal analysis.} After measuring the function register in Shor's
 algorithm the state collapses to
@@ -285,6 +286,14 @@ $P_\text{std}=4/\pi^2-1/(3r)+O(r^{-2})$. Bell amplification gives
 $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 so $P_{\phi\text{-QFT}}\ge P_\text{std}$. The upper bound $P_\text{std}+\xi$
 follows since $\phi$-QFT cannot exceed perfect success.
+
+\textit{Note (22~Dec.~2026):} The lemma and the main theorem are not established in this form
+\textbf{[X]}. The condition of step~(D), $0.2/r<1/(2r^2)$, is equivalent to $r<2.5$; it therefore
+holds only for $r=2$, not for all $r\ge2$. A $\phi$ power with $|\phi^k-r|<1/2$ exists for $r$ up to
+$100$ only at the Lucas numbers $2, 3, 4, 7, 11, 18, 29, 47, 76$; already for $r=3$ and $r=4$ the
+errors $0.382$ and $0.236$ miss the bound $1/(2r^2)\le1/8$ \textbf{[L]} (\texttt{2/\allowbreak lean/\allowbreak Dok339\_Pilot/\allowbreak FfgftPilot/\allowbreak Quantenrechner.lean}). The equivalence
+theorem above depends on both steps. The Pisot property remains correct: the distance of $\phi^k$ to
+the nearest integer tends to zero.
 
 \section{Decoherence Suppression: Complete Proof}
 
@@ -336,7 +345,7 @@ class T0Qubit:
         self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
 \end{verbatim}
-\textit{Note (8~Dec.~2026):} The earlier version only swapped $z$ and $r$ and renormalized after the damping. It was not invertible ($|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$), and the renormalization cancelled the damping completely. Corrected following Doc.~147 (check: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}).
+\textit{Note (8~Dec.~2026):} The earlier version only swapped $z$ and $r$ and renormalized after the damping. It was not invertible ($|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$), and the renormalization cancelled the damping completely. Corrected (check: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; source in the section Supersedes).
 
 \textbf{[K]} \textbf{CHSH calculation (Monte-Carlo loop).} For each of the four
 angle pairs $(a,b)\in\{(0°,45°),(0°,135°),(90°,45°),(90°,135°)\}$:
@@ -419,6 +428,9 @@ the section ``Cosmic corrections for quantum computing'' from Doc.~147 (daily/lu
 annual cycle effects on qubits -- speculative appendix, not core content;
 outside the A-series framework A010). The English appendix duplicates from
 Doc.~147 are also not adopted.
+References: the correction of the T0 Hadamard map follows Doc.~147 (note of 8~Dec.~2026); the
+lemma and the main theorem of the $\phi$-QFT are corrected there as well and are updated here on
+22~Dec.~2026 (R182). Clarification of $f$ per Doc.~190, R147.
 
 \section{Use of AI Tools}
 

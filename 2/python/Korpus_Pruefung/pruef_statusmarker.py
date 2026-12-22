@@ -97,6 +97,15 @@ def pruefe(sprache, detail):
                and not os.path.basename(d).startswith("190_")]
     A, B, C = [], [], []
     D = collections.defaultdict(lambda: collections.defaultdict(set))
+    # Teildateien, die ein Dokument mit Legende per \input einbindet (etwa die drei
+    # Teile von Dok. 403), stehen im selben Dokument wie die Legende und brauchen
+    # keine eigene (Ergänzung vom 22.12.2026, R186).
+    eingebunden = set()
+    for pfad in dateien:
+        t = open(pfad, encoding="utf-8", errors="ignore").read()
+        if LEGENDE_INPUT in t:
+            for m in re.finditer(r"\\input\{(?:\.\./ch/)?([^}]+?)(?:\.tex)?\}", t):
+                eingebunden.add(re.sub(r"_ch$", "", os.path.basename(m.group(1))))
     for pfad in dateien:
         doc = dokname(pfad)
         text = open(pfad, encoding="utf-8", errors="ignore").read()
@@ -142,7 +151,7 @@ def pruefe(sprache, detail):
             if re.search(r"(Aussagen mit|Statements marked)\s*\\textbf\{\[", z):
                 B.append((doc, nr, "-", "eigener Legendensatz", z.strip()[:110]))
         # C: Marker ohne Legende
-        if benutzt and not hat_legende:
+        if benutzt and not hat_legende and doc not in eingebunden:
             C.append((doc, ",".join(sorted(benutzt))))
         # D: Kernaussagen (ohne Register Dok. 190: dort stehen Statuswechsel
         # mehrerer Aussagen in einer Zeile)

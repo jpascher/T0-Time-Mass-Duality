@@ -24,10 +24,17 @@ chk(FF.search(d201), "Dok. 201 übernimmt -1/4 F_munu F^munu als Term des erweit
 chk(not FF.search(d307), "Dok. 307 enthält keinen Feldstärketerm; nur KK-Ladungsquantisierung Q∝n/R_T")
 chk("Standardmodell-Lagrangian" in d180 and FF.search(d180), "Dok. 180 setzt den SM-Lagrangian inkl. F^2 explizit als Ausgangspunkt")
 chk(not re.search(r"\[(S|B|K)\]", d201), "Dok. 201 trägt keine Statusmarker (Vorläufer der Markerpraxis)")
-chk(not mx.search(d190), "Dok. 190 (Register + offene Brücken) führt keine Maxwell-Brücke, weder [S] noch geschlossen")
+# Seit R120 (14.09.2026) bucht das Register den Status ausdrücklich: übernommener Eingang, keine
+# Herleitung. Geprüft wird, dass nur R120 Maxwell nennt und genau das sagt (angepasst 22.12.2026, R186).
+r120 = re.search(r"^R120 &.*$", d190, re.M)
+andere = [z for z in d190.splitlines() if mx.search(z) and not z.startswith("R120 &")]
+chk(r120 and "übernommener Eingang, keine Herleitung" in r120.group(0) and not andere,
+    "Dok. 190 führt keine Maxwell-Brücke, weder [S] noch geschlossen; R120 bucht die Maxwell-Dynamik als übernommenen Eingang")
 # Korpusweit: gibt es irgendeine Eigenaussage 'Maxwell hergeleitet'?
 claims = []
 for f in glob.glob(f"{root}/*_De_ch.tex"):
+    if os.path.basename(f).startswith("190_"):
+        continue   # Register: R120 zitiert die externe Lesart und weist sie zurück
     for ln in rd(f).splitlines():
         if re.search(r"maxwell.{0,40}(gleichung|system)|(gleichung|system).{0,40}maxwell", ln, re.I) \
            and re.search(r"herleit|abgeleit|emergier|folgt aus", ln, re.I):

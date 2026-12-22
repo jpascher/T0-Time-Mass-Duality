@@ -65,9 +65,10 @@ belege = [
     ("324", "\\xi = \\frac{C_2(SU(3)_{\\text{fund}})}{N_{\\text{Fourier}}}", "xi = C2/N_Fourier"),
     ("324", "\\textbf{[B]} Diese Formel ist exakt", "Formel [B]"),
     ("324", "\\textbf{[K]} Die Fourier-Modenzahl", "N_Fourier [K]"),
-    # Heaviside-Lorentz
-    ("365", "Heaviside-Lorentz-Einheiten", "HL in 365"),
-    ("365", "ist dabei keine Setzung im Sinn von R56, sondern eine \\emph{Einheitenwahl}", "alpha=1 Einheitenwahl"),
+    # Heaviside-Lorentz (Wortlaut seit R127: alpha=1 ist Umdefinition der Ladung, nicht bloße
+    # Einheitenwahl; Prüfstellen am 22.12.2026 nachgezogen, R186)
+    ("365", "Heaviside-Lorentz- und Gauß-Einheiten", "HL in 365"),
+    ("365", "keine bloße Einheitenwahl, sondern eine \\emph{Umdefinition der Ladung}", "alpha=1 Umdefinition der Ladung (R127)"),
     ("338", "des Ankers $E_0^2 = 54\\;\\text{MeV}^2$, keine unabhängige Vorhersage", "alpha am Anker E0"),
     # Orbifold
     ("311", "Bedingung 2 ist vorbildlich erfüllt", "311 Stringtheorie"),

@@ -154,7 +154,9 @@ def abschnitt_index(text):
 
 def pruefe_kosmologie(doc, text, b):
     # Explizite Kosmologie-Dokumente: Sperre nicht anwenden
-    KOSMOLOGIE_DOCS = ["A265"]
+    # A283 führt seine Ebene 4 (kosmologische Thermodynamik) ausdrücklich als
+    # Ausnahme wie A265 (ergänzt 22.12.2026, R186)
+    KOSMOLOGIE_DOCS = ["A265", "A283"]
     if any(doc.startswith(kd) for kd in KOSMOLOGIE_DOCS):
         return 0
     treffer = 0
@@ -169,6 +171,9 @@ def pruefe_kosmologie(doc, text, b):
         if any(m.lower() in kontext.lower() for m in AUSNAHME_MARKER):
             continue
         for pat in KOSMOLOGIE_SPERRE:
+            # gravitative Rotverschiebung ist keine Kosmologie (ergänzt 22.12.2026, R186)
+            if pat == r"Rotverschiebung" and re.search(r"gravitativ|Gravitation", z):
+                continue
             if re.search(pat, z, re.IGNORECASE):
                 b.f(doc, "Zeile %d: Kosmologie-Sperre '%s' -> %s"
                     % (nr, pat, z.strip()[:70]))
@@ -189,15 +194,29 @@ def pruefe_selbsttragend(doc, text, b):
     Zuordnung zu den Originalen als ihren eigentlichen Inhalt.
     """
     import re as _re
-    if doc.startswith(("A250", "A230")):
+    # A283 und A284 ordnen Altkorpus-Dokumente ein (Ebenen bzw. Bell-Gruppen); die
+    # Verweise sind dort Inhalt wie in A250 und A230 (ergänzt 22.12.2026, R186).
+    if doc.startswith(("A250", "A230", "A283", "A284")):
         b.o(doc, "referenzielles Dokument -- Verweise sind hier Inhalt")
         return
     idx = text.find("\\section{Ersetzt}")
     body = text if idx < 0 else text[:idx]
     pats = [r"Dok\.~\d+", r"\bP4\d\b", r"\bR5\d\b", r"\bK[1-6]\b",
             r"Register bucht"]
+    # Katalogabschnitte, deren Inhalt die Liste der Altdokumente ist (A010);
+    # ergänzt 22.12.2026, R186
+    katalog = set()
+    aktiv = False
+    for i, z in enumerate(body.splitlines(), 1):
+        m = _re.match(r"\\section\{(.+?)\}", z.strip())
+        if m:
+            aktiv = m.group(1) in ("Eigenständige Dokumente des Altbestands",)
+        if aktiv:
+            katalog.add(i)
     treffer = []
     for nr, z in zeilen_ohne_kommentar(body):
+        if nr in katalog:
+            continue
         if any(_re.search(pat, z) for pat in pats):
             treffer.append(nr)
     if treffer:

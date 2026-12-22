@@ -53,7 +53,8 @@ $2\pi/2^k$ an, mit $\phi=(1+\sqrt5)/2$:
   \qquad Q_\phi=\phi^n.
 \]
 
-\textbf{[B]} \textbf{Äquivalenzsatz.} Für Shors Algorithmus zur Faktorisierung
+\textbf{[X]} \textbf{Äquivalenzsatz} (Einstufung vom 22.~Dez.~2026; er hängt an Lemma und
+Hauptsatz unten, siehe den Vermerk dort). Für Shors Algorithmus zur Faktorisierung
 von $N<2^{20}$ mit Fehlerwahrscheinlichkeit $\delta<10^{-6}$ gilt:
 \begin{align}
   &P_{\text{Erfolg}}(\text{Standard-QFT}) \notag\\
@@ -91,7 +92,6 @@ mit $f(n,l,j)=(n/\phi)^l\cdot(1+\xi j/\pi)$. Für photon-ähnliche Qubits
 
 Zur Bezeichnung: $f(n,l,j)$ ist hier der Quantenzahlfaktor im Dämpfungsglied
 der Bell-Korrelation, keine Frequenz und nicht die Grundwindungszahl $f = 1/\xi$.
-Vgl.\ Dok.~190, R147.
 
 \textbf{[K]} \textbf{CHSH-Skalierungsformel.} Für $n$ verschränkte Qubits:
 \[
@@ -251,7 +251,7 @@ für $d=1000\,\text{km}$. Falsifiziert wenn $|\Delta t|<50\,\text{ns}$.
 
 \section{Beweis der \texorpdfstring{$\phi$}{phi}-QFT-Äquivalenz: vollständige Herleitung}
 
-\textbf{[B]} \textbf{Lemma (Periodenabdeckung durch $\phi$-Potenzen).} Für jede
+\textbf{[X]} \textbf{Lemma (Periodenabdeckung durch $\phi$-Potenzen).} Für jede
 Periode $r\in[2,N]$ mit $N<2^{20}$ existiert $k\in\mathbb Z$ und eine rationale
 Zahl $c$ mit kleinem Nenner, sodass $|r-\phi^k\cdot c|<1/(2r^2)$.
 
@@ -265,7 +265,7 @@ $M=\lceil\log_\phi(2r^2)\rceil+1$. Umstellen liefert eine rationale Approximatio
 $c$ mit dem geforderten Fehler $<1/(2r^2)$. Für $N<2^{20}$ genügen $k$-Werte
 bis $\lceil20/\log_2\phi\rceil=29$ (da $\log_2\phi=0{,}694$, $20/0{,}694=28{,}8$).
 
-\textbf{[B]} \textbf{Hauptsatz.} Der Beweis verläuft in fünf Teilen:
+\textbf{[X]} \textbf{Hauptsatz.} Der Beweis verläuft in fünf Teilen:
 
 \textbf{(A) Signalanalyse.} Nach Messung des Funktionsregisters in Shors
 Algorithmus kollabiert der Zustand auf
@@ -293,6 +293,14 @@ $P_\text{std}=4/\pi^2-1/(3r)+O(r^{-2})$. Die Bell-Verstärkung liefert
 $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 sodass $P_{\phi\text{-QFT}}\ge P_\text{std}$. Die obere Schranke
 $P_\text{std}+\xi$ folgt, da $\phi$-QFT perfekten Erfolg nicht überschreiten kann.
+
+\textit{Vermerk (22.~Dez.~2026):} Lemma und Hauptsatz sind in dieser Form nicht belegt
+\textbf{[X]}. Die Bedingung aus Schritt~(D), $0{,}2/r<1/(2r^2)$, ist gleichbedeutend mit $r<2{,}5$;
+sie gilt also nur für $r=2$, nicht für alle $r\ge2$. Eine $\phi$-Potenz mit $|\phi^k-r|<1/2$ gibt
+es für $r$ bis $100$ nur bei den Lucas-Zahlen $2, 3, 4, 7, 11, 18, 29, 47, 76$; schon für $r=3$
+und $r=4$ verfehlen die Fehler $0{,}382$ und $0{,}236$ die Schranke $1/(2r^2)\le1/8$
+\textbf{[L]} (\texttt{2/\allowbreak lean/\allowbreak Dok339\_Pilot/\allowbreak FfgftPilot/\allowbreak Quantenrechner.lean}). Der Äquivalenzsatz oben hängt an beiden Schritten. Richtig bleibt die
+Pisot-Eigenschaft: Der Abstand von $\phi^k$ zur nächsten ganzen Zahl geht gegen null.
 
 \section{Dekohärenz-Unterdrückung: vollständiger Beweis}
 
@@ -344,7 +352,7 @@ class T0Qubit:
         self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
 \end{verbatim}
-\textit{Vermerk (8.~Dez.~2026):} Die frühere Fassung tauschte nur $z$ und $r$ und renormierte nach der Dämpfung. Sie war nicht umkehrbar ($|{+}\rangle$ und $|{+}i\rangle$ gingen beide auf $|0\rangle$), und die Renormierung hob die Dämpfung vollständig auf. Korrigiert nach Dok.~147 (Prüfung: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}).
+\textit{Vermerk (8.~Dez.~2026):} Die frühere Fassung tauschte nur $z$ und $r$ und renormierte nach der Dämpfung. Sie war nicht umkehrbar ($|{+}\rangle$ und $|{+}i\rangle$ gingen beide auf $|0\rangle$), und die Renormierung hob die Dämpfung vollständig auf. Korrigiert (Prüfung: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; Quelle im Abschnitt Ersetzt).
 
 \textbf{[K]} \textbf{CHSH-Berechnung (Monte-Carlo-Schleife).} Für jedes der
 vier Winkelpaare $(a,b)\in\{(0°,45°),(0°,135°),(90°,45°),(90°,135°)\}$:
@@ -428,6 +436,9 @@ $\xi$-Resonanz-Shor, IBM-Hardware-Validierung Mai 2026). \emph{Nicht} übernomme
 der Abschnitt „Kosmische Korrekturen für Quantencomputing" aus Dok.~147 (Tages-/Mond-/Jahreszyklus-Einfluss auf Qubits -- spekulativer Anhang, kein Kerninhalt;
 außerhalb des A-Serien-Rahmens A010). Die englischen Appendix-Duplikate aus
 Dok.~147 sind ebenfalls nicht übernommen.
+Bezüge: Die Korrektur der T0-Hadamard-Abbildung folgt Dok.~147 (Vermerk vom 8.~Dez.~2026); dort
+sind auch Lemma und Hauptsatz der $\phi$-QFT korrigiert, hier am 22.~Dez.~2026 nachgezogen (R182).
+Begriffsklärung $f$ nach Dok.~190, R147.
 
 \section{Verwendung von KI-Werkzeugen}
 
