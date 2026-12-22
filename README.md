@@ -63,6 +63,53 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Galaxies in equilibrium (Doc. 416) · 22 December 2026
+
+Why do masses in galaxies attract each other more strongly than their visible matter allows? Doc. 416 calculates this as an equilibrium. If every galaxy
+is surrounded by a medium that supports its own weight and presses on every sphere with the same force, exactly the law from Doc. 308 follows. Planets
+do not notice it, because the medium streams past a single star.
+
+In the simulation the equilibrium establishes itself if the medium can form and vanish. In 147 measured galaxies the force per mass is the same
+everywhere on average, over four powers of ten in mass, and its value agrees with the one from ξ.
+
+FFGFT thus needs something in galaxies that has mass and does not shine. Its amount, however, is no longer a free number. What it consists of, galaxy
+clusters and the growth of structure remain open.
+
+[English PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
+[German PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_En.tex) · [Python](2/python/Dok416_Skripte/)
+
+## Mass drift without dark components (Doc. 415) · 22 December 2026
+
+Doc. 415 asks whether FFGFT really needs dark energy and dark matter in a static universe. For the course of the redshift it needs neither. They
+came in through the Friedmann equation, and in a closed space that equation does not follow from Gauss's law.
+
+It is replaced by a law that treats mass and time alike and by the light that fills the closed space. If the half cycle is required in addition, the
+course has as many free parameters as the Λ model. It matches the distances from DESI, the supernovae of Pantheon+ and the angle of the background
+radiation equally well. Whether assumptions of the Λ model are contained in the data themselves has been checked; the result does not depend on it.
+
+What this does not solve is why unevenly distributed masses attract each other more strongly than their visible matter allows. This concerns the
+galaxies and the growth of structure.
+
+[English PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
+[German PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_En.tex) · [Python](2/python/Dok415_Skripte/)
+
+## Dark matter as the charge of the time cycle (Doc. 414) · 22 December 2026
+
+Doc. 414 examines what FFGFT can say about dark matter. The previous force law of Doc. 308 gives the planets an extra pull that would have been
+measured. A sum over turns of the time cycle removes this and keeps the flat rotation curves. On its own, however, this law is not enough: as a
+field law it contradicts the measurements at Saturn, as a pure law of inertia the deflection of light around galaxies.
+
+A symmetry goes further. No point on the time cycle is special, and from this a conserved quantity follows. It dilutes like matter but is not a
+particle. The same field also gives the constant term of dark energy. The cosmic share of 0.276, open until now, thus has a carrier.
+
+What is stipulated is that the position on the cycle is a field. How the charge arranges itself in galaxies is open.
+
+[English PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
+[German PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_En.tex) · [Python](2/python/Dok414_Skripte/)
+
 ## How black holes end (Doc. 413) · 22 December 2026
 
 Doc. 413 computes the collapse of a body whose density is not the same everywhere. Its layers turn around at different times and collide. This

@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-337 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+340 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -350,3 +350,6 @@
 | 411 | Three Generations and Their Mixing — Koide form and neutrino mixing from the three common fixed points | [PDF](2/pdf/411_Generationen_Mischung_En.pdf) |
 | 412 | Collapse with a Smallest Time and the Meeting Point of the Couplings — Braking law, smallest mass with a horizon and the role of the right-handed rotation | [PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) |
 | 413 | How Black Holes End — Shock wave, lifetime and a prediction for small holes | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) |
+| 414 | Dark Matter as the Charge of the Time Cycle — Transition at a₀, two corrections and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
+| 415 | Mass Drift Without Dark Components — Where the Λ model came in, and what duality and the closed space give instead | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
+| 416 | Galaxies in Equilibrium — A medium whose amount is determined by the visible mass | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |

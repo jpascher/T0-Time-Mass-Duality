@@ -65,6 +65,55 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026
+
+Warum ziehen sich Massen in Galaxien stärker an, als ihre sichtbare Materie es zulässt? Dok. 416 rechnet das als Gleichgewicht durch. Umgibt jede
+Galaxie ein Medium, das sein eigenes Gewicht trägt und auf jede Kugel mit derselben Kraft drückt, dann folgt genau das Gesetz aus Dok. 308. Planeten
+spüren davon nichts, weil das Medium an einem einzelnen Stern vorbeiströmt.
+
+In der Simulation stellt sich das Gleichgewicht ein, wenn das Medium entstehen und vergehen kann. In 147 gemessenen Galaxien ist die Kraft je Masse im
+Mittel überall gleich, über vier Zehnerpotenzen der Masse, und ihr Wert passt zu dem aus ξ.
+
+Damit braucht die FFGFT für die Galaxien etwas, das Masse hat und nicht leuchtet. Seine Menge ist aber keine freie Zahl mehr. Offen sind, woraus es
+besteht, die Galaxienhaufen und das Wachstum der Strukturen.
+
+[PDF auf Deutsch](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
+[PDF auf Englisch](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_De.tex) · [Python](2/python/Dok416_Skripte/)
+
+## Massenlauf ohne dunkle Bestandteile (Dok. 415) · 22. Dezember 2026
+
+Dok. 415 geht der Frage nach, ob die FFGFT im statischen Universum wirklich Dunkle Energie und Dunkle Materie braucht. Für den Verlauf der
+Rotverschiebung braucht sie beide nicht. Sie kamen mit der Friedmann-Gleichung herein, und die folgt in einem geschlossenen Raum nicht aus dem
+Gaußschen Gesetz.
+
+An ihre Stelle treten ein Gesetz, das Masse und Zeit gleich behandelt, und das Licht, das den geschlossenen Raum füllt. Verlangt man dazu den
+Halbzyklus, hat der Verlauf gleich viele freie Zahlen wie das Λ-Modell. Er trifft die Entfernungen von DESI, die Supernovae von Pantheon+ und den
+Winkel der Hintergrundstrahlung ebenso gut. Ob in den Daten selbst Annahmen des Λ-Modells stecken, ist geprüft; das Ergebnis hängt nicht daran.
+
+Nicht gelöst ist damit, warum sich ungleich verteilte Massen stärker anziehen, als ihre sichtbare Materie es zulässt. Das betrifft die Galaxien
+und das Wachstum der Strukturen.
+
+[PDF auf Deutsch](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
+[PDF auf Englisch](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_De.tex) · [Python](2/python/Dok415_Skripte/)
+
+## Dunkle Materie als Ladung des Zeitzyklus (Dok. 414) · 22. Dezember 2026
+
+Dok. 414 prüft, was die FFGFT zur Dunklen Materie sagen kann. Das bisherige Kraftgesetz aus Dok. 308 gibt den Planeten einen Zusatz, den
+man gemessen hätte. Eine Summe über Umläufe des Zeitzyklus behebt das und behält die flachen Rotationskurven. Allein reicht dieses Gesetz aber
+nicht: Als Feldgesetz widerspricht es den Messungen bei Saturn, als reines Trägheitsgesetz der Lichtablenkung um Galaxien.
+
+Weiter trägt eine Symmetrie. Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, und daraus folgt eine Erhaltungsgröße. Sie verdünnt sich wie
+Materie, ist aber kein Teilchen. Dasselbe Feld gibt auch den konstanten Term der Dunklen Energie. Damit hat der bisher offene kosmische Anteil
+von 0,276 einen Träger.
+
+Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Offen ist, wie sich die Ladung in Galaxien anordnet.
+
+[PDF auf Deutsch](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
+[PDF auf Englisch](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_De.tex) · [Python](2/python/Dok414_Skripte/)
+
 ## Wie Schwarze Löcher enden (Dok. 413) · 22. Dezember 2026
 
 Dok. 413 rechnet den Kollaps eines Körpers, der nicht überall gleich dicht ist. Seine Schichten kehren zu verschiedenen Zeiten um und stoßen

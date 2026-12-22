@@ -1,0 +1,242 @@
+% 416_Galaxien_Gleichgewicht_En_ch.tex
+% Johann Pascher, 22. Dez. 2026
+% Galaxies in Equilibrium
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+
+\chapter*{Galaxies in Equilibrium}
+\addcontentsline{toc}{chapter}{Galaxies in Equilibrium}
+
+\begin{abstract}
+In galaxies, masses attract each other more strongly than their visible matter allows. According to Doc.~414 the law from Doc.~308 cannot account for this, neither as a law of force nor as a law of inertia. Here a third possibility is examined: an equilibrium. If every mass is surrounded by a
+medium that supports its own weight and presses with the same force on every sphere around it, exactly the law from Doc.~308 follows. The objections from Doc.~414 do not apply to it, because a medium cannot follow a single star. In the simulation the equilibrium establishes itself if the medium can
+form and vanish. In $147$ galaxies the force per mass is the same everywhere on average, and its value agrees with $\xi$. Galaxy clusters, the growth of structure and the question of what the medium consists of remain unsolved.
+\end{abstract}
+
+\section*{Status Markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+Test script: \texttt{2/python/Dok416\_Skripte/pruef\_416\_gleichgewicht.py} (21/21). Measured values serve only for comparison.
+
+\section*{Symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+$a_N$, $a$ & acceleration according to Newton from the visible matter; total acceleration \\
+$a_\text{bg}$, $a_0$ & background acceleration $c^2/(4\pi R_H)$ from Doc.~308; $a_0=2a_\text{bg}=1.033\times10^{-10}\,$m/s$^2$ \\
+$p$, $\rho$ & pressure and density of the medium \\
+$F$ & force with which the medium presses on a whole sphere \\
+$w_N$, $w_\text{bg}$ & energy densities of the fields $a_N$ and $a_\text{bg}$, in magnitude \\
+$t_0$ & unit of time $(GM/a_0^3)^{1/4}$; for the Milky Way $53$ million years \\
+$\tau$ & time in which the amount of the medium adapts \\
+$M/L$ & mass of the stars per light at $3.6\,\mu$m, in solar units \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The same force on every sphere}
+
+Let a medium lie around a visible mass $M$. Two assumptions suffice:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item It is in equilibrium. Its pressure supports its own weight.
+\item It presses on every sphere around the mass with the same force, $4\pi r^2p=F$.
+\end{enumerate}
+
+\begin{quote}
+\textbf{Theorem} \BM. Then the acceleration, including the gravity of the medium, is
+\begin{equation}
+a=\sqrt{a_N^2+a_N\,a_0}\qquad\text{with}\qquad a_0=\frac{2F}{M}.
+\end{equation}
+\end{quote}
+
+\textbf{Derivation.} Equilibrium means $dp/dr=-\rho a$. With $p=F/4\pi r^2$ this gives the density $\rho=F/(2\pi r^3a)$. The total mass inside $r$ satisfies $GM_\text{tot}=r^2a$ and grows with $4\pi r^2\rho$. Together this becomes
+\begin{equation}
+\frac{d}{dr}\bigl(r^2a\bigr)^2=4GF\,r\qquad\Longrightarrow\qquad\bigl(r^2a\bigr)^2=(GM)^2+2GF\,r^2 .
+\end{equation}
+Dividing by $r^4$ gives the theorem.
+
+This is the law from Doc.~308. There it was read from inertia, here it follows from an equilibrium. Inside, the visible mass dominates; outside, the medium does, and there the orbital velocity becomes constant, $v^4=2GF$.
+
+A temperature belongs to the pressure: the velocities in the medium spread with $\sigma^2=ra/2$. Outside this is the same value everywhere. The medium is thus uniformly warm there, and no heat flows \BM.
+
+\section{Where the force comes from}
+
+Doc.~308 assigns a background acceleration to the closed space, $a_\text{bg}=c^2/(4\pi R_H)$. It acts on a mass with the force $Ma_\text{bg}$. Such a force passes unchanged through every sphere around the mass; this follows from the stresses of the gravitational field \BM. If it came from one side, it would
+displace the mass. In the closed space it comes from all sides. It cancels out and remains as a pressure \SetzM:
+\begin{equation}
+F=M\,a_\text{bg}\qquad\Longrightarrow\qquad a_0=2\,a_\text{bg} .
+\end{equation}
+The factor $2$, read from the Unruh coupling in Doc.~308 \SM, comes from the equilibrium here \BM. For an extended mass every part presses on its own, and the pressures add up. The calculations below do this.
+
+\textbf{Mass and time.} The pressure has a second reading. To the mass belongs a field with the energy density $w_N=a_N^2/8\pi G$, to the background one with $w_\text{bg}=a_\text{bg}^2/8\pi G$. Then
+\begin{equation}
+p=2\sqrt{w_N\,w_\text{bg}},\qquad\bigl(\sqrt{w_N}+\sqrt{w_\text{bg}}\bigr)^2=w_N+w_\text{bg}+p\qquad\BM .
+\end{equation}
+The pressure is the mixed term. It stays the same when the two fields are exchanged. If the mass is read as one side of $\tilde T\cdot m=1$ and the background as the other \SetzM, this is the same symmetry that governs the overall course in Doc.~415. Here it governs the distribution around a mass.
+
+\section{Does it establish itself?}
+
+An equilibrium is of no use if it decays or is never reached. A simulation tests this: $40\,000$ particles that do not collide, with their own gravity, spherically symmetric around a galaxy. There are three cases. In the first, the amount of the medium stays as it is. In the second, it adapts,
+\begin{equation}
+\frac{\dot m}{m}=-\frac1\tau\,\sinh\Bigl(\ln\frac{p}{p_\text{eq}}\Bigr)\qquad\SetzM ,
+\end{equation}
+where $p_\text{eq}$ is the pressure that the visible mass requires. This is the simplest form that treats increase and decrease alike, as in Doc.~415. In the third case only heat is supplied and removed.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Start & Exchange & $v$ at the start & $v$ after $80$ to $100\,t_0$ \\
+\midrule
+equilibrium (target values) & & & $1.09\quad1.04\quad1.01$ \\
+\midrule
+equilibrium & none & $1.09\quad1.03\quad1.01$ & $1.10\quad1.03\quad1.01$ \\
+$0.3$ times the amount & none & $0.93\quad0.70\quad0.61$ & $0.90\quad0.60\quad0.49$ \\
+$3$ times the amount & none & $1.46\quad1.64\quad1.69$ & $2.12\quad2.31\quad2.20$ \\
+\midrule
+$0.03$ times the amount & amount & $0.85\quad0.52\quad0.36$ & $1.09\quad1.00\quad0.96$ \\
+$4$ times the amount & amount & $1.61\quad1.87\quad1.94$ & $1.06\quad1.01\quad0.97$ \\
+uniformly distributed & amount & $0.85\quad0.50\quad0.34$ & $1.09\quad1.04\quad1.00$ \\
+galaxy grows by a factor of $5$ & amount & $0.49\quad0.46\quad0.45$ & $1.08\quad0.93\quad0.94$ \\
+\midrule
+$10\,\%$ too warm & heat only & $1.09\quad1.03\quad1.01$ & $0.85\quad0.58\quad0.63$ \\
+$10\,\%$ too cold & heat only & $1.09\quad1.03\quad1.01$ & $3.08\quad1.82\quad1.32$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\KM. Orbital velocity at $1$, $4$ and $10$ times $\sqrt{GM/a_0}$, in units of $(GMa_0)^{1/4}$; $\tau=10\,t_0$.
+
+\textbf{Result.} Once reached, the equilibrium persists. Gravity alone, however, does not lead there: if there is too little or too much medium, it stays that way. If the amount can adapt, the equilibrium establishes itself from both sides, even around a galaxy that is still growing. This takes at most about
+two $\tau$, and the values then agree to within about $10\,\%$. Heat alone is not enough. A body under its own gravity becomes warmer when it loses heat, and so small errors grow.
+
+\textbf{What the simulation does not show.} The target pressure is prescribed. What has been tested is whether gravity allows it and whether the state holds. Where the exchange comes from it does not say \SM.
+
+\begin{center}
+\includegraphics[width=\textwidth]{../figures/416_gleichgewicht_En.pdf}
+
+\small Left: orbital velocity in the simulation, divided by the value in equilibrium. With exchange all cases approach $1$, without exchange they do not. Right: force per mass in $147$ galaxies for $M/L=0.6$. It does not depend on the mass.
+\end{center}
+
+\section{Comparison with \texorpdfstring{$147$}{147} galaxies}
+
+The SPARC collection contains measured rotation curves and the distribution of the visible matter \cite{SPARC}. The only thing to choose is how much mass belongs to the light of the stars. Common values are $M/L=0.5$ \cite{SPARC} and $0.6$ \cite{Meidt} \QM. The value of $a_0$ comes from $\xi$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $M/L=0.5$ & $M/L=0.6$ \\
+\midrule
+Newton: measured acceleration is larger by the factor & $2.7$ & $2.3$ \\
+medium in equilibrium: larger by the factor & $1.15$ & $1.03$ \\
+scatter of the data points, Newton & $0.28\,$dex & $0.29\,$dex \\
+scatter of the data points, medium & $0.14\,$dex & $0.14\,$dex \\
+force per mass, from the edge of the curves & $1.17\,a_\text{bg}$ & $1.03\,a_\text{bg}$ \\
+its change per factor of ten in mass & $+0.03\pm0.03\,$dex & $0.00\pm0.03\,$dex \\
+\bottomrule
+\end{tabular}
+\end{center}
+\KM. $2696$ data points with an error below $10\,\%$.
+
+The last two rows are the real test. From every curve one can read off the force per mass with which the medium would have to press. On average it is the same in dwarfs and in giants, over four powers of ten in mass. This is the known relation $v^4\propto M$, read here as a force. Individual galaxies deviate by a factor of $2$ on average, to which errors in distance and inclination
+also contribute. And the value is the one from $\xi$, to within $3$ or $17\,\%$, depending on $M/L$.
+
+\textbf{Why the amount has to adapt.} Suppose the medium only fell in, in a fixed ratio to the visible mass and up to the same mean density. Then $v^3\propto M$, and the force per mass would grow with $M^{1/3}$. This lies $10$ standard errors away from the measurement \KM.
+
+\section{Why the objections from Doc.~414 do not apply here}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Saturn.} As a law of force the formula would give every planet the addition $a_0/2$, and this is excluded. A medium would first have to gather around the Sun. According to the model the Sun orbits the Milky Way at $217\,$km/s, while the velocities in the medium spread by only $146\,$km/s. The medium streams past
+it. Inside the orbit of Saturn there are about $5\times10^{15}\,$kg of it, and the addition amounts to $2\times10^{-19}\,$m/s$^2$ \KM. The quadrupole disappears as well.
+\item \textbf{Light deflection.} The medium has mass. Light and stars feel the same field. Measurements of light deflection find flat curves out to $1\,$Mpc \cite{Mistele} \QM.
+\item \textbf{Bullet Cluster.} In the collision the medium flies on with the galaxies, and the gas stays behind. The location of the lensing image fits this, but it has not been calculated \SM.
+\end{itemize}
+
+At the location of the Sun the equilibrium requires $0.24\,$GeV/cm$^3$ \KM. From the motions of the stars, $0.3$ to $0.6$ is inferred \cite{Salas} \QM. The model lies below this.
+
+For binary stars with a large separation Newton follows. Whether the measurements confirm this is disputed; two groups find deviations, two others do not \cite{Hernandez} \QM.
+
+\section{What does not work out}
+
+\textbf{Galaxy clusters.} They do not follow the law of the galaxies \cite{Li} \QM. If $15\,\%$ of the mass is visible, the attraction would have to be $6.7$ times that of the visible matter. The equilibrium gives $3.7$ times; half of the medium is missing \KM. Perhaps clusters are not yet in equilibrium. Their unit of
+time $t_0$ is six times as long as that of the Milky Way. If $N$ equal masses merge whose medium together filled the same space, they bring $N^{1/6}$ times as much of it as the merged mass would have in equilibrium \BM. About eighty parts would suffice \SM.
+
+\textbf{Galaxies without the medium.} NGC~1052-DF2, DF4 and DF9 apparently manage without dark matter \cite{Dokkum,DF9} \QM. This is hardly compatible with a law of the visible mass. A medium, by contrast, can be lost. But the collision from which they are said to originate happened about eight billion years ago. Spiral
+galaxies are in equilibrium and had hardly any more time. If $\tau$ is the same for all, these galaxies should have regained their medium too. Perhaps the exchange does not take effect as long as a galaxy flies quickly through the medium of its group \SM.
+
+\textbf{Growth of structure.} The equilibrium forms around finished masses. It does not help for the time before. In the course of Doc.~415, differences would grow as strongly as in the $\Lambda$ model if the medium had just under six times the amount of the visible matter from the beginning \KM. This does not contradict
+Doc.~415: there the mean density does not count, but the deviations from it do.
+
+\section{What the medium is}
+
+The result has two sides. FFGFT does not need dark energy (Doc.~415). For the galaxies, however, it needs something that has mass and does not shine. The attraction does not come from the equilibrium itself but from the mass of what is in equilibrium. What is new is that the amount is no longer a free number: the visible
+mass and $a_\text{bg}$ determine it.
+
+One candidate is the charge of the time cycle from Doc.~414. It is cold and not a particle. Doc.~414 asks whether it arranges itself according to the $a_0$ law. In equilibrium with $F=Ma_\text{bg}$ it does \BM. Against this stands the fact that a charge is conserved, whereas here the medium forms and vanishes. It is strictly conserved only as
+long as the circle is closed (case~C in Doc.~414). Whether this is sufficient is open \SM.
+
+That an equilibrium can produce the $a_0$ law was shown by Famaey, Khoury and Penco for dark matter that interacts with ordinary matter. They too assume that clusters have not yet reached equilibrium \cite{Famaey} \QM. What comes from FFGFT here is the value of $a_0$ and the symmetry of the pressure.
+
+\section{What has to be corrected as a result}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Doc.~308:} The law does not hold for every single mass, but it does hold for a galaxy in equilibrium. The statement that dark matter is a regime and not a substance is too narrow: the regime arises from an equilibrium, and a medium belongs to it.
+\item \textbf{Doc.~414:} That the $a_0$ law fails because of Saturn and light deflection holds for a law of force or inertia. It does not hold for a medium. The sum over windings is then not needed; for the galaxies it fits about equally well \KM.
+\end{itemize}
+
+\section{Result}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Question & Answer & Status \\
+\midrule
+same force on every sphere & gives the law from Doc.~308 & \BM \\
+size of the force & $F=Ma_\text{bg}$ & \SetzM \\
+factor $2$ in $a_0$ & follows from the equilibrium & \BM \\
+Does it establish itself? & yes, if the amount adapts & \KM, exchange \SetzM \\
+through heat alone & no, unstable & \XM \\
+$147$ galaxies & to within $3$ to $15\,\%$ on average, nothing fitted & \KM \\
+medium that only falls in & $v^3\propto M$, does not fit & \XM \\
+Saturn, quadrupole & no measurable addition & \KM \\
+density at the location of the Sun & $0.24$ instead of $0.3$ to $0.6\,$GeV/cm$^3$ & \KM, too small \\
+galaxy clusters & half of the medium is missing & \SM \\
+galaxies without the medium & possible, but without it for too long & \SM \\
+growth of structure & not solved & \SM \\
+what the medium consists of & open & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What remains open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item What the medium consists of, and how it forms and vanishes \SM.
+\item Why the background acts as a pressure, and why precisely with $F=Ma_\text{bg}$ \SM.
+\item How large $\tau$ is, and whether it is the same for all galaxies \SM.
+\item Clusters, galaxies without the medium, the growth of structure and the heights of the oscillations in the background radiation \SM.
+\item Discs: the medium is calculated as spherically symmetric, with the visible mass averaged over spheres for this purpose \SM.
+\end{itemize}
+
+\section*{Tool and Method}
+\addcontentsline{toc}{section}{Tool and Method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus, literature search, calculations, simulations, writing and running the test script, the figure and preparing the \LaTeX{} sources. The author contributed the task of recalculating and simulating the attraction in galaxies, and the conjecture that an equilibrium
+establishes itself through time-mass duality.
+
+\begin{thebibliography}{99}
+\bibitem{SPARC} F.~Lelli, S.~S.~McGaugh, J.~M.~Schombert, \textit{SPARC: Mass models for 175 disk galaxies}, arXiv:1606.09251 (2016).
+\bibitem{Meidt} S.~E.~Meidt et al., \textit{Reconstructing the stellar mass distributions of galaxies: II. The conversion from light to mass}, arXiv:1402.5210 (2014).
+\bibitem{Mistele} T.~Mistele et al., \textit{Indefinitely flat circular velocities and the baryonic Tully-Fisher relation from weak lensing}, arXiv:2406.09685 (2024).
+\bibitem{Salas} P.~F.~de Salas, A.~Widmark, \textit{Dark matter local density determination}, arXiv:2012.11477 (2020).
+\bibitem{Hernandez} X.~Hernandez, K.-H.~Chae et al., \textit{A critical review of recent GAIA wide binary gravity tests}, arXiv:2312.03162 (2024).
+\bibitem{Li} P.~Li et al., \textit{Measuring galaxy cluster mass profiles into the low acceleration regime with galaxy kinematics}, arXiv:2303.10175 (2023).
+\bibitem{Dokkum} P.~van Dokkum et al., \textit{A trail of dark matter-free galaxies from a bullet dwarf collision}, arXiv:2205.08552 (2022).
+\bibitem{DF9} M.~A.~Keim et al., \textit{A third galaxy missing dark matter along a trail of galaxies in the NGC 1052 field}, arXiv:2603.15860 (2026).
+\bibitem{Famaey} B.~Famaey, J.~Khoury, R.~Penco, \textit{Emergence of the mass discrepancy-acceleration relation from dark matter-baryon interactions}, arXiv:1712.01316 (2017).
+\end{thebibliography}

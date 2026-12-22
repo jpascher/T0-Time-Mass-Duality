@@ -2016,3 +2016,64 @@ Nachgezogen sind Dok. 313, 350 und 412.
 
 **Prüfskript:** `2/python/Dok413_Skripte/pruef_413_ende_schwarzer_loecher.py` (16/16)
 **Register:** R191 (Brücke geschlossen, zwei Aussagen aus Dok. 412 ersetzt).
+
+## 22. Dezember 2026 — Dok. 414: Dunkle Materie als Ladung des Zeitzyklus
+
+### Dok. 414 — Übergang bei a₀, zwei Berichtigungen und ein Träger für den fehlenden Anteil (De 10, En 9 Seiten)
+
+Das Kraftgesetz a = √(a_N² + a_N a₀) aus Dok. 308 gibt jedem Planeten den Zusatz a₀/2 und ist durch die Bahn des Saturn ausgeschlossen [X].
+Eine Summe über Umläufe des Zeitzyklus, a = a_N/(1 − e^(−√(a_N/a₀))), ersetzt den Übergang; das Gewicht je Umlauf ist gesetzt [SETZUNG].
+Als alleinige Erklärung scheitert auch sie: als örtliches Feldgesetz am Quadrupol im Sonnensystem (18 σ), als reine Trägheit an der
+Lichtablenkung um Galaxien [X].
+
+Aus der Drehsymmetrie des Zeitzyklus folgt eine Erhaltungsgröße, die sich wie Materie verdünnt; dasselbe Feld gibt den konstanten Term [B].
+Gesetzt ist, dass die Position auf dem Zyklus ein Feld mit einem Minimum von P(X) ist [SETZUNG]. Der Halbzyklus gibt zusammen mit der
+gemessenen gewöhnlichen Materie den Anteil 0,276 [K]. Ohne die Ladung ergäbe sich ein voller Umlauf bei Ω_b = 0,0501; ein Grund dafür fehlt [S].
+
+Berichtigt an Dok. 409: Satz A gilt nur ohne eigene Länge in der Gleichung.
+
+Nachgezogen sind Dok. 308, 313, 396, 405 und 409.
+
+**Prüfskript:** `2/python/Dok414_Skripte/pruef_414_dunkle_materie.py` (23/23)
+**Register:** R192 (zwei Berichtigungen, Träger des kosmischen Anteils).
+
+## 22. Dezember 2026 — Dok. 415: Massenlauf ohne dunkle Bestandteile
+
+### Dok. 415 — Wo das Λ-Modell hereinkam, und was Dualität und geschlossener Raum stattdessen geben (De 11, En 10 Seiten)
+
+Im geschlossenen Raum treibt eine gleichmäßige Dichte nach dem Gaußschen Gesetz nichts [B]; die Friedmann-Gleichung aus Dok. 408 und 409 folgt
+dort nicht [X]. An ihre Stelle tritt u'' = B sinh u mit u = ln(m/m*), unverändert unter m ↔ 1/m [SETZUNG]. Dazu kommt das Licht im geschlossenen
+Raum, das den Anfang bestimmt [SETZUNG]; die Hintergrundstrahlung braucht deshalb keinen eigenen Ursprung. Der gleichmäßige Verlauf weicht darin von
+Dok. 312 ab, die Abweichungen vom Mittel nicht.
+
+Mit dem Halbzyklus hat der Verlauf eine freie Zahl wie das Λ-Modell und liegt in χ² um −1,2 (DESI DR2 und Pantheon+), +1,7 (dazu der Winkel der
+Hintergrundstrahlung als Maßstab) und +1,9 (dazu die berechnete Schallstrecke) daneben [K]. Ohne die Bedingung kommt der Halbzyklus auf 0,4 % heraus
+[K]. Eine Beimischung des Λ-Bezugsmodells in den Daten verschöbe den Vergleich zugunsten des Massenlaufs [K].
+
+Ausgeschlossen: der Winkel der Dreiheit als Integrationskonstante, sobald die Hintergrundstrahlung dazukommt [X]. Offen: H₀ aus ξ liegt 2,4 % unter
+der Anpassung; das Wachstum der Strukturen (11-fach statt 755-fach), die Höhen der Schwingungen in der Hintergrundstrahlung und die Galaxien [S].
+
+Nachgezogen sind Dok. 025, 313, 404, 408, 409 und 414.
+
+**Prüfskript:** `2/python/Dok415_Skripte/pruef_415_massenlauf_dual.py` (18/18)
+**Register:** R193 (Ableitung der Friedmann-Gleichung berichtigt, Aussagen zu dunklen Bestandteilen eingeschränkt).
+
+## 22. Dezember 2026 — Dok. 416: Galaxien im Gleichgewicht
+
+### Dok. 416 — Ein Medium, dessen Menge die sichtbare Masse festlegt (De/En, je 11 Seiten)
+
+Ein Medium, das im Gleichgewicht mit seiner eigenen Schwerkraft steht und auf jede Kugel um eine Masse M mit derselben Kraft F drückt, gibt genau
+a² = a_N² + a_N a₀ mit a₀ = 2F/M [B]. Gesetzt ist F = M a_bg mit a_bg aus Dok. 308 [SETZUNG]; der Faktor 2 folgt dann [B]. Der Druck ist das
+gemischte Glied der beiden Feldenergien und bleibt gleich, wenn man sie tauscht [B].
+
+Simulation mit 40 000 Teilchen: Einmal erreicht, bleibt das Gleichgewicht bestehen. Es stellt sich von zu wenig und von zu viel her ein, wenn die Menge
+sich anpassen kann, nicht aber durch Wärme allein [K]. 147 Galaxien aus SPARC, a₀ aus ξ, nichts angepasst: gemessene Beschleunigung im Mittel um 3 %
+(M/L = 0,6) oder 15 % (M/L = 0,5) größer als gerechnet, Streuung 0,14 dex; die Kraft je Masse hängt über vier Zehnerpotenzen nicht von der Masse ab
+und beträgt 1,03 oder 1,17 a_bg [K]. Ein Medium, das nur einfällt (v³ ∝ M), ist ausgeschlossen [X].
+
+Offen: woraus das Medium besteht und wie es sich austauscht; in Galaxienhaufen fehlt die Hälfte; Galaxien ohne Medium; Wachstum der Strukturen [S].
+
+Nachgezogen sind Dok. 308 und 414.
+
+**Prüfskript:** `2/python/Dok416_Skripte/pruef_416_gleichgewicht.py` (21/21), Simulation `sim_416.c`, Abbildung `abb_416.py`
+**Register:** R194 (Kraftgesetz aus Dok. 308 als Gleichgewicht, Aussagen in Dok. 308 und 414 eingeschränkt).

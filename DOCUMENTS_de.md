@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-338 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+341 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -351,3 +351,6 @@
 | 411 | Drei Generationen und ihre Mischung — Koide-Form und Neutrinomischung aus den drei gemeinsamen Fixpunkten | [PDF](2/pdf/411_Generationen_Mischung_De.pdf) |
 | 412 | Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen — Bremsgesetz, kleinste Masse mit Horizont und die Rolle der rechten Drehung | [PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) |
 | 413 | Wie Schwarze Löcher enden — Stoßwelle, Lebensdauer und eine Vorhersage für kleine Löcher | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) |
+| 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a₀, zwei Berichtigungen und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
+| 415 | Massenlauf ohne dunkle Bestandteile — Wo das Λ-Modell hereinkam, und was Dualität und geschlossener Raum stattdessen geben | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
+| 416 | Galaxien im Gleichgewicht — Ein Medium, dessen Menge die sichtbare Masse festlegt | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
