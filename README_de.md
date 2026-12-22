@@ -65,6 +65,22 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Farbe, Kraftfeld und Wirkung (Dok. 410) · 22. Dezember 2026
+
+Dok. 410 beantwortet drei Fragen, die Dok. 409 und das Register offen gelassen haben. Die Farbe kommt aus den neun Fixpunkten
+des Trägers: Die acht Gluonen aus Dok. 407 und die acht Operatoren aus Dok. 321 sind dieselben, und ein Quark-Triplett ist das,
+was auf einem geschlossenen Rundweg über die Fixpunkte eine Phase behält.
+
+Die schwache Drehung besteht neben der Raumdrehung, weil eine Mode zwei Spinorindizes trägt. Erlaubt man sie an jedem Ort für
+sich, entsteht das zugehörige Kraftfeld; seine Stärke folgt daraus noch nicht.
+
+Für ruhende Massen hat die FFGFT jetzt eine eigene Wirkung. Sie folgt aus der Dualität von Zeit und Masse und stimmt mit der
+statischen Einstein-Gleichung überein. Gesetzt bleibt der Rahmen, offen das Innere beim Kollaps.
+
+[PDF auf Deutsch](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
+[PDF auf Englisch](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_De.tex) · [Python](2/python/Dok410_Skripte/)
+
 ## Offene Brücken schließen (Dok. 409) · 22. Dezember 2026
 
 Dok. 409 löst mehrere Punkte aus der Liste offener Brücken im Korrekturregister. Das exakte Gaußsche Gesetz für den
@@ -73,7 +89,7 @@ gleich behandelt, lässt nichts anderes zu. Bisher war es gesetzt.
 
 Die Dreiheit des Trägers liefert das Vorzeichen der Verschiebungen selbst und lässt genau die Algebren von SU(3), SU(2) und
 U(1) übrig. Die SU(2) ist ein eigener Faktor und wirkt nur links, weil die Dreiheit die rechte Seite besetzt. Wie daraus
-ein Kraftfeld wird, bleibt offen.
+ein Kraftfeld wird, zeigt Dok. 410.
 
 Außerdem bringt der Lauf mit zwei Schleifen die starke Kopplung bei der Z-Masse von 7 % auf 1 % an den Messwert heran, und
 die beiden Restpunkte der Hawking-Rechnung sind erledigt.

@@ -63,6 +63,22 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Colour, force field and action (Doc. 410) · 22 December 2026
+
+Doc. 410 answers three questions that Doc. 409 and the register had left open. Colour comes from the nine fixed points of the
+carrier: the eight gluons of Doc. 407 and the eight operators of Doc. 321 are the same, and a quark triplet is what keeps a phase
+on a closed round trip through the fixed points.
+
+The weak rotation exists beside the rotation of space because a mode carries two spinor indices. If it is allowed separately at
+every place, the corresponding force field arises; its strength does not yet follow from this.
+
+For masses at rest FFGFT now has a native action. It follows from the duality of time and mass and agrees with the static Einstein
+equation. The framework remains stipulated, and the interior in a collapse remains open.
+
+[English PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
+[German PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_En.tex) · [Python](2/python/Dok410_Skripte/)
+
 ## Closing open bridges (Doc. 409) · 22 December 2026
 
 Doc. 409 solves several points from the list of open bridges in the register of corrections. The exact Gauss law for
@@ -70,8 +86,8 @@ free fall follows from the duality of time and mass: an equation that depends on
 admits nothing else. Until now it had been stipulated.
 
 The triad of the carrier supplies the sign of the shifts itself and leaves exactly the algebras of SU(3), SU(2) and U(1). The
-SU(2) is a factor of its own and acts only on the left, because the triad occupies the right side. How this becomes a force
-field remains open.
+SU(2) is a factor of its own and acts only on the left, because the triad occupies the right side. Doc. 410 shows how this becomes a
+force field.
 
 In addition, running with two loops brings the strong coupling at the Z mass from 7 % to 1 % of the measured value, and the
 two remaining points of the Hawking calculation are settled.

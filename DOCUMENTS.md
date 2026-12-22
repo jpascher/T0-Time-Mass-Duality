@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-333 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+334 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -346,3 +346,4 @@
 | 407 | One Triad, Two Handednesses — What follows from the D_4 lattice of FFGFT alone | [PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) |
 | 408 | From Rolled-Up to Unrolled — Three routes of translation and the closing phase | [PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) |
 | 409 | Closing Open Bridges — Gauss's law, the sign of the shifts and SU(2)_L from duality and triad | [PDF](2/pdf/409_Offene_Bruecken_En.pdf) |
+| 410 | Colour, Force Field and Action — Colour triplets from the fixed points, weak rotation and static action from the duality | [PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) |

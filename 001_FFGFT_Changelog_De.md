@@ -1935,3 +1935,28 @@ Dok. 078, 336, 340, 372, 373, 384 und 393.
 
 **Prüfskript:** `2/python/Dok409_Skripte/pruef_409_offene_bruecken.py` (41/41)
 **Register:** R187 (Brücken geschlossen).
+
+## 22. Dezember 2026 — Dok. 410: Farbe, Kraftfeld und Wirkung
+
+### Dok. 410 — Farbtripletts aus den Fixpunkten, schwache Drehung und statische Wirkung aus der Dualität (De/En, je 11 Seiten)
+
+Dok. 410 löst die Punkte, die Dok. 409 offen gelassen hat. Die acht Bahnen der Wurzeln unter A entsprechen genau den acht
+von null verschiedenen Klassen der neun Fixpunkte. Damit sind die Algebren aus Dok. 321 und 407 dieselbe, und die
+Verschiebungen zwischen den Fixpunkten tragen das Farbtriplett [B]. Die Werte an den neun Fixpunkten bilden drei Kopien des
+Tripletts [B]; ob das die drei Generationen sind, ist offen [S].
+
+Die schwache Drehung wirkt auf den zweiten Spinorindex der Mode und vertauscht mit Wellengleichung und Raumdrehung [B]. Für
+gerade Formen sind schwache Ladung und Händigkeit gekoppelt [B]. Örtlich verlangt [SETZUNG], entsteht das Kraftfeld; die
+Kopplungsstärke bleibt offen [S].
+
+Für ruhende Massen ist die eigene Wirkung angegeben. Sie folgt aus der Dualität, die freie Zahl κ = 2 aus der endlichen
+Horizontfläche, und sie stimmt mit der statischen Einstein-Hilbert-Wirkung überein [B]; der Rahmen ist [SETZUNG]. Der
+übliche kosmologische Term ist nicht dualitätstreu [B], seine Form bleibt offen [S].
+
+Bei gleichen Skalenschritten [SETZUNG] folgen die Phasen von F̂ einem Dreiertakt. Im Vorfaktor der Hintergrundtemperatur
+bleibt eine 2 offen, T = 2 (H₀ m_e³)^(1/4) [B]/[S].
+
+Nachgezogen sind Dok. 321, 349, 384, 388, 389, 403, 408 und 409.
+
+**Prüfskript:** `2/python/Dok410_Skripte/pruef_410_farbe_wirkung.py` (49/49)
+**Register:** R188 (Brücken geschlossen).
