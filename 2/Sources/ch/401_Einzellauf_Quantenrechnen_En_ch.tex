@@ -33,8 +33,8 @@ for any number of qubits, and transmits nothing. The joint configuration needs n
 because the translation between T$^4$ and Hilbert space is bijective. Compared with the probabilistic interpretation this changes no
 prediction and saves neither error correction nor repetitions; the gain is the realist reading of the single run.
 Natural error suppression requires locking into degenerate minima with a growing energy barrier, which
-only a four-dimensional carrier provides; whether laboratory qubits inherit it is open. Two corrections follow at the same time: the readout in Doc.~147 does not follow
-the rule of Doc.~230, and the field normalization in Doc.~074 is inadmissible for Bell tests.
+only a four-dimensional carrier provides; whether laboratory qubits inherit it is open. For Bell tests only the outcomes $\pm1$ count;
+a correlation normalized to the mean field strength is inadmissible for them.
 \end{abstract}
 
 % ============================================================
@@ -85,12 +85,12 @@ sphere the Hadamard gate is a rotation, $(x,y,z)\mapsto(z,-y,x)$: orthogonal, de
 its square is the identity \LeanM. The Bell circuit of Hadamard and CNOT produces
 $(|00\rangle+|11\rangle)/\sqrt2$ exactly \LeanM.
 
-Since R171 the T0 Hadamard of Doc.~147 is stated in this form: as the Hadamard rotation, followed
+The T0 Hadamard of Doc.~147 has this form: the Hadamard rotation, followed
 by a Bell damping that shortens the Bloch vector by the factor $d=e^{-\xi\ln n/D_f}$, without
 renormalization. The damping commutes with every rotation and is completely positive as a
 channel, hence physically admissible \LeanM. Because no choice of measurement angles can undo the
-shortening, $S\le2\sqrt2\,d$ holds for all angles. The earlier version only swapped $z$ and $r$; it
-sent $|{+}\rangle$ and $|{+}i\rangle$ to the same state and was therefore not invertible \LeanM.
+shortening, $S\le2\sqrt2\,d$ holds for all angles. The phase matters here: a gate that only swaps $z$ and $r$
+sends $|{+}\rangle$ and $|{+}i\rangle$ to the same state and is not invertible \LeanM.
 
 % ============================================================
 \section{What works without averaging}
@@ -111,8 +111,7 @@ single run shows the answer, with no statistics and no repetition.
 
 In Shor's algorithm a run delivers a candidate, and whether it is correct is checked classically:
 a factor either divides $N$ or it does not. This is repeating until a hit, not averaging. The
-benchmark values of Doc.~147 are recomputed in Lean, with the note that $N=33$ needs a base other
-than~2 \LeanM.
+benchmark values of Doc.~147 are recomputed in Lean; $N=33$ needs a base other than~2 \LeanM.
 
 \subsection{Photonically: a superposition of light paths}
 
@@ -167,7 +166,7 @@ Model & $S$ & Status \\
 \midrule
 local, click fixed by the phase: $A=\operatorname{sgn}\cos(a-\lambda)$, $B=-\operatorname{sgn}\cos(b-\lambda)$ & $2$ & \LeanM \\
 local, field value instead of click: $A=\cos(a-\lambda)$, $B=-\cos(b-\lambda)$ & $\sqrt2$ & \KM \\
-local, normalized as in Doc.~074: $\langle E_1E_2\rangle/(\langle|E_1|\rangle\langle|E_2|\rangle)$ & $3.49$ & \KM \\
+local, normalized to the mean field strength: $\langle E_1E_2\rangle/(\langle|E_1|\rangle\langle|E_2|\rangle)$ & $3.49$ & \KM \\
 coupled: $B$ depends on the setting at $A$, every run fixed & $2\sqrt2$ & \KM \\
 \midrule
 measured (Doc.~147, IBM Heron r2) & $2.74$ & \QM \\
@@ -188,20 +187,18 @@ fractions; dynamic synchronization is ruled out as a mechanism, because the coup
 much weaker than in the droplet model (Doc.~397). Entanglement in computation, as Shor's algorithm
 requires it, presupposes the same coupling.
 
-At the same angles, the normalized field correlation of Doc.~074 gives $|E|=\pi^2/8\approx1.23$ and
+At equal angles, a correlation normalized to the mean field strength gives $|E|=\pi^2/8\approx1.23$ and
 $S\approx3.49$, more than any quantum mechanical correlation. A correlation of two outcomes in the
 range $[-1,1]$ can never exceed 1; this normalization is inadmissible for Bell tests \KM.
 
 % ============================================================
-\section{Consequences for Docs.~147 and 074}
+\section{Readout in Docs.~147 and 074}
 % ============================================================
 
-The function \texttt{measure\_deterministic} in Doc.~147 returns $0$ if $z^2>r^2$ and $1$
-otherwise. This is not the rule of Doc.~230. For the Bell state it would give the same outcome in
-every run, while the measurement in Doc.~147 itself shows roughly half and half. It is replaced by
-$A=\operatorname{sgn}(z-\lambda)$ with the apparatus position $\lambda$; with that, the fraction of
-outcomes agrees with the measurement \BM. In Doc.~074 the normalization of the field correlation is
-noted. Both corrections are recorded in R171.
+Doc.~147 reads out a state with the rule of Doc.~230, $A=\operatorname{sgn}(z-\lambda)$ with the apparatus position $\lambda$.
+With it the fraction of outcomes agrees with the measurement, roughly half and half for the Bell state \BM. The state alone is
+not enough for this: a rule that only compares $z^2$ with $r^2$ would give the same outcome in every run. Doc.~074 forms Bell
+correlations from the outcomes $\pm1$ and not from field strengths, for the reason given in Section~6.
 
 % ============================================================
 \section{The coupling rule}
@@ -294,10 +291,8 @@ the paragraph after next.
 
 \paragraph{The $\xi$ damping suppresses no noise.} The $\xi$ damping is a contraction channel
 $v\mapsto d\,v$ with $d<1$. It shrinks the Bloch vector further even after the noise, so it adds noise
-and removes none \KM. The earlier statement in Doc.~147 that it suppresses decoherence quadratically
-also rested on a skewed comparison: Gaussian phase noise with spread $\sigma$ damps quadratically in
-the standard calculation as well, namely with $e^{-\sigma^2/2}$, i.e.\ to $0.995$ at $\sigma=0.1$, and
-not linearly with $1-\sigma$ \KM. Doc.~147 carries a corresponding note.
+and removes none \KM. That small noise does only quadratic harm is no advantage of the $\xi$ damping: Gaussian phase noise
+with spread $\sigma$ damps with $e^{-\sigma^2/2}$ in the standard calculation already, i.e.\ to $0.995$ at $\sigma=0.1$ \KM\ (Doc.~147).
 
 \paragraph{Locking in: natural suppression.} Systems lock into minima, and this can catch errors
 without measurement and feedback. The corpus states the principle in Doc.~393: discrete structure is
@@ -391,13 +386,13 @@ have to lie below $10^{-5}$, while present devices are of the order of $10^{-3}$
 Statement & Status & Section \\
 \midrule
 Single run according to Doc.~230: fixed outcome, fraction $(1+z)/2$ & \BM\,\LeanM & 2 \\
-Gates deterministic, corrected T0 Hadamard invertible, damping admissible & \LeanM & 3 \\
+Gates deterministic, T0 Hadamard invertible, damping admissible & \LeanM & 3 \\
 Bernstein--Vazirani: one run, certain answer, for every secret word & \LeanM & 4 \\
 Photonically: $n$ separate interferometers suffice, oracle factorizes into single bits & \LeanM & 4 \\
 Non-factorizing oracles (e.g.\ AND, Shor): coupling or $2^n$ paths & \LeanM/\BM & 4, 6 \\
 CHSH value needs several runs; not needed for computation & \BM & 5 \\
 Local phases at most $S=2$; coupled phases $2\sqrt2$ & \LeanM/\KM & 6 \\
-Normalization of Doc.~074 inadmissible & \KM & 6 \\
+Normalization to the mean field strength inadmissible for Bell tests & \KM & 6 \\
 Coupling rule: the first pole transition fixes the configuration; $E=-\cos(a-b)$, no signal, order irrelevant & \LeanM/\KM & 8 \\
 Arbitrary states of $n$ qubits: quantum statistics from pole transitions carried out one after another & \BM/\KM & 8 \\
 Predictions equal to probabilistic QM; Born rule corresponds to uniform $\lambda$; $\lambda$ not controllable, otherwise signal & \BM/\KM & 9 \\
@@ -429,7 +424,7 @@ Pascher (ORCID 0009-0000-6518-4064).
 \bibitem{Reck1994} M.~Reck, A.~Zeilinger, H.~J.~Bernstein, P.~Bertani, \textit{Experimental realization of any discrete unitary operator}, Phys.\ Rev.\ Lett.\ \textbf{73} (1994) 58--61.
 \bibitem{Aerts1986} D.~Aerts, \textit{A possible explanation for the probabilities of quantum mechanics}, J.\ Math.\ Phys.\ \textbf{27} (1986) 202--210.
 \bibitem{P230} J.~Pascher, \textit{Doc.~230: Translatability FFGFT $\leftrightarrow$ Hilbert-space QM}, FFGFT corpus (2026).
-\bibitem{P147} J.~Pascher, \textit{Doc.~147: Quantum Computing in the T0 Framework}, FFGFT corpus (corrected Dec.\ 2026).
+\bibitem{P147} J.~Pascher, \textit{Doc.~147: Quantum Computing in the T0 Framework}, FFGFT corpus (2026).
 \bibitem{P397} J.~Pascher, \textit{Doc.~397: Bell Violation through Synchronization}, FFGFT corpus (Nov.\ 2026).
 \end{thebibliography}
 \endgroup

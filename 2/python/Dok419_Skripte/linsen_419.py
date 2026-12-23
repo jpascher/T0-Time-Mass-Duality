@@ -38,12 +38,12 @@ def lambda_schub(Om,S8,klassen,h=.68,wb=.0224,ns=.967,feedback=None,_c={}):     
 def gelesen(C,ref,Om,paare):                             # S8, das eine Auswertung mit dem Lambda-Modell bei festem Om liest
     p=np.log(ref[Om,.85][:,paare]/ref[Om,.80][:,paare])/math.log(.85/.80); S=.80*np.exp(np.log(C[:,paare]/ref[Om,.80][:,paare])/p); return float(S.mean()),float(S.std())
 def mittel(): g=np.array([1/q[1]**2 for q in S8MESS.values()]); m=float(sum(q[0]*w for q,w in zip(S8MESS.values(),g))/g.sum()); return m,float(g.sum()**-.5)      # die Verlaeufe liegen alle darueber, also zaehlt der Fehler nach oben
-ALT=['Lambda','zwei Paare, Abschluss, H0 aus xi','zwei Paare, alle drei','zwei Paare, alles frei','w0 und wa frei']; NEU=['Gleichgewicht','R* fest, Faktor 3/2, Halbzyklus mit Defekt','R* fest, Halbzyklus mit Defekt','heute, alle drei, mit Defekt','Gleichgewicht, R* frei','Gleichgewicht, Faktor frei','Gleichgewicht, Lichtweg frei']
+ALT=['Lambda','zwei Paare, alle drei','zwei Paare, alles frei','w0 und wa frei']; NEU=['Gleichgewicht','R* fest, Faktor 3/2, ohne Halbzyklus','Gleichgewicht, R* frei','Gleichgewicht, Faktor frei','R* fest, Faktor 3/2, Halbzyklus mit Defekt','R* fest, Halbzyklus mit Defekt','Gleichgewicht und Halbzyklus, Faktor frei','heute, alle drei, mit Defekt']
 def alle_verlaeufe():                                    # Name -> (Funktion der freien Zahlen, Anpassung): Auswahl aus Dok. 417 und die neuen aus verlauf_419.py
     import verlauf_419 as V
     return {**{n:(W.M[n],W.BEST[n]) for n in ALT},**{n:(V.M[n],V.BEST[n]) for n in NEU if n in V.BEST}}
 ACT,TAU=.023,.014                                        # Fehler der Linsenstaerke am Himmel (ACT) und der Anfangsstaerke aus der optischen Tiefe; in der Anpassung sind beide zu eAL zusammengefasst
-FREI={'Lichtweg':('Gleichgewicht, Lichtweg frei',75/74),'Faktor':('Gleichgewicht, Faktor frei',1.5),'Umkehrpunkt':('R* fest, Faktor 3/2, Halbzyklus mit Defekt',1.),'c/R*':('Gleichgewicht, R* frei',100*W.HX)}      # je eine Bedingung des Gleichgewichts ist frei; geforderter Wert
+FREI={'Lichtweg':('Gleichgewicht',75/74),'Faktor':('Gleichgewicht, Faktor frei',1.5),'Umkehrpunkt':('R* fest, Faktor 3/2, ohne Halbzyklus',1.),'c/R*':('Gleichgewicht, R* frei',100*W.HX)}      # je eine Bedingung des Gleichgewichts ist frei; der Lichtweg ist es immer; geforderter Wert
 def groesse(k,b,fkt,p):
     import verlauf_419 as V
     if k=='c/R*': return 100*p[b["namen"].index('hR')]

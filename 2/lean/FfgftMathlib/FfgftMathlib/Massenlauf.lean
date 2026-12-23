@@ -8,8 +8,8 @@
      Der Beitrag der Materie ist ein Quadrat, bleibt beim Tausch von Masse und Zeit gleich
      und hat bei m = m* den Wert null und die Steigung null.
   3. H = c/R* gilt in genau einer Epoche. Der Massenlauf steht nie still.
-  4. Der Lichtweg bis zu dieser Epoche fällt streng mit der Menge x der Materie: Der
-     Halbzyklus legt x fest (höchstens ein Wert).
+  4. Der Lichtweg bis zu dieser Epoche, gemessen mit deren Maßstab, fällt streng mit der
+     Menge x der Materie: Zu jedem Lichtweg gehört höchstens ein x.
   5. Erstes Integral von u'' = B₁ sinh(u − u₁) + 2B₂ sinh 2(u − u₂) und seine Umkehrung;
      Spiegelsymmetrie u → −u; Materie und Λ allein haben sie nicht.
   6. Geschlossener Raum: Das Mittel einer zweiten Ableitung ist null. Eine gleichmäßige
@@ -17,7 +17,7 @@
   7. Wellen im geschlossenen Raum: k = 2πn/L mit ganzem n; sechs längste Wellen.
 
   Nicht Gegenstand des Beweises: die Setzungen selbst (Spiegelbilder, Halbzyklus, Epoche),
-  der Zahlenwert x = 0,290 und jeder Vergleich mit Messungen. Dafür:
+  der Zahlenwert x = 0,288 und jeder Vergleich mit Messungen. Dafür:
   2/python/Dok419_Skripte/pruef_419_gleichgewicht.py
 -/
 import Mathlib.Tactic.Ring

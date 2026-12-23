@@ -2026,7 +2026,7 @@ Eine Summe über Umläufe des Zeitzyklus, a = a_N/(1 − e^(−√(a_N/a₀))), 
 Als alleinige Erklärung scheitert auch sie: als örtliches Feldgesetz am Quadrupol im Sonnensystem (18 σ), als reine Trägheit an der
 Lichtablenkung um Galaxien [X].
 
-Aus der Drehsymmetrie des Zeitzyklus folgt eine Erhaltungsgröße, die sich wie Materie verdünnt; dasselbe Feld gibt den konstanten Term [B].
+Aus der Drehsymmetrie des Zeitzyklus folgt eine Erhaltungsgröße, die sich wie Materie verdünnt [B]. Den konstanten Term gibt sie nicht (Dok. 418).
 Gesetzt ist, dass die Position auf dem Zyklus ein Feld mit einem Minimum von P(X) ist [SETZUNG]. Der Halbzyklus gibt zusammen mit der
 gemessenen gewöhnlichen Materie den Anteil 0,276 [K]. Ohne die Ladung ergäbe sich ein voller Umlauf bei Ω_b = 0,0501; ein Grund dafür fehlt [S].
 
@@ -2146,24 +2146,32 @@ Nachgezogen sind Dok. 308, 414, 416 und 417.
 ### Dok. 419 — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel (De/En, je 12 Seiten)
 
 Die drei Bedingungen aus Dok. 309, 312 und 313 gingen in Dok. 417 um 0,5 % nicht auf. Sie waren dort für heute verlangt. Nach Dok. 408 gelten sie in der einen Epoche mit H = c/R*, und der
-Halbzyklus schließt den Defekt 1/75 ein [B]. Ohne jede Vorgabe kommt der Lichtweg bis zu dieser Epoche auf 1,014 ± 0,006 πR*, gefordert sind 1,0135 [K].
+Lichtweg ist am Maßstab dieser Epoche zu messen (η·aH/c = π) [B]. Ohne jede Vorgabe kommt er auf 1,045 ± 0,025 πR*, der Halbzyklus stimmt also auf rund 3 % [K].
 
 In derselben Epoche sind Materie und ihr Spiegelbild gleich groß [SETZUNG], und das Spiegelbild des Lichts trägt die Hälfte: Faktor κ = 3/2 statt 1, wie in Einsteins statischer Lösung für einen
-Raum voller Licht [S]. Damit liegen Umkehrpunkt, Integrationskonstante und Menge der Materie fest [B]; frei bleibt, wann wir leben. Vergleich mit Hintergrundstrahlung, DESI DR2, Pantheon+ und
-ACT: χ² = 34,1 bei vier freien Zahlen, im Λ-Modell 44,3 bei fünf [K]. Mit freier Länge verlangen die Messungen c/R* = 66,68 ± 0,17 km/s/Mpc, aus ξ folgen 66,82 [K]. Vorhersagen: H₀ = 67,96 ± 0,06,
-in der üblichen Beschreibung w₀ ≈ −0,86 und wₐ ≈ −0,30.
+Raum voller Licht [S]. Damit liegt die Integrationskonstante fest [B]; frei bleiben die Menge der Materie und wann wir leben. Vergleich mit Hintergrundstrahlung, DESI DR2, Pantheon+ und ACT:
+χ² = 33,6 bei fünf freien Zahlen, im Λ-Modell 44,3 bei fünf [K]. Halbzyklus und Gleichgewicht zugleich genau verlangt geben 253,9 [X]; eines von beiden gilt nur ungefähr, am besten passt
+der Halbzyklus auf 3,5 % [S]. Vorhersagen: H₀ = 67,96 ± 0,06, in der üblichen Beschreibung w₀ ≈ −0,86 und wₐ ≈ −0,28.
 
-Schwache Linsen (KiDS-Legacy, DES Y6, HSC Y3) sehen 2,8 Standardabweichungen weniger Struktur, als das Gleichgewicht verlangt; mit ihnen steht es 42,2 gegen 45,0 [K]. Lässt man eine der
-Bedingungen frei, bleibt es bei gut 37. Alle drei Bedingungen für heute verlangt sind widerlegt [X].
+Schwache Linsen (KiDS-Legacy, DES Y6, HSC Y3) sehen 2,0 Standardabweichungen weniger Struktur, als der Verlauf verlangt; mit ihnen steht es 37,6 gegen 45,0 [K]. Das gilt für alle Verläufe aus
+zwei Paaren. Alle drei Bedingungen für heute verlangt sind widerlegt [X].
 
-Der geschlossene Raum senkt den Quadrupol der Hintergrundstrahlung um 11 %, nicht auf ein Sechstel, wie Dok. 313 erwartet hatte [X]. Eine Suche an der WMAP-Karte über 120 000 Lagen bis ℓ = 40
-bestätigt ihn nicht und schließt ihn nicht aus [K].
+Der geschlossene Raum senkt den Quadrupol der Hintergrundstrahlung um 14 %, nicht auf ein Sechstel, wie Dok. 313 erwartet hatte [X]. Am Maßstab der Epoche ist der Umlauf das 0,983-Fache des
+Durchmessers der Streuwand, mit dem Defekt im Weg das 0,996-Fache; die Streuwand schneidet sich bei genauer Schließung also selbst, und gleiche Kreise hätten 10,7° bzw. 5,2° Radius. Gesucht ist ab 10°, ohne Fund; das spricht eher dagegen, als dass es entscheidet [S]. Die Suche an der WMAP-Karte (120 000 Lagen, 371 künstliche Himmel) führt zum selben Schluss: Die beste Lage erreicht 3,9, Himmel ohne Abschluss
+7,2 ± 2,8, mit Abschluss 17 ± 6; von 220 geschlossenen Himmeln bleiben drei so tief wie die Karte [K]. Die Karte spricht damit gegen einen Raum, der sich nach einem Umlauf genau schließt [K].
 
-Offen: eine Herleitung des Faktors 3/2 für den flachen Torus, ob das Gleichgewicht genau oder nur auf rund 5 % gilt, die gemeinsame Wirkung [S].
+Der Defekt 1/75 allein ändert daran wenig: Eine gemeinsame kleine Phase je Umlauf lässt die Bilder zu 99,6 % gleich [B]. Der Raum ist nach Dok. 270 und 314 endlich ohne Rand, ausgerollt wird nur
+die Zeit; der Ort schließt sich genau, die Nichtschließung steckt im Weg [S]. Entspricht der halbe Raumkreis dem Lichtweg des Halbzyklus [SETZUNG], misst er 1,031 Durchmesser; dort passt die Karte (10,6 gegen 11,2 ± 3,0 mit und
+9,0 ± 1,8 ohne Abschluss), entscheidet aber nicht [K]. Das Urteil hängt am Wert von H₀, der zirkulär bestimmt ist (Dok. 267, 309); in Einheiten von c/H ist der Lichtweg heute je nach Daten 0,99 bis 1,04 π [K].
+
+Der Maßstab ist im geschlossenen Raum überall gleich: Ein Torus aus drei vertauschbaren Umläufen lässt keinen Maßstabssprung je Umlauf zu [B], eine Verdrehung um 1/75 auch nicht [E]. Ein glatter
+Verlauf des Maßstabs mit dem Ort gäbe eine gemeinsame Strömung von rund 600 km/s, gemessen sind unter 254 km/s; ausgeschlossen unter der Annahme einer anfangs gleichmäßigen Strahlung [X].
+
+Offen: eine Herleitung des Faktors 3/2 für den flachen Torus, welche der Angaben nur ungefähr gilt, die gemeinsame Wirkung [S].
 
 Nachgezogen sind Dok. 312, 313, 404, 415, 417 und 418.
 
-**Prüfskript:** `2/python/Dok419_Skripte/pruef_419_gleichgewicht.py` (38/38, braucht für einen Teil camb), Rechnungen `verlauf_419.py`, `linsen_419.py`, `winkel_419.py`, Abbildungen `abb_419.py`
+**Prüfskript:** `2/python/Dok419_Skripte/pruef_419_gleichgewicht.py` (52/52, braucht für einen Teil camb), Rechnungen `verlauf_419.py`, `linsen_419.py`, `winkel_419.py`, Abbildungen `abb_419.py`
 **Register:** R197 (Unstimmigkeit der drei Bedingungen aus Dok. 417 geschlossen, Prüfung C3 aus Dok. 312 ausgeführt, Aussagen in Dok. 313 und 415 berichtigt).
 
 ## 23. Dezember 2026 — Dok. 420: Gas und Galaxien
@@ -2181,7 +2189,7 @@ Anpassung [K]. Das Gesetz aus Dok. 416 folgt auch aus ihr, mit a₀ = 0,85 bis 0
 
 Nachgezogen sind Dok. 417 und 418.
 
-**Prüfskript:** `2/python/Dok420_Skripte/pruef_420_gas_galaxien.py` (19/19), Simulation `gas_420.py` und `gas_420.c`, Rechnung `galaxien_420.py`, Abbildungen `abb_420.py`
+**Prüfskript:** `2/python/Dok420_Skripte/pruef_420_gas_galaxien.py` (20/20), Simulation `gas_420.py` und `gas_420.c`, Rechnung `galaxien_420.py`, Abbildungen `abb_420.py`
 **Register:** R198 (Gas aus Dok. 418 und die zwei Regeln aus Dok. 417 geschlossen).
 
 ## 23. Dezember 2026 — Lean-Beweise zu Dok. 408–419
@@ -2195,4 +2203,19 @@ Ein Fehler kam dabei nicht heraus, aber drei Aussagen sind genauer geworden. In 
 Noch ohne Lean-Beweis sind unter anderem die Eindeutigkeit der statischen Wirkung und Satz C in Dok. 410, die Schrödinger-Gleichung als Grenzfall in Dok. 418 und alle Zahlenwerte, die aus einer Anpassung kommen.
 
 **Lean:** `2/lean/FfgftMathlib/FfgftMathlib/` mit `Massenlauf.lean`, `Kollaps.lean`, `ZweiSeiten.lean`, `Ausrollen.lean` (127 Sätze); `2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean` (22 Sätze). Geprüft mit Lean 4.20.0 und Mathlib v4.20.0; 14 absichtlich falsche Varianten hat der Prüfkern abgelehnt. Die GitHub-Action „Lean-Prüfung“ wiederholt das bei jedem Push.
+**Register:** kein Eintrag.
+
+## 23. Dezember 2026 — Dok. 186, 187, 055, 023b: Speicherzeiten in TFLN und Bell-Schranke
+
+### Dok. 186, 187 — Takt statt Speicherzeit (De/En)
+
+Die Angabe, Photonen hielten in TFLN Millisekunden bis Sekunden und atomare Qubits nur Mikrosekunden, ist ersetzt. Ein Photon lebt im Ring 0,8 ns bei der Güte 10⁶, 24,5 ns bei der gemessenen
+Güte 2,9·10⁷ und 0,13 µs an der Materialgrenze; Hyperfein-Zustände von Atomen halten 12,6 s und länger. Der Vorteil der Photonik ist der Takt. Die Folgerung in Dok. 187, Abschnitt 7.3, entfällt.
+
+### Dok. 055, 023b — Zeitfeld und Bell-Ungleichung (De/En)
+
+2 + ε ist die Schranke lokaler Modelle, keine Aussage über die Natur: ε liegt für 810/1550 nm bei 9·10⁻³² und ist für gleiche Frequenzen null, gemessen sind Werte bis 2,828. Die Lesart der FFGFT ist
+nichtlokal gekoppelt (Dok. 230, 401) mit der Schranke 2√2, vermindert um die Dämpfung aus Dok. 147 und 175.
+
+**Prüfskript:** `2/python/Dok186_Skripte/pruef_186_055_kohaerenz_bell.py` (17/17), Abbildungen `abb_186_055.py`
 **Register:** kein Eintrag.

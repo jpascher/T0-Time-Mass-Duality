@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Rechenwerk zu Dok. 420, Teil 2: eine Regel fuer alle Scheibengalaxien. Dok. 417 brauchte zwei: leichte Galaxien nach der Zahl der Sterne (Zaehlung aller
-Galaxien), schwere nach dem mittleren Anteil. Hier steht an ihrer Stelle die Masse, die um sternbildende Galaxien gemessen ist: aus schwachen Linsen und aus der
+"""Rechenwerk zu Dok. 420, Teil 2: eine Regel fuer alle Scheibengalaxien. Eingesetzt wird die Masse, die um sternbildende Galaxien gemessen ist: aus schwachen Linsen und aus der
 Bewegung der Begleiter (Zhang et al. 2022, arXiv:2112.04777, Tab. 1; zum Vergleich Mandelbaum et al. 2016, arXiv:1509.06762, Tab. B1, blaue Galaxien).
 Diese Messung weiss nichts von Drehkurven. Durch die Messpunkte geht eine Gerade in log-log, Hof = 10^a (Sterne/10^10,5)^b; an den Drehkurven wird nichts angepasst.
 Aufruf: python3 galaxien_420.py, schreibt galaxien_420.json (unter einer Minute)."""

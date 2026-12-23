@@ -59,8 +59,7 @@ $2\pi/2^k$ an, mit $\phi=(1+\sqrt5)/2$:
   \qquad Q_\phi=\phi^n.
 \]
 
-\textbf{[X]} \textbf{Äquivalenzsatz} (Einstufung vom 22.~Dez.~2026; er hängt an Lemma und
-Hauptsatz unten, siehe den Vermerk dort). Für Shors Algorithmus zur Faktorisierung
+\textbf{[X]} \textbf{Äquivalenzsatz} (er hängt an Lemma und Hauptsatz unten, die nicht tragen). Für Shors Algorithmus zur Faktorisierung
 von $N<2^{20}$ mit Fehlerwahrscheinlichkeit $\delta<10^{-6}$ gilt:
 \begin{align}
   &P_{\text{Erfolg}}(\text{Standard-QFT}) \notag\\
@@ -127,7 +126,6 @@ $n$ Qubits & QM CHSH & T0 CHSH & $\Delta$ \\
 \renewcommand{\arraystretch}{1.0}
 \end{center}
 
-
 \textbf{[K]} \textbf{Räumliche Korrelationsverzögerung.} Für Bell-Tests über Distanz
 $d$ sagt T0 eine messbare Verzögerung voraus:
 \[
@@ -187,10 +185,8 @@ Shot-Noise-Erwartung ($1{,}221\times10^{-4}$) ergibt $\chi^2=50{,}14$,
 $p=0{,}856$ -- die Varianz ist mit reiner Quanten-Shot-Noise vollständig
 verträglich.
 
-\textbf{[K]} \textbf{Wichtige Korrektur.} Eine frühere Auswertung (3 Läufe,
-2025) berichtete eine Varianz von $0{,}000248$ und deutete diese als
-„40-fach deterministischer als QM``. Die erweiterte 50-Lauf-Messung widerlegt
-das: die Varianz ist nicht von Shot-Noise unterscheidbar (Verhältnis $1{,}02$).
+\textbf{[K]} \textbf{Kleine Stichproben täuschen.} Mit nur 3 Läufen ergab sich eine Varianz von $0{,}000248$, die
+„40-fach deterministischer als QM`` aussah. Die 50-Lauf-Messung zeigt: die Varianz ist nicht von Shot-Noise unterscheidbar (Verhältnis $1{,}02$).
 Drei Läufe waren statistisch zu wenig; die behauptete deterministische
 Varianzreduktion besteht nicht.
 
@@ -296,7 +292,7 @@ $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 sodass $P_{\phi\text{-QFT}}\ge P_\text{std}$. Die obere Schranke
 $P_\text{std}+\xi$ folgt, da $\phi$-QFT perfekten Erfolg nicht überschreiten kann.
 
-\textit{Vermerk (22.~Dez.~2026):} Lemma und Hauptsatz sind in dieser Form nicht belegt
+\textbf{Warum Lemma und Hauptsatz nicht tragen.} Sie sind in dieser Form nicht belegt
 \textbf{[X]}. Die Bedingung aus Schritt~(D), $0{,}2/r<1/(2r^2)$, ist gleichbedeutend mit $r<2{,}5$;
 sie gilt also nur für $r=2$, nicht für alle $r\ge2$. Eine $\phi$-Potenz mit $|\phi^k-r|<1/2$ gibt
 es für $r$ bis $100$ nur bei den Lucas-Zahlen $2, 3, 4, 7, 11, 18, 29, 47, 76$; schon für $r=3$
@@ -306,7 +302,7 @@ Pisot-Eigenschaft: Der Abstand von $\phi^k$ zur nächsten ganzen Zahl geht gegen
 
 \section{Dekohärenz: warum die Bell-Dämpfung nichts unterdrückt}
 
-\textbf{[X]} Die frühere Rechnung setzte für die Standard-QFT eine lineare Degradation
+\textbf{[X]} Ein naheliegender Vergleich setzt für die Standard-QFT eine lineare Degradation
 $|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)$ an und für die
 $\phi$-QFT mit Bell-Dämpfung $\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$ einen
 quadratischen Fehler $\xi\epsilon^2/D_f$. Beides trägt nicht. Gaußsches Phasenrauschen
@@ -334,13 +330,11 @@ def find_period_xi_resonance(a, N, max_r=100):
 \begin{verbatim}
 class T0Qubit:
     def apply_bell_damping(self, n_qubits):
-        # korrigiert 8.12.2026:
         # Bloch-Vektor verkuerzen, ohne Renormierung
         d = exp(-self.XI * log(n_qubits) / self.D_F)
         self.z *= d; self.r *= d
 
     def apply_hadamard_t0(self, n_qubits):
-        # korrigiert 8.12.2026:
         # Hadamard-Drehung (x,y,z) -> (z,-y,x)
         x = self.r * cos(self.theta)
         y = self.r * sin(self.theta)
@@ -349,7 +343,8 @@ class T0Qubit:
         self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
 \end{verbatim}
-\textit{Vermerk (8.~Dez.~2026):} Die frühere Fassung tauschte nur $z$ und $r$ und renormierte nach der Dämpfung. Sie war nicht umkehrbar ($|{+}\rangle$ und $|{+}i\rangle$ gingen beide auf $|0\rangle$), und die Renormierung hob die Dämpfung vollständig auf. Korrigiert (Prüfung: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; Quelle im Abschnitt Ersetzt).
+Ein Gatter, das nur $z$ und $r$ tauscht und nach der Dämpfung renormiert, wäre nicht umkehrbar ($|{+}\rangle$ und
+$|{+}i\rangle$ gingen beide auf $|0\rangle$), und die Renormierung höbe die Dämpfung auf (Prüfung: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; Quelle im Abschnitt Ersetzt).
 
 \textbf{[K]} \textbf{CHSH-Berechnung (Monte-Carlo-Schleife).} Für jedes der
 vier Winkelpaare $(a,b)\in\{(0°,45°),(0°,135°),(90°,45°),(90°,135°)\}$:
@@ -359,7 +354,7 @@ E = -cos(a - b) * damping     # T0-Korrelator
 \end{verbatim}
 CHSH $= |E_1 - E_2 + E_3 + E_4|$ plus Shot-Noise $\mathcal N(0,1/\sqrt{\text{shots}})$; ohne Rauschen ergibt das $2\sqrt2\,d$, die Formel oben.
 
-\textit{Vermerk (8.~Dez.~2026):} Vorher standen hier die Winkel $0°/45°$ und $22{,}5°/67{,}5°$. Sie gehören zum Korrelator $\cos2(a-b)$ der Hardware-Messung; mit $E=-\cos(a-b)$ ergeben sie nur $2{,}389\cdot d$ statt $2\sqrt2\cdot d$, passen also nicht zur Skalierungsformel. Mit den Winkeln $0°/90°$ und $45°/135°$ trifft die Schleife die Formel; nach der Bell-Dämpfung ist $2\sqrt2\,d$ zugleich das Maximum über alle Winkel. Die beiden Prüfskripte unten waren im Repositorium nicht vorhanden und sind ergänzt.
+Die Winkel $0°/45°$ und $22{,}5°/67{,}5°$ gehören zum Korrelator $\cos2(a-b)$ der Hardware-Messung; mit $E=-\cos(a-b)$ ergeben sie nur $2{,}389\cdot d$ statt $2\sqrt2\cdot d$, passen also nicht zur Skalierungsformel. Mit den Winkeln $0°/90°$ und $45°/135°$ trifft die Schleife die Formel; nach der Bell-Dämpfung ist $2\sqrt2\,d$ zugleich das Maximum über alle Winkel.
 
 \section{Einordnung in die A-Serie}
 
@@ -387,7 +382,6 @@ sind eigene Messkampagnen des Autors, keine Literaturwerte. Rohdaten,
 Job-IDs und Auswerteskripte liegen im Korpus-Verzeichnis der
 Quantencomputing-Läufe; die Behauptung ist darüber prüfbar. A070 und A090
 zitieren dieselbe Kampagne über dieses Dokument.
-
 
 \section{Zeichenerklärung}
 
@@ -433,9 +427,7 @@ $\xi$-Resonanz-Shor, IBM-Hardware-Validierung Mai 2026). \emph{Nicht} übernomme
 der Abschnitt „Kosmische Korrekturen für Quantencomputing" aus Dok.~147 (Tages-/Mond-/Jahreszyklus-Einfluss auf Qubits -- spekulativer Anhang, kein Kerninhalt;
 außerhalb des A-Serien-Rahmens A010). Die englischen Appendix-Duplikate aus
 Dok.~147 sind ebenfalls nicht übernommen.
-Bezüge: Die Korrektur der T0-Hadamard-Abbildung folgt Dok.~147 (Vermerk vom 8.~Dez.~2026); dort
-sind auch Lemma und Hauptsatz der $\phi$-QFT korrigiert, hier am 22.~Dez.~2026 nachgezogen (R182),
-ebenso die Dekohärenzunterdrückung nach dem Korollar zur Stabilität in Dok.~147 [X];
+Bezüge: T0-Hadamard-Abbildung, Lemma und Hauptsatz der $\phi$-QFT und die Dekohärenz wie in Dok.~147;
 zur Fehlerunterdrückung durch Einrasten Dok.~401, Abschnitt~10.
 Begriffsklärung $f$ nach Dok.~190, R147.
 

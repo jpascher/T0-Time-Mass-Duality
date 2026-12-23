@@ -52,6 +52,19 @@ check("Abschlussskala mit kappa = 1 ausgeschlossen (chi2 > 100)", c["Lambda*=1/R
 check("Exponentielles Gesetz ausgeschlossen (chi2 > 30)", c["exp. Gesetz 1+z=e^(xi x), a~t (q0=0)"] > 30)
 check("Bester kappa liegt bei 2,1 +- 0,1", abs(ks[i] - 2.1) < 0.1, f"{ks[i]:.2f}")
 check("kappa = 2,12 aus Dok. 312 im 1-sigma-Band", min(ein) <= 2.12 <= max(ein))
+c15 = chi2(lambda z: f_frw(z, 0.5, 0.5))
+check("Abschlussskala allein mit kappa = 3/2 ausgeschlossen (chi2 = 92, q0 = -1/4)", abs(c15 - 92) < 1, f"{c15:.1f}")
+
+# --- Abschlussskala und Spiegelbild der Materie (Dok. 419, Verlauf im Gleichgewicht), y = m/m* ---
+from scipy.optimize import brentq
+X, R_ = 0.288, 1.17e-4                                   # Anteile von Materie und Licht in der Epoche mit H = c/R*
+h2 = lambda y: X*(1-y)**2/y**3 + (1+y*y)/(2*y*y) + R_*(1-y*y)/y**4
+y0 = brentq(lambda y: math.sqrt(h2(y)) - 67.96/66.82, 0.9, 1.0)      # heute, H0 = 67,96 km/s/Mpc
+Eg = lambda z: math.sqrt(h2(y0/(1+z))/h2(y0))
+cg = chi2(lambda z: quad(lambda q: 1/Eg(q), 0, z)[0]*Eg(z))
+qg = -1 - (math.log(h2(y0*1.0001)) - math.log(h2(y0*0.9999)))/2/0.0002
+print(f"     Anteile heute: Materie {X/y0**3/h2(y0):.3f}, ihr Spiegelbild {X/y0/h2(y0):.3f}, Abschlussskala {0.5/h2(y0):.3f}, Integrationskonstante {(0.5-2*X)/y0**2/h2(y0):+.3f}; q0 = {qg:+.2f}, chi2 = {cg:.1f}")
+check("Abschlussskala und Spiegelbild der Materie zusammen tragen DESI (chi2 < 6) mit q0 = -0,47", cg < 6 and abs(qg + 0.47) < 0.01, f"{cg:.1f}; {qg:+.2f}")
 
 # --- Antipoden-Bedingung (Dok. 313, R5): eta0*H0/c = pi, flach, Omega_r aus T_CMB ---
 from scipy.optimize import brentq

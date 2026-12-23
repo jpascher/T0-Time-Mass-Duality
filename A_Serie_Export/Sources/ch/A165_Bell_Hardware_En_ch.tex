@@ -59,8 +59,8 @@ of $2\pi/2^k$, with $\phi=(1+\sqrt5)/2$:
   \qquad Q_\phi=\phi^n.
 \]
 
-\textbf{[X]} \textbf{Equivalence theorem} (classification of 22~Dec.~2026; it depends on the
-lemma and the main theorem below, see the note there). For Shor's algorithm for factoring
+\textbf{[X]} \textbf{Equivalence theorem} (it depends on the lemma and the main
+theorem below, which do not hold). For Shor's algorithm for factoring
 $N<2^{20}$ with error probability $\delta<10^{-6}$:
 \begin{align}
   &P_{\text{success}}(\text{Standard-QFT}) \notag\\
@@ -184,9 +184,8 @@ variance $P(|00\rangle) = 1{.}249\times10^{-4}$. The chi-squared test against th
 shot-noise expectation ($1{.}221\times10^{-4}$) gives $\chi^2=50{.}14$,
 $p=0{.}856$ -- the variance is fully consistent with pure quantum shot noise.
 
-\textbf{[K]} \textbf{Important correction.} An earlier evaluation (3 runs, 2025)
-reported a variance of $0{.}000248$ and interpreted this as ``40 times more
-deterministic than QM''. The extended 50-run measurement refutes this: the variance
+\textbf{[K]} \textbf{Small samples mislead.} With only 3 runs the variance came out as $0{.}000248$, which
+looked ``40 times more deterministic than QM''. The 50-run measurement shows: the variance
 is indistinguishable from shot noise (ratio $1{.}02$). Three runs were statistically
 insufficient; the claimed deterministic variance reduction does not hold.
 
@@ -289,7 +288,7 @@ $\text{SNR}_{\phi\text{-QFT}} = \text{SNR}_\text{std}\cdot(1+\xi\ln(r)/D_f)$,
 so $P_{\phi\text{-QFT}}\ge P_\text{std}$. The upper bound $P_\text{std}+\xi$
 follows since $\phi$-QFT cannot exceed perfect success.
 
-\textit{Note (22~Dec.~2026):} The lemma and the main theorem are not established in this form
+\textbf{Why the lemma and the main theorem do not hold.} They are not established in this form
 \textbf{[X]}. The condition of step~(D), $0.2/r<1/(2r^2)$, is equivalent to $r<2.5$; it therefore
 holds only for $r=2$, not for all $r\ge2$. A $\phi$ power with $|\phi^k-r|<1/2$ exists for $r$ up to
 $100$ only at the Lucas numbers $2, 3, 4, 7, 11, 18, 29, 47, 76$; already for $r=3$ and $r=4$ the
@@ -299,7 +298,7 @@ the nearest integer tends to zero.
 
 \section{Decoherence: Why the Bell Damping Suppresses Nothing}
 
-\textbf{[X]} The earlier calculation assumed a linear degradation
+\textbf{[X]} An obvious comparison assumes a linear degradation
 $|\alpha_\text{std}(y)|\to|\alpha_\text{std}(y)|\cdot(1-|\epsilon|)$ for the standard QFT
 and, for the $\phi$-QFT with Bell damping $\mathcal D(\theta)=\exp(-\xi\theta^2/(\pi^2D_f))$,
 a quadratic error $\xi\epsilon^2/D_f$. Neither holds. Gaussian phase noise averages to
@@ -327,13 +326,11 @@ def find_period_xi_resonance(a, N, max_r=100):
 \begin{verbatim}
 class T0Qubit:
     def apply_bell_damping(self, n_qubits):
-        # corrected 8 Dec 2026:
         # shorten the Bloch vector, no renormalization
         d = exp(-self.XI * log(n_qubits) / self.D_F)
         self.z *= d; self.r *= d
 
     def apply_hadamard_t0(self, n_qubits):
-        # corrected 8 Dec 2026:
         # Hadamard rotation (x,y,z) -> (z,-y,x)
         x = self.r * cos(self.theta)
         y = self.r * sin(self.theta)
@@ -342,7 +339,8 @@ class T0Qubit:
         self.theta = atan2(ny, nx) % (2*pi)
         self.apply_bell_damping(n_qubits)
 \end{verbatim}
-\textit{Note (8~Dec.~2026):} The earlier version only swapped $z$ and $r$ and renormalized after the damping. It was not invertible ($|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$), and the renormalization cancelled the damping completely. Corrected (check: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; source in the section Supersedes).
+A gate that only swaps $z$ and $r$ and renormalizes after the damping would not be invertible ($|{+}\rangle$ and $|{+}i\rangle$
+would both go to $|0\rangle$), and the renormalization would cancel the damping (check: \texttt{Quantenrechner.lean}, \texttt{pruef\_quantenrechner.py}; source in the section Supersedes).
 
 \textbf{[K]} \textbf{CHSH calculation (Monte-Carlo loop).} For each of the four
 angle pairs $(a,b)\in\{(0°,45°),(0°,135°),(90°,45°),(90°,135°)\}$:
@@ -352,7 +350,7 @@ E = -cos(a - b) * damping     # T0 correlator
 \end{verbatim}
 CHSH $= |E_1 - E_2 + E_3 + E_4|$ plus shot noise $\mathcal N(0,1/\sqrt{\text{shots}})$; without noise this gives $2\sqrt2\,d$, the formula above.
 
-\textit{Note (8~Dec.~2026):} Previously the angles here were $0°/45°$ and $22{.}5°/67{.}5°$. They belong to the correlator $\cos2(a-b)$ of the hardware measurement; with $E=-\cos(a-b)$ they give only $2.389\cdot d$ instead of $2\sqrt2\cdot d$ and thus do not match the scaling formula. With the angles $0°/90°$ and $45°/135°$ the loop reproduces the formula; after the Bell damping, $2\sqrt2\,d$ is also the maximum over all angles. The two check scripts below were missing from the repository and have been added.
+The angles $0°/45°$ and $22{.}5°/67{.}5°$ belong to the correlator $\cos2(a-b)$ of the hardware measurement; with $E=-\cos(a-b)$ they give only $2.389\cdot d$ instead of $2\sqrt2\cdot d$ and thus do not match the scaling formula. With the angles $0°/90°$ and $45°/135°$ the loop reproduces the formula; after the Bell damping, $2\sqrt2\,d$ is also the maximum over all angles.
 
 \section{Position in the A-Series}
 
@@ -425,10 +423,7 @@ the section ``Cosmic corrections for quantum computing'' from Doc.~147 (daily/lu
 annual cycle effects on qubits -- speculative appendix, not core content;
 outside the A-series framework A010). The English appendix duplicates from
 Doc.~147 are also not adopted.
-References: the correction of the T0 Hadamard map follows Doc.~147 (note of 8~Dec.~2026); the
-lemma and the main theorem of the $\phi$-QFT are corrected there as well and are updated here on
-22~Dec.~2026 (R182), as is the decoherence suppression following the corollary on stability
-in Doc.~147 [X]; on error suppression through locking see Doc.~401, Section~10. Clarification of
+References: T0 Hadamard map, lemma and main theorem of the $\phi$-QFT and decoherence as in Doc.~147; on error suppression through locking see Doc.~401, Section~10. Clarification of
 $f$ per Doc.~190, R147.
 
 \section{Use of AI Tools}

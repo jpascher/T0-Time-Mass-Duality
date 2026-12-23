@@ -1,5 +1,5 @@
-"""Rechenwerk zu Dok. 417, auch von Dok. 418 benutzt: Verlauf, Entfernungen, Hintergrundstrahlung (camb), Wachstum, Linsen, Messwerte, Hoefe,
-sichtbare Materie im Bullet Cluster. Quellen der Messwerte stehen in pruef_417_ladung.py. Hat ein Verlauf E das Merkmal E.k, so ist der Raum gekruemmt
+"""Rechenwerk zu Dok. 417, auch von Dok. 418 bis 420 benutzt: Verlauf, Entfernungen, Hintergrundstrahlung (camb), Wachstum, Linsen, Messwerte, Hoefe,
+sichtbare Materie im Bullet Cluster. Gerechnet wird mit dem Verlauf im Gleichgewicht (Dok. 419). Quellen der Messwerte stehen in pruef_417_ladung.py. Hat ein Verlauf E das Merkmal E.k, so ist der Raum gekruemmt
 (E.k = (R_H/R)^2) und die Entfernungen sind R sin(chi/R); ohne das Merkmal ist er flach."""
 import json, math, os
 import numpy as np
@@ -10,7 +10,7 @@ except ImportError: camb=None
 HIER=os.path.dirname(os.path.abspath(__file__)); hier=lambda *p:os.path.join(HIER,*p)
 
 # ---------------------------------------------------------------- Rechenwerk
-c0=299792458.; OLh2=4.15e-5; HX=.6682                      # Licht und Neutrinos; H0 aus xi (Dok. 309)
+c0=299792458.; OLh2=4.15e-5; HX=.6682                      # Licht und Neutrinos; c/R* aus xi in 100 km/s/Mpc (Dok. 309); so gross ist H in genau einer Epoche, nicht heute (Dok. 408)
 r1=2.473e-5*.2271*1.0147; yn=.000644/r1; NU=r1*(math.sqrt(1+yn*yn)-1)      # eine Neutrinosorte mit 0,06 eV: frueh wie Licht, spaet wie Materie, zieht sich nicht zusammen
 def Ev(m,k1,k2,h,L=None):                                 # Verlauf E = H/H0; m: gewoehnliche Materie und Ladung, k1: Spiegelbild, k2: Integrationskonstante g, L: konstantes Glied
     r=OLh2/h**2; q=r1/h**2; L=1-m-k1-k2-r-NU/h**2 if L is None else L; return lambda a:math.sqrt(max(m/a**3+k1/a+k2/a**2+(r+q*(math.sqrt(1+(a*yn)**2)-1))/a**4+L,1e-9))
@@ -22,6 +22,8 @@ def koeff415(A,g,h): OL=OLh2/h**2; n=(A+1/A+g)/(1-OL*(1+A**-4)-NU/h**2); return 
 A415=lambda g,h:brentq(lambda A:phase(Ev(*koeff415(A,g,h),h))-1,.35,1.2,xtol=1e-9)
 rest=lambda om,k1,h,L=1/3:1-om-k1-(OLh2+NU)/h**2-L                                     # g aus der Summe eins
 halbk1=lambda om,h:brentq(lambda k1:phase(Ev(om,k1,rest(om,k1,h),h))-1,-1.2,2.5,xtol=1e-7)
+def gleichgewicht(om,h):                                 # Spiegelbild und g im Gleichgewicht, wenn heute H0 = 100 h und die Materie om ist (Dok. 419): Faktor 3/2 und Umkehrpunkt der Materie in der Epoche H = c/R*
+    import sys; sys.path.insert(0,hier("..","Dok419_Skripte")); import verlauf_419 as V; k1=om/V.a_gleich(om,h,1.5)**2; return om,k1,V.rest(om,k1,h,V.stern(h,1.5))
 D_=[(.510,13.588,.167,21.863,.425,-.459),(.706,17.351,.177,19.455,.330,-.404),(.934,21.576,.152,17.641,.193,-.416),(1.321,27.601,.318,14.176,.221,-.434),(1.484,30.512,.760,12.817,.516,-.500),(2.330,38.988,.531,8.632,.101,-.431)]
 Cb=np.zeros((13,13)); dv=[]
 for i,(_,a_,sa,b_,sb,r_) in enumerate(D_): Cb[2*i,2*i]=sa**2; Cb[2*i+1,2*i+1]=sb**2; Cb[2*i,2*i+1]=Cb[2*i+1,2*i]=r_*sa*sb; dv+=[a_,b_]
@@ -61,30 +63,28 @@ def rechne(E,h,wb,wc,wr,lA,ns,voll=False):
     return dict(D=[round(float(x),1) for x in D[:2001]],rd=rd,A=AA,chi=[float(np.sum(R[:1971]**2)),float(b@b),float(s@s),float(R[-1]**2)],s8=float(s8*G[0,-1]),fs8=fs,phase=phase(E))
 M={ # Verlauf: Funktion der freien Zahlen
  'Lambda':lambda p:(Ev(p[0],0,0,p[1]),p[1],p[2],p[0]*p[1]**2-p[2],0.,p[3],p[4]),
- 'Lambda, Halbzyklus':lambda p:(lambda o:(Ev(o,0,0,p[0]),p[0],p[1],o*p[0]**2-p[1],0.,p[2],p[3]))(brentq(lambda o:phase(Ev(o,0,0,p[0]))-1,.2,.6)),
  'w0 und wa frei':lambda p:(Ew(*p[:4]),p[3],p[4],p[0]*p[3]**2-p[4],0.,p[5],p[6]),
  'nur gewoehnliche Materie':lambda p:(lambda q:(Ev(*q,p[1]),p[1],p[2],1e-6,q[0]*p[1]**2-p[2],p[3],p[4]))(koeff415(A415(p[0],p[1]),p[0],p[1])),
- 'Dok. 415 mit Ladung':lambda p:(lambda q:(Ev(*q,p[1]),p[1],p[2],p[3]*p[1]**2,(q[0]-p[3])*p[1]**2-p[2],p[4],p[5]))(koeff415(A415(p[0],p[1]),p[0],p[1])),
- 'zwei Paare, Abschluss, H0 aus xi':lambda p:(Ev(p[0],p[1],rest(p[0],p[1],HX),HX),HX,p[2],p[0]*HX**2-p[2],0.,p[3],p[4]),
- 'zwei Paare, Abschluss, Halbzyklus':lambda p:(lambda k1:(Ev(p[0],k1,rest(p[0],k1,p[1]),p[1]),p[1],p[2],p[0]*p[1]**2-p[2],0.,p[3],p[4]))(halbk1(p[0],p[1])),
- 'zwei Paare, alle drei':lambda p:(lambda k1:(Ev(p[0],k1,rest(p[0],k1,HX),HX),HX,p[1],p[0]*HX**2-p[1],0.,p[2],p[3]))(halbk1(p[0],HX)),
- 'zwei Paare, Halbzyklus':lambda p:(lambda kk:(Ev(p[0],p[1],kk,p[2]),p[2],p[3],p[0]*p[2]**2-p[3],0.,p[4],p[5]))(brentq(lambda q:phase(Ev(p[0],p[1],q,p[2]))-1,-.4,.9)),
+ 'ein gemeinsamer Umkehrpunkt':lambda p:(lambda q:(Ev(*q,p[1]),p[1],p[2],p[3]*p[1]**2,(q[0]-p[3])*p[1]**2-p[2],p[4],p[5]))(koeff415(A415(p[0],p[1]),p[0],p[1])),
  'zwei Paare, alles frei':lambda p:(Ev(p[0],p[1],p[2],p[3]),p[3],p[4],p[0]*p[3]**2-p[4],0.,p[5],p[6]),
- 'zwei Paare, Anteil frei':lambda p:(Ev(p[0],p[1],rest(p[0],p[1],HX),HX),HX,p[3],p[2]*HX**2-p[3],(p[0]-p[2])*HX**2,p[4],p[5])}
-BEST=json.load(open(hier("anpassung_417.json")))          # beste Werte, Fehler und Kovarianz aller Anpassungen (--gross rechnet sie nach)
+ 'Gleichgewicht':lambda p:(Ev(p[0],p[1],p[2],p[3]),p[3],p[4],p[0]*p[3]**2-p[4],0.,p[5],p[6]),      # hier ausgeschrieben; frei sind Om, h, wb, lnA und ns, Spiegelbild und g folgen daraus (gleichgewicht)
+ 'Gleichgewicht, Anteil frei':lambda p:(lambda q:(Ev(*q,p[1]),p[1],p[3],p[2]*p[1]**2-p[3],(p[0]-p[2])*p[1]**2,p[4],p[5]))(gleichgewicht(p[0],p[1])),      # was sich zusammenzieht (p[2]) unabhaengig von dem, was den Verlauf treibt
+ 'zwei Paare, alle drei':lambda p:(lambda k1:(Ev(p[0],k1,rest(p[0],k1,HX),HX),HX,p[1],p[0]*HX**2-p[1],0.,p[2],p[3]))(halbk1(p[0],HX))}      # fuer Dok. 419: Halbzyklus ohne Defekt, Faktor 1 und H = c/R* fuer heute verlangt
+FREI={'Gleichgewicht':5}                                 # Anzahl freier Zahlen, wo sie nicht die Laenge von x ist
+BEST=json.load(open(hier("anpassung_417.json")))          # beste Werte, Fehler und Kovarianz aller Anpassungen (--gross rechnet sie nach; Gleichgewicht aus verlauf_419.py)
 
 def abl(n,f):                                             # abgeleitete Groesse mit Fehler
     x,C=np.array(BEST[n]["x"]),np.array(BEST[n]["C"]); e=np.sqrt(np.diag(C)); G=np.array([(f(x+d)-f(x-d))/(2*np.max(d)) for d in np.eye(len(x))*e*.3]); return f(x),math.sqrt(G@C@G)
 
-# ---------------------------------------------------------------- Zahlen aus der Anpassung mit Abschlussskala und H0 aus xi
-MX='zwei Paare, Abschluss, H0 aus xi'; MA='zwei Paare, alle drei'
-Om,k1=BEST[MX]["x"][:2]; g=rest(Om,k1,HX); ob=BEST[MX]["x"][2]/HX**2; Or=OLh2/HX**2; V_=(Om-ob)/ob; fc=V_/(1+V_)      # V_: Ladung je gewoehnlicher Materie, fc: Anteil der Ladung an der ganzen Masse
-Gk=4.30091e-6; rhoc=277.5*HX*HX; ein=1e6/3.0856776e19     # kpc, km/s, Sonnenmassen; kritische Dichte heute je kpc^3; (km/s)^2/kpc in m/s^2
+# ---------------------------------------------------------------- Zahlen aus dem Verlauf im Gleichgewicht
+MX='Gleichgewicht'; MA='zwei Paare, alle drei'
+Om,k1,g,H0,wb0,lA0,ns0=BEST[MX]["x"]; Lk=1.5*(HX/H0)**2/3; ob=wb0/H0**2; Or=OLh2/H0**2; V_=(Om-ob)/ob; fc=V_/(1+V_); EX=Ev(Om,k1,g,H0)      # V_: Ladung je gewoehnlicher Materie, fc: Anteil der Ladung an der ganzen Masse
+Gk=4.30091e-6; rhoc=277.5*H0*H0; ein=1e6/3.0856776e19     # kpc, km/s, Sonnenmassen; kritische Dichte heute je kpc^3; (km/s)^2/kpc in m/s^2
 mu=lambda x:np.log(1+x)-x/(1+x)
-def c200(M,z=0): return 10**(.520+.385*math.exp(-.617*z**1.21)+(-.101+.026*z)*math.log10(M*HX/1e12))      # Schaerfe der Hoefe, Dutton & Maccio 2014
+def c200(M,z=0): return 10**(.520+.385*math.exp(-.617*z**1.21)+(-.101+.026*z)*math.log10(M*H0/1e12))      # Schaerfe der Hoefe, Dutton & Maccio 2014
 
 # ---------------------------------------------------------------- Bullet Cluster (z = 0,296), Ursprung in der noerdlichen Hauptgalaxie, x nach Westen, kpc
-Sc=3.0e9; zc=.296; E2=Ev(Om,k1,g,HX)(1/(1+zc))**2; rhoz=rhoc*E2
+Sc=3.0e9; zc=.296; E2=EX(1/(1+zc))**2; rhoz=rhoc*E2
 sk=4.41; cd=math.cos(math.radians(55.945)); O=[((35.3-u_)*15*cd*sk,(w_1+56.3)*sk) for u_,w_1 in((35.3,-56.3),(30.2,-35.9),(16.0,-35.1),(21.2,-30.0))]   # Hauptgalaxie Nord, grosses Gas, kleine Galaxien, kleines Gas (Clowe et al. 2006, Tab. 2)
 SUED=(-109.,-130.)                                        # suedliche Hauptgalaxie: 170 kpc entfernt, Achse 50 Grad gegen Ost-West (Cho et al. 2025)
 Mg,Mst=np.array([5.5,6.6,2.7,5.8])*1e12,np.array([.54,.23,.58,.12])*1e12; rr=np.geomspace(.5,4000,1500); RR=np.geomspace(1,3000,400); tt=np.linspace(0,1,1500)**2*4000

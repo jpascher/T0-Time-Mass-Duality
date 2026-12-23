@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rechenwerk zu Dok. 419, Teil 4: die groessten Winkel der Hintergrundstrahlung im geschlossenen Raum.
-Der Raum ist flach und in jeder Richtung nach der Laenge L = 2 pi R_H geschlossen (Dok. 312, 313, 418). Dann gibt es nur Wellen mit ganzer Zahl
+Der Raum ist flach und in jeder Richtung nach der Laenge L = 2 pi R* geschlossen (Dok. 312, 313, 418). Gemessen ist sie am Kammerton der Epoche mit H = c/R*;
+mit dem von heute gemessen ist sie um dessen Aenderung seither kleiner, also 2 pi R*/a* (Dok. 419). Dann gibt es nur Wellen mit ganzer Zahl
 von Laengen auf L, und aus dem Integral ueber alle Wellen wird eine Summe:  C_l = Summe_n P(k_n)/|n|^3 T_l(k_n)^2,  k_n = 2 pi n/L.
-T_l(k) kommt aus camb; der spaete Beitrag der sich aendernden Potentiale (ab z = 20) ist darin durch den des Verlaufs aus Dok. 417 ersetzt."""
+T_l(k) kommt aus camb; der spaete Beitrag der sich aendernden Potentiale (ab z = 20) ist darin durch den des Verlaufs im Gleichgewicht ersetzt."""
 import sys, os, math, json, itertools
 from types import SimpleNamespace
 import numpy as np
@@ -70,6 +71,13 @@ def kovarianz(q,T,P,L,lmax=30,B=KUB,R=np.eye(3),nmax=22.):       # <a_lm a_l'm'>
     for g in(0,1): j=np.where(el%2==g)[0]; C[np.ix_(j,j)]=G[:,j].T@G[:,j]
     qi=np.geomspace(2*math.pi/L*nmax,q[-1],4000); C[np.diag_indices(len(el))]+=(4*math.pi*np.trapezoid(P[0]*(qi/.05)**(P[1]-1)*F(np.log(qi))**2,np.log(qi),axis=1)*T0**2)[el-2]
     return C,el
+def kovarianz_phase(q,T,P,L,lmax=30,phi=1/75,nmax=22.):    # wie kovarianz (Wuerfel), aber jede Welle bekommt je Umlauf die Phase 2 pi phi: k = 2 pi (n + phi)/L in allen drei Richtungen
+    r=int(nmax)+2; g=np.arange(-r,r+1); N=np.stack(np.meshgrid(g,g,g,indexing='ij'),-1).reshape(-1,3)+phi; m=np.sqrt((N**2).sum(1)); i=(m>1e-9)&(m<=nmax); N,m=N[i],m[i]; k=2*math.pi/L*m
+    F=CubicSpline(np.log(q),T[:lmax-1],axis=1); Tl=lambda k:F(np.log(np.maximum(k,q[0])))*(k/np.maximum(k,q[0]))[None]**np.arange(2,lmax+1)[:,None]; el=np.concatenate([[l]*(2*l+1) for l in range(2,lmax+1)]); C=np.zeros((len(el),)*2)
+    for s in range(0,len(m),8000):
+        n_,m_,k_=N[s:s+8000],m[s:s+8000],k[s:s+8000]; G=S_lm(n_/m_[:,None],lmax)[:,4:]*(np.sqrt(4*math.pi*P[0]*(k_/.05)**(P[1]-1)/m_**3)*T0)[:,None]*Tl(k_)[el-2].T*np.where(el//2%2==0,1.,-1.)
+        for g_ in(0,1): j=np.where(el%2==g_)[0]; C[np.ix_(j,j)]+=G[:,j].T@G[:,j]
+    qi=np.geomspace(2*math.pi/L*nmax,q[-1],4000); C[np.diag_indices(len(el))]+=(4*math.pi*np.trapezoid(P[0]*(qi/.05)**(P[1]-1)*Tl(qi)**2,np.log(qi),axis=1)*T0**2)[el-2]; return C,el
 def drehung(z):                                          # zufaellige Drehung
     Q=z.normal(size=4); Q/=np.linalg.norm(Q); a,b,c,d=Q; return np.array([[1-2*(c*c+d*d),2*(b*c-a*d),2*(b*d+a*c)],[2*(b*c+a*d),1-2*(b*b+d*d),2*(c*d-a*b)],[2*(b*d-a*c),2*(c*d+a*b),1-2*(b*b+c*c)]])
 def KL(C,Ci):                                            # erwarteter Unterschied der log. Wahrscheinlichkeit: wenn C stimmt, und wenn das gleichmaessige Ci stimmt
@@ -158,10 +166,10 @@ def klein(v):                                            # kleine Drehung um den
     w=math.radians(float(np.linalg.norm(v)))
     if w<1e-12: return np.eye(3)
     k=np.asarray(v)/np.linalg.norm(v); K=np.array([[0,-k[2],k[1]],[k[2],0,-k[0]],[-k[1],k[0],0]]); return np.eye(3)+math.sin(w)*K+(1-math.cos(w))*K@K
-def modell(name=W.MX):                                   # Verlauf aus Dok. 417 (vorgegeben: Abschlussskala und H0 aus xi) oder aus verlauf_419.py; L = 2 pi R*
+def modell(name=W.MX):                                   # Verlauf im Gleichgewicht oder ein anderer aus Dok. 417 oder verlauf_419.py; L = 2 pi R*/a*, a* die Groesse in der Epoche mit H = c/R*
     if name in W.BEST: M,B=W.M,W.BEST
-    else: import verlauf_419 as V; M,B=V.M,V.BEST
-    E,h,wb,wc,wr,lA,ns=M[name](B[name]["x"]); q,T,P,DM=uebertragung(E,h,wb,wc,lA,ns); return q,T,P,DM,2*math.pi*C100/W.HX,W.himmel(wb,wc,0.,DM,P[0],P[1],300)[0]
+    else: import verlauf_419 as V; M,B={**V.M,"nichts vorgegeben":W.M["zwei Paare, alles frei"]},V.BEST
+    E,h,wb,wc,wr,lA,ns=M[name](B[name]["x"]); q,T,P,DM=uebertragung(E,h,wb,wc,lA,ns); return q,T,P,DM,2*math.pi*C100/W.HX/brentq(lambda a:h*E(a)/W.HX-1,.4,4.),W.himmel(wb,wc,0.,DM,P[0],P[1],300)[0]
 def richtung(v): return [round(math.degrees(math.atan2(v[1],v[0]))%360,1),round(math.degrees(math.asin(max(-1,min(1,v[2])))),1)]
 def nachstellen(V,b,R,schritt,n):                        # beste Lage in der Naehe von R
     n0=V.null(b)[0]; f=lambda v:n0-V(klein(v)@R,b)[0]; r=minimize(f,np.zeros(3),method='Nelder-Mead',options=dict(initial_simplex=np.vstack([np.zeros(3),np.eye(3)*schritt]),maxfev=n,xatol=.03,fatol=.02)); return -float(r.fun),klein(r.x)@R
@@ -185,7 +193,7 @@ def merke(k,v): a=json.load(open(FN)) if os.path.exists(FN) else {}; a[k]=v; jso
 if __name__=="__main__":                                 # python3 winkel_419.py eichung|raster|fein ORDNER ...  (siehe unten)
     was=sys.argv[1]; STUFEN=(20,30,40)
     if was=="spektrum": merke("spektrum",spektrum()); sys.exit(0)      # spektrum: Mittelwerte und Zusammenhang jenseits von 60 Grad
-    if was=="groessen":                                  # groessen AUSGABE.json Lagen Faktor ... : dieselbe Karte, l <= 20, andere Laengen (Faktor auf 2 pi R_H)
+    if was=="groessen":                                  # groessen AUSGABE.json Lagen Faktor ... : dieselbe Karte, l <= 20, andere Laengen (Faktor auf 2 pi R*)
         q,T,P,DM,L,Dl=modell(); Wb,m,fe,v=sicht(); H=Himmel(np.asarray(Dl)*HOCH,fe,m,vorlagen=v,lmax=20,sigma=SIGMA); b=H.b(Wb)[:,None]; o={}; A=achsen(int(sys.argv[3]),np.random.default_rng(7))
         for x in sys.argv[4:]:
             C,e=kovarianz(q,T,P,L*float(x),20); Vg=Vergleich(H,C,C_unendlich(q,T,P),e); n0=Vg.null(b)[0]; d=np.array([Vg(R,b)[0] for R in A])-n0; o[x]=dict(groesse=L*float(x)/2/DM,mittel=float(np.log(np.mean(np.exp(d)))),hoechst=float(d.max()),KL=KL(C,C_unendlich(q,T,P)[e-2])); print(x,o[x],flush=True); json.dump(o,open(sys.argv[2],"w"))
@@ -195,8 +203,8 @@ if __name__=="__main__":                                 # python3 winkel_419.py
         R=sorted((x for q in sorted(os.listdir(D_)) if q.startswith("fein") and q.endswith(".json") for x in json.load(open(f(q)))),key=lambda x:x['j']); Z=np.load(f("eich.npz")); k=dict(groesse=float(Z['groesse']),felder=int(Z['felder']),himmel=float(Z['felder'])/len(NV),guete=[float(Z[f'guete{l}']) for l in STUFEN])
         for a in('Karte','unendlich','geschlossen'): k[a]={x:[round(r[x],3) for r in R if r['art']==a] for x in('raster','mittel','l20','l30','l40','l40n')}
         k['wahr']=[r['wahr'] for r in R if 'wahr' in r]; k['daneben']=[round(r['daneben'],2) for r in R if 'daneben' in r]; k['anderswo']=[r['anderswo'] for r in R if 'anderswo' in r and r['j']]; k['achsen']=[richtung(v) for v in np.array(R[0]['R']).T]; merke(sys.argv[3],k); sys.exit(0)
-    if was=="eichung":                                   # eichung ORDNER unendliche geschlossene [Laenge/(2 pi R_H)] [hex] [alle3]: Karte und kuenstliche Himmel auf F und b zusammenziehen
-        n0,n1=int(sys.argv[3]),int(sys.argv[4]); mehr=sys.argv[5:]; fL=float(mehr[0]) if mehr and mehr[0][0].isdigit() else 1.; B=HEX if 'hex' in mehr else KUB; q,T,P,DM,L,Dl=modell(W.MA if 'alle3' in mehr else W.MX); L*=fL; z=np.random.default_rng(4190); Wb,m,fe,v=sicht(); aus=dict(groesse=L/2/DM,n0=n0,n1=n1); X=None
+    if was=="eichung":                                   # eichung ORDNER unendliche geschlossene [Laenge/(2 pi R*)] [hex]: Karte und kuenstliche Himmel auf F und b zusammenziehen
+        n0,n1=int(sys.argv[3]),int(sys.argv[4]); mehr=sys.argv[5:]; fL=float(mehr[0]) if mehr and mehr[0][0].isdigit() else 1.; B=HEX if 'hex' in mehr else KUB; q,T,P,DM,L,Dl=modell(); L*=fL; z=np.random.default_rng(4190); Wb,m,fe,v=sicht(); aus=dict(groesse=L/2/DM,n0=n0,n1=n1); X=None
         for lm in STUFEN[::-1]:
             H=Himmel(np.asarray(Dl)*HOCH,fe,m,vorlagen=v,lmax=lm,sigma=SIGMA,karte=Wb,rausch=(n0+n1) if X is None else 0,z=z); C,e=kovarianz(q,T,P,L,lm,B); Ci=C_unendlich(q,T,P)
             if X is None:                                # kuenstliche Himmel mit allen l bis 40, darueber Rauschen

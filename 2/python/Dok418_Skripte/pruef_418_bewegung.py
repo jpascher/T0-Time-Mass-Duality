@@ -4,7 +4,7 @@ Quellen: Bullet Cluster nach Cha et al. 2025 (arXiv:2503.21870), Cho et al. 2025
 nach Wolf et al. 2010 (arXiv:0908.2995, Tab. 1); ihre Hoefe vor dem Einfall nach Read & Erkal 2019 (arXiv:1807.07093, Tab. 1); Schaerfe der Hoefe nach Dutton & Maccio 2014
 (arXiv:1402.7073); untere Grenze fuer den Takt nach Dalal & Kravtsov 2022 (arXiv:2203.05750); Rotationskurven aus SPARC (../Dok416_Skripte/sparc_153.json).
 Der Durchflug selbst steht in durchflug_418.py und durchflug_418.c; hier wird nur sein Ergebnis gelesen (durchflug_418.json).
-Braucht numpy, scipy, sympy und fuer Teil 6 camb; ohne camb nimmt es die gespeicherten Werte. Eine halbe Minute. --gross passt die Verlaeufe von Teil 6 neu an (rund 8 Minuten)."""
+Braucht numpy, scipy, sympy und fuer Teil 6 camb; ohne camb nimmt es die gespeicherten Werte. Eine halbe Minute. --gross passt die Verlaeufe von Teil 6 neu an (rund eine Viertelstunde)."""
 import json, math, os, sys
 import numpy as np, sympy as sp
 from scipy.ndimage import gaussian_filter1d
@@ -53,7 +53,7 @@ for hb,N,dt in((1e-3,2048,4e-4),(2.5e-4,2048,4e-4)):
     W_=[welle(hb,N,dt,s) for s in range(10)]; ab_[hb]=[float(np.mean(abs(gl(np.mean([w[z] for w in W_],axis=0))-gl(So[z])[::4096//N]))) for z in ZT]; print(f"     Wellenlaenge {2*np.pi*hb:.1e}: Abweichung der geglaetteten Dichte vom Schwarm zu vier Zeiten "+", ".join(f"{q:.2f}" for q in ab_[hb])+" (mittlere Dichte 1)")
 print("     Mitten der Klumpen im Schwarm: "+"; ".join(f"t = {z}: {q[0]:.2f} und {q[1]:.2f}" for z,q in Mo.items()))
 check("die Klumpen gehen durcheinander hindurch, und die Welle folgt dem Schwarm umso genauer, je kuerzer sie ist", Mo[.6][0]>.85 and Mo[.6][1]<.15 and ab_[2.5e-4][3]<.15 and ab_[2.5e-4][3]<.7*ab_[1e-3][3])
-hP,hq=4.135667696e-15,6.582119569e-16; T_=hP/3e-19/3600; kosm=hq*HX*1e5/3.0856776e22; lB=1.239841984e-6/(3e-19*4/299792.458)/3.0856776e16
+hP,hq=4.135667696e-15,6.582119569e-16; T_=hP/3e-19/3600; kosm=hq*H0*1e5/3.0856776e22; lB=1.239841984e-6/(3e-19*4/299792.458)/3.0856776e16
 print(f"     Takt ueber 3e-19 eV: Umlauf unter {T_:.1f} Stunden, Streifen bei 4 km/s hoechstens {lB:.0f} pc; Takt des kosmischen Umlaufs hquer H0 = {kosm:.1e} eV; Umlauf der Elektronmasse {hP/510998.95:.0e} s")
 check("der kosmische Umlauf ist als Takt der Ladung um mehr als 14 Zehnerpotenzen zu langsam", kosm*1e14<3e-19)
 
@@ -84,34 +84,39 @@ check("aus unabhaengig bestimmten Hoefen folgt die Masse der acht Begleiter im M
 check("fuenf der acht stimmen auf 40 %, Fornax und Sextans sind zu schwer gerechnet, Draco verlangt eine um zwei Standardabweichungen hoehere Schaerfe", (abs(Li[:,0])<math.log10(1.4)).sum()==5 and all(-.45<Li[i,0]<-.35 for i in(2,5)) and 1.8<Li[6,2]<2.4)
 
 print("--- 5 Woher a0 kommt")
-def zentral(Mh,z=0,f=1.): c=f*c200(Mh,z); r2=(3*Mh/(4*math.pi*200*rhoc*Ev(Om,k1,g,HX)(1/(1+z))**2))**(1/3); return fc*Gk*Mh*c*c/(2*float(mu(c))*r2*r2)*ein      # Anziehung der Ladung in der Mitte eines Hofs, 2 pi G rho_s r_s
+def zentral(Mh,z=0,f=1.): c=f*c200(Mh,z); r2=(3*Mh/(4*math.pi*200*rhoc*EX(1/(1+z))**2))**(1/3); return fc*Gk*Mh*c*c/(2*float(mu(c))*r2*r2)*ein      # Anziehung der Ladung in der Mitte eines Hofs, 2 pi G rho_s r_s
 rs_=sp.symbols("r",positive=True); ms_=sp.log(1+rs_)-rs_/(1+rs_); check("in der Mitte eines Hofs ist die Anziehung der Ladung endlich und nicht null (m(x)/x^2 geht gegen 1/2)", sp.limit(ms_/rs_**2,rs_,0)==sp.Rational(1,2))
 print("     Anziehung in der Hofmitte in m/s^2: "+", ".join(f"{q:.0e}: {zentral(q):.1e}" for q in(1e10,1e11,1e12,1e13,1e15))+f"; a0/2 aus xi {1.033e-10/2:.2e}")
-Z,G=sparc(); aN=Z[1]; Mb=Z[4]; mix=np.where(Mb<3e10,Z[2],Z[3])
-def a0fit(a,i=slice(None)): f=lambda l:np.mean(np.log10(a[i]/np.sqrt(aN[i]**2+10**l*aN[i]))); l=brentq(f,1.,6.); return 10**l*ein,float(np.std(np.log10(a[i]/np.sqrt(aN[i]**2+10**l*aN[i]))))
-am,al=a0fit(Z[0]),a0fit(mix); H_=np.array(sorted(set(zip(Mb,np.where(Mb<3e10,Z[6],Z[7])))))[:,1]; z0=np.array([zentral(q) for q in H_]); print(f"     a0 aus den gemessenen Kurven {am[0]:.2e} (Streuung {am[1]:.2f} dex); a0 aus der Ladung allein, Regeln wie in Dok. 417: {al[0]:.2e} ({al[1]:.2f} dex); aus xi 1,03e-10")
-print(f"     Hoefe der {len(H_)} Galaxien: Median {np.median(H_):.1e} Sonnenmassen; Anziehung in ihrer Mitte: Median {np.median(z0):.2e}, zwei Drittel zwischen {np.percentile(z0,16):.1e} und {np.percentile(z0,84):.1e}; in Einheiten c H0: {np.median(z0)/(299792458*HX*1e5/3.0856776e22):.4f}, 1/(4 pi) = {1/(4*math.pi):.4f}")
+sys.path.insert(0,hier("..","Dok420_Skripte")); import galaxien_420 as E4; Z,G=sparc(); aN=Z[1]
+def a0fit(a): f=lambda l:np.mean(np.log10(a/np.sqrt(aN**2+10**l*aN))); l=brentq(f,1.,6.); return 10**l*ein,float(np.std(np.log10(a/np.sqrt(aN**2+10**l*aN))))
+am=a0fit(Z[0]); al,z0=[],[]; print(f"     a0 aus den gemessenen Kurven {am[0]:.2e} (Streuung {am[1]:.2f} dex); aus xi 1,03e-10")
+for n,D_4 in(("Tempo der Begleiter",E4.BEGLEITER),("Linsen",E4.LINSEN)):      # Hoefe, wie sie um sternbildende Galaxien gemessen sind (Dok. 420), zwei Auswertungen
+    a4,b4=E4.gerade(D_4)[:2]; H_=[]; hof4=lambda Ms:(H_.append(10**(a4+b4*(math.log10(Ms)-10.5))),H_[-1])[1]; o4=E4.kurven(hof4); al.append(a0fit(o4[1])); g4=np.array([zentral(q) for q in H_]); z0.append(np.median(g4))
+    print(f"     Hoefe nach {n}: Median {np.median(H_):.1e} Sonnenmassen, Anziehung in ihrer Mitte {np.median(g4):.2e}, zwei Drittel zwischen {np.percentile(g4,16):.1e} und {np.percentile(g4,84):.1e}; a0 aus der Ladung allein {al[-1][0]:.2e} ({al[-1][1]:.2f} dex)")
 st_=math.log10(zentral(1e12)/zentral(1e11)); print(f"     sie waechst nur wie die {st_:.2f}-te Potenz der Masse; Haufen (1e15) gegen Galaxie (2e11): {zentral(1e15)/zentral(2e11):.1f}-fach; bei z = 1 und 2, gleiche Masse 2e11: {zentral(2e11,1)/zentral(2e11):.2f}- und {zentral(2e11,2)/zentral(2e11):.2f}-fach")
-check("die Ladung gibt von selbst ein Gesetz mit einer Beschleunigung, 6 % unter dem Wert aus xi", abs(al[0]/1.033e-10-1)<.08 and al[1]<.08)
-check("die Anziehung in der Hofmitte ist im Mittel a0/2, auf 5 %, und haengt kaum von der Masse ab", abs(np.median(z0)/(1.033e-10/2)-1)<.05 and st_<.2)
+check("die Ladung gibt von selbst ein Gesetz mit einer Beschleunigung, a0 = 0,87 bis 0,97e-10 m/s^2 bei 0,06 dex Streuung", abs(al[0][0]-.87e-10)<.01e-10 and abs(al[1][0]-.97e-10)<.01e-10 and max(q[1] for q in al)<.065)
+check("die Anziehung in der Hofmitte ist im Mittel a0/2, auf 5 bis 9 %, und haengt kaum von der Masse ab", all(.04<1-q/(1.033e-10/2)<.095 for q in z0) and st_<.2)
 
 print("--- 6 Was die Integrationskonstante g nicht ist")
-FN=hier("anpassung_418.json"); BE=json.load(open(FN)) if os.path.exists(FN) else {}
-def fk(p):                                                # g als Kruemmung: k = -g, Entfernungen R sin(chi/R)
-    L=p[5] if len(p)>5 else 1/3; g_=1-p[0]-p[1]-(OLh2+NU)/HX**2-L; E=Ev(p[0],p[1],g_,HX); E.k=-g_; return (E,HX,p[2],p[0]*HX**2-p[2],0.,p[3],p[4])
+FN=hier("anpassung_418.json"); BE=json.load(open(FN)) if os.path.exists(FN) else {}; W_G=json.load(open(hier("..","Dok419_Skripte","anpassung_419.json")))["Gleichgewicht"]
+def fk(p):                                                # der Verlauf im Gleichgewicht, g aber als Kruemmung gelesen: k = -g, Entfernungen R sin(chi/R); p = Om, h, wb, lnA, ns
+    om,k,g_=gleichgewicht(p[0],p[1]); E=Ev(om,k,g_,p[1]); E.k=-g_; return E,p[1],p[2],om*p[1]**2-p[2],0.,p[3],p[4]
+def ff(p):                                                # nichts vorgegeben, g als Kruemmung; p = Om, k1, g, h, wb, lnA, ns
+    E=Ev(*p[:4]); E.k=-p[2]; return E,p[3],p[4],p[0]*p[3]**2-p[4],0.,p[5],p[6]
+def fg(p): om,k,g_=gleichgewicht(p[0],p[1]); return Ev(om,k,g_,p[1]),p[1],p[2],om*p[1]**2-p[2],0.,p[3],p[4]      # Gleichgewicht im flachen Raum
 y0,N0=rw.yn,rw.NU
 def neutrino(s): rw.yn=y0*s/.06; rw.NU=r1*(math.sqrt(1+rw.yn**2)-1)
-FA={"Kruemmung, Abschluss":(fk,[.318,.30,.0224,3.043,.967],.06),"Kruemmung, Abschluss frei":(fk,[.312,.10,.0224,3.043,.967,.60],.06),"Neutrinos 64,3 meV, Abschluss":(M[MX],BEST[MX]["x"],.0643),"Neutrinos 64,3 meV, alle drei":(M[MA],BEST[MA]["x"],.0643)}
+xg=[Om,H0,wb0,lA0,ns0]; FA={"Kruemmung im Gleichgewicht":(fk,xg,[.004,.003,2e-4,.003,.003],.06),"Kruemmung, nichts vorgegeben":(ff,[.305,.05,.001,.68,wb0,lA0,ns0],[.004,.05,.002,.004,2e-4,.004,.004],.06),"Neutrinos 64,3 meV":(fg,xg,[.004,.003,2e-4,.003,.003],.0643)}
 teile=lambda r:[float(np.sum(r[:1971]**2)),float(np.sum(r[1971:1984]**2)),float(np.sum(r[1984:-1]**2)),float(r[-1]**2)]
 if "--gross" in sys.argv and camb:
-    for n,(f,x0,s) in FA.items():
-        neutrino(s); x0=np.array(x0,float); st=np.array([.003,.02,2e-4,.003,.003,.02])[:len(x0)] if f is fk else np.sqrt(np.diag(np.array(BEST[MX if f is M[MX] else MA]["C"]))); h_=lambda v:rechne(*f(x0+v*st)); q=least_squares(h_,np.zeros(len(x0)),jac=lambda v:np.array([(h_(v+e)-h_(v-e))/(2*np.max(e)) for e in np.eye(len(x0))*.5]).T,max_nfev=14,ftol=1e-4,xtol=1e-3); BE[n]=dict(x=(x0+q.x*st).tolist(),chi=teile(q.fun)); neutrino(.06); print("    ",n,round(2*q.cost,1),flush=True)
+    for n,(f,x0,st,s) in FA.items():
+        neutrino(s); x0=np.array(x0,float); st=np.array(st); h_=lambda v:rechne(*f(x0+v*st)); q=least_squares(h_,np.zeros(len(x0)),jac=lambda v:np.array([(h_(v+e)-h_(v-e))/(2*np.max(e)) for e in np.eye(len(x0))*.5]).T,max_nfev=14,ftol=1e-4,xtol=1e-3); BE[n]=dict(x=(x0+q.x*st).tolist(),chi=teile(q.fun)); neutrino(.06); print("    ",n,round(2*q.cost,1),flush=True)
     json.dump(BE,open(FN,"w"),indent=0)
 if camb:
-    for n,(f,_,s) in FA.items(): neutrino(s); q=teile(rechne(*f(BE[n]["x"]))); check(f"gespeicherte Anpassung nachgerechnet: {n}", abs(sum(q)-sum(BE[n]["chi"]))<.3, f"chi2 {sum(q):.1f}"); neutrino(.06)
-gk=lambda x:1-x[0]-x[1]-(OLh2+NU)/HX**2-(x[5] if len(x)>5 else 1/3); xa,xb=BE["Kruemmung, Abschluss"],BE["Kruemmung, Abschluss frei"]; g0,g1=abl(MX,lambda x:1-x[0]-x[1]-(OLh2+NU)/HX**2-1/3)
-print(f"     g = {g0:.3f} +- {g1:.3f} im flachen Raum (chi2 37,6); als Kruemmung mit Abschlussskala: chi2 {sum(xa['chi']):.1f}, g {gk(xa['x']):+.3f}; mit freiem Abschluss: chi2 {sum(xb['chi']):.1f}, kappa {3*xb['x'][5]:.2f}, g {gk(xb['x']):+.4f}")
-check("als Kruemmung des Raums ist g ausgeschlossen", sum(xa["chi"])>120 and abs(gk(xb["x"]))<.02)
-n1,n2=[sum(BE[q]["chi"]) for q in("Neutrinos 64,3 meV, Abschluss","Neutrinos 64,3 meV, alle drei")]; print(f"     mit den Neutrinomassen aus Dok. 340 (4,54 + 9,81 + 49,96 = 64,3 meV): chi2 {n1:.1f} und {n2:.1f} statt 37,6 und 44,9"); check("die Neutrinomassen aus Dok. 340 aendern nichts", abs(n1-37.6)<.5 and abs(n2-44.9)<.6)
+    for n,(f,_,_,s) in FA.items(): neutrino(s); q=teile(rechne(*f(BE[n]["x"]))); check(f"gespeicherte Anpassung nachgerechnet: {n}", abs(sum(q)-sum(BE[n]["chi"]))<.3, f"chi2 {sum(q):.1f}"); neutrino(.06)
+g0,g1=abl(MX,lambda x:x[2]); xa,xb,xn=[BE[q] for q in FA]; c0_=sum(W_G["chi"])
+print(f"     g = {g0:.3f} +- {g1:.3f} im flachen Raum (chi2 {c0_:.1f}); als Kruemmung waere das ein Radius von {1/math.sqrt(-g0):.1f} R_H: chi2 {sum(xa['chi']):.1f}; nichts vorgegeben, g als Kruemmung: chi2 {sum(xb['chi']):.1f}, g {xb['x'][2]:+.4f}, Spiegelbild {xb['x'][1]:.2f}, kappa {3*(1-xb['x'][0]-xb['x'][1]-xb['x'][2]-(OLh2+NU)/xb['x'][3]**2)*(xb['x'][3]/HX)**2:.2f}")
+check("als Kruemmung des Raums ist g ausgeschlossen", sum(xa["chi"])>c0_+50 and abs(xb["x"][2])<.02)
+print(f"     mit den Neutrinomassen aus Dok. 340 (4,54 + 9,81 + 49,96 = 64,3 meV): chi2 {sum(xn['chi']):.1f} statt {c0_:.1f}"); check("die Neutrinomassen aus Dok. 340 aendern nichts", abs(sum(xn["chi"])-c0_)<.5)
 u=sp.symbols("u",real=True); gl_=[sp.exp(-2*u),sp.exp(-u),1,sp.exp(u),sp.exp(2*u)]; check("beim Tausch von Masse und Zeit gehen die fuenf Glieder ineinander ueber, und g ist sein eigenes Spiegelbild", [sp.simplify(q.subs(u,-u)) if q!=1 else 1 for q in gl_]==gl_[::-1])
 print(f"\n{n_ok}/{n_all} bestanden"); sys.exit(n_ok!=n_all)

@@ -58,8 +58,9 @@ Bruch aus ξ und Ausdrücken in π und e nur genähert sein; zu den Setzungen de
 Dok. 407 geht nur vom Träger T⁴ mit dem D4-Gitter aus, ohne Messwerte. Jede Wirkung vom Typ τ ist
 auf genau eine Weise das Produkt einer linken und einer rechten Dreierdrehung; die Fixebene von τ ist
 damit ein Ausgleich zweier Händigkeiten. Unter einer Hälfte bleibt von der 28-dimensionalen Algebra
-der Gitterverschiebungen genau su(3). Das Vorzeichen dieser Algebra ist noch gesetzt, und SU(2)_L
-ist damit nicht hergeleitet.
+der Gitterverschiebungen genau su(3).
+
+Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter, Dok. 410 zum Kraftfeld.
 
 [PDF auf Deutsch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
@@ -67,11 +68,13 @@ ist damit nicht hergeleitet.
 
 ## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
 
-Im Bullet Cluster fliegt jetzt auch das Gas mit. Es bleibt von selbst dort zurück, wo man es sieht, denn Gas stößt und Ladung nicht. Auch die
-Stoßfront kommt heraus. In Wirklichkeit ist das Gas aber heißer als gerechnet, und warum, ist offen.
+Im Bullet Cluster sind zwei Galaxienhaufen durcheinander geflogen. In der Rechnung fliegt auch das Gas mit, und es bleibt von selbst zurück, denn Gas
+stößt und Ladung nicht. Auch die Stoßfront kommt heraus. Wie genau der Ort des Gases stimmt, hängt an der Masse des großen Haufens: Mit dem Wert aus der
+sichtbaren Materie trifft er auf rund 35 kpc, mit dem größeren aus den Linsenbildern liegt ein Teil des Gases rund 100 kpc daneben. In Wirklichkeit ist
+das Gas heißer als gerechnet, und warum, ist offen.
 
-Für Scheibengalaxien genügt eine Regel, wo Dok. 417 zwei brauchte: die Höfe, die um sternbildende Galaxien gemessen sind. Damit stimmen die
-Drehkurven von kleinen bis zu großen Galaxien auf rund zehn Prozent, ohne dass etwas angepasst ist.
+Für Scheibengalaxien genügt eine einzige Regel: die Höfe, die um sternbildende Galaxien gemessen sind. Damit stimmen die Drehkurven von kleinen bis zu
+großen Galaxien auf rund zehn Prozent, ohne dass etwas angepasst ist.
 
 [PDF auf Deutsch](2/pdf/420_Gas_Galaxien_De.pdf) ·
 [PDF auf Englisch](2/pdf/420_Gas_Galaxien_En.pdf) ·
@@ -79,16 +82,19 @@ Drehkurven von kleinen bis zu großen Galaxien auf rund zehn Prozent, ohne dass 
 
 ## Der Massenlauf im Gleichgewicht (Dok. 419) · 23. Dezember 2026
 
-In Dok. 417 gingen drei Bedingungen des Korpus um ein halbes Prozent nicht auf. Dok. 419 zeigt, warum: Sie gelten nicht heute, sondern in der einen
-Epoche, in der H = c/R* ist, und der Defekt 1/75 gehört dazu. So gestellt trifft der Halbzyklus die Messungen, ohne dass etwas angepasst ist.
+Der Verlauf der Massen besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spiegelbild. Vorgegeben ist die Länge R* aus ξ, und in
+genau einer Epoche ist H = c/R*. Bis dorthin legt das Licht seit dem Anfang den Halbzyklus zurück, gemessen mit den Maßstäben dieser Epoche;
+die Messungen bestätigen das auf rund 3 %. In derselben Epoche stehen Masse und Zeit im Gleichgewicht. Frei bleiben die Menge der Materie und
+der Zeitpunkt, an dem wir leben.
 
-In derselben Epoche stehen Masse und Zeit im Gleichgewicht. Damit liegt der ganze Massenlauf fest, auch die Menge der Materie. Frei bleibt, wann wir
-leben. Dieser Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell und braucht eine freie Zahl weniger. Das
-Gleichgewicht ist allerdings erst an diesen Messungen aufgefallen, und schwache Linsen sehen etwas weniger Struktur, als es verlangt. Genauere Daten
-können es widerlegen.
+Dieser Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen. Halbzyklus und
+Gleichgewicht lassen sich aber nicht beide genau verlangen; eines davon gilt nur ungefähr. Das Gleichgewicht ist erst an diesen Messungen
+aufgefallen, und schwache Linsen sehen etwas weniger Struktur, als es verlangt. Genauere Daten können es widerlegen.
 
-Der geschlossene Raum erklärt nicht, warum die Hintergrundstrahlung auf den größten Winkeln so ruhig ist. Ob es ihn gibt, entscheidet die Karte des
-Himmels nicht.
+Der geschlossene Raum senkt die Flecken der Hintergrundstrahlung auf den größten Winkeln nur wenig. Warum sie dort so ruhig ist, bleibt offen. Für die
+Frage, ob es ihn gibt, ist die Karte des Himmels jetzt ausgewertet: Einen Raum, der sich nach einem
+Umlauf 2πR* genau schließt, zeigt sie nicht. Ist der Raumkreis wenige Prozent länger,
+passt die Karte, ohne zu entscheiden. Der Maßstab ist im geschlossenen Raum überall gleich; flach zu rechnen ist dort keine Näherung.
 
 [PDF auf Deutsch](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
@@ -96,14 +102,14 @@ Himmels nicht.
 
 ## Wie sich die Ladung bewegt (Dok. 418) · 23. Dezember 2026
 
-Dok. 418 bearbeitet, was Dok. 417 offen ließ. Was geschieht, wo sich zwei Ströme der Ladung treffen? Die Phase allein kann das nicht beschreiben. Mit dem
-Betrag des Felds, den der Korpus schon in Dok. 201 hat, gehen die Ströme ungestört durcheinander, wie Materie, die nicht zusammenstößt. Der Takt dieses
-Felds ist nicht der kosmische Umlauf, sondern der einer Masse. Welche das ist, bleibt offen.
+Was geschieht, wo sich zwei Ströme der Ladung treffen? Ihr Feld hat neben der Phase auch einen Betrag, wie es Dok. 201 schon hat. Deshalb gehen die Ströme
+ungestört durcheinander, wie Materie, die nicht zusammenstößt. Der Takt dieses Felds ist der einer Masse. Welche das ist, ist offen.
 
 Der Durchflug im Bullet Cluster ist mit 345 000 Teilchen gerechnet. Er verdichtet beide Haufen, und danach stimmen ihre Kerne im Rahmen der Messfehler.
 Bei den großen Begleitern der Milchstraße passt die Masse in sechs von acht Fällen zu Höfen, die unabhängig davon bestimmt sind.
 
-Die Beschleunigung a₀ der Galaxien ist die doppelte Anziehung in der Mitte ihrer Höfe. Sie liegt nahe am Wert aus ξ, ist aber kein eigenes Naturgesetz.
+Die Beschleunigung a₀ der Galaxien ist die doppelte Anziehung in der Mitte ihrer Höfe. Sie liegt nahe am Wert aus ξ, gilt aber nur näherungsweise und nur
+für Galaxien.
 
 [PDF auf Deutsch](2/pdf/418_Ladung_Bewegung_De.pdf) ·
 [PDF auf Englisch](2/pdf/418_Ladung_Bewegung_En.pdf) ·
@@ -111,62 +117,57 @@ Die Beschleunigung a₀ der Galaxien ist die doppelte Anziehung in der Mitte ihr
 
 ## Die Ladung des Zeitzyklus am Himmel (Dok. 417) · 23. Dezember 2026
 
-Braucht die FFGFT Dunkle Materie? Dok. 417 rechnet zum ersten Mal die Höhen der Gipfel in der Hintergrundstrahlung, und sie geben die Antwort. Zöge
-nur die gewöhnliche Materie, wäre der erste Gipfel fast dreimal so hoch wie gemessen. Es braucht etwas, das zieht, ohne vom Licht gestoßen zu
-werden. Die FFGFT hat es schon: die Erhaltungsgröße des Zeitzyklus aus Dok. 414. Ein Teilchen ist sie nicht.
+Braucht die FFGFT Dunkle Materie? Die Höhen der Gipfel in der Hintergrundstrahlung geben die Antwort. Zöge nur die gewöhnliche Materie, wäre der erste
+Gipfel fast dreimal so hoch wie gemessen. Es braucht etwas, das zieht, ohne vom Licht gestoßen zu werden. Die FFGFT hat es: die Erhaltungsgröße des
+Zeitzyklus aus Dok. 414. Ein Teilchen ist sie nicht.
 
-Der Massenlauf besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spiegelbild unter dem Tausch von Masse und Zeit. Das Spiegelbild des
-Lichts ist die Abschlussskala aus Dok. 312. Mit H₀ aus ξ passt das zu Hintergrundstrahlung, DESI, Supernovae und Lichtablenkung besser als das
-Λ-Modell, bei gleich vielen freien Zahlen. Ein Beweis ist das nicht, und der Halbzyklus aus Dok. 313 geht dabei nur auf ein halbes Prozent auf. Den Grund
-nennt Dok. 419.
+Der Massenlauf besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spiegelbild unter dem Tausch von Masse und Zeit. Das Spiegelbild des Lichts
+ist die Abschlussskala aus Dok. 312. Dunkle Energie ist in dieser Lesart kein Stoff, sondern der Name für die beiden Spiegelbilder. Der Verlauf passt zu
+Hintergrundstrahlung, DESI, Supernovae und Lichtablenkung besser als das Λ-Modell und braucht eine freie Zahl weniger. Das ist ein Hinweis, kein Beweis.
 
-Dieselbe Ladung erklärt den sichtbaren Anteil in Galaxienhaufen und den Ort des Linsenbilds im Bullet Cluster. Das Gesetz aus Dok. 416 bleibt als
-Beschreibung der Galaxien, nicht als eigene Kraft. Wie sich die Ladung bewegt und woher a₀ kommt, steht in Dok. 418.
+Dieselbe Ladung erklärt das Wachstum der Strukturen, den sichtbaren Anteil in Galaxienhaufen, den Ort des Linsenbilds im Bullet Cluster und die
+Drehkurven der Galaxien.
 
 [PDF auf Deutsch](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
 [PDF auf Englisch](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_De.tex) · [Python](2/python/Dok417_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026, überarbeitet am 23. Dezember
+## Galaxien im Gleichgewicht (Dok. 416) · 23. Dezember 2026
 
-Warum ziehen sich Massen in Galaxien stärker an, als ihre sichtbare Materie es zulässt? Nach Dok. 416 ist es ein Gleichgewicht. An jedem Ort
-ziehen zwei Seiten, die Masse und der geschlossene Raum um sie herum, und beide sind Kehrwerte voneinander wie in T̃·m = 1. Daraus folgt genau das Gesetz
-aus Dok. 308. Dunkle Materie als eigener Stoff kommt darin nicht vor.
+In Galaxien ziehen sich Massen stärker an, als ihre sichtbare Materie es zulässt. Der Zusatz kommt von der Ladung des Zeitzyklus, die sich um sie
+gesammelt hat. Dok. 416 zeigt, wie viel es an jedem Ort ist. Zwei Seiten halten sich die Waage, die Masse und der geschlossene Raum um sie herum, und beide
+sind Kehrwerte voneinander wie in T̃·m = 1. Daraus folgt genau das Gesetz aus Dok. 308.
 
 Das Gleichgewicht ist eindeutig, und in der Rechnung stellt es sich von jedem Anfang her ein. In 147 gemessenen Galaxien trifft es die Beschleunigungen im
-Mittel auf 4 bis 15 %, mit dem Hintergrund aus ξ und ohne Anpassung.
-
-Eine eigene Kraft ist dieses Gleichgewicht nicht. Für die Hintergrundstrahlung, das Wachstum der Strukturen und die Galaxienhaufen braucht es die Ladung
-des Zeitzyklus (Dok. 417). Die frühere Aussage, die sichtbare Materie genüge für das Wachstum, ist zurückgenommen.
+Mittel auf 4 bis 15 %, mit dem Hintergrund aus ξ und ohne Anpassung. Eine eigene Kraft, die von jeder Masse ausgeht, ist es nicht: Planeten, Sternhaufen
+und Galaxienhaufen folgen ihm nicht.
 
 [PDF auf Deutsch](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_De.tex) · [Python](2/python/Dok416_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## Massenlauf ohne dunkle Bestandteile (Dok. 415) · 22. Dezember 2026
+## Massenlauf ohne Dunkle Energie (Dok. 415) · 23. Dezember 2026
 
-Dok. 415 geht der Frage nach, ob die FFGFT im statischen Universum wirklich Dunkle Energie und Dunkle Materie braucht. Für den Verlauf der
-Rotverschiebung allein braucht sie beide nicht. Für die Gipfel der Hintergrundstrahlung braucht sie die Ladung des Zeitzyklus, wie Dok. 417 zeigt.
+In der Massenlesart gibt es keine Expansion: Die Massen wachsen, und deshalb erscheint altes Licht rot. Dok. 415 fragt, was ihren Verlauf treibt und ob
+dafür Dunkle Energie nötig ist. Getrieben wird er von der mittleren Dichte, denn in einem geschlossenen Raum kann eine gleichmäßige Dichte nicht ruhen.
 
-Bei den Entfernungen treten an ihre Stelle ein Gesetz, das Masse und Zeit gleich behandelt, und das Licht, das den geschlossenen Raum füllt. Verlangt man dazu den
-Halbzyklus, hat der Verlauf gleich viele freie Zahlen wie das Λ-Modell. Er trifft die Entfernungen von DESI, die Supernovae von Pantheon+ und den
-Winkel der Hintergrundstrahlung ebenso gut. Ob in den Daten selbst Annahmen des Λ-Modells stecken, ist geprüft; das Ergebnis hängt nicht daran.
-
-Dok. 417 führt diesen Ansatz weiter: mit der mittleren Dichte als Antrieb und mit zwei Umkehrpunkten statt einem.
+Behandelt das Gesetz Masse und Zeit gleich, gehört zu Materie und Licht je ein Spiegelbild. Was sonst beschleunigte Expansion durch Dunkle Energie heißt,
+ist die Seite der Masse. Schon die einfachste Form trifft die Abstände von DESI, die Supernovae von Pantheon+ und den Winkel der Hintergrundstrahlung so gut
+wie das Λ-Modell. Ob in den Daten selbst Annahmen des Λ-Modells stecken, ist geprüft; das Ergebnis hängt nicht daran. Dok. 417 führt den Ansatz mit zwei
+Umkehrpunkten weiter.
 
 [PDF auf Deutsch](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
 [PDF auf Englisch](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_De.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Dunkle Materie als Ladung des Zeitzyklus (Dok. 414) · 22. Dezember 2026
+## Dunkle Materie als Ladung des Zeitzyklus (Dok. 414) · 23. Dezember 2026
 
-Dok. 414 prüft, was die FFGFT zur Dunklen Materie sagen kann. Das bisherige Kraftgesetz aus Dok. 308 gibt den Planeten einen Zusatz, den
-man gemessen hätte. Eine Summe über Umläufe des Zeitzyklus behebt das und behält die flachen Rotationskurven. Allein reicht dieses Gesetz aber
-nicht: Als Feldgesetz widerspricht es den Messungen bei Saturn, als reines Trägheitsgesetz der Lichtablenkung um Galaxien.
+Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, und aus dieser Symmetrie folgt eine Erhaltungsgröße, seine Ladung. Sie verdünnt sich wie Materie und
+zieht wie sie, ist aber kein Teilchen. Damit hat der Anteil von rund 0,26, den die Messungen über die gewöhnliche Materie hinaus verlangen, einen Träger.
+Einen konstanten Term bringt die Ladung nicht mit; der kommt vom Spiegelbild des Lichts (Dok. 417).
 
-Weiter trägt eine Symmetrie. Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, und daraus folgt eine Erhaltungsgröße. Sie verdünnt sich wie
-Materie, ist aber kein Teilchen. Dasselbe Feld gibt auch den konstanten Term der Dunklen Energie. Damit hat der bisher offene kosmische Anteil
-von 0,276 einen Träger.
+Das Kraftgesetz aus Dok. 308 beschreibt die Drehkurven der Galaxien gut. Das Grundgesetz ist es nicht: Als Feldgesetz widerspräche es den Messungen bei
+Saturn, als reines Trägheitsgesetz der Lichtablenkung um Galaxien. Es braucht die Ladung als Träger.
 
 Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Ladung am Himmel zeigt, rechnet Dok. 417.
 
@@ -174,7 +175,7 @@ Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Ladung 
 [PDF auf Englisch](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_De.tex) · [Python](2/python/Dok414_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## Wie Schwarze Löcher enden (Dok. 413) · 22. Dezember 2026
+## Wie Schwarze Löcher enden (Dok. 413) · 23. Dezember 2026
 
 Dok. 413 rechnet den Kollaps eines Körpers, der nicht überall gleich dicht ist. Seine Schichten kehren zu verschiedenen Zeiten um und stoßen
 zusammen. Daraus entsteht eine Stoßwelle, die langsam nach außen läuft und das Loch auflöst, sobald sie den Horizont erreicht. Die Zeit dafür
@@ -190,23 +191,22 @@ Gesetzt ist, wie sich die Gleichung über den Stoß hinweg fortsetzt. Offen sind
 [PDF auf Englisch](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_De.tex) · [Python](2/python/Dok413_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
-## Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen (Dok. 412) · 22. Dezember 2026
+## Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen (Dok. 412) · 23. Dezember 2026
 
 Dok. 412 schließt den Kollaps für gleichmäßige Dichte. Weil es in der FFGFT nichts Kürzeres als T₀ = ξ·t_P gibt, kann ein Körper nur mit
-begrenzter Rate zusammenfallen. Er kehrt um, bevor etwas unendlich wird. Ein Horizont entsteht erst ab 1,54·ξ Planckmassen; leichtere
-Schwarze Löcher gibt es nicht.
+begrenzter Rate zusammenfallen. Er kehrt um, bevor etwas unendlich wird. Daraus folgt auch die größte mögliche Dichte. Ein Horizont entsteht erst ab
+1,54·ξ Planckmassen; leichtere Schwarze Löcher gibt es nicht.
 
 Die drei Kopplungen verfehlen sich im Standardmodell. In der FFGFT hält die Dreiheit die rechte Drehung bei kleinen Energien fest. Ist sie
 oberhalb von etwa 10⁹ bis 10¹¹ GeV wieder frei, treffen sich alle drei bei 5·10¹⁶ GeV. Aus ξ abgeleitet ist diese Schwelle noch nicht.
 
-Berichtigt ist die Dichtegrenze aus Dok. 403, die der kleinsten Zeit widersprach. Festgehalten sind auch zwei Erklärungen für die Mischung
-von Neutrinos und Quarks, die nicht funktionieren.
+Festgehalten sind auch zwei Erklärungen für die Mischung von Neutrinos und Quarks, die nicht funktionieren.
 
 [PDF auf Deutsch](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
 [PDF auf Englisch](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_De.tex) · [Python](2/python/Dok412_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
-## Drei Generationen und ihre Mischung (Dok. 411) · 22. Dezember 2026
+## Drei Generationen und ihre Mischung (Dok. 411) · 23. Dezember 2026
 
 Dok. 411 führt die drei Generationen auf drei Fixpunkte des Trägers zurück. Verschiebt man von einem zum nächsten, tauschen die drei
 Kopien des Farbtripletts reihum die Plätze, und ein Massenoperator aus solchen Verschiebungen hat von selbst die Koide-Form.
@@ -215,47 +215,44 @@ Quarks und geladene Leptonen mischen dann in der Grundform nicht. Die Neutrinos 
 bekannte Muster großer Mischungswinkel. Mit dem kleinen Reaktorwinkel aus Dok. 340 ergibt sich sin²θ₁₂ = 0,318; gemessen sind
 0,309 ± 0,009. Die CP-Phase liegt nahe bei ±90° und ist damit prüfbar.
 
-Zwei ältere Aussagen sind berichtigt: die Neutrino-Orte aus Dok. 409 und der gemeinsame Punkt aller drei Kopplungen aus Dok. 323.
 Offen bleiben der Cabibbo-Winkel und die Frage, warum die Spiegelung gerade so gebrochen ist.
 
 [PDF auf Deutsch](2/pdf/411_Generationen_Mischung_De.pdf) ·
 [PDF auf Englisch](2/pdf/411_Generationen_Mischung_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_De.tex) · [Python](2/python/Dok411_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
-## Farbe, Kraftfeld und Wirkung (Dok. 410) · 22. Dezember 2026
+## Farbe, Kraftfeld und Wirkung (Dok. 410) · 23. Dezember 2026
 
-Dok. 410 beantwortet drei Fragen, die Dok. 409 und das Register offen gelassen haben. Die Farbe kommt aus den neun Fixpunkten
-des Trägers: Die acht Gluonen aus Dok. 407 und die acht Operatoren aus Dok. 321 sind dieselben, und ein Quark-Triplett ist das,
-was auf einem geschlossenen Rundweg über die Fixpunkte eine Phase behält.
+Die Farbe kommt aus den neun Fixpunkten des Trägers: Die acht Gluonen aus Dok. 407 und die acht Operatoren aus Dok. 321 sind
+dieselben, und ein Quark-Triplett ist das, was auf einem geschlossenen Rundweg über die Fixpunkte eine Phase behält.
 
 Die schwache Drehung besteht neben der Raumdrehung, weil eine Mode zwei Spinorindizes trägt. Erlaubt man sie an jedem Ort für
 sich, entsteht das zugehörige Kraftfeld; seine Stärke folgt daraus noch nicht.
 
-Für ruhende Massen hat die FFGFT jetzt eine eigene Wirkung. Sie folgt aus der Dualität von Zeit und Masse und stimmt mit der
-statischen Einstein-Gleichung überein. Gesetzt bleibt der Rahmen, offen das Innere beim Kollaps.
+Für ruhende Massen hat die FFGFT eine eigene Wirkung. Sie folgt aus der Dualität von Zeit und Masse und stimmt mit der
+statischen Einstein-Gleichung überein. Gesetzt ist der Rahmen. Das Innere beim Kollaps behandeln Dok. 412 und 413.
 
 [PDF auf Deutsch](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
 [PDF auf Englisch](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_De.tex) · [Python](2/python/Dok410_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
-## Offene Brücken schließen (Dok. 409) · 22. Dezember 2026
+## Offene Brücken schließen (Dok. 409) · 23. Dezember 2026
 
-Dok. 409 löst mehrere Punkte aus der Liste offener Brücken im Korrekturregister. Das exakte Gaußsche Gesetz für den
-freien Fall folgt aus der Dualität von Zeit und Masse: Eine Gleichung, die nur von Verhältnissen abhängt und beide Seiten
-gleich behandelt, lässt nichts anderes zu. Bisher war es gesetzt.
+Das exakte Gaußsche Gesetz für den freien Fall folgt aus der Dualität von Zeit und Masse: Eine Gleichung, die nur von Verhältnissen
+abhängt und beide Seiten gleich behandelt, lässt nichts anderes zu.
 
 Die Dreiheit des Trägers liefert das Vorzeichen der Verschiebungen selbst und lässt genau die Algebren von SU(3), SU(2) und
 U(1) übrig. Die SU(2) ist ein eigener Faktor und wirkt nur links, weil die Dreiheit die rechte Seite besetzt. Wie daraus
 ein Kraftfeld wird, zeigt Dok. 410.
 
-Außerdem bringt der Lauf mit zwei Schleifen die starke Kopplung bei der Z-Masse von 7 % auf 1 % an den Messwert heran, und
-die beiden Restpunkte der Hawking-Rechnung sind erledigt.
+Der Lauf mit zwei Schleifen bringt die starke Kopplung bei der Z-Masse auf 1 % an den Messwert heran, und zwei Punkte der
+Hawking-Rechnung sind ausgeführt.
 
 [PDF auf Deutsch](2/pdf/409_Offene_Bruecken_De.pdf) ·
 [PDF auf Englisch](2/pdf/409_Offene_Bruecken_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_De.tex) · [Python](2/python/Dok409_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
-## Vom Eingerollten zum Ausgerollten (Dok. 408) · 22. Dezember 2026
+## Vom Eingerollten zum Ausgerollten (Dok. 408) · 23. Dezember 2026
 
 Dok. 408 zeigt, wie sich der eingerollte Kreis vollständig und umkehrbar in die ausgerollte Zeit übersetzen
 lässt: Man führt je Umlauf eine Schließungsphase mit, und alle Phasen zusammen sind die ausgerollte Linie.
@@ -586,25 +583,18 @@ Wrapper in `Sources/wr_standalone_A4/`. A-Serie vollständig kompiliert in
 
 ### Dok. 308 — Der kosmische Sektor der FFGFT
 
-Vollständig neu geschrieben. Drei Kerne, gerechnet und bewiesen:
+Das Universum ist in der FFGFT statisch. Die Rotverschiebung wächst mit der Strecke, 1+z = e^(ξx), und ist für alle Wellenlängen gleich [K].
+Supernovae, baryonische Oszillationen und Hintergrundtemperatur können zwischen Expansion und statischer Lesart nicht unterscheiden (Dok. 267).
+Dunkle Energie ist ein Artefakt der Expansionslesart; in der statischen entspricht ihr der Verlauf der Massen (Dok. 417).
 
-**Rotverschiebung [K]:** Statisches Universum, 1+z = e^(ξx), achromatisch.
-Entartung der SNe/BAO/CMB-Daten zwischen Expansions- und statischer Lesart (Dok. 267).
-Λ (dunkle Energie): Lesart-Artefakt — alle drei Bedingungen erfüllt.
+Die Lichtablenkung hat zwei Hälften: T̃·m = 1 gibt die Zeithälfte, die fraktale Wegverlängerung die Raumhälfte, je 0,875″, zusammen 1,750″.
+Damit ist γ_PPN = 1 exakt [K]. Dieselbe Struktur gibt die Beschleunigung a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1,033×10⁻¹⁰ m/s², unterhalb der in Galaxien die
+Ladung des Zeitzyklus überwiegt.
 
-**Zwei-Hälften-Synthese [K]:** K3-Flächeninvarianz: T̃·m=1 (Zeithälfte) und fraktale
-Wegverlängerung (Raumhälfte) sind komplementäre Hälften — je 0,875″, zusammen 1,750″.
-γ_PPN = 1 exakt (Cassini bestanden). Dieselbe K3-Struktur trägt den Trägheitsübergang:
-Zeitzyklus + Raumzyklus = 4πR_H.
+Dunkle Materie ist kein Teilchen, sondern diese Ladung (Dok. 414, 417). In Galaxien beschreibt a = √(a_N² + a_N·a₀) ihre Wirkung ohne freien
+Parameter; DDO 154 und NGC 3198 treffen auf 1 %. Beim Bullet Cluster liegt der Linsenpeak bei den Galaxien, weil die Ladung mit nichts zusammenstößt.
 
-**Trägheitsregime [K]/[S]:** Kraftgesetz a=√(a_N²+a_N·a₀), kein freier Parameter.
-a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1,033×10⁻¹⁰ m/s² aus ξ¹⁰-Kette + Unruh + K3-Zyklen.
-Hinweis: a₀ ist die **Übergangsskala des Trägheitsregimes** (T̃·m=1 + Unruh),
-kein Gravitationsparameter (G ~ ξ², Dok. 012).
-DDO 154 ratio 1,001; Bullet Cluster Peak 10 kpc von Galaxien.
-Dunkle Materie: „ein Regime, kein Stoff" — Befunde real, keine Teilchen nötig.
-
-Verifikation: `2/Dok308_Skripte/ffgft_308_p44_stufe*.py` (4 Skripte, keine freien Parameter).
+Verifikation: `2/python/Dok308_Skripte/` (5 Skripte, keine freien Parameter).
 Dokumente: [DE](2/pdf/308_Lambda_Lesart_Artefakt_De.pdf) · [EN](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf)
 
 ### Dok. 309 — Das Skalenanker-Problem
@@ -683,7 +673,7 @@ Verifikation: `2/python/Dok314_Skripte/` (4 Skripte + README, alle
 Sollwerte als Assertions).
 Dokumente: [DE](2/pdf/314_Gitter_im_Hilbertraum_De.pdf) · [EN](2/pdf/314_Gitter_im_Hilbertraum_En.pdf)
 
-### Dok. 313 — Kein Anfang (überarbeitet)
+### Dok. 313 — Kein Anfang
 
 Zwei Korrekturen (π/Halbdrehung als Kondensat aus Dok. 295;
 ggT(74,75) = 1 als Begründung der Schließung bei genau 75) und zwei
@@ -814,7 +804,7 @@ Korrekturen/Register: R93 (S_BH(M_coll)=2π nat = n_thresh(Matzke) in Bit [B]);
 R94 (I_Sektor/I_thermisch = log₂3 für alle M [B]); R95 (Flachheit [B],
 Typ-I-Pullback [B], D₄-Spezifität [S]); R96 (Per_{Rm}(ℝ_t) ≅ L²(S¹_m),
 nicht L²(ℝ_t) — Pullback ist Darstellungswechsel, kein neuer Sektor [B];
-Nash–Kuiper-Zuschreibung korrigiert [K]).
+Nash–Kuiper-Zuschreibung [K]).
 → [DE](2/pdf/330_Operationen_T4_Abgrenzung_De.pdf) · [EN](2/pdf/330_Operationen_T4_Abgrenzung_En.pdf)
 
 ### Dok. 332 — Zwei Wege vom Diskreten zum Kontinuum (26. Aug. 2026, DE+EN, je ~16 S.)
@@ -832,7 +822,7 @@ Gegenüberstellung zweier Strategien für den Übergang Diskret → Kontinuum:
    isometrisch [B] (R96).
 
 Zweite Krüger-Rückmeldung (26. Aug. 2026) als Präzisierungsabsatz
-eingearbeitet (R96); Nash–Kuiper-Zuschreibung korrigiert.
+eingearbeitet (R96).
 Prüfskript: `pruef_332_krueger_periodizitaet.py`.
 → [DE](2/pdf/332_Kontinuumskonstruktionen_De.pdf) · [EN](2/pdf/332_Kontinuumskonstruktionen_En.pdf)
 
@@ -1017,13 +1007,10 @@ abgeschlossen negativ [X]. Unberührt bleiben Compton = Schwarzschild,
 r_s ohne Feldgleichungen und die Cl(6)-Struktur [B].  
 → [DE](2/pdf/329_nthresh_Skalenanalyse_De.pdf) · [EN](2/pdf/329_nthresh_Skalenanalyse_En.pdf)
 
-### Dok. 320 + 322 — Δm²₃₂: Zahlenwerte korrigiert (R87)
+### Dok. 320 + 322 — Δm²₃₂ und die Kandidatenanalyse (R87)
 
-Die Auswertung von ξ^(9/5) in Dok. 320 war fehlerhaft (8,717×10⁻⁸ statt 1,059×10⁻⁷).
-Massenformel und Exponenten waren stets korrekt — betroffen war nur die Zahl für ν₃.
-Korrigiert: **m_ν3 = 54,11 meV**, **Δm²₃₂ = 2,846×10⁻³ eV² (+16,0 % statt −22 %)**,
-Σm_ν = 64,17 meV (weiterhin im Planck-Limit) [K]. Unberührt: m_ν1, m_ν2, Δm²₂₁,
-Fixpunkt-Zuordnung. Dok. 320 zugleich um eine **Kandidatenanalyse** erweitert
+Mit ξ^(9/5) = 1,059×10⁻⁷ folgen **m_ν3 = 54,11 meV**, **Δm²₃₂ = 2,846×10⁻³ eV² (+16,0 %)**
+und Σm_ν = 64,17 meV (im Planck-Limit) [K]. Dok. 320 enthält dazu eine **Kandidatenanalyse**
 (K_frak an F₇: +12,9 %; Mischungsterm F₅–F₇: aussichtsreichster Kandidat;
 alternative Exponenten: unwahrscheinlich). Δm²₃₂ bleibt [S].  
 → [DE](2/pdf/320_Spektraltheorie_De.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
@@ -1035,8 +1022,8 @@ Vergleichen: Geometrie als Buchhaltung über Unterscheidbarkeit, das Herausfalle
 der Drei aus Cl(6), Schwarzschild ohne Einstein-Gleichungen — und wo die Eleganz
 erkauft ist (n_thresh = 6,41 hängt an der Setzung T = T_P).
 
-**Korrekturen:** R86 (Selbstadjungiertheit [S]→[B], R82 gestrichen); R87 (Δm²₃₂: Zahlenwerte in 320/322
-korrigiert, +16,0 %); R88 (n_thresh skalenabhängig, Matzkes Skala rekonstruiert). Prüfskripte: 112 Assertionen, alle OK.
+**Korrekturen:** R86 (Selbstadjungiertheit [S]→[B], R82 gestrichen); R87 (Δm²₃₂ in 320/322:
++16,0 %); R88 (n_thresh skalenabhängig, Matzkes Skala rekonstruiert). Prüfskripte: 112 Assertionen, alle OK.
 Details: [Release v1.3.3](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.3)
 
 ---
@@ -1129,7 +1116,7 @@ $\mathbb{Z}_3/SU(3)$-Feldmode, stehende Welle, nicht Teilchen.
 Schritt-für-Schritt-Herleitung aller Leptonmassen und Neutrinospektren aus ξ.
 Elektronmasse 0,511 MeV (<0,1 %), Myon 104,96 MeV (−0,66 %), Tau 1783,5 MeV (+0,38 %).
 Neutrinomassen aus Orbifold-Fixpunkten; Δm²₂₁ = 8,16×10⁻⁵ eV² (+8,3 %) [K],
-Δm²₃₂ = 1,90×10⁻³ eV² (−22 %) [S offen].  
+Δm²₃₂ = 2,846×10⁻³ eV² (+16,0 %) [S offen].  
 → [DE](2/pdf/320_Spektraltheorie_De.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
 
 ### Dok. 321 — Algebraische Herleitung der SU(3)_c-Eichstruktur (DE+EN, 11/8 S.)
@@ -1168,7 +1155,7 @@ Exponent p = 19/12 = p_e + 1/(4N_c) geometrisch begründet.
 
 **R82** (22. Aug.): Hilbertraum-Einbettung, Fixpunkt-Randbedingungen [K]. → Dok. 322
 
-**R83** (22. Aug.): Statusbilanz — 8 Brücken geschlossen; verbleibend offen: Δm²₃₂ (−22 %),
+**R83** (22. Aug.): Statusbilanz — 8 Brücken geschlossen; verbleibend offen: Δm²₃₂ (+16,0 %),
 Selbstadjungiertheit F̂, 2-loop α_s, m_Pl und α_em aus ξ, Quark-Sektor.
 
 

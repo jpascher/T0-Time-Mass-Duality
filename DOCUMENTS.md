@@ -350,10 +350,10 @@
 | 411 | Three Generations and Their Mixing — Koide form and neutrino mixing from the three common fixed points | [PDF](2/pdf/411_Generationen_Mischung_En.pdf) |
 | 412 | Collapse with a Smallest Time and the Meeting Point of the Couplings — Braking law, smallest mass with a horizon and the role of the right-handed rotation | [PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) |
 | 413 | How Black Holes End — Shock wave, lifetime and a prediction for small holes | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) |
-| 414 | Dark Matter as the Charge of the Time Cycle — Transition at a₀, two corrections and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
-| 415 | Mass Drift Without Dark Components — Where the Λ model came in, and what duality and the closed space give instead | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
+| 414 | Dark Matter as the Charge of the Time Cycle — Transition at a_0 and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
+| 415 | Mass Drift Without Dark Energy — What drives the course, and what duality and the closed space contribute | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
 | 416 | Galaxies in Equilibrium — The mass side and the time side balance each other | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |
 | 417 | The Charge of the Time Cycle in the Sky — Peaks of the background radiation, a mass drift in two pairs, clusters and galaxies | [PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) |
-| 418 | How the Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a₀ | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
+| 418 | How the Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a_0 | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
 | 419 | The Mass Drift in Equilibrium — The conditions on the course in their epoch, weak lenses and the closed space in the sky | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) |
 | 420 | Gas and Galaxies — The passage in the Bullet Cluster with gas, and one rule for all disc galaxies | [PDF](2/pdf/420_Gas_Galaxien_En.pdf) |

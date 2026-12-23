@@ -351,10 +351,10 @@
 | 411 | Drei Generationen und ihre Mischung — Koide-Form und Neutrinomischung aus den drei gemeinsamen Fixpunkten | [PDF](2/pdf/411_Generationen_Mischung_De.pdf) |
 | 412 | Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen — Bremsgesetz, kleinste Masse mit Horizont und die Rolle der rechten Drehung | [PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) |
 | 413 | Wie Schwarze Löcher enden — Stoßwelle, Lebensdauer und eine Vorhersage für kleine Löcher | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) |
-| 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a₀, zwei Berichtigungen und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
-| 415 | Massenlauf ohne dunkle Bestandteile — Wo das Λ-Modell hereinkam, und was Dualität und geschlossener Raum stattdessen geben | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
+| 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a_0 und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
+| 415 | Massenlauf ohne Dunkle Energie — Was den Verlauf treibt, und was Dualität und geschlossener Raum dazu beitragen | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
 | 416 | Galaxien im Gleichgewicht — Masseseite und Zeitseite halten sich die Waage | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
 | 417 | Die Ladung des Zeitzyklus am Himmel — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien | [PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) |
-| 418 | Wie sich die Ladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a₀ | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
+| 418 | Wie sich die Ladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a_0 | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
 | 419 | Der Massenlauf im Gleichgewicht — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) |
 | 420 | Gas und Galaxien — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien | [PDF](2/pdf/420_Gas_Galaxien_De.pdf) |

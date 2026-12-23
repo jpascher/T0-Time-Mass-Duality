@@ -56,8 +56,9 @@ expressions in π and e can only be approximate; about the stipulations of FFGFT
 Doc. 407 starts only from the carrier T⁴ with the D4 lattice, without measured values. Every action of
 type τ is in exactly one way the product of a left and a right threefold rotation; the fixed plane of
 τ is therefore a balance of two handednesses. Under one half, exactly su(3) remains of the
-28-dimensional algebra of lattice shifts. The sign of this algebra is still stipulated, and SU(2)_L is
-therefore not derived.
+28-dimensional algebra of lattice shifts.
+
+Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, Doc. 410 to the force field.
 
 [English PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
@@ -65,11 +66,13 @@ therefore not derived.
 
 ## Gas and galaxies (Doc. 420) · 23 December 2026
 
-In the Bullet Cluster the gas now takes part in the flight. It stays behind by itself where it is seen, because gas collides and charge does not. The
-shock front comes out as well. In reality, however, the gas is hotter than calculated, and the reason is open.
+In the Bullet Cluster two clusters of galaxies have flown through each other. In the calculation the gas takes part in the flight, and it stays behind by
+itself, because gas collides and charge does not. The shock front comes out as well. How precisely the position of the gas agrees depends on the mass of the
+large cluster: with the value from the visible matter it matches to within about 35 kpc, with the larger one from the lens images part of the gas is off by
+about 100 kpc. In reality the gas is hotter than calculated, and the reason is open.
 
-For disc galaxies one rule is enough where Doc. 417 needed two: the haloes that have been measured around star-forming galaxies. With them the rotation
-curves agree from small to large galaxies to within about ten per cent, without anything being adjusted.
+For disc galaxies a single rule is enough: the haloes that have been measured around star-forming galaxies. With them the rotation curves agree from small to
+large galaxies to within about ten per cent, without anything being adjusted.
 
 [English PDF](2/pdf/420_Gas_Galaxien_En.pdf) ·
 [German PDF](2/pdf/420_Gas_Galaxien_De.pdf) ·
@@ -77,14 +80,18 @@ curves agree from small to large galaxies to within about ten per cent, without 
 
 ## The mass drift in equilibrium (Doc. 419) · 23 December 2026
 
-In Doc. 417 three conditions of the corpus missed each other by half a percent. Doc. 419 shows why: they hold not today but in the one epoch in which
-H = c/R*, and the defect 1/75 belongs to them. Put in this way, the half cycle matches the measurements without anything being adjusted.
+The course of the masses consists of two pairs, matter and light, each with its mirror image. The length R* from ξ is given, and in exactly one
+epoch H = c/R*. Up to then light covers the half cycle since the beginning, measured with the rods of that epoch; the measurements confirm this to
+about 3 %. In the same epoch mass and time are in equilibrium. The amount of matter and the moment at which we live remain free.
 
-In the same epoch mass and time are in equilibrium. This fixes the whole mass drift, including the amount of matter. What remains free is when we live.
-This course fits the background radiation, DESI and the supernovae better than the Λ model and needs one free number less. The equilibrium was, however,
-noticed only in these measurements, and weak lenses see somewhat less structure than it requires. More precise data can refute it.
+This course fits the background radiation, DESI and the supernovae better than the Λ model, with the same number of free numbers. Half cycle and
+equilibrium cannot both be required exactly, however; one of them holds only approximately. The equilibrium was noticed only in these measurements,
+and weak lenses see somewhat less structure than it requires. More precise data can refute it.
 
-The closed space does not explain why the background radiation is so calm at the largest angles. Whether it exists is not decided by the map of the sky.
+The closed space lowers the spots of the background radiation at the largest angles only a little. Why it is so calm there remains open. For the question
+whether it exists, the map of the sky has now been evaluated: it does not show a space that closes exactly after one
+loop 2πR*. If the space circle is a few per cent longer, the map fits without deciding. In closed space the scale is the same
+everywhere; calculating flat is no approximation there.
 
 [English PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
@@ -92,14 +99,14 @@ The closed space does not explain why the background radiation is so calm at the
 
 ## How the charge moves (Doc. 418) · 23 December 2026
 
-Doc. 418 treats what Doc. 417 left open. What happens where two streams of the charge meet? The phase alone cannot describe that. With the magnitude of
-the field, which the corpus already has in Doc. 201, the streams pass through each other undisturbed, like matter that does not collide. The rate of this
-field is not the cosmic revolution but that of a mass. Which mass it is remains open.
+What happens where two streams of the charge meet? Its field has a magnitude as well as a phase, as Doc. 201 already has it. This is why the streams pass
+through each other undisturbed, like matter that does not collide. The rate of this field is that of a mass. Which mass it is remains open.
 
 The passage in the Bullet Cluster has been calculated with 345,000 particles. It compresses both clusters, and afterwards their cores agree within the
 measurement errors. For the large satellites of the Milky Way the mass fits independently determined haloes in six of eight cases.
 
-The acceleration a₀ of the galaxies is twice the attraction at the centre of their haloes. It lies close to the value from ξ but is not a law of nature of its own.
+The acceleration a₀ of the galaxies is twice the attraction at the centre of their haloes. It lies close to the value from ξ but holds only approximately and
+only for galaxies.
 
 [English PDF](2/pdf/418_Ladung_Bewegung_En.pdf) ·
 [German PDF](2/pdf/418_Ladung_Bewegung_De.pdf) ·
@@ -107,61 +114,57 @@ The acceleration a₀ of the galaxies is twice the attraction at the centre of t
 
 ## The charge of the time cycle in the sky (Doc. 417) · 23 December 2026
 
-Does FFGFT need dark matter? Doc. 417 calculates the heights of the peaks in the background radiation for the first time, and they give the answer. If
-only ordinary matter attracted, the first peak would be almost three times as high as measured. Something is needed that attracts without being pushed
-by the light. FFGFT already has it: the conserved quantity of the time cycle from Doc. 414. It is not a particle.
+Does FFGFT need dark matter? The heights of the peaks in the background radiation give the answer. If only ordinary matter attracted, the first peak would be
+almost three times as high as measured. Something is needed that attracts without being pushed by the light. FFGFT has it: the conserved quantity of the time
+cycle from Doc. 414. It is not a particle.
 
-The mass drift consists of two pairs, matter and light, each with its mirror image under the exchange of mass and time. The mirror image of light is
-the closure scale from Doc. 312. With H₀ from ξ this fits the background radiation, DESI, supernovae and the deflection of light better than the
-Λ model, with the same number of free numbers. That is not a proof, and the half cycle from Doc. 313 comes out only to within half a percent.
-The reason is given in Doc. 419.
+The mass drift consists of two pairs, matter and light, each with its mirror image under the exchange of mass and time. The mirror image of light is the
+closure scale from Doc. 312. In this reading dark energy is not a substance but the name for the two mirror images. The course fits the background radiation,
+DESI, supernovae and the deflection of light better than the Λ model and needs one free number less. This is an indication, not a proof.
 
-The same charge explains the visible share in galaxy clusters and the position of the lens image in the Bullet Cluster. The law from Doc. 416 remains
-as a description of galaxies, not as a force of its own. How the charge moves and where a₀ comes from is shown in Doc. 418.
+The same charge explains the growth of structures, the visible share in galaxy clusters, the position of the lens image in the Bullet Cluster and the
+rotation curves of galaxies.
 
 [English PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
 [German PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_En.tex) · [Python](2/python/Dok417_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Galaxies in equilibrium (Doc. 416) · 22 December 2026, revised 23 December
+## Galaxies in equilibrium (Doc. 416) · 23 December 2026
 
-Why do masses in galaxies attract each other more strongly than their visible matter allows? According to Doc. 416 it is an equilibrium. Two sides
-pull at every place, the mass and the closed space around it, and the two are reciprocal to each other as in T̃·m = 1. Exactly the law from Doc. 308
-follows from this. Dark matter as a substance of its own does not occur in it.
+Masses in galaxies attract each other more strongly than their visible matter allows. The extra pull comes from the charge of the time cycle that has gathered
+around them. Doc. 416 shows how much there is at every place. Two sides balance each other, the mass and the closed space around it, and the two are reciprocal
+to each other as in T̃·m = 1. Exactly the law from Doc. 308 follows from this.
 
 The equilibrium is unique, and in the calculation it establishes itself from every starting point. In 147 measured galaxies it matches the accelerations to 4
-to 15 % on average, with the background from ξ and without fitting.
-
-This equilibrium is not a force of its own. The background radiation, the growth of structure and galaxy clusters need the charge of the time cycle
-(Doc. 417). The earlier statement that the visible matter is sufficient for growth is withdrawn.
+to 15 % on average, with the background from ξ and without fitting. It is not a force that emanates from every mass: planets, star clusters and galaxy
+clusters do not follow it.
 
 [English PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_En.tex) · [Python](2/python/Dok416_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## Mass drift without dark components (Doc. 415) · 22 December 2026
+## Mass drift without dark energy (Doc. 415) · 23 December 2026
 
-Doc. 415 asks whether FFGFT really needs dark energy and dark matter in a static universe. For the course of the redshift alone it needs neither. For
-the peaks of the background radiation it needs the charge of the time cycle, as Doc. 417 shows.
+In the mass reading there is no expansion: the masses grow, and that is why old light appears red. Doc. 415 asks what drives their course and whether dark
+energy is needed for it. It is driven by the mean density, because in a closed space a uniform density cannot be at rest.
 
-For the distances they are replaced by a law that treats mass and time alike and by the light that fills the closed space. If the half cycle is required in addition, the
-course has as many free parameters as the Λ model. It matches the distances from DESI, the supernovae of Pantheon+ and the angle of the background
-radiation equally well. Whether assumptions of the Λ model are contained in the data themselves has been checked; the result does not depend on it.
-
-Doc. 417 takes this approach further: with the mean density as the drive and with two turning points instead of one.
+If the law treats mass and time alike, matter and light each have a mirror image. What is otherwise called accelerated expansion by dark energy is the side of
+mass. Even the simplest form matches the distances from DESI, the supernovae of Pantheon+ and the angle of the background radiation as well as the Λ model.
+Whether assumptions of the Λ model are contained in the data themselves has been checked; the result does not depend on it. Doc. 417 takes the approach further
+with two turning points.
 
 [English PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
 [German PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_En.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Dark matter as the charge of the time cycle (Doc. 414) · 22 December 2026
+## Dark matter as the charge of the time cycle (Doc. 414) · 23 December 2026
 
-Doc. 414 examines what FFGFT can say about dark matter. The previous force law of Doc. 308 gives the planets an extra pull that would have been
-measured. A sum over turns of the time cycle removes this and keeps the flat rotation curves. On its own, however, this law is not enough: as a
-field law it contradicts the measurements at Saturn, as a pure law of inertia the deflection of light around galaxies.
+No point on the time cycle is special, and from this symmetry a conserved quantity follows, its charge. It dilutes like matter and attracts like matter but is
+not a particle. The share of about 0.26 that the measurements require beyond ordinary matter thus has a carrier. The charge does not bring a constant term
+with it; that comes from the mirror image of light (Doc. 417).
 
-A symmetry goes further. No point on the time cycle is special, and from this a conserved quantity follows. It dilutes like matter but is not a
-particle. The same field also gives the constant term of dark energy. The cosmic share of 0.276, open until now, thus has a carrier.
+The force law of Doc. 308 describes the rotation curves of galaxies well. It is not the fundamental law: as a field law it would contradict the measurements at
+Saturn, as a pure law of inertia the deflection of light around galaxies. It needs the charge as its carrier.
 
 What is stipulated is that the position on the cycle is a field. How the charge shows itself in the sky is calculated in Doc. 417.
 
@@ -169,7 +172,7 @@ What is stipulated is that the position on the cycle is a field. How the charge 
 [German PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_En.tex) · [Python](2/python/Dok414_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## How black holes end (Doc. 413) · 22 December 2026
+## How black holes end (Doc. 413) · 23 December 2026
 
 Doc. 413 computes the collapse of a body whose density is not the same everywhere. Its layers turn around at different times and collide. This
 gives rise to a shock wave that slowly runs outwards and dissolves the hole as soon as it reaches the horizon. The time for this grows with the
@@ -185,23 +188,22 @@ What is stipulated is how the equation continues across the shock. Pressure, rot
 [German PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_En.tex) · [Python](2/python/Dok413_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
-## Collapse with a smallest time and the meeting point of the couplings (Doc. 412) · 22 December 2026
+## Collapse with a smallest time and the meeting point of the couplings (Doc. 412) · 23 December 2026
 
 Doc. 412 closes the collapse for uniform density. Because in FFGFT there is nothing shorter than T₀ = ξ·t_P, a body can contract only at a
-limited rate. It turns around before anything becomes infinite. A horizon forms only from 1.54·ξ Planck masses upwards; lighter black holes
-do not exist.
+limited rate. It turns around before anything becomes infinite. The largest possible density follows from this as well. A horizon forms only from
+1.54·ξ Planck masses upwards; lighter black holes do not exist.
 
 In the Standard Model the three couplings miss each other. In FFGFT the triad holds the right-handed rotation fixed at low energies. If it is
 free again above about 10⁹ to 10¹¹ GeV, all three meet at 5·10¹⁶ GeV. This threshold is not yet derived from ξ.
 
-The density bound of Doc. 403, which contradicted the smallest time, is corrected. Two explanations for the mixing of neutrinos and quarks
-that do not work are recorded as well.
+Two explanations for the mixing of neutrinos and quarks that do not work are recorded as well.
 
 [English PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
 [German PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_En.tex) · [Python](2/python/Dok412_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
-## Three generations and their mixing (Doc. 411) · 22 December 2026
+## Three generations and their mixing (Doc. 411) · 23 December 2026
 
 Doc. 411 traces the three generations back to three fixed points of the carrier. Shifting from one to the next makes the three copies of
 the colour triplet change places in turn, and a mass operator made of such shifts has the Koide form by itself.
@@ -210,47 +212,44 @@ Quarks and charged leptons then do not mix in the basic form. The neutrinos sit 
 pattern of large mixing angles. With the small reactor angle of Doc. 340 the result is sin²θ₁₂ = 0.318; the measured value is
 0.309 ± 0.009. The CP phase lies close to ±90° and is therefore testable.
 
-Two older statements are corrected: the neutrino places of Doc. 409 and the common point of all three couplings of Doc. 323. The Cabibbo
-angle remains open, as does the question why the reflection is broken in just this way.
+The Cabibbo angle remains open, as does the question why the reflection is broken in just this way.
 
 [English PDF](2/pdf/411_Generationen_Mischung_En.pdf) ·
 [German PDF](2/pdf/411_Generationen_Mischung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_En.tex) · [Python](2/python/Dok411_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
-## Colour, force field and action (Doc. 410) · 22 December 2026
+## Colour, force field and action (Doc. 410) · 23 December 2026
 
-Doc. 410 answers three questions that Doc. 409 and the register had left open. Colour comes from the nine fixed points of the
-carrier: the eight gluons of Doc. 407 and the eight operators of Doc. 321 are the same, and a quark triplet is what keeps a phase
-on a closed round trip through the fixed points.
+Colour comes from the nine fixed points of the carrier: the eight gluons of Doc. 407 and the eight operators of Doc. 321 are the
+same, and a quark triplet is what keeps a phase on a closed round trip through the fixed points.
 
 The weak rotation exists beside the rotation of space because a mode carries two spinor indices. If it is allowed separately at
 every place, the corresponding force field arises; its strength does not yet follow from this.
 
-For masses at rest FFGFT now has a native action. It follows from the duality of time and mass and agrees with the static Einstein
-equation. The framework remains stipulated, and the interior in a collapse remains open.
+For masses at rest FFGFT has an action of its own. It follows from the duality of time and mass and agrees with the static Einstein
+equation. The framework is stipulated. The interior in a collapse is treated in Docs. 412 and 413.
 
 [English PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
 [German PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_En.tex) · [Python](2/python/Dok410_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
-## Closing open bridges (Doc. 409) · 22 December 2026
+## Closing open bridges (Doc. 409) · 23 December 2026
 
-Doc. 409 solves several points from the list of open bridges in the register of corrections. The exact Gauss law for
-free fall follows from the duality of time and mass: an equation that depends only on ratios and treats both sides alike
-admits nothing else. Until now it had been stipulated.
+The exact Gauss law for free fall follows from the duality of time and mass: an equation that depends only on ratios and treats both
+sides alike admits nothing else.
 
 The triad of the carrier supplies the sign of the shifts itself and leaves exactly the algebras of SU(3), SU(2) and U(1). The
 SU(2) is a factor of its own and acts only on the left, because the triad occupies the right side. Doc. 410 shows how this becomes a
 force field.
 
-In addition, running with two loops brings the strong coupling at the Z mass from 7 % to 1 % of the measured value, and the
-two remaining points of the Hawking calculation are settled.
+Running with two loops brings the strong coupling at the Z mass to within 1 % of the measured value, and two points of the Hawking
+calculation have been carried out.
 
 [English PDF](2/pdf/409_Offene_Bruecken_En.pdf) ·
 [German PDF](2/pdf/409_Offene_Bruecken_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_En.tex) · [Python](2/python/Dok409_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
-## From rolled-up to unrolled (Doc. 408) · 22 December 2026
+## From rolled-up to unrolled (Doc. 408) · 23 December 2026
 
 Doc. 408 shows how the rolled-up circle can be translated completely and invertibly into unrolled time: a closing
 phase is kept for each turn, and all phases together are the unrolled line. In the rolled-up state there are only
@@ -343,19 +342,19 @@ Block 3  A260–A273   Extensions: Casimir, scale hierarchy, Dirac, unit verific
 **New in the A-Series (July 2026):**
 
 - **A095** — Chiralität: g_R = 0 algebraically proved [B] from the torus projector P₊
-- **A192** — Eichsektor: U(1)_EM aus Flussquantisierung, SU(3)_C aus Verschlingungszahl
-  — beide [B] aus Torus-Topologie
-- **A060** — Native Zeit-Energie-Reziprozität T·E = 1 ersetzt das frühere
-  Heisenberg-basierte Argument (Registereintrag R50)
-- **A130** — Higgs-EFT-Abweichung 2,3 % strukturell erklärt
-- **A160** — CHSH-Vorfaktor ξ/(2π) geometrisch hergeleitet [B]
-- **A271** — Landauer und die Phasenraum-Buchhaltung: die thermodynamische Schranke
-  hängt am Gebiet im Phasenraum, nicht an der Beschreibung; hinreichend ist die
-  Nicht-Bijektivität der Gebietsabbildung [B]
-- **A272** — Träger und Information: Landauers Beweis gilt für Träger-Operationen an
-  einem Gleichgewichts-Ensemble, nicht für abstrakte Information
-- **A273** — Die Rechenkugel: Token-Rechnen trennt Buchhaltung und thermische
-  Umrechnung; Prüfskript mit 14 Checks
+- **A192** — gauge sector: U(1)_EM from flux quantisation, SU(3)_C from the linking number
+  — both [B] from the topology of the torus
+- **A060** — native time-energy reciprocity T·E = 1 replaces the earlier
+  Heisenberg-based argument (register entry R50)
+- **A130** — Higgs EFT deviation of 2.3 % explained structurally
+- **A160** — CHSH prefactor ξ/(2π) derived geometrically [B]
+- **A271** — Landauer and phase-space accounting: the thermodynamic bound hangs on
+  the region in phase space, not on the description; the non-bijectivity of the
+  region map is sufficient [B]
+- **A272** — carrier and information: Landauer's proof holds for operations on a
+  carrier in an equilibrium ensemble, not for abstract information
+- **A273** — the computing sphere: token computing separates accounting from
+  thermal conversion; check script with 14 checks
 
 Alle 47 Dokumente mit Prüfskripten:
 **[A_Serie_Export/](A_Serie_Export/)** · **[A_SERIE_README.md](A_Serie_Export/A_SERIE_README.md)**
@@ -366,93 +365,90 @@ Alle 47 Dokumente mit Prüfskripten:
 
 | Result | Document |
 |--------|----------|
-| QFT-Quantisierung mit natürlichem UV-Cutoff | [Dok. 020](2/pdf/020_T0_QM-QFT-RT_En.pdf) |
-| Hilbertraum-Bijektion FFGFT ↔ Standard-QM | [Dok. 230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
-| Vier Hilbertraum-Erweiterungen (deformiertes SU(2), ...) | [Dok. 231](2/pdf/231_Hilbertraum_Erweiterung_En.pdf) |
-| Bell-Statistik: geometrisch real auf T⁴, keine Fernwirkung | [Dok. 023](2/pdf/023_Bell_En.pdf) / [230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
-| Dimensionsfluss d_s: 2 (UV) → 4 (IR) | [Dok. 141](2/pdf/141_Renormierung_En.pdf) |
-| T0-kompilierter Quantencomputer | [Dok. 034](2/pdf/034_T0_QM-optimierung_En.pdf) |
+| QFT quantisation with a natural UV cutoff | [Doc. 020](2/pdf/020_T0_QM-QFT-RT_En.pdf) |
+| Hilbert-space bijection FFGFT ↔ standard QM | [Doc. 230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
+| Four extensions of the Hilbert space (deformed SU(2), ...) | [Doc. 231](2/pdf/231_Hilbertraum_Erweiterung_En.pdf) |
+| Bell statistics: geometrically real on T⁴, no action at a distance | [Doc. 023](2/pdf/023_Bell_En.pdf) / [230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
+| Dimension flow d_s: 2 (UV) → 4 (IR) | [Doc. 141](2/pdf/141_Renormierung_En.pdf) |
+| T0-compiled quantum computer | [Doc. 034](2/pdf/034_T0_QM-optimierung_En.pdf) |
 
 ---
 
 ## Lepton sector — masses, α and the Koide phase
 
-Der Leptonen-Massenoperator ist ein **Z₃-Zirkulant**, und seine
-Diagonalisierung teilt den Sektor sauber in einen **radialen** (Betrags-)
-und einen **angularen** (Phasen-)Teil. Alles, was FFGFT determiniert, ist
-radial: ξ, die Hierarchie, die Koide-Amplitude **Q = 2/3 = r√2**, der
-Mittelwert ⟨f⟩. Der Leptonen-Empirie-Check
-([Dok. 292](2/pdf/292_Leptonen_Empirie_Check_En.pdf)) prüft dies von der
-Datenseite und trennt zwei Schichten, die dasselbe ξ teilen, aber nicht
-vermischt werden dürfen: der **Zirkulant** trägt die Präzision (μ/e auf
-wenige Millionstel), die **ξ-Leiter** die Größenordnung (~1%). Unter **P42**
-ist das μ/e-Verhältnis ein deklarierter Referenzpunkt; die eine unausweichliche
-Prüfung, die bleibt, ist die Tau-Masse — FFGFT sagt **m_τ = 1776,97 MeV**
-voraus, worüber Belle-II entscheidet.
+The lepton mass operator is a **Z₃ circulant**, and its diagonalisation splits
+the sector cleanly into a **radial** (magnitude) and an **angular** (phase) part.
+Everything FFGFT determines is radial: ξ, the hierarchy, the Koide amplitude
+**Q = 2/3 = r√2**, the mean ⟨f⟩. The lepton empirical check
+([Doc. 292](2/pdf/292_Leptonen_Empirie_Check_En.pdf)) tests this from the data
+side and separates two layers that share the same ξ but must not be mixed: the
+**circulant** carries the precision (μ/e to a few parts in a million), the
+**ξ ladder** the order of magnitude (~1 %). Under **P42** the μ/e ratio is a
+declared reference point; the one unavoidable test that remains is the tau mass —
+FFGFT predicts **m_τ = 1776.97 MeV**, and Belle II decides it.
 
-**α ist keine Kalibrierung.** Es läuft über zwei unabhängige Wege zur
-charakteristischen Energie E₀ — empirisch (√(m_e·m_μ)) und rein geometrisch
-(aus ξ und m_μ allein, ohne m_e). Beide treffen sich auf ~8·10⁻⁵:
-Überbestimmung, kein Fit. Die ξ-Leiter-Reste folgen einem
-**generationslinearen Korrekturgesetz** (N_g ≈ g·N₀, Exponenten multiplikativ
-konsistent), weshalb eine konstante Korrektur die Leiter nicht schließen kann;
-die Grundeinheit N₀ ≈ 38,6 ist noch nicht hergeleitet.
+**α is not a calibration.** It runs along two independent routes to the
+characteristic energy E₀ — empirically (√(m_e·m_μ)) and purely geometrically
+(from ξ and m_μ alone, without m_e). The two meet to ~8·10⁻⁵: overdetermination,
+not a fit. The residuals of the ξ ladder follow a **correction law linear in the
+generation** (N_g ≈ g·N₀, exponents multiplicatively consistent), which is why a
+constant correction cannot close the ladder; the base unit N₀ ≈ 38.6 is not yet
+derived.
 
 ### The Koide offset θ = 2/9 — the circulant phase
 
-Der angulare Offset **θ = 2/9** (Bogenmaß) ist **kein freier Parameter und
-kein empirischer Fit**: er ist die Phase des Z₃-Zirkulanten, der Wert, den die
-Diagonalisierung *ausgibt* — gefunden, nicht gesucht
-([Dok. 291](2/pdf/291_Dynamischer_Ort_Theta_2_9_En.pdf)). Er entsteht aus der
-Hilbertraum-Übersetzung (Dok. 230/231/232 → 282), in der die drei Leptonmassen
-als Spektrum eines Z₃-Zirkulanten erscheinen und 2/9 als Diagonalisierungs-
-Winkel herausfällt.
+The angular offset **θ = 2/9** (in radians) is **neither a free parameter nor an
+empirical fit**: it is the phase of the Z₃ circulant, the value the
+diagonalisation *returns* — found, not sought
+([Doc. 291](2/pdf/291_Dynamischer_Ort_Theta_2_9_En.pdf)). It arises from the
+Hilbert-space translation (Docs. 230/231/232 → 282), in which the three lepton
+masses appear as the spectrum of a Z₃ circulant and 2/9 drops out as the angle of
+diagonalisation.
 
-Eine explizite, reproduzierbare Eliminationskette **charakterisiert** ihn dann
-positiv — was 2/9 *ist*, indem sie ausschließt, was es nicht ist: keine
-symmetrische Invariante (cos 3θ-Satz), nichts Abzählbares/Topologisches
-(2/9 rad transzendent in 2π, Lindemann–Weierstrass), nicht vom radialen
-Fixpunkt fixiert, kein statischer Ikosaeder-Winkel. Was es *ist*, ist eine
-**dynamische, betragserhaltende Holonomie-Phase** mit Selektor χ = π/2. Das
-Transzendenz-Resultat ist selbst positives Wissen: es beweist, dass 2/9 aus
-keiner flachen/topologischen Quelle stammen kann, das Prinzip dahinter also
-dynamisch ist. Der Wert steht fest und seine Herkunft ist geklärt — die
-Koide-Phase ist erledigt.
+An explicit, reproducible chain of elimination then **characterises** it
+positively — what 2/9 *is*, by excluding what it is not: no symmetric invariant
+(the cos 3θ theorem), nothing countable or topological (2/9 rad is transcendental
+in 2π, by Lindemann–Weierstrass), not fixed by the radial fixed point, not a
+static icosahedral angle. What it *is* is a **dynamic, magnitude-preserving
+holonomy phase** with selector χ = π/2. The transcendence result is itself
+positive knowledge: it proves that 2/9 can come from no flat or topological
+source, so the principle behind it is dynamic. The value stands and its origin is
+settled — the Koide phase is done.
 
-Ein **zweiter, unabhängiger Zeuge** desselben Werts kommt aus der Geometrie
-([Dok. 293](2/pdf/293_Ikosaeder_Theta_2_9_En.pdf)): bettet man den
-Elektron-Mode der C₃-Faser in die Ikosaedergruppe A₅ ein (C₃ < A₅) und wendet
-die fünfzählige Drehung an, verteilt sich das Elektron mit Nenner-9-Gewichten,
-und das Gewicht in den trivialen Mode ist **exakt 2/9** — ohne jede
-2/9-Eingabe, allein aus der 5-Zähligkeit (ikosaeder-spezifisch: 0/200 zufällige
-Achsen treffen den Wert). Koide-2/9 (aus den Massen) und Geometrie-2/9 (aus der
-Umverteilung) treffen damit denselben Wert als **Konvergenz zweier Zeugen**;
-2/9 ist ein modell-unabhängiger Translations-Invariant. Offen bleibt allein ein
-direkter Mechanismus, der die Umverteilungs-Gewichte ohne den Koide-Umweg an die
-Massenverhältnisse koppelt — der Wert selbst ist doppelt bezeugt. Aus dem
-skalenfreien Muster folgt **kein** neues Teilchen (Besetzung skalengebunden,
-Leerheitssatz).
+A **second, independent witness** of the same value comes from geometry
+([Doc. 293](2/pdf/293_Ikosaeder_Theta_2_9_En.pdf)): embed the electron mode of
+the C₃ fibre in the icosahedral group A₅ (C₃ < A₅) and apply the fivefold
+rotation, and the electron is redistributed with weights whose denominator is 9,
+the weight in the trivial mode being **exactly 2/9** — with no 2/9 input at all,
+from the fivefoldness alone (specific to the icosahedron: 0 of 200 random axes
+hit the value). Koide 2/9 (from the masses) and geometry 2/9 (from the
+redistribution) thus meet at the same value as a **convergence of two
+witnesses**; 2/9 is a model-independent translation invariant. What remains open
+is only a direct mechanism that couples the redistribution weights to the mass
+ratios without the detour through Koide — the value itself is doubly witnessed.
+From the scale-free pattern **no** new particle follows (occupation is bound to
+the scale, by the emptiness theorem).
 
-Reproducibility: `2/python/Dok292_Skripte/` (Leptonen-Check, Teile A–L),
-`2/python/Dok291_Skripte/` (θ=2/9-Mechanismus-Skripte),
-`2/python/Dok293_Skripte/` (ikosaedrische Umverteilung, p₀=2/9 exakt + Robustheit).
+Reproducibility: `2/python/Dok292_Skripte/` (lepton check, parts A–L),
+`2/python/Dok291_Skripte/` (scripts for the θ=2/9 mechanism),
+`2/python/Dok293_Skripte/` (icosahedral redistribution, p₀=2/9 exactly, plus
+robustness).
 
 ### Internal representations and computation paths
 
 | Result | Document |
 |--------|----------|
-| Karte der internen Darstellungen — Identität / Bijektion / Projektion; der Dok.-265-Operator nach innen | [Dok. 287](2/pdf/287_Interne_Darstellungen_En.pdf) |
-| Nachrichtentechnische Rechenwege — Z₃-Zirkulant-DFT-Diagonalisierung, Parseval, Operatorfunktionen, Faltungssatz, Filter-Pol | [Dok. 288](2/pdf/288_NT_Rechenwege_En.pdf) |
-| Magnitude/Phase-Karte der vier Fermion-Sektoren — Leptonen, Quarks, Neutrinos als Allpass-Sektor | [Dok. 289](2/pdf/289_Magnitude_Phase_Sektoren_En.pdf) |
+| Map of the internal representations — identity / bijection / projection; the Doc. 265 operator turned inwards | [Doc. 287](2/pdf/287_Interne_Darstellungen_En.pdf) |
+| Computation paths from communications engineering — Z₃ circulant DFT diagonalisation, Parseval, operator functions, convolution theorem, filter pole | [Doc. 288](2/pdf/288_NT_Rechenwege_En.pdf) |
+| Magnitude/phase map of the four fermion sectors — leptons, quarks, neutrinos as an all-pass sector | [Doc. 289](2/pdf/289_Magnitude_Phase_Sektoren_En.pdf) |
 
-Die T⁴-Geometrie ist der generative Kern; andere Darstellungen stehen zu ihr in
-Identität (Matrix-Algebra), verlustfreier Bijektion (Hilbertraum) oder
-verlustbehafteter Projektion (Informationsformalismus). Weil der Massenoperator
-ein Z₃-Zirkulant ist, diagonalisiert ihn die DFT — Eigenwerte werden zur
-3-Punkt-DFT, Koide Q zur Parseval-Zeile, Operatorfunktionen trivial — und die
-vier Fermion-Sektoren liegen auf einer Magnitude/Phase-Karte, mit den Neutrinos
-als reinem Phasen-(Allpass-)Sektor. Rechenerleichterung und Diagnose, keine
-neuen Herleitungen.
+The T⁴ geometry is the generative core; other representations stand to it in
+identity (matrix algebra), lossless bijection (Hilbert space) or lossy projection
+(information formalism). Because the mass operator is a Z₃ circulant, the DFT
+diagonalises it — eigenvalues become the 3-point DFT, Koide Q the Parseval line,
+operator functions trivial — and the four fermion sectors lie on a
+magnitude/phase map, with the neutrinos as a pure phase (all-pass) sector. This
+eases the computation and helps diagnosis; it yields no new derivations.
 
 Reproducibility scripts: `2/python/Dok288_Skripte/`, `2/python/Dok289_Skripte/`.
 
@@ -460,20 +456,19 @@ Reproducibility scripts: `2/python/Dok288_Skripte/`, `2/python/Dok289_Skripte/`.
 
 ## Projection chain and methodology
 
-Die Reduktion T⁴ → T⁰ erfolgt in drei klar getrennten Operationstypen
-(Dok. 270): Typ I erhält die Modenstruktur, Typ II ist verlustbehaftet,
-Typ III ist bijektiv (Hilbert-Darstellung). Diese Klassifikation beendet
-eine Familie von Pseudoparadoxen über Dimensionsreduktion.
+The reduction T⁴ → T⁰ proceeds in three clearly separated types of operation
+(Doc. 270): type I preserves the mode structure, type II is lossy, type III is
+bijective (the Hilbert representation). This classification ends a family of
+pseudo-paradoxes about dimensional reduction.
 
-Das **Korrekturregister** (Dok. 190, K1–K6, P1–P44) dokumentiert
-jede Korrektur und Präzisierung mit Datum und Status. Nichts wird
-still überschrieben. Fehler in früheren Skriptversionen sind als
-dokumentierte Fehlerstände im Archiv, nicht gelöscht.
+The **correction register** (Doc. 190, K1–K6, P1–P44) records every correction
+and refinement with its date and status. Nothing is silently overwritten. Errors
+in earlier versions of the scripts are kept in the archive as documented error
+states, not deleted.
 
-**Drei-Schichten-Methodik:** Schicht 1 — aus ξ bewiesen; Schicht 2 —
-algebraisch bewiesene Brücken; Schicht 3 — Plausibilitätsskizzen,
-als solche deklariert. Negative Ergebnisse sind ausdrücklich
-zugelassene Ausgänge.
+**Three-layer method:** layer 1 — proved from ξ; layer 2 — algebraically proved
+bridges; layer 3 — plausibility sketches, declared as such. Negative results are
+expressly permitted outcomes.
 
 ---
 
@@ -524,11 +519,11 @@ The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.
 
 | Step | Document |
 |---------|----------|
-| 1. Overview | [013_T0_SI_De.pdf](2/pdf/013_T0_SI_En.pdf) |
+| 1. Overview | [013_T0_SI_En.pdf](2/pdf/013_T0_SI_En.pdf) |
 | 2. Interactive | [T0 Parameter Explorer](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
-| 3. Field theory | [202_FFGFT_Feldtheorie_Gesamt_De.pdf](2/pdf/202_FFGFT_Feldtheorie_Gesamt_En.pdf) |
-| 4. Hilbert space | [230_Hilbertraum_Uebersetzung_De.pdf](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
-| 5. Plain language | [205_FFGFT_Narrativ_De.pdf](2/pdf/205_FFGFT_Narrativ_En.pdf) |
+| 3. Field theory | [202_FFGFT_Feldtheorie_Gesamt_En.pdf](2/pdf/202_FFGFT_Feldtheorie_Gesamt_En.pdf) |
+| 4. Hilbert space | [230_Hilbertraum_Uebersetzung_En.pdf](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) |
+| 5. Plain language | [205_FFGFT_Narrativ_En.pdf](2/pdf/205_FFGFT_Narrativ_En.pdf) |
 | 6. Python | `2/python/authentic_t0_quantum.py` |
 
 ---
@@ -577,126 +572,108 @@ wrappers in `Sources/wr_standalone_A4/`. A-Series fully compiled in
 
 ### Doc. 308 — The cosmic sector of FFGFT
 
-Vollständig neu geschrieben. Drei Kerne, gerechnet und bewiesen:
+In FFGFT the universe is static. The redshift grows with distance, 1+z = e^(ξx), and is the same for all wavelengths [K]. Supernovae, baryon
+oscillations and the background temperature cannot distinguish between expansion and the static reading (Doc. 267). Dark energy is an artefact of the
+expansion reading; in the static one the course of the masses corresponds to it (Doc. 417).
 
-**Rotverschiebung [K]:** Statisches Universum, 1+z = e^(ξx), achromatisch.
-Entartung der SNe/BAO/CMB-Daten zwischen Expansions- und statischer Lesart (Dok. 267).
-Λ (dunkle Energie): Lesart-Artefakt — alle drei Bedingungen erfüllt.
+The deflection of light has two halves: T̃·m = 1 gives the time half, the fractal path elongation the space half, 0.875″ each, together 1.750″. This
+makes γ_PPN = 1 exactly [K]. The same structure gives the acceleration a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1.033×10⁻¹⁰ m/s², below which the charge of the time cycle
+prevails in galaxies.
 
-**Zwei-Hälften-Synthese [K]:** K3-Flächeninvarianz: T̃·m=1 (Zeithälfte) und fraktale
-Wegverlängerung (Raumhälfte) sind komplementäre Hälften — je 0,875″, zusammen 1,750″.
-γ_PPN = 1 exakt (Cassini bestanden). Dieselbe K3-Struktur trägt den Trägheitsübergang:
-Zeitzyklus + Raumzyklus = 4πR_H.
+Dark matter is not a particle but this charge (Docs. 414, 417). In galaxies a = √(a_N² + a_N·a₀) describes its effect without a free parameter;
+DDO 154 and NGC 3198 match to 1 %. In the Bullet Cluster the lens peak lies at the galaxies, because the charge collides with nothing.
 
-**Trägheitsregime [K]/[S]:** Kraftgesetz a=√(a_N²+a_N·a₀), kein freier Parameter.
-a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1,033×10⁻¹⁰ m/s² aus ξ¹⁰-Kette + Unruh + K3-Zyklen.
-Hinweis: a₀ ist die **Übergangsskala des Trägheitsregimes** (T̃·m=1 + Unruh),
-kein Gravitationsparameter (G ~ ξ², Dok. 012).
-DDO 154 ratio 1,001; Bullet Cluster Peak 10 kpc von Galaxien.
-Dunkle Materie: „ein Regime, kein Stoff" — Befunde real, keine Teilchen nötig.
-
-Verification: `2/Dok308_Skripte/ffgft_308_p44_stufe*.py` (4 Skripte, keine freien Parameter).
-Documents: [DE](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf) · [EN](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf)
+Verification: `2/python/Dok308_Skripte/` (5 scripts, no free parameters).
+Documents: [DE](2/pdf/308_Lambda_Lesart_Artefakt_De.pdf) · [EN](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf)
 
 ### Doc. 309 — The scale anchor problem
 
-Neues Dokument (nicht A-Serie). 9 Seiten DE+EN.
+Both theories need a scale anchor, but in different ways:
+- **ΛCDM:** about 6 free parameters, H₀ measured in a circular way (four-step ladder), fine-tuning of 10¹²³.
+- **FFGFT:** the structure of ξ [K], its magnitude 5⁴ [SETZUNG, P33]. The exponent 10 in H₀=(π/2)·c·ξ¹⁰/λ̄ₑ is the actual fit [SETZUNG, P20].
+- **Inheritance:** the exponent 10 is calibrated to H₀ from ΛCDM, so FFGFT inherits the systematics of the expansion reading.
+- **Cross-anchoring:** ξ¹⁰ reproduces H₀ and a₀, which a mere fit of H₀ would not lead one to expect.
 
-Beide Theorien brauchen einen Skalenanker — aber verschieden:
-- **ΛCDM:** ~6 freie Parameter, H₀ zirkulär gemessen (4-stufige Leiter), Feinabstimmung 10¹²³.
-- **FFGFT:** ξ-Struktur [K], Magnitude 5⁴ [SETZUNG, P33]. Exponent 10 in H₀=(π/2)·c·ξ¹⁰/λ̄ₑ ist der eigentliche Fit [SETZUNG, P20].
-- **Vererbung (neu benannt):** Exponent 10 an H₀_ΛCDM kalibriert → FFGFT erbt die Systematik der Expansionslesart.
-- **Querverankerung:** ξ¹⁰ reproduziert H₀ und a₀ — bei reinem H₀-Fit nicht erwartet.
-
-Documents: [DE](2/pdf/309_Skalenanker_LCDM_FFGFT_En.pdf) · [EN](2/pdf/309_Skalenanker_LCDM_FFGFT_En.pdf)
+Documents: [DE](2/pdf/309_Skalenanker_LCDM_FFGFT_De.pdf) · [EN](2/pdf/309_Skalenanker_LCDM_FFGFT_En.pdf)
 
 
 ### Doc. 310 — Resonance geometry as the overarching reference
 
-Neues Dokument (nicht A-Serie). 13 Seiten DE+EN.
+Doc. 310 answers the objection that ξ is fitted to the masses and therefore circular by putting the hierarchy in order:
+- **Overarching:** the geometry that possesses the resonances; it is dimensionless and fixes all ratios.
+- **Anchor:** a single measured value (one mass in SI); it carries no structure, only the scale (the reference tone, not the music).
+- **Three [K] statements:** Koide Q=2/3 (from three masses, without ξ); the generation ladder as a geometric sequence with ratio q=2/3 (the same value as Koide Q); the harmonic prefactors 4/3, 16/5, 25/9. All can be checked against the measured masses.
+- **Factors of π are geometry, not loops:** 16π³ = S²·2S³ (surfaces of the spheres of the T⁴ boundary geometry); μ₀=4π×10⁻⁷ separates geometry (S²) from the unit; in natural units μ₀ and ε₀ disappear, and with α=1 (charge redefined, e=1) only ξ remains.
+- **Combining QM and relativity is justified:** ℏ and c are both bridges between units; T·m=1 is itself the combination; the conflict is one of interpretation, not of formalism (Doc. 230).
 
-Beantwortet den Vorwurf „ξ ist an die Massen angepasst, also zirkulär" durch Korrektur der Hierarchie:
-- **Übergeordnet:** die Geometrie, die Resonanzen besitzt — dimensionslos, legt alle Verhältnisse fest.
-- **Anker:** ein einziger Messwert (eine Masse in SI) — trägt keine Struktur, nur die Skala (der Kammerton, nicht die Musik).
-- **Drei [K]-Aussagen:** Koide Q=2/3 (aus drei Massen, ohne ξ); die Generationsleiter als geometrische Folge mit Verhältnis q=2/3 (derselbe Wert wie Koide Q); die harmonischen Vorfaktoren 4/3, 16/5, 25/9. Alle an den gemessenen Massen nachprüfbar.
-- **π-Faktoren sind Geometrie, keine Schleifen:** 16π³ = S²·2S³ (Sphären-Oberflächen der T⁴-Randgeometrie); μ₀=4π×10⁻⁷ trennt Geometrie (S²) von Einheit; in natürlichen Einheiten verschwinden μ₀,ε₀, und mit α=1 (Ladung umdefiniert, e=1) bleibt nur ξ.
-- **QM und RT zu vermengen ist berechtigt:** ℏ,c sind beide Einheiten-Brücken; T·m=1 ist selbst die Vermengung; der Konflikt ist Interpretations-, kein Formalismuskonflikt (Dok. 230).
-
-Verification: `2/Dok310_Skripte/ffgft_310_*.py` (4 Skripte, keine freien Parameter).
-Documents: [DE](2/pdf/310_Resonanzgeometrie_Referenz_En.pdf) · [EN](2/pdf/310_Resonanzgeometrie_Referenz_En.pdf)
-
+Verification: `2/python/Dok310_Skripte/` (4 scripts, no free parameters).
+Documents: [DE](2/pdf/310_Resonanzgeometrie_Referenz_De.pdf) · [EN](2/pdf/310_Resonanzgeometrie_Referenz_En.pdf)
 
 ## Docs. 313 and 314 — Time cycle and lattice in Hilbert space (August 2026, DE+EN)
 
 ### Doc. 314 — Lattice in Hilbert space
 
-Arbeitsdokument (nicht A-Serie). 26 Seiten DE / 25 EN, vier Prüfskripte.
+Working document (not part of the A-series). 26 pp. DE / 25 EN, four check
+scripts.
 
-Was aus dem D4-Gitter wird, wenn man in den Hilbertraum übersetzt:
-die Kusszahl wird zur Entartung, die Trialität zum Orbifold und zur
-Faser, das Radienverhältnis zur Niveauaufspaltung.
+What becomes of the D4 lattice when one translates into Hilbert space: the
+kissing number becomes degeneracy, the triality becomes the orbifold and the
+fibre, the ratio of radii becomes the splitting of levels.
 
-- **Gittersätze [K]:** |Aut(D4)| = 1152 = |W(F4)|, Quotient zu W(D4)
-  ist 6 = |S₃| (Trialität am Gitter, nicht nur am Dynkin-Diagramm);
-  die Spur-(−2)-Klasse erfüllt |det(1−A)| = 9 → **der T⁴/Z₃-Orbifold
-  mit 9 Fixpunkten ist eine Gittersymmetrie von D4**, keine
-  Zusatzannahme; auf jedem Dreierorbit wirkt die Z₃ als ℂ³-Zirkulant
-  mit {1, ω, ω²}.
-- **Grenze, als Satz [K]:** Aut(D4) hat **null Elemente der Ordnung 5**
-  — 1152 = 2⁷·3², und 5 teilt das nicht (Lagrange). Die
-  5-fach-Symmetrie, die θ = 2/9 erzeugt (Dok. 293), ist mit der
-  D4-Gitterstruktur unverträglich. Der Phasen-Test bestätigt es
-  numerisch: alle Invarianten haben Nennerspektrum {1, 2, 3, 6}, 2/9
-  kommt nicht vor.
-- **Die Verdopplung ist zulässig und vorbereitet [K]:** Der Schnitt der
-  Elementordnungen von A₅ und Aut(D4) ist {1, 2, 3} — die einzig
-  mögliche Schnittstelle ist C₃, und die ist durch die Trialität
-  besetzt. Die −1-Involution paart die 8 Dreierorbits fixpunktfrei:
-  **24 = 8×3 = 4×6**, vier fertige Container mit genau dem C₃-Inhalt,
-  den 3⊕3′ verlangt. Ausgeschlossen ist nicht 2/9, sondern nur seine
-  Herleitung *aus* Gitterinvarianten.
-- **Zeit aus dem Massenkreis [K]:** λ₄·m = 2π ist die de-Broglie-Relation
-  auf der Massenrichtung (Ort-Relation, immer exakt); zeitlich gilt
-  T_osc·m = 2π/γ ≤ 2π, im Massengemisch nach Jensen ≥ 2π — exakt nur
-  für die ruhende, scharfe Mode.
-- **Eingerollt gegen ausgerollt [K]:** Wicklungszahlen sind topologisch,
-  fraktale Korrekturen brauchen Akkumulation — die
-  Schließungsgabelung aus Dok. 313/295 ist damit **spektral
-  unsichtbar**, und D_f^Raum = 3 − ξ (lokal, 6,7×10⁻⁵) ist von
-  K_frak = 1 − 100ξ (kumulativ über den RG-Lauf, 1,33 %) zu trennen.
-  Nackt sind nur SI-Absolutwerte über den Anker, nicht das
-  eingerollte Spektrum.
-- **Casimir [K]:** Der Z⁴-Torus liegt tiefer als der D4-Torus
-  (−0,932 gegen −0,869 bei Kovolumen 1) — das dichteste Gitter
-  verliert, weil es die größte Spektrallücke hat.
+- **Lattice theorems [K]:** |Aut(D4)| = 1152 = |W(F4)|, the quotient by W(D4)
+  being 6 = |S₃| (triality in the lattice, not only in the Dynkin diagram); the
+  trace-(−2) class satisfies |det(1−A)| = 9 → **the T⁴/Z₃ orbifold with 9 fixed
+  points is a lattice symmetry of D4**, not an extra assumption; on every
+  three-element orbit the Z₃ acts as a ℂ³ circulant with {1, ω, ω²}.
+- **A limit, as a theorem [K]:** Aut(D4) has **no elements of order 5** —
+  1152 = 2⁷·3², and 5 does not divide it (Lagrange). The fivefold symmetry that
+  generates θ = 2/9 (Doc. 293) is incompatible with the D4 lattice structure. The
+  phase test confirms it numerically: all invariants have denominators in
+  {1, 2, 3, 6}, and 2/9 does not occur.
+- **The doubling is admissible and prepared [K]:** the intersection of the
+  element orders of A₅ and Aut(D4) is {1, 2, 3} — the only possible interface is
+  C₃, and that is occupied by the triality. The −1 involution pairs the 8
+  three-element orbits without fixed points: **24 = 8×3 = 4×6**, four ready
+  containers with exactly the C₃ content that 3⊕3′ requires. What is excluded is
+  not 2/9 but only its derivation *from* lattice invariants.
+- **Time from the mass circle [K]:** λ₄·m = 2π is the de Broglie relation on the
+  mass direction (a position relation, always exact); in time T_osc·m = 2π/γ ≤ 2π
+  holds, and in a mixture of masses ≥ 2π by Jensen — exact only for the resting,
+  sharp mode.
+- **Rolled up against unrolled [K]:** winding numbers are topological, fractal
+  corrections need accumulation — the closure fork of Docs. 313/295 is therefore
+  **spectrally invisible**, and D_f^space = 3 − ξ (local, 6.7×10⁻⁵) is to be kept
+  apart from K_frak = 1 − 100ξ (cumulative over the RG running, 1.33 %). What is
+  bare are only the absolute SI values through the anchor, not the rolled-up
+  spectrum.
+- **Casimir [K]:** the Z⁴ torus lies lower than the D4 torus (−0.932 against
+  −0.869 at covolume 1) — the densest lattice loses, because it has the largest
+  spectral gap.
 
-Verification: `2/python/Dok314_Skripte/` (4 Skripte + README, alle
-Sollwerte als Assertions).
-Documents: [DE](2/pdf/314_Gitter_im_Hilbertraum_En.pdf) · [EN](2/pdf/314_Gitter_im_Hilbertraum_En.pdf)
+Verification: `2/python/Dok314_Skripte/` (4 scripts + README, all target values
+as assertions).
+Documents: [DE](2/pdf/314_Gitter_im_Hilbertraum_De.pdf) · [EN](2/pdf/314_Gitter_im_Hilbertraum_En.pdf)
 
-### Doc. 313 — No beginning (revised)
+### Doc. 313 — No beginning
 
-Two corrections (π/Halbdrehung als Kondensat aus Dok. 295;
-ggT(74,75) = 1 als Begründung der Schließung bei genau 75) and two
-extensions:
+Two corrections (π/half-turn as a condensate, from Doc. 295; gcd(74,75) = 1 as
+the reason for closure at exactly 75) and two extensions:
 
-- **Reichweite (F.4) [K]:** Die übliche Rückwärtsextrapolation
-  T(z) = T₀(1+z) setzt *eine* durchgehende thermodynamische Kette
-  voraus — genau die grobkörnige Verkettung, die nach D(ii) offen ist.
-  In der Ortslesart hat eine frühe Epoche ein eigenes, lokal
-  bestimmtes Gleichgewicht. Der Korpus zeigt das an sich selbst: T₀
-  wird strukturell aus ξ gewonnen, nicht extrapoliert. Die
-  Ω_m*-Kette ist davon unberührt.
-- **Belastbarkeit [K]:** Kriterium — keine Skalenbrücke, keine Dauer,
-  gleiche Ebene. Belastbar sind Zählungen (1152, 24, 9) und
-  Verhältnisse gleicher Ebene (α, m_μ/m_e, Koide Q). **Die
-  BBN-Observablen gehören nicht dazu**, auch Y_p nicht: T_f ist nicht
-  gemessen, sondern folgt aus dem Modell, und t/τ_n ist eine Dauer.
-  Gegenprobe: dieselbe Klassifikation trifft ΛCDM genauso (Dok. 267,
-  „keiner ist zirkelfrei").
+- **Reach (F.4) [K]:** the usual backward extrapolation T(z) = T₀(1+z)
+  presupposes *one* continuous thermodynamic chain — exactly the coarse-grained
+  chaining that D(ii) leaves open. In the place reading an early epoch has an
+  equilibrium of its own, determined locally. The corpus shows this on itself:
+  T₀ is obtained structurally from ξ, not extrapolated. The Ω_m* chain is
+  untouched by this.
+- **What carries weight [K]:** the criterion — no scale bridge, no duration,
+  same level. What carries weight are counts (1152, 24, 9) and ratios on the
+  same level (α, m_μ/m_e, Koide Q). **The BBN observables are not among them**,
+  Y_p included: T_f is not measured but follows from the model, and t/τ_n is a
+  duration. Counter-check: the same classification applies to ΛCDM just as well
+  (Doc. 267, "none is free of circularity").
 
 Verification: `2/python/Dok313_Skripte/ffgft_bbn_skaleninvarianz.py`
-Documents: [DE](2/pdf/313_Kein_Anfang_En.pdf) · [EN](2/pdf/313_Kein_Anfang_En.pdf)
+Documents: [DE](2/pdf/313_Kein_Anfang_De.pdf) · [EN](2/pdf/313_Kein_Anfang_En.pdf)
 
 ---
 
@@ -734,9 +711,9 @@ The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. T
 correction register Doc. 190 is not printed in the books; it is maintained
 continuously in the repository.
 
-Further single editions: *FFGFT Narrativ — Das Kosmische Gehirn*,
-*T0 Anwendungen — Sieben Rätsel der Physik*,
-*Von α=1 zur vollständigen Physik* (in `2/tex-n/completed/`).
+Further single editions (German titles): *FFGFT Narrativ — Das Kosmische
+Gehirn*, *T0 Anwendungen — Sieben Rätsel der Physik*, *Von α=1 zur vollständigen
+Physik* (in `2/tex-n/completed/`).
 
 ---
 
@@ -761,71 +738,72 @@ All HTML pages have been brought to the state of Doc. 384. The quantum simulator
 
 ### Doc. 328 — Coupling regimes, resonance and synchronisation (DE+EN, ~12 pp. each)
 
-Nachrichtentechnische Klassifikation als Strukturprinzip. Die Dreiteilung
-unterkritisch / kritisch / überkritisch (relativ zu den Systemdämpfungen) kehrt
-in Quantenoptik, Teilchenphysik und Synchronisationstheorie unter verschiedenen
-Namen wieder und ist für FFGFT die natürliche Sprache für Resonanzzustände als
-Teilchen.
+The classification used in communications engineering as a structural
+principle. The threefold division subcritical / critical / supercritical
+(relative to the dampings of the subsystems) recurs in quantum optics, particle
+physics and synchronisation theory under different names, and for FFGFT it is
+the natural language for resonance states as particles.
 
-- **Wörterbuch Zweikreis ↔ 2×2-Mischung [B]:** hermitesch + nicht-hermitesch;
-  Ausnahmepunkt g_EP = |γ₁−γ₂|/4.
-- **Dualität D²+V²=1 [B]:** gilt für alle reinen Zeiger; Messübergang als
-  Ein-Parameter-Kontinuum κ = d/(2σ).
-- **κ_mix(θ_W) [K]:** ξ-abgeleitet durch Komposition (Dok. 323);
-  Screening negativ (keine einfache Konstante).
-- **GST-Textur H₁₂=√(m₁m₂) [B]:** symbolisch bewiesen aus Dok.-041-Formeln.
-- **K_eff = 2πξ ≈ 8,4×10⁻⁴ [K]:** aus Dok. 007/008; φ quantitativ außerhalb
-  aller Arnold-Zungen.
-- Vier Prüfpunkte in Dok. 041 identifiziert (Autorenentscheidung erforderlich).
+- **Dictionary two circuits ↔ 2×2 mixing [B]:** Hermitian + non-Hermitian;
+  exceptional point g_EP = |γ₁−γ₂|/4.
+- **Duality D²+V²=1 [B]:** holds for all pure phasors; the measurement
+  transition as a one-parameter continuum κ = d/(2σ).
+- **κ_mix(θ_W) [K]:** derived from ξ by composition (Doc. 323); screening
+  negative (no simple constant).
+- **GST texture H₁₂=√(m₁m₂) [B]:** proved symbolically from the formulas of
+  Doc. 041.
+- **K_eff = 2πξ ≈ 8.4×10⁻⁴ [K]:** from Docs. 007/008; φ quantitatively outside
+  all Arnold tongues.
+- Four check-points identified in Doc. 041 (author decision required).
 
-Neu: [E]-Marker eingeführt (etablierte externe Formalismen, noch ohne
-Korpus-Freigabe als [K]/[B]).
-Zehn Prüfskripte.
-→ [DE](2/pdf/328_Kopplungsregime_Resonanz_En.pdf) · [EN](2/pdf/328_Kopplungsregime_Resonanz_En.pdf)
+New: the [E] marker introduced (established external formalisms, not yet
+released in the corpus as [K]/[B]).
+Ten check scripts.
+→ [DE](2/pdf/328_Kopplungsregime_Resonanz_De.pdf) · [EN](2/pdf/328_Kopplungsregime_Resonanz_En.pdf)
 
 ### Doc. 330 — Three operations from T⁴ to observation space (DE+EN, ~14 pp. each)
 
-Konsolidiert die Typ-I/II/III-Klassifikation (Dok. 270) und grenzt FFGFT
-gegenüber diskreten Emergenzmodellen ab. HLV nach Krüger (August 2026)
-dient als Fallstudie; die vier strukturellen Probleme diskreter Modelle
-(Überlappungen, fehlende Operator-Spezifität, offener Kontinuumslimes,
-Kategorienfehler) treten in FFGFT nicht auf, weil T⁴ kompakt und
-geometrisch vollständig ist.
+Consolidates the type I/II/III classification (Doc. 270) and sets FFGFT apart
+from discrete emergence models. HLV after Krüger (August 2026) serves as a case
+study; the four structural problems of discrete models (overlaps, missing
+operator specificity, open continuum limit, category error) do not arise in
+FFGFT, because T⁴ is compact and geometrically complete.
 
-- **Typ I [B]:** Dualitäts-Dekompaktifizierung S¹_m → ℝ_t via T̃·m=1;
-  informationserhaltend (Funktionen-Pullback p*).
-- **Typ II:** geometrische Projektion D3→D2→D1; verlustbehaftet, nicht reversibel;
-  holographische Projektion als D3→D2-Schritt identifiziert.
-- **Typ III [K]/[B]:** repräsentationale Übersetzung T⁴ ↔ H bijektiv, verlustfrei.
-- **T⁴ intrinsisch flach [K]:** K=0 punktweise via Metrik-Abstieg (R95).
-- **D₄-Spezifitätstest [S]:** adversarieller Test gegen angepasste
-  Vergleichsträger — offen (R95).
+- **Type I [B]:** duality decompactification S¹_m → ℝ_t via T̃·m=1;
+  information-preserving (function pullback p*).
+- **Type II:** geometric projection D3→D2→D1; lossy, not reversible; the
+  holographic projection identified as the D3→D2 step.
+- **Type III [K]/[B]:** representational translation T⁴ ↔ H, bijective and
+  lossless.
+- **T⁴ intrinsically flat [K]:** K=0 pointwise via the metric descent (R95).
+- **D₄ specificity test [S]:** adversarial test against fitted comparison
+  carriers — open (R95).
 
-Korrekturen/Register: R93 (S_BH(M_coll)=2π nat = n_thresh(Matzke) in Bit [B]);
-R94 (I_Sektor/I_thermisch = log₂3 für alle M [B]); R95 (Flachheit [B],
-Typ-I-Pullback [B], D₄-Spezifität [S]); R96 (Per_{Rm}(ℝ_t) ≅ L²(S¹_m),
-nicht L²(ℝ_t) — Pullback ist Darstellungswechsel, kein neuer Sektor [B];
-Nash–Kuiper-Zuschreibung korrigiert [K]).
-→ [DE](2/pdf/330_Operationen_T4_Abgrenzung_En.pdf) · [EN](2/pdf/330_Operationen_T4_Abgrenzung_En.pdf)
+Corrections/register: R93 (S_BH(M_coll)=2π nat = n_thresh(Matzke) in bits [B]);
+R94 (I_sector/I_thermal = log₂3 for all M [B]); R95 (flatness [B], type I
+pullback [B], D₄ specificity [S]); R96 (Per_{Rm}(ℝ_t) ≅ L²(S¹_m), not L²(ℝ_t) —
+the pullback is a change of representation, not a new sector [B];
+Nash–Kuiper attribution [K]).
+→ [DE](2/pdf/330_Operationen_T4_Abgrenzung_De.pdf) · [EN](2/pdf/330_Operationen_T4_Abgrenzung_En.pdf)
 
 ### Doc. 332 — Two paths from discrete to continuum (26 Aug. 2026, DE+EN, ~16 pp. each)
 
-Allgemeiner Vergleichsaufsatz (kein originärer FFGFT-Beweistext;
-[K]/[B]/[S]-Marker nur als neutrale Hervorhebung). Referiert und
-kommentiert Krügers Preprint (Zenodo DOI 10.5281/zenodo.22105698).
-Gegenüberstellung zweier Strategien für den Übergang Diskret → Kontinuum:
+A general comparative essay (not an original FFGFT proof text; the [K]/[B]/[S]
+markers serve only as neutral emphasis). It reports on and comments on Krüger's
+preprint (Zenodo DOI 10.5281/zenodo.22105698). Two strategies for the transition
+discrete → continuum are set against each other:
 
-1. **Regge/Kettenkomplex-Strategie:** Kategorienfehler durch explizite
-   Lemmata blockiert; Kontinuumslimes über Mosco-Konvergenz *postuliert*
-   (nicht bewiesen).
-2. **Kanonischer Funktionen-Pullback (FFGFT):** Kontinuum als Pullback
-   entlang fester Überlagerungsprojektion; Per_{Rm}(ℝ_t) ≅ L²(S¹_m)
-   isometrisch [B] (R96).
+1. **Regge / chain-complex strategy:** the category error is blocked by explicit
+   lemmas; the continuum limit is *postulated* via Mosco convergence (not
+   proved).
+2. **Canonical function pullback (FFGFT):** the continuum as a pullback along a
+   fixed covering projection; Per_{Rm}(ℝ_t) ≅ L²(S¹_m) isometrically [B]
+   (R96).
 
-Zweite Krüger-Rückmeldung (26. Aug. 2026) als Präzisierungsabsatz
-eingearbeitet (R96); Nash–Kuiper-Zuschreibung korrigiert.
-Prüfskript: `pruef_332_krueger_periodizitaet.py`.
-→ [DE](2/pdf/332_Kontinuumskonstruktionen_En.pdf) · [EN](2/pdf/332_Kontinuumskonstruktionen_En.pdf)
+A second response from Krüger (26 Aug. 2026) has been worked in as a paragraph
+of refinement (R96). Check script:
+`pruef_332_krueger_periodizitaet.py`.
+→ [DE](2/pdf/332_Kontinuumskonstruktionen_De.pdf) · [EN](2/pdf/332_Kontinuumskonstruktionen_En.pdf)
 
 ---
 
@@ -912,13 +890,14 @@ Schema `_De`/`_En` added; preliminary note: locking [B], Fibonacci [B], B-meson 
 
 ### Doc. 339 — Frobenius separation massive/massless in GF(27)* (DE+EN, 10 pp. each)
 
-Die multiplikative Gruppe GF(27)* ≅ ℤ₂₆ ≅ ℤ₂ × ℤ₁₃ zerfällt unter dem Frobenius-
-Automorphismus φ: x ↦ x³ in zwei Fixpunkte {+1,−1} (massiver Sektor, ℤ₂,
-Teilchen/Antiteilchen) und acht Dreier-Orbits (masseloser Sektor, 8 Gluonen,
-adjungierte SU(3)-Darstellung). Der Fixkörper GF(3)* liefert den U(1)-Sektor (Photon).
+Under the Frobenius automorphism φ: x ↦ x³ the multiplicative group
+GF(27)* ≅ ℤ₂₆ ≅ ℤ₂ × ℤ₁₃ splits into two fixed points {+1,−1} (the massive
+sector, ℤ₂, particle/antiparticle) and eight three-element orbits (the massless
+sector, 8 gluons, the adjoint representation of SU(3)). The fixed field GF(3)*
+yields the U(1) sector (the photon).
 Orbit₄ = 2⁻¹·Orbit₁ in ℤ₁₃ [B]; conformal scaling k↦3k in the type-III pullback [K].
 Check script: `pruef_339_frobenius.py` (6/6 assertions).  
-→ [DE](2/pdf/339_Frobenius_Trennung_En.pdf) · [EN](2/pdf/339_Frobenius_Trennung_En.pdf)
+→ [DE](2/pdf/339_Frobenius_Trennung_De.pdf) · [EN](2/pdf/339_Frobenius_Trennung_En.pdf)
 
 ### Doc. 340 — Neutrino mass hierarchy from GF(27)* (DE+EN, 9 pp. each)
 
@@ -935,7 +914,7 @@ of the fourth Frobenius orbit in ℤ₁₃:
 **Falsifiable predictions:** m₁=4.54, m₃=9.81, m₂=49.96 meV (CMB-S4, Euclid);
 Δm²_atm/Δm²_sol = 32.73.  
 Check script: `pruef_340_neutrino_galois.py` (10/10 assertions).  
-→ [DE](2/pdf/340_Neutrino_Galois_En.pdf) · [EN](2/pdf/340_Neutrino_Galois_En.pdf)
+→ [DE](2/pdf/340_Neutrino_Galois_De.pdf) · [EN](2/pdf/340_Neutrino_Galois_En.pdf)
 
 ### Doc. 341 — GF(27) in GALG: algebraic bridge FFGFT↔GALG (DE+EN, 14 pp. each)
 
@@ -961,58 +940,56 @@ Check scripts: `pruef_341_gf27_in_galg.py`, `pruef_341_vakuum_witt_z3.py`, `prue
 ### Doc. 327 — Self-adjointness of the fractal operator F̂ (DE+EN, 6 pp. each)
 
 Closes the R82 gap open since Doc. 322 **completely without remaining cases** (R86).
-The deficiency index question does not arise at all: L₀ = ξ·ℓ_P (Dok. 180 [K]) macht die
-Skalenleiter endlich, also ist F̂ beschränkt mit D(F̂) = H — **es gibt keine
-Unendlichkeiten in FFGFT**. Die Symmetrie F̂ = F̂† folgt aus der ℤ₃-Paarung (k,−k),
-derselben, die in Dok. 325 die Hawking-Sektorinformation trägt [B].
-Defektindizes (0,0), genau eine Realisierung [B]; fraktales Maß, ℤ₃-Restriktion
-und alle drei χ-Twist-Klassen erhalten die Selbstadjungiertheit [B];
-**ξ = λ_min(F̂_D4) wohldefiniert und trunkierungsstabil** [B].
-Prüfskript: 21 Assertionen.  
-→ [DE](2/pdf/327_Selbstadjungiertheit_F_En.pdf) · [EN](2/pdf/327_Selbstadjungiertheit_F_En.pdf)
+The deficiency index question does not arise at all: L₀ = ξ·ℓ_P (Doc. 180 [K])
+makes the ladder of scales finite, so F̂ is bounded with D(F̂) = H — **there are no
+infinities in FFGFT**. The symmetry F̂ = F̂† follows from the ℤ₃ pairing (k,−k), the
+same one that carries the Hawking sector information in Doc. 325 [B].
+Deficiency indices (0,0), exactly one realisation [B]; the fractal measure, the ℤ₃
+restriction and all three χ-twist classes preserve self-adjointness [B];
+**ξ = λ_min(F̂_D4) is well defined and stable under truncation** [B].
+Check script: 21 assertions.  
+→ [DE](2/pdf/327_Selbstadjungiertheit_F_De.pdf) · [EN](2/pdf/327_Selbstadjungiertheit_F_En.pdf)
 
 ### Doc. 190 — Restructuring to compact register plus archive
 
 The register with 86 entries had become unwieldy. New: **compact register**
-(DE 10 S. / EN 8 S.) mit Registertabelle aller Einträge (K/C, P, R41–R86) und dem
-konsolidierten Abschnitt „Aktuell offene Brücken"; die ausführliche Fassung ist als
-**Dok. 190-Archiv** (DE 69 S. / EN 58 S.) eingefroren und enthält weiterhin für jeden
-Eintrag die vollständige Begründung. Append-only-Prinzip unverändert (R50).  
-→ Kompakt: [DE](2/pdf/190_T0_Korrekturen_De.pdf) · [EN](2/pdf/190_T0_Korrekturen_En.pdf)
+(DE 10 pp. / EN 8 pp.) with a register table of all entries (K/C, P, R41–R86)
+and the consolidated section "Currently open bridges"; the detailed version is
+frozen as the **Doc. 190 archive** (DE 69 pp. / EN 58 pp.) and still contains the
+full reasoning for every entry. The append-only principle is unchanged (R50).  
+→ Compact: [DE](2/pdf/190_T0_Korrekturen_De.pdf) · [EN](2/pdf/190_T0_Korrekturen_En.pdf)
 · Archive: [DE](2/pdf/190_T0_Korrekturen_Archiv_De.pdf) · [EN](2/pdf/190_T0_Korrekturen_Archiv_En.pdf)
 
 ### Doc. 329 — Is the stability threshold n_thresh universal? (DE+EN, 7 pp. each)
 
-**No** (R88). The collapse condition Compton = Schwarzschild ist bitwertfrei
-(M_coll = m_P/√2, rein geometrisch [B]); mit E_bit(L) = ħc/L folgt exakt
-**n_thresh(L) = L/(√2·ℓ_P)** — linear in der Skala, Spannweite 4,6×10²⁹ über
-die Korpus-Skalen [B]. Matzkes Wert 6,41 entspricht exakt
-**L = 2πℓ_P/ln2 = 9,0647 ℓ_P**: der „universelle" Bitwert ist die
-FFGFT-Bit-Energie bei rund neun Plancklängen [B]. Als universelle Zahl
-abgeschlossen negativ [X]. Unberührt bleiben Compton = Schwarzschild,
-r_s ohne Feldgleichungen und die Cl(6)-Struktur [B].  
-→ [DE](2/pdf/329_nthresh_Skalenanalyse_En.pdf) · [EN](2/pdf/329_nthresh_Skalenanalyse_En.pdf)
+**No** (R88). The collapse condition Compton = Schwarzschild is free of any bit
+value (M_coll = m_P/√2, purely geometric [B]); with E_bit(L) = ħc/L it follows
+exactly that **n_thresh(L) = L/(√2·ℓ_P)** — linear in the scale, with a span of
+4.6×10²⁹ across the scales of the corpus [B]. Matzke's value 6.41 corresponds
+exactly to **L = 2πℓ_P/ln2 = 9.0647 ℓ_P**: the "universal" bit value is the FFGFT
+bit energy at about nine Planck lengths [B]. As a universal number it is closed
+negatively [X]. Untouched are Compton = Schwarzschild, r_s without field
+equations, and the Cl(6) structure [B].  
+→ [DE](2/pdf/329_nthresh_Skalenanalyse_De.pdf) · [EN](2/pdf/329_nthresh_Skalenanalyse_En.pdf)
 
-### Doc. 320 + 322 — Δm²₃₂: numerical values corrected (R87)
+### Doc. 320 + 322 — Δm²₃₂ and the analysis of candidates (R87)
 
-Die Auswertung von ξ^(9/5) in Dok. 320 war fehlerhaft (8,717×10⁻⁸ statt 1,059×10⁻⁷).
-Massenformel und Exponenten waren stets korrekt — betroffen war nur die Zahl für ν₃.
-Korrigiert: **m_ν3 = 54,11 meV**, **Δm²₃₂ = 2,846×10⁻³ eV² (+16,0 % statt −22 %)**,
-Σm_ν = 64,17 meV (weiterhin im Planck-Limit) [K]. Unberührt: m_ν1, m_ν2, Δm²₂₁,
-Fixpunkt-Zuordnung. Dok. 320 zugleich um eine **Kandidatenanalyse** erweitert
-(K_frak an F₇: +12,9 %; Mischungsterm F₅–F₇: aussichtsreichster Kandidat;
-alternative Exponenten: unwahrscheinlich). Δm²₃₂ bleibt [S].  
-→ [DE](2/pdf/320_Spektraltheorie_En.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
+With ξ^(9/5) = 1.059×10⁻⁷ one obtains **m_ν3 = 54.11 meV**, **Δm²₃₂ =
+2.846×10⁻³ eV² (+16.0 %)** and Σm_ν = 64.17 meV (within the Planck limit) [K].
+Doc. 320 also contains an **analysis of candidates** (K_frak at F₇: +12.9 %; the mixing term F₅–F₇: the most promising
+candidate; alternative exponents: unlikely). Δm²₃₂ remains [S].  
+→ [DE](2/pdf/320_Spektraltheorie_De.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
 
 ### Doc. 326 — extended with narrative context (DE+EN, 11 pp. each)
 
-Neuer Abschnitt „Warum Matzkes Algebra so einfach wirkt" vor den technischen
-Vergleichen: Geometrie als Buchhaltung über Unterscheidbarkeit, das Herausfallen
-der Drei aus Cl(6), Schwarzschild ohne Einstein-Gleichungen — und wo die Eleganz
-erkauft ist (n_thresh = 6,41 hängt an der Setzung T = T_P).
+A new section "Why Matzke's algebra looks so simple" before the technical
+comparisons: geometry as accounting over distinguishability, the three falling
+out of Cl(6), Schwarzschild without the Einstein equations — and where the
+elegance is paid for (n_thresh = 6.41 hangs on the stipulation T = T_P).
 
-**Korrekturen:** R86 (Selbstadjungiertheit [S]→[B], R82 gestrichen); R87 (Δm²₃₂: Zahlenwerte in 320/322
-korrigiert, +16,0 %); R88 (n_thresh skalenabhängig, Matzkes Skala rekonstruiert). Check scripts: 112 Assertionen, alle OK.
+**Corrections:** R86 (self-adjointness [S]→[B], R82 deleted); R87 (Δm²₃₂:
+in 320/322: +16.0 %); R88 (n_thresh depends on the
+scale, Matzke's scale reconstructed). Check scripts: 112 assertions, all OK.
 Details: [Release v1.3.3](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.3)
 
 ---
@@ -1021,20 +998,22 @@ Details: [Release v1.3.3](https://github.com/jpascher/T0-Time-Mass-Duality/relea
 
 ### Doc. 324 — G(6,ℤ₃C) vacuum structure and FFGFT (DE+EN, 8 pp. each)
 
-Numerische Untersuchung der Verbindungsfragen zu Matzkes G(6,ℤ₃C)-Framework.
-Trine-Theorem [B], Vakuumoperator als Rang-1-Projektor [B], ξ kein Spektralwert [K]
-(R84), Casimir-Herleitung ξ = C₂(SU(3)_fund)/N_Fourier = (4/3)/10⁴ [K].  
-→ [DE](2/pdf/324_G6_Z3C_FFGFT_Vergleich_En.pdf) · [EN](2/pdf/324_G6_Z3C_FFGFT_Vergleich_En.pdf)
+A numerical study of the questions connecting FFGFT with Matzke's G(6,ℤ₃C)
+framework. Trine theorem [B], the vacuum operator as a rank-1 projector [B], ξ not
+a spectral value [K] (R84), Casimir derivation ξ = C₂(SU(3)_fund)/N_Fourier =
+(4/3)/10⁴ [K].  
+→ [DE](2/pdf/324_G6_Z3C_FFGFT_Vergleich_De.pdf) · [EN](2/pdf/324_G6_Z3C_FFGFT_Vergleich_En.pdf)
 
 ### Doc. 325 — The FFGFT Hawking mechanism (DE+EN, 7 pp. each)
 
-Schließt die Emissionsseite von Dok. 313 Kap. G aus FFGFT-eigenen Bausteinen (R85).
-KMS-Temperatur aus T̃·m=1 [K]; **k_B·T_H = ħc/(4π·r_s) = E_bit(Horizontskala)** exakt [K]
-— das Hawking-Quant ist das systemabhängige Bit, kein universeller Bitwert nötig;
-ℤ₃-Selektion T_R = 0 mit Absorption P_jP_k = 0 [B]; masseloser Träger n₄ = 0 [K];
-Sektorpaar-Kodierung log₂3 Bit/Quant [B]; kein Informationsparadoxon (Unitarität,
-Dok. 322). Offen [S]: Graukörper-Faktoren, Fixpunkt-Rückreaktion.  
-→ [DE](2/pdf/325_Hawking_FFGFT_En.pdf) · [EN](2/pdf/325_Hawking_FFGFT_En.pdf)
+Closes the emission side of Doc. 313 ch. G from FFGFT's own building blocks
+(R85). KMS temperature from T̃·m=1 [K]; **k_B·T_H = ħc/(4π·r_s) = E_bit(horizon
+scale)** exactly [K] — the Hawking quantum is the system-dependent bit, no
+universal bit value is needed; ℤ₃ selection T_R = 0 with absorption P_jP_k = 0
+[B]; massless carrier n₄ = 0 [K]; sector-pair coding log₂3 bits per quantum [B];
+no information paradox (unitarity, Doc. 322). Open [S]: greybody factors, the
+back-reaction on the fixed point.  
+→ [DE](2/pdf/325_Hawking_FFGFT_De.pdf) · [EN](2/pdf/325_Hawking_FFGFT_En.pdf)
 
 ### Doc. 326 — Black holes from hyperbits and from FFGFT (DE+EN, 10 pp. each)
 
@@ -1045,8 +1024,9 @@ system-dependent bit energy E_bit = ħc/L [K]. T_H(Matzke)/T_H(KMS) = 1.000000 �
 bit value is a reparametrisation. n_thresh = 6.41 as a universal number: [X].  
 → [DE](2/pdf/326_Matzke_FFGFT_Vergleich_De.pdf) · [EN](2/pdf/326_Matzke_FFGFT_Vergleich_En.pdf)
 
-**Korrekturen:** R84 (Casimir-Herleitung von ξ), R85 (Hawking-Mechanismus [S]→[K]/[B]).
-Check scripts: 69 Assertions, alle OK. Details: [Release v1.3.2](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.2)
+**Corrections:** R84 (Casimir derivation of ξ), R85 (Hawking mechanism
+[S]→[K]/[B]). Check scripts: 69 assertions, all OK. Details:
+[Release v1.3.2](https://github.com/jpascher/T0-Time-Mass-Duality/releases/tag/v1.3.2)
 
 ---
 
@@ -1054,59 +1034,60 @@ Check scripts: 69 Assertions, alle OK. Details: [Release v1.3.2](https://github.
 
 ### Doc. 317 — Topological origin of lepton generations (DE+EN, 7 pp. each)
 
-Vergleichs- und Synthesedokument KSAU-Theorie ↔ FFGFT. Vollständige
-Quantenzahltabellen $(n_\theta, n_\phi, r_i, p_i)$ für alle sechs Leptonen.
-Knotenstruktur $3_1$/$6_3$/$7_1$, Möbius-Energie-Status, Torus-Knoten-Brückentheorem.
-Statusmarkierung: FFGFT-Seite [K]/[B], KSAU [S]/[SETZUNG].  
-→ [DE](2/pdf/317_KSAU_FFGFT_Leptonen_En.pdf) · [EN](2/pdf/317_KSAU_FFGFT_Leptonen_En.pdf)
+A comparison and synthesis document, KSAU theory ↔ FFGFT. Complete tables of
+quantum numbers $(n_\theta, n_\phi, r_i, p_i)$ for all six leptons. Knot structure
+$3_1$/$6_3$/$7_1$, the status of the Möbius energy, the torus-knot bridge theorem.
+Status marking: FFGFT side [K]/[B], KSAU [S]/[SETZUNG].  
+→ [DE](2/pdf/317_KSAU_FFGFT_Leptonen_De.pdf) · [EN](2/pdf/317_KSAU_FFGFT_Leptonen_En.pdf)
 
 ### Doc. 318 — Scope of mass derivations (DE+EN, 8 pp. each)
 
-Explizite Grenzziehung: Leptonen-Ruhemassen [K], Hadronmassen offene Brücke,
-$m_p/m_e$ nicht beansprucht. Eingerollt/ausgerollt (Dok. 311) als struktureller
-Grund. $K_\text{frak}$ als Interface-Faktor. $\alpha_s(m_\tau) = 3\xi^{1/4}$ [K]
-(Dok. 160) vs. $\alpha_s(M_Z) = 0{,}118$ als SM-Input. Zeichenerklärung.  
-→ [DE](2/pdf/318_Masseableitung_Geltungsbereich_En.pdf) · [EN](2/pdf/318_Masseableitung_Geltungsbereich_En.pdf)
+An explicit drawing of the boundary: lepton rest masses [K], hadron masses an
+open bridge, $m_p/m_e$ not claimed. Rolled up / unrolled (Doc. 311) as the
+structural reason. $K_\text{frak}$ as the interface factor. $\alpha_s(m_\tau) =
+3\xi^{1/4}$ [K] (Doc. 160) against $\alpha_s(M_Z) = 0.118$ as an SM input. With a
+list of symbols.  
+→ [DE](2/pdf/318_Masseableitung_Geltungsbereich_De.pdf) · [EN](2/pdf/318_Masseableitung_Geltungsbereich_En.pdf)
 
 ## Corrections and register — v1.3.1
 
-**R75** (17.–20. Aug.): Shor-/Quantencomputing-Dokumente neu geschrieben.
-$\xi$/$\sigma$-Parametertrennung, Aufbereitung ≠ Transformation (95%/5%),
-Weyl-Obstruktion universell, Fouriertransformation als Projektion.
-Betrifft Dok. 024, 034, 075, 076, 147, 173, 176, 190, 006.
+**R75** (17–20 Aug.): the Shor and quantum-computing documents rewritten.
+Separation of the parameters $\xi$ and $\sigma$, preparation ≠ transformation
+(95 % / 5 %), the Weyl obstruction as universal, the Fourier transform as a
+projection. Affects Docs. 024, 034, 075, 076, 147, 173, 176, 190, 006.
 
-**R76** (20. Aug.): Geltungsbereich der Masseableitungen. → Dok. 318
+**R76** (20 Aug.): scope of the mass derivations. → Doc. 318
 
-**R77** (20. Aug.): Dok. 041 — Strukturskizzen in natürlichen Einheiten,
-keine SI-Präzisionsableitungen. $\xi^{-1/3} = 9{,}65$ (nat.) ≠
-$\alpha_s(M_Z) = 0{,}118$ (SI). Status: [S].
+**R77** (20 Aug.): Doc. 041 — structural sketches in natural units, not precision
+derivations in SI. $\xi^{-1/3} = 9.65$ (nat.) ≠ $\alpha_s(M_Z) = 0.118$ (SI).
+Status: [S].
 
-**R78** (20. Aug.): $\alpha_s$ ist laufende Kopplung.
-$\alpha_s(m_\tau) \approx 0{,}33$ und $\alpha_s(M_Z) \approx 0{,}118$ —
-verschiedene Werte derselben Konstante. RGE-Brücke offen [S].
+**R78** (20 Aug.): $\alpha_s$ is a running coupling. $\alpha_s(m_\tau) \approx
+0.33$ and $\alpha_s(M_Z) \approx 0.118$ are different values of the same
+constant. The RGE bridge is open [S].
 
 
 
 ### Doc. 319 — The proton as an oscillating torus (DE+EN, 6 pp. each)
 
-Geometrische Beschreibung des Protons als schwingender Torus
-$T^4/\mathbb{Z}_3$. Einschluss ist relational (Dok. 248): Photon erscheint
-frei weil wir im selben System sitzen; Gluon erscheint gebunden weil wir
-dem Proton-Torus von außen gegenüberstehen. Für $m=0$ gilt lokal immer
-$E=pc$ — reine Energie (Dok. 312). Gluon: nicht-lokalisierbare
-$\mathbb{Z}_3/SU(3)$-Feldmode, stehende Welle, nicht Teilchen.  
-→ [DE](2/pdf/319_Proton_Torus_En.pdf) · [EN](2/pdf/319_Proton_Torus_En.pdf)
+A geometric description of the proton as an oscillating torus
+$T^4/\mathbb{Z}_3$. Confinement is relational (Doc. 248): the photon appears free
+because we sit in the same system; the gluon appears bound because we face the
+proton torus from outside. For $m=0$, $E=pc$ always holds locally — pure energy
+(Doc. 312). The gluon: a non-localisable $\mathbb{Z}_3/SU(3)$ field mode, a
+standing wave, not a particle.  
+→ [DE](2/pdf/319_Proton_Torus_De.pdf) · [EN](2/pdf/319_Proton_Torus_En.pdf)
 
 
 
 
 ### Doc. 320 — Detailed field-geometric spectral theory (DE+EN, 12/8 pp.)
 
-Schritt-für-Schritt-Herleitung aller Leptonmassen und Neutrinospektren aus ξ.
-Elektronmasse 0,511 MeV (<0,1 %), Myon 104,96 MeV (−0,66 %), Tau 1783,5 MeV (+0,38 %).
-Neutrinomassen aus Orbifold-Fixpunkten; Δm²₂₁ = 8,16×10⁻⁵ eV² (+8,3 %) [K],
-Δm²₃₂ = 1,90×10⁻³ eV² (−22 %) [S offen].  
-→ [DE](2/pdf/320_Spektraltheorie_En.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
+A step-by-step derivation of all lepton masses and the neutrino spectra from ξ.
+Electron mass 0.511 MeV (<0.1 %), muon 104.96 MeV (−0.66 %), tau 1783.5 MeV
+(+0.38 %). Neutrino masses from the fixed points of the orbifold; Δm²₂₁ =
+8.16×10⁻⁵ eV² (+8.3 %) [K], Δm²₃₂ = 2.846×10⁻³ eV² (+16.0 %) [S, open].  
+→ [DE](2/pdf/320_Spektraltheorie_De.pdf) · [EN](2/pdf/320_Spektraltheorie_En.pdf)
 
 ### Doc. 321 — Algebraic derivation of SU(3)_c gauge structure (DE+EN, 11/8 pp.)
 
@@ -1120,32 +1101,35 @@ sin²θ_W|_GUT = 3/8 from the trace formula [B].
 
 ### Doc. 322 — Spectral theory and Hilbert space mapping (DE+EN, 12/8 pp.)
 
-Mathematisches Fundament der FFGFT-Spektraltheorie. ξ = λ_min(F̂_D4) als Spektralwert [K].
-Zustandsraum H_FFGFT = H_geom ⊗ H_spin ⊗ H_flavor. Fraktales Maß mit 100-facher
-Rekursion; D_f = 3 − ξ [K]. Fixpunkt-Randbedingungen begründen Neutrino-Lokalisierung [K].
-Offen: vollständiger Selbstadjungiertheits-Beweis für F̂ [S].  
-→ [DE](2/pdf/322_Spektraltheorie_Hilbert_En.pdf) · [EN](2/pdf/322_Spektraltheorie_Hilbert_En.pdf)
+The mathematical foundation of the FFGFT spectral theory. ξ = λ_min(F̂_D4) as a
+spectral value [K]. State space H_FFGFT = H_geom ⊗ H_spin ⊗ H_flavor. A fractal
+measure with a hundredfold recursion; D_f = 3 − ξ [K]. The boundary conditions at
+the fixed points account for the localisation of the neutrinos [K]. Open: a
+complete proof of self-adjointness for F̂ [S].  
+→ [DE](2/pdf/322_Spektraltheorie_Hilbert_De.pdf) · [EN](2/pdf/322_Spektraltheorie_Hilbert_En.pdf)
 
 ### Doc. 323 — Derivation of the Weinberg angle at M_Z (DE+EN, 8/5 pp.)
 
-Schließt die in R78 als [S] deklarierte RGE-Brücke. Vollständige 1-loop-Herleitung:
-sin²θ_W(M_Z) = 3/8 − (55 α_em)/(24π) [ln(m_Pl/M_Z) + (19/12) ln ξ] = 0,2308
-(PDG: 0,2312, −0,19 %) [K]. GUT-Skala M_GUT = m_Pl · ξ^(19/12) = 8,94×10¹² GeV.
-Exponent p = 19/12 = p_e + 1/(4N_c) geometrisch begründet.  
-→ [DE](2/pdf/323_Weinberg_Winkel_RGE_En.pdf) · [EN](2/pdf/323_Weinberg_Winkel_RGE_En.pdf)
+Closes the RGE bridge declared [S] in R78. A complete one-loop derivation:
+sin²θ_W(M_Z) = 3/8 − (55 α_em)/(24π) [ln(m_Pl/M_Z) + (19/12) ln ξ] = 0.2308
+(PDG: 0.2312, −0.19 %) [K]. GUT scale M_GUT = m_Pl · ξ^(19/12) = 8.94×10¹² GeV.
+The exponent p = 19/12 = p_e + 1/(4N_c) is accounted for geometrically.  
+→ [DE](2/pdf/323_Weinberg_Winkel_RGE_De.pdf) · [EN](2/pdf/323_Weinberg_Winkel_RGE_En.pdf)
 
 ## Corrections and register — v1.3.0 (continued, 22 Aug.)
 
-**R79** (22. Aug.): SU(3)_c-Emergenz aus ℤ₃-Trialität [B]. → Dok. 321
+**R79** (22 Aug.): emergence of SU(3)_c from the ℤ₃ triality [B]. → Doc. 321
 
 **R80** (22 Aug.): SU(2)_L, U(1)_Y, sin²θ_W|_GUT = 3/8 [B]. → Doc. 321 (SU(2)_L clarified by R180: still open [S])
 
-**R81** (22. Aug.): Weinberg-Winkel sin²θ_W(M_Z) = 0,2308 [K], −0,19 %. Schließt R78. → Dok. 323
+**R81** (22 Aug.): Weinberg angle sin²θ_W(M_Z) = 0.2308 [K], −0.19 %. Closes
+R78. → Doc. 323
 
-**R82** (22. Aug.): Hilbertraum-Einbettung, Fixpunkt-Randbedingungen [K]. → Dok. 322
+**R82** (22 Aug.): Hilbert-space embedding, boundary conditions at the fixed
+points [K]. → Doc. 322
 
-**R83** (22. Aug.): Statusbilanz — 8 Brücken geschlossen; verbleibend offen: Δm²₃₂ (−22 %),
-Selbstadjungiertheit F̂, 2-loop α_s, m_Pl und α_em aus ξ, Quark-Sektor.
+**R83** (22 Aug.): status balance — 8 bridges closed; still open: Δm²₃₂ (+16.0 %),
+self-adjointness of F̂, two-loop α_s, m_Pl and α_em from ξ, the quark sector.
 
 
 ## License

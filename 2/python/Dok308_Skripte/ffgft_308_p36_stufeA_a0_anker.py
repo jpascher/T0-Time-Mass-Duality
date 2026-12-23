@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ffgft_308_p36_stufeA_a0_anker.py  —  Dok. 307, P36 Stufe A
+# ffgft_308_p36_stufeA_a0_anker.py  —  Dok. 308, P36 Stufe A
 # ---------------------------------------------------------------------------
 # a_0-Anker: MOND-Koinzidenz aus FFGFT xi^10-Kette (K6, Dok. 190).
 # Zeigt: a_0 = c*H0/(2*pi) folgt ohne freie Parameter aus
@@ -55,7 +55,7 @@ print()
 print("Konsistenz baryonische Tully-Fisher v^4 = G*M_b*a_0:")
 cases = [
     ("DDO 154",      3.5e8,  47.0, "Carignan+Purton 1998"),
-    ("NGC 3198",     1.5e10, 150.0, "van Albada+1985"),
+    ("NGC 3198",     3.4e10, 150.0, "SPARC, Lelli+2016 (M/L = 0,5)"),
     ("Milchstrasse", 6.0e10, 220.0, "Bland-Hawthorn+Gerhard 2016"),
 ]
 print(f"  {'Galaxie':<20} {'v_FFGFT':>10} {'v_obs':>10} {'ratio':>7}")

@@ -123,11 +123,11 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
   - ΛR² = (1 + 3w)/(1 + w): Staub 1, Licht 3/2, und 3/2 nur für w = 1/3
   - der Verlauf aus Dok. 419, Gl. (3), folgt aus drei Bedingungen in einer Epoche; der Beitrag der
     Materie ist das Quadrat (√y − 1/√y)², gleich unter y ↔ 1/y, bei y = 1 mit Wert und Steigung null
-  - H = c/R* genau einmal; der Lauf steht nie still; der Lichtweg fällt streng mit x, der Halbzyklus
+  - H = c/R* genau einmal; der Lauf steht nie still; der Lichtweg (am Maßstab der Epoche) fällt streng mit x, ein vorgegebener Lichtweg
     lässt also höchstens ein x zu
   - erstes Integral von u″ = B₁ sinh(u − u₁) + 2B₂ sinh 2(u − u₂) und Umkehrung; ∫∇² ln m = 0 im
     geschlossenen Raum; mit dem Zeitteil (u′)² = (8πG/3)ρ̄(m/m₀)²; Wellen k = 2πn/L
-  - nicht bewiesen: der Zahlenwert x = 0,290 und der Vergleich mit Messungen (Prüfskript)
+  - nicht bewiesen: der Zahlenwert x = 0,288 und der Vergleich mit Messungen (Prüfskript)
 - `Kollaps.lean` – Dok. 412, 413
   - H² = (8πG/3)ρ(1 − ρ/ρ_max) aus b → sin(bT₀)/T₀, |H| ≤ 1/(2T₀); Lösung für Staub; Außenraum F
   - Horizont genau für 27(GM)² ≥ 64T₀², M_min = (8/(3√3))ξm_P, dort Temperatur null

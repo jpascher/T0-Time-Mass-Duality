@@ -9,7 +9,8 @@ H2  Membran-Thermometer: Periode der lokalen Zeitstruktur an der
 H3  Familienleiter: T_H = T_GH  <->  r_s = R_H/2; Quermassen-Check.
 H4  Was Hawking NICHT leisten kann: Verdampfungszeiten vs. tau_c;
     Grenzmasse M*, die in einem Zyklus verdampft; FFGFT-Korrektur
-    (1 - xi ln(M/M_P)) aus Kap. 04 des Narrativs.
+    (1 - xi ln(M/M_P)) aus Kap. 04 des Narrativs; dazu das Ende
+    durch die Stosswelle im Inneren (Dok. 413).
 H5  Informationsseite: feinkoernige Konstanz (R3) = Membran-
     Korrelationen (Kap. 04) — dieselbe Aussage, zwei Sprachen.
 """
@@ -104,11 +105,22 @@ for name, M in [("PBH 1e12 kg",1e12),("Sonne",M_SUN),
     print(f"  {name:<16s} xi ln(M/M_P) = {corr:.4f}  "
           f"({corr*100:.2f} % Reduktion)")
 print(">>> Prozent-Korrektur; am 56-dex-Befund aendert sie nichts.")
-print(">>> KONSEQUENZ fuer D(ii): Nur PBH < M* schliessen via")
-print(">>> Hawking; stellare und supermassive Loecher — Traeger")
-print(">>> des 1e104-Entropiebudgets — muessen auf der Rueckkehr-")
-print(">>> Haelfte anders zurueckgebaut werden. Hawking verschaerft")
-print(">>> den grobkoernigen Kern von D(ii), er loest ihn nicht.")
+# Ende durch die Stosswelle (Dok. 413): tau = 8 pi/(3 xi) (M/m_P)^2 t_P
+T_PL = 5.391247e-44
+def t_stoss(M): return 8*pi/(3*XI)*(M/M_PL)**2*T_PL
+print("\nEnde durch die Stosswelle (Dok. 413):")
+for name, M in [("PBH 1e12 kg",1e12),("Sonne",M_SUN),
+                ("SMBH 1e9 Msun",1e9*M_SUN)]:
+    t = t_stoss(M)
+    print(f"  {name:<16s} tau = {t:9.3e} s = 10^{log10(t/YR):5.1f} yr"
+          f"   tau/tau_c = 10^{log10(t/TAU_C):5.1f}")
+M_st = M_PL*(TAU_C/(8*pi/(3*XI)*T_PL))**.5
+print(f"  Grenzmasse fuer EINEN Zyklus: {M_st:.2e} kg")
+print(">>> KONSEQUENZ fuer D(ii): Stellare und supermassive Loecher")
+print(">>> — Traeger des 1e104-Entropiebudgets — sind auf beiden")
+print(">>> Wegen zu langsam und muessen auf der Rueckkehr-Haelfte")
+print(">>> anders zurueckgebaut werden. Das verschaerft den")
+print(">>> grobkoernigen Kern von D(ii), es loest ihn nicht.")
 
 # ---------------------------------------------------------------
 # H5 — Informationsseite

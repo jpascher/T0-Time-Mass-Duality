@@ -1,7 +1,6 @@
-# Dok. 307 — Skripte
+# Dok. 308 — Skripte
 
-Verifikationsskripte zu Dok. 307 *Λ als Lesart-Artefakt:
-Ontologie-Status des dunklen Sektors unter kosmologischer Entartung*.
+Verifikationsskripte zu Dok. 308 *Der kosmische Sektor der FFGFT*.
 
 P36-Programmstruktur A/B/C: geometrische Erklärung von Rotationskurven
 und Gravitationslinsen ohne Teilchen-DM. Alle Eingaben deklariert,
@@ -69,18 +68,16 @@ Offener Satz: Vorwärtsbeweis, warum die Zeit-Raum-2-Zellen-Fläche
 
 ## `ffgft_308_p36_stufeC1_bullet_cluster.py`
 
-**[K] Stufe C (1/2) — Bullet-Cluster: FE-Linsenpeak**
+**[K] Stufe C (1/2) — Bullet Cluster: Linsenpeak**
 
-Zwei-Klumpen-Mesh, Projektion entlang Sichtlinie (schwaches Linsen),
-`T̃·m = 1` (K3, momentane Kopplung). Parameter direkt aus
-Clowe et al. 2006: M_gal = 2,3×10¹⁴ M☉, M_gas = 0,23×10¹⁴ M☉,
-Versatz 250 kpc.
+Zwei-Klumpen-Projektion entlang der Sichtlinie (schwaches Linsen, K3) mit
+den Werten aus Clowe et al. 2006. Zöge nur die gewöhnliche Materie, läge
+der Peak am Gas, 240 kpc neben den Galaxien; er wechselt schon ab
+Gas:Sterne ≈ 1,4 dorthin. Beobachtet ist er bei den Galaxien.
 
-Ergebnis: Linsenpeak 10 kpc von Galaxien, 240 kpc vom Gas —
-**bestanden** (Anforderung < 50 kpc von Galaxien).
-
-Ursache: M_gal/M_gas = 10 dominiert trotz momentaner Kopplung.
-Kollapsrisiko Feld-DM entfällt (kein advektiertes Feld nötig).
+Zur Veranschaulichung rechnet das Skript auch mit der Ladung um die
+Galaxien. Ihre Masse ist dort die Linsenmasse, also kein Test. Der Test
+steht in Dok. 417 und 418.
 
 Externe Referenz: Clowe et al. 2006, ApJ 648, L109.
 
@@ -88,23 +85,19 @@ Externe Referenz: Clowe et al. 2006, ApJ 648, L109.
 
 ## `ffgft_308_p36_stufeC2_rotationskurven.py`
 
-**[K] Stufe C (2/2) — Rotationskurven: MOND-Gleichung mit a₀ aus Stufe A**
+**[K] Stufe C (2/2) — Rotationskurven mit a₀ aus Stufe A**
 
-Korrekte MOND-Gleichung `a_tot · μ(a_tot/a₀) = a_Newton`
-mit μ(x) = x/√(1+x²), a₀ aus ξ¹⁰-Kette (kein freier Parameter).
-Newton-Iteration, konvergiert in < 200 Schritten.
+Gesetz der zwei Seiten `a = √(a_N² + a_N·a₀)` (Dok. 416), a₀ aus der
+ξ¹⁰-Kette, kein freier Parameter. Ausgewertet bei r = 8 R_d.
 
 | Galaxie | v_FFGFT | v_obs | ratio |
 |---|---|---|---|
-| DDO 154 (gas-dom.) | 46,9 km/s | 47,0 km/s | **0,998** |
-| NGC 3198 | 120 km/s | 150 km/s | 0,80 |
-| Milchstraße | 175 km/s | 220 km/s | 0,80 |
+| DDO 154 (gas-dom.) | 47,1 km/s | 47,0 km/s | **1,001** |
+| NGC 3198 (M_b nach SPARC) | 149,4 km/s | 150 km/s | **0,996** |
+| Milchstraße | 180 km/s | 220 km/s | 0,82 |
 
-DDO 154 bestanden. NGC 3198/MW: ratio ~0,80 von M_b-Unsicherheit
-(~30%) dominiert, nicht vom Mechanismus.
-
-Offene Setzung: Form von μ(x) zwischen den Grenzwerten nicht aus
-T⁴-Geometrie hergeleitet; Grenzwerte selbst begründet (P36-B).
+Für die Milchstraße ist der Test offen. Ganze Kurven von 153 Galaxien
+stehen in `Dok416_Skripte`.
 
 Ausführen:
 

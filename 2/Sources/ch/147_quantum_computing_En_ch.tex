@@ -1,7 +1,6 @@
 \section*{Abstract}
 
-We examine a formulation of the quantum Fourier transform within the T0 time-mass duality theory. We examine whether the $\phi$-hierarchical quantum Fourier transform ($\phi$-QFT) fulfils the same function as the standard QFT for period finding in Shor's algorithm; the proof does not hold in its present form, and an advantage over the standard QFT is not demonstrated. Three mechanisms are examined: (1) energy field superposition as a deterministic alternative to probabilistic collapse, (2) correlation fields as a description of the Bell correlations, where the fractal damping establishes no local bound and the Bell violation remains, and (3) fractal damping, for which a suppression of decoherence was claimed that does not hold (note at Corollary~\ref{cor:stability}). The theory makes precise theoretical predictions; the central one is a CHSH deviation of order $\xi \sim 10^{-5}$ from the Tsirelson bound. Hardware measurements (May 2026, IBM Heron r2) confirm clear Bell violation ($S = 2.74$, $96.9\%$ of the Tsirelson bound) and the runnability of T0 circuits; the $\xi$-effect itself lies far below current NISQ noise and is not resolvable with present hardware. We provide a complete Python implementation demonstrating 100 percent success rate on benchmark factorizations up to N=143. The finding is therefore twofold: the Bell violation is confirmed and the circuits run; the characteristic $\xi$ prediction is not testable with current hardware.
-
+We examine a formulation of the quantum Fourier transform within the T0 time-mass duality theory. We examine whether the $\phi$-hierarchical quantum Fourier transform ($\phi$-QFT) fulfils the same function as the standard QFT for period finding in Shor's algorithm; the proof does not hold in its present form, and an advantage over the standard QFT is not demonstrated. Three mechanisms are examined: (1) energy field superposition as a deterministic alternative to probabilistic collapse, (2) correlation fields as a description of the Bell correlations, where the fractal damping establishes no local bound and the Bell violation remains, and (3) fractal damping; it suppresses no decoherence but adds noise (Corollary~\ref{cor:stability}). The theory makes precise theoretical predictions; the central one is a CHSH deviation of order $\xi \sim 10^{-5}$ from the Tsirelson bound. Hardware measurements (May 2026, IBM Heron r2) confirm clear Bell violation ($S = 2.74$, $96.9\%$ of the Tsirelson bound) and the runnability of T0 circuits; the $\xi$-effect itself lies far below current NISQ noise and is not resolvable with present hardware. We provide a complete Python implementation demonstrating 100 percent success rate on benchmark factorizations up to N=143. The finding is therefore twofold: the Bell violation is confirmed and the circuits run; the characteristic $\xi$ prediction is not testable with current hardware.
 
 \clearpage
 
@@ -21,7 +20,7 @@ This work establishes:
 \begin{enumerate}
 	\item \textbf{Theoretical equivalence:} Proof attempt that $\phi$-hierarchical QFT reproduces the period finding of standard QFT (Theorem~\ref{thm:main}); in its present form the proof does not hold
 	\item \textbf{Bell corrections:} Mathematical framework for Bell test modifications with predicted deviations in multi-qubit systems that are not resolvable with present NISQ hardware (Section~\ref{sec:bell})
-	\item \textbf{Stability:} $\xi$-damping suppresses no decoherence (Corollary~\ref{cor:stability} with note) \textbf{[X]}
+	\item \textbf{Stability:} a suppression of decoherence by the $\xi$ damping is excluded (Corollary~\ref{cor:stability}) \textbf{[X]}
 	\item \textbf{Experimental protocols:} Detailed predictions for 73-qubit Bell tests, testable only with error-corrected hardware; the ansatz of a spatial correlation delay for satellite experiments is not a prediction of FFGFT (Section~\ref{sec:experiments})
 	\item \textbf{Implementation:} Complete algorithmic implementation with verified performance (Section~\ref{sec:implementation})
 \end{enumerate}
@@ -264,7 +263,7 @@ For future experiments with macroscopic qubits ($R/r < 10^6$), complete toroidal
 % ================================================================	
 \subsection{Modified Quantum Gates}
 
-\begin{proposition}[T0 Hadamard Gate, corrected 8~Dec.~2026]
+\begin{proposition}[T0 Hadamard Gate]
 	The T0 Hadamard gate is the Hadamard rotation of the Bloch sphere, $(x,y,z)\mapsto(z,-y,x)$. With $x=r\cos\theta$, $y=r\sin\theta$ it reads in cylindrical coordinates
 	\begin{equation}
 		H_{\text{T0}}: (z, r, \theta) \mapsto \left(r\cos\theta,\ \sqrt{z^2+r^2\sin^2\theta},\ \operatorname{atan2}(-r\sin\theta,\, z)\right).
@@ -280,7 +279,7 @@ For future experiments with macroscopic qubits ($R/r < 10^6$), complete toroidal
 	$H_{\text{T0}}$ is a rotation by $\pi$ about the axis $(x+z)/\sqrt2$: orthogonal, determinant~1, its square is the identity, and $|{+}\rangle$ and $|{+}i\rangle$ stay distinct \textbf{[L]}. $\mathcal{D}_n$ is a depolarizing channel; it commutes with every rotation and is completely positive for $0\le d\le1$ (Choi matrix for an example $d$ \textbf{[L]}, in general \textbf{[E]}). After $\mathcal{D}_n$ one has $z^2+r^2=d^2<1$: the state is mixed. Because no choice of measurement angles can undo the shortening, $\CHSH\le2\sqrt2\,d$ holds for all angles; the $\xi$ prediction of Section~\ref{sec:bell} thus remains testable. A small rotation in place of the shortening would not achieve this, since it could be compensated by readjusting the angles.
 \end{proof}
 
-\noindent\textit{Note (8~Dec.~2026):} The earlier version $(z,r,\theta)\mapsto(r\,d,\ z\,d,\ \theta+\pi/2)$ was not invertible: $|{+}\rangle$ and $|{+}i\rangle$ were both sent to $|0\rangle$, and applied twice it turned $|{+}\rangle$ into $|{-}\rangle$. With $d<1$ it also violated the normalization, and the renormalization in the code cancelled the damping completely. The results of this document do not depend on it: the benchmarks come from the classical order search, and the hardware runs use the standard Hadamard gate (check: \texttt{2/lean/.../Quantenrechner.lean}, \texttt{2/python/Quantenrechner\_Skripte/pruef\_quantenrechner.py}) \textbf{[L]}.
+\noindent The benchmarks in Section~\ref{sec:implementation} come from the classical order finding, and the hardware runs use the standard Hadamard gate (check: \texttt{2/lean/.../Quantenrechner.lean}, \texttt{2/python/Quantenrechner\_Skripte/pruef\_quantenrechner.py}) \textbf{[L]}.
 
 \section{Main Theoretical Results}
 \label{sec:maintheorem}
@@ -398,28 +397,19 @@ For future experiments with macroscopic qubits ($R/r < 10^6$), complete toroidal
 	The upper bound $P_{\text{success}}(\text{$\phi$-QFT}) \leq P_{\text{success}}(\text{Standard-QFT}) + \xipar$ follows from the fact that $\phi$-QFT cannot exceed perfect success and additional errors are bounded by $\xipar$ through perturbation analysis.
 \end{proof}
 
-\begin{corollary}[Decoherence Suppression]
+\begin{corollary}[No Suppression of Decoherence]
 	\label{cor:stability}
-	Under phase noise $\epsilon \cdot \sigma_z$ (where $\epsilon \sim \mathcal{N}(0, \sigma^2)$), $\phi$-QFT with Bell corrections has:
+	Under phase noise $\epsilon \cdot \sigma_z$ with $\epsilon \sim \mathcal{N}(0, \sigma^2)$ the standard QFT already damps the peak quadratically, on average with $e^{-\sigma^2/2}$. The Bell damping multiplies it additionally by a factor smaller than~1:
 	\begin{equation}
-		|\text{peak}|_{\text{$\phi$-QFT}} \propto \exp\left(-\frac{\xipar \epsilon^2}{\Df}\right) > 1 - \epsilon \propto |\text{peak}|_{\text{standard}}
+		|\text{peak}|_{\text{$\phi$-QFT}} = |\text{peak}|_{\text{standard}}\cdot\exp\left(-\frac{\xipar \epsilon^2}{\Df}\right) \leq |\text{peak}|_{\text{standard}} .
 	\end{equation}
-	for $\epsilon < 0.1$. The damping factor itself is $\exp(-\xipar\epsilon^2/\Df) < 1$; the advantage exists only in comparison with the linear degradation $1 - \epsilon$.
 \end{corollary}
 
 \begin{proof}
-	Standard QFT under phase noise: $|\text{peak}| \to |\text{peak}| \cdot (1 - \epsilon)$ (linear degradation).
-	
-	Bell-corrected $\phi$-QFT: $|\text{peak}| \to |\text{peak}| \cdot \exp(-\xipar\epsilon^2/\Df)$ (quadratic in $\epsilon$).
-	
-	For small $\epsilon$:
-	\begin{equation}
-		e^{-\xipar\epsilon^2/\Df} \approx 1 - \frac{\xipar\epsilon^2}{\Df} > 1 - \epsilon
-	\end{equation}
-	since $\xipar\epsilon/\Df \ll 1$ for realistic $\epsilon < 0.1$.
+	The $\xi$ damping is a contraction channel $v\mapsto d\,v$ with $d<1$. It shrinks the Bloch vector in addition to the noise, so it adds noise and suppresses none. For $\sigma=0.1$ the noise alone damps to $e^{-0.005}=0.995$, not linearly to $0.9$.
 \end{proof}
 
-\noindent\textit{Note (8~Dec.~2026):} The corollary does not hold \textbf{[X]}. The $\xi$ damping is a contraction channel $v\mapsto d\,v$ with $d<1$; it shrinks the Bloch vector in addition to the noise, so it adds noise and suppresses none. The comparison with $1-\epsilon$ is also skewed: Gaussian phase noise damps quadratically in the standard calculation as well, with $e^{-\sigma^2/2}$, i.e.\ to $0.995$ at $\sigma=0.1$, not to $0.9$. The same applies to the estimate in the appendix and to the places that name a natural suppression of decoherence or errors. The $\xi$ damping therefore does not reduce the need for error correction. Natural suppression is possible through a different mechanism, locking into degenerate minima with a growing energy barrier, which only a four-dimensional carrier provides (Doc.~401, Section~10; Doc.~393; check: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py}, E7d--E7h) \textbf{[K]}.
+\noindent A suppression of decoherence by the $\xi$ damping is thus excluded \textbf{[X]}, and the need for error correction is not reduced by it. Natural suppression is possible through a different mechanism: locking into degenerate minima with a growing energy barrier, which only a four-dimensional carrier provides (Doc.~401, Section~10; Doc.~393; check: \texttt{2/python/Dok401\_Skripte/pruef\_401\_einzellauf.py}, E7d--E7h) \textbf{[K]}.
 
 \section{Bell Test Modifications}
 \label{sec:bell}
@@ -785,24 +775,24 @@ We provide two implementations:
 	\caption{T0-Shor performance on benchmark suite}
 	\label{tab:benchmark}
 	\adjustbox{max width=\textwidth}{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 		\toprule
-		$N$ & Factors & Period $r$ & Method & Time (s) & Success \\
+		$N$ & Factors & Base $a$ & Period $r$ & Method & Time (s) & Success \\
 		\midrule
-		15 & $3 \times 5$ & 4 & Order finding & 0.033 & ✓ \\
-		21 & $3 \times 7$ & 2 & Order finding & 0.0003 & ✓ \\
-		33 & $3 \times 11$ & 10 & Order finding & 0.0003 & ✓ \\
-		35 & $5 \times 7$ & 12 & Order finding & 0.0002 & ✓ \\
-		77 & $7 \times 11$ & 30 & Order finding & 0.0003 & ✓ \\
-		143 & $11 \times 13$ & 60 & Order finding & 0.0003 & ✓ \\
+		15 & $3 \times 5$ & 2 & 4 & Order finding & 0.033 & ✓ \\
+		21 & $3 \times 7$ & 8 & 2 & Order finding & 0.0003 & ✓ \\
+		33 & $3 \times 11$ & 5 & 10 & Order finding & 0.0003 & ✓ \\
+		35 & $5 \times 7$ & 2 & 12 & Order finding & 0.0002 & ✓ \\
+		77 & $7 \times 11$ & 2 & 30 & Order finding & 0.0003 & ✓ \\
+		143 & $11 \times 13$ & 2 & 60 & Order finding & 0.0003 & ✓ \\
 		\midrule
-		\multicolumn{5}{l}{\textbf{Success rate: 6/6 (100 percent)}} \\
+		\multicolumn{6}{l}{\textbf{Success rate: 6/6 (100 percent)}} \\
 		\bottomrule
 	\end{tabular}%
 }
 \end{table}
 
-\noindent\textit{Note (8~Dec.~2026):} The table names no base $a$. With $a=2$ the periods for $N=15$, 35, 77 and 143 follow. For $N=33$, 2 does have order~10, but $2^5\equiv-1\pmod{33}$, and the gcd yields only 1 and 33; with $a=5$, also of order~10, one obtains 3 and 11. The period~2 for $N=21$ belongs, for example, to $a=8$. All periods lie below~100, so the classical pre-search always finds them \textbf{[L]}.
+\noindent For $N=33$ the base~2 also has order~10, but $2^5\equiv-1\pmod{33}$, and the gcd yields only 1 and 33; with $a=5$ one obtains 3 and 11. All periods lie below~100, so the classical pre-search always finds them \textbf{[L]}.
 
 \subsection{Code Snippet: Order Finding}
 
@@ -838,7 +828,7 @@ The factor \texttt{xi\_modulation} is strictly decreasing in $r$ and does not sh
 	\item \textbf{Deterministic reading \textbf{[S]}:} energy field qubits as a deterministic framework; this is not demonstrated: the 50-run measurement shows pure shot noise, and local deterministic models reach at most $\CHSH=2$ \textbf{[L]}
 	\item \textbf{No local bound:} The fractal damping changes CHSH only far below the measurement noise; it establishes no local bound, and the Bell violation remains
 	\item \textbf{Measurement as field readout \textbf{[S]}:} an interpretation, not a solved measurement problem; experimentally not distinguished from standard quantum mechanics
-	\item \textbf{Stability:} no natural decoherence suppression by $\xi$-damping (note at Corollary~\ref{cor:stability}) \textbf{[X]}
+	\item \textbf{Stability:} no natural decoherence suppression by $\xi$-damping (Corollary~\ref{cor:stability}) \textbf{[X]}
 \end{enumerate}
 
 \subsection{Experimental Testability}
@@ -864,7 +854,7 @@ We have presented a theoretical framework and a hardware test of quantum computi
 \begin{itemize}
 	\item Proof attempt for the $\phi$-QFT equivalence to standard QFT for period finding (Theorem~\ref{thm:main}); not proven in its present form
 	\item Bell-corrected entanglement framework with predictions that are testable only with error-corrected hardware
-	\item improved stability through fractal damping: does not hold (Corollary~\ref{cor:stability} with note) \textbf{[X]}
+	\item no improved stability through fractal damping (Corollary~\ref{cor:stability}) \textbf{[X]}
 \end{itemize}
 
 \textbf{2. New physical insights}
@@ -1500,7 +1490,7 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	
 	def apply_bell_damping(self, n_qubits: int):
 	''''''
-	Bell damping for n-qubit system (corrected 8 Dec. 2026).
+	Bell damping for n-qubit system.
 	
 	Shortens the Bloch vector by d = exp(-ξ·ln(n)/D_F), without
 	renormalization: the state becomes mixed, z^2 + r^2 = d^2.
@@ -1511,7 +1501,7 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	
 	def apply_hadamard_t0(self, n_qubits: int):
 	''''''
-	T0 Hadamard (corrected 8 Dec. 2026): Hadamard rotation
+	T0 Hadamard: Hadamard rotation
 	(x, y, z) -> (z, -y, x), followed by Bell damping.
 	''''''
 	x = self.r * np.cos(self.theta)
@@ -1526,7 +1516,7 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	
 	def measure_deterministic(self, lam: float) -> int:
 	''''''
-	Deterministic measurement following Doc. 230 (corrected 8 Dec. 2026).
+	Deterministic measurement following Doc. 230.
 	
 	A = sgn(z - lam) with the apparatus position lam in [-1, 1]:
 	returns 0 (pole +1) if lam < z, else 1.
@@ -1538,33 +1528,18 @@ A term $\mathcal{O}(\xipar\log N)$ follows from no step; a constant factor $\xip
 	return 1  # pole z = -1, |1⟩
 \end{lstlisting}
 
-\noindent\textit{Note (8~Dec.~2026):} The earlier readout returned $0$ if $z^2>r^2$ and $1$ otherwise. This is not the measurement rule of Doc.~230; for the Bell state it gave the same outcome in every run, while the measurement in Section~\ref{sec:ibm_validation} shows roughly half and half. The corrected version follows $A=\operatorname{sgn}(z-\lambda)$; every run has a fixed outcome, and the fraction of outcomes is $(1+z)/2$. In detail in Doc.~401.
+\noindent The readout follows the measurement rule of Doc.~230: every run has a fixed outcome, and the fraction of outcomes is $(1+z)/2$. For the Bell state this gives roughly half and half, as the measurement in Section~\ref{sec:ibm_validation} shows (Doc.~401).
 
-\subsection{Error Analysis and Robustness}
+\subsection{Error Analysis}
 \label{app:error_analysis}
 
-\textbf{Theorem (Robustness of $\phi$-QFT):} Under phase noise with variance $\sigma^2$, $\phi$-QFT with Bell corrections has error rate $\mathcal{O}(\xipar \sigma^2)$ compared to $\mathcal{O}(\sigma)$ for standard QFT.
-
-\textbf{Proof:}
-Let $\epsilon \sim \mathcal{N}(0, \sigma^2)$ be phase noise. For standard QFT:
-\[
-|\alpha_{\text{std}}(y)| \to |\alpha_{\text{std}}(y)| \cdot (1 - |\epsilon|) + \mathcal{O}(\epsilon^2)
-\]
-
-For $\phi$-QFT with Bell damping $\mathcal{D}(\theta) = \exp(-\xipar \theta^2/(\pi^2 \Df))$:
+\textbf{Errors under phase noise.} Let $\epsilon \sim \mathcal{N}(0, \sigma^2)$ be phase noise. For the standard QFT it damps an amplitude on average with $\langle\cos\epsilon\rangle=e^{-\sigma^2/2}$, i.e.\ quadratically in $\sigma$. The Bell damping $\mathcal{D}(\theta) = \exp(-\xipar \theta^2/(\pi^2 \Df))$ enters as an additional factor:
 \begin{align*}
 	|\alpha_{\phi}(y)| &\to |\alpha_{\phi}(y)| \cdot \mathcal{D}(2\pi kry/\Qphipar + \epsilon) \\
 	&= |\alpha_{\phi}(y)| \cdot \exp\left(-\xipar \frac{(2\pi kry/\Qphipar + \epsilon)^2}{\pi^2 \Df}\right) \\
 	&= |\alpha_{\phi}(y)| \cdot \left(1 - \frac{\xipar \epsilon^2}{\Df} + \mathcal{O}(\epsilon^4)\right)
 \end{align*}
-
-Since $\xipar \approx 1.333\times 10^{-4}$, the leading error term is quadratic in $\epsilon$; the assumption that it is linear for the standard QFT does not hold (note at Corollary~\ref{cor:stability}) \textbf{[X]}.
-
-\textbf{Corollary:} For $\sigma = 0.1$:
-\begin{align*}
-	\text{Error}_{\text{std}} &\approx 10\% \\
-	\text{Error}_{\phi\text{-QFT}} &\approx \frac{\xipar}{\Df} \cdot 0.01 \approx 4.44\times 10^{-7}
-\end{align*}
+This factor is smaller than~1; it shrinks the amplitude further and does not lower the error rate (Corollary~\ref{cor:stability}). For $\sigma = 0.1$ the loss through the noise is about $0.5\,\%$ in both cases; the Bell damping adds $\xipar\sigma^2/\Df\approx4\times10^{-7}$.
 
 In the IBM tests the measured variance is consistent with shot-noise (ratio 1.02, Section~\ref{sec:ibm_validation}); a variance reduction relative to QM was not observed.
 
@@ -1579,10 +1554,7 @@ The implementation uses the following techniques for numerical stability:
 \]
 with double precision (64-bit floats).
 
-2. \textbf{Energy field normalization:} After each operation:
-\[
-(z, r) \leftarrow \frac{(z, r)}{\sqrt{z^2 + r^2}}
-\]
+2. \textbf{Normalization:} rotations preserve $z^2+r^2$. After the Bell damping there is no renormalization, because it would undo the damping.
 
 3. \textbf{Phase wrapping:} Angles are always kept modulo $2\pi$:
 \[

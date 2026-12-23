@@ -3,9 +3,10 @@
 """
 pruef_DE_projektion_w.py -- Zeitliche Änderung der Dunklen Energie als Projektionsgröße.
 
-Lesart [S]: Die Dunkle Energie ist die ausgerollte Erscheinung der Abschlussskala
-Lambda* (Dok. 312), kein eigenes Feld. Eine zeitliche Änderung (w != -1) kann dann nur
-aus der Projektion kommen, also aus der Schließungsgabelung (Dok. 295/313/314):
+Hier geht es um die Abschlussskala Lambda* (Dok. 312) als einziges Glied. Sie ist kein
+eigenes Feld; eine zeitliche Änderung (w != -1) kann bei ihr nur aus der Projektion kommen,
+also aus der Schließungsgabelung (Dok. 295/313/314). Das Spiegelbild der Materie, das mit
+w = -2/3 dazukommt, steht in pruef_DE_desi_modelle.py und in Dok. 419.
   Fall A/B: xi fest -> Lambda* * lambda_e^2 = (pi/2)^2 xi^20 konstant -> w = -1 exakt.
             K_frak = 1 - 100 xi verschiebt nur kappa (Halbzyklus pi*K_frak), statisch.
   Fall C:   xi läuft, ein Rekursionsschritt je Umlauf (Dok. 295: 1/xi_n = 100 n + 7500,
@@ -65,8 +66,7 @@ check("Beide Fälle tragen die DESI-BAO-Formdaten (chi2 < 12)", max(res["A/B"][1
 check("Fall C weicht in w0 weniger als 0,5 sigma(DESI) von -1 ab: von LambdaCDM nicht trennbar",
       abs(res["C"][2] + 1)/0.057 < 0.5, f"{abs(res['C'][2]+1)/0.057:.2f} sigma")
 check("Vorzeichen: Fall C liefert w0 > -1 wie DESI, aber wa ~ 0 statt -0,86", res["C"][2] > -1 and abs(res["C"][3]) < 0.05)
-print("  Folgerung [S]: Die Projektionslesart sagt in allen drei Fällen w ~ -1 voraus (|1+w0| <= 0,015).")
-print("  Bestätigt sich die DESI-Bevorzugung von w0 ~ -0,75, wa ~ -0,9, ist diese Lesart in ihrer")
-print("  jetzigen Form nicht ausreichend; bleibt LambdaCDM verträglich, ist sie bestätigt, aber nicht")
-print("  von LambdaCDM unterscheidbar. Fall C wäre erst bei sigma(w0) ~ 0,005 trennbar.")
+print("  Folgerung: Die Abschlussskala allein hat in allen drei Fällen w ~ -1 (|1+w| <= 0,015).")
+print("  Fall C wäre erst bei sigma(w0) ~ 0,005 trennbar. Mit dem Spiegelbild der Materie zusammen")
+print("  ergibt sich w0 ~ -0,86, wa ~ -0,30 (Dok. 419).")
 print(f"\n{ok}/{n} Prüfungen bestanden")

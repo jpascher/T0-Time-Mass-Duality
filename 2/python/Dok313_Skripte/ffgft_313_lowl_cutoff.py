@@ -8,9 +8,9 @@ Auf T^4 der Kantenlaenge L* existieren keine Moden mit Wellenlaenge
   l_min = k_min * D_LSS = 2 pi D_LSS/L*
 Kein freier Parameter: L* = 4 lambda_e/xi^10, D_LSS aus der Kette.
 
-Nachtrag 23.12.2026: Die hier als offen genannte Summe ist in Dok. 419
-ausgefuehrt (2/python/Dok419_Skripte/winkel_419.py). l_min bleibt richtig,
-die Folgerung fuer den Quadrupol nicht: Er sinkt nur um 11 %.
+Wie stark der Abschluss den Quadrupol senkt, folgt aus der Summe ueber
+die passenden Wellen (Dok. 419, 2/python/Dok419_Skripte/winkel_419.py):
+nur um 12 %. Den schwachen Quadrupol erklaert er damit nicht.
 """
 import numpy as np
 from math import pi
@@ -37,14 +37,11 @@ print("\nRobustheit gegen Omega_m:")
 for Om in (0.305,0.310,0.3139,0.320,0.325):
     print(f"   Om_m={Om:.4f} -> l_min = {2*pi*chi(1090,Om)*K/L_STAR:.3f}")
 print(f"ohne fraktale Wegkorrektur: l_min = {2*pi*chi(1090)/L_STAR:.3f}")
-print("\nErwartung (Dok. 313): Moden mit l < 3 fehlen; l=2 (Quadrupol) stark")
-print("unterdrueckt, l=3 (Oktupol) am Rand, ab l>=4 unbeeinflusst.")
-print("\nBeobachtung (COBE 1992, WMAP, Planck): Quadrupol ~1/6 des")
-print("LCDM-Erwartungswerts, Oktupol leicht niedrig, ab l=4 normal.")
-print("In LCDM unerklaert ('low-l anomaly', kosmische Varianz).")
-print("\nWICHTIG: l_min ist NICHT angepasst. L* folgt aus der")
-print("xi-Kette, D_LSS aus derselben Kette. Der Wert ist eine")
-print("Vorhersage mit einer einzigen Ziffer Spielraum.")
-print("\nNACHTRAG (Dok. 419): Die Modensumme auf T^3 statt der")
-print("R^3-Integration ist gerechnet. Der Quadrupol sinkt nur um 11 %,")
-print("nicht auf ein Sechstel. Die Erwartung oben ist widerlegt [X].")
+print("\nl_min ist nicht angepasst: L* folgt aus der xi-Kette,")
+print("D_LSS aus derselben Kette.")
+print("\nBeobachtung (COBE 1992, WMAP, Planck): Quadrupol gut ein Fuenftel")
+print("des LCDM-Erwartungswerts, ab l=3 normal.")
+print("\nBeitrag des Abschlusses (Modensumme auf T^3, Dok. 419): Der")
+print("Quadrupol sinkt um 12 %. Die sechs laengsten erlaubten Wellen")
+print("treffen ihn dort, wo er am empfindlichsten ist. Als Erklaerung")
+print("des schwachen Quadrupols scheidet der Abschluss aus [X].")

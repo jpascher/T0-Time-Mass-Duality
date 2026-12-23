@@ -2,12 +2,12 @@
 und Halt des homogenen Kollapses an der Dichtegrenze.
 
 Voraussetzungen (Status im Dokument):
-  * harte Dichtegrenze rho <= rho_max je Zelle (Dok. 306, E <= 1/T0)
+  * Dichtegrenze rho_max = 3/(8 pi) xi^-2 aus der kleinsten Zeit T0 = xi t_P (Dok. 412)
   * homogenes Inneres (Oppenheimer-Snyder-Typ), k = 0
   * lokale Energieerhaltung  rho' = -3 H (rho + p)
   * effektive Friedmann-Gleichung  H^2 = (8 pi G/3) rho f(rho),
-    f(0) = 1 (ART bei kleiner Dichte); f selbst ist nicht hergeleitet.
-Einheiten: G = c = 1 (Planck), rho_max = xi^-4 mit xi = 4/30000.
+    f(0) = 1 (ART bei kleiner Dichte); die Form f = 1 - rho/rho_max folgt in Dok. 412.
+Einheiten: G = c = 1 (Planck), rho_max = 3/(8 pi) xi^-2 mit xi = 4/30000.
 """
 import sympy as sp
 import numpy as np
@@ -39,7 +39,7 @@ check("Hdot = -4 pi G (rho+p)(f + rho f')", sp.simplify(Hdot - target) == 0)
 check("rho' = 0 an der Grenze erzwingt H = 0 (rho+p > 0)",
       sp.solve(sp.Eq(rhodot.subs(rho, rm), 0), H) == [0])
 
-# 3 Quadratische Minimalform f = 1 - rho/rho_max: Umkehr mit Hdot > 0
+# 3 Form aus Dok. 412, f = 1 - rho/rho_max: Umkehr mit Hdot > 0
 fq = 1 - rho / rm
 Hdot_q = target.subs(f(rho), fq).doit()
 Hdot_b = sp.simplify(Hdot_q.subs(rho, rm))
@@ -63,7 +63,7 @@ check("rho_eff + p_eff < 0 fuer rho > rho_max/2 (Staub)",
 
 # 7 Numerischer Kollaps (Staub, quadratische Form): rho bleibt <= rho_max, Umkehr, K beschraenkt
 xi = 4 / 30000
-rmax = xi ** -4
+rmax = 3 / (8 * np.pi) * xi ** -2
 
 
 def rhs(t, y):
@@ -87,12 +87,14 @@ check("K_max = 192 pi^2 rho_max^2 an der Umkehr (num., 1e-4)",
       abs(K.max() / Kb - 1) < 1e-4)
 print(f"   rho_max = {rmax:.4e}, K_max(innen) = {K.max():.4e}, "
       f"K_aussen = {256/3*np.pi**2*rmax**2:.4e} (Planck-Einheiten)")
+check("Schranken in xi: innen 27 xi^-4, aussen 12 xi^-4",
+      abs(Kb * xi**4 - 27) < 1e-9 and abs(256 / 3 * np.pi**2 * rmax**2 * xi**4 - 12) < 1e-9)
 
 # 8 Grenzmasse: Kugel der Dichte rho_max liegt ab M_krit in ihrem Horizont
 Mk = sp.solve(sp.Eq((3 * M / (4 * sp.pi * rm)) ** sp.Rational(1, 3), 2 * G * M), M)[0]
 mk = float(Mk.subs({G: 1, rm: rmax})) * 2.176434e-8
 print(f"   M_krit = {mk:.3e} kg")
-check("M_krit ~ 7e-17 kg", 6e-17 < mk < 8e-17)
+check("M_krit = xi/2 Planckmassen, 1,5e-12 kg", abs(mk / 2.176434e-8 / (xi / 2) - 1) < 1e-9)
 
 # 9 Kernmodell aus Abschnitt 8: m(r) = b r^3/(r^2+a^2)^(3/2), rho(0) = 3M/(4 pi a^3)
 a_, rr = sp.symbols("a r_", positive=True)
@@ -123,12 +125,13 @@ check("2Gm/R maximal bei rho = rho_max/4", sp.solve(sp.diff(gx, x), x) == [sp.Ra
 Mtr = sp.solve(sp.Eq(gx.subs(x, sp.Rational(1, 4)), 1), M)[0]
 mtr = float(Mtr.subs({G: 1, rm: rmax})) * 2.176434e-8
 print(f"   Horizontschwelle M = {mtr:.3e} kg")
-check("Horizont bildet sich erst ab ~2e-16 kg", 1.9e-16 < mtr < 2.2e-16)
+check("Horizont bildet sich erst ab 8/(3 sqrt 3) xi = 1,54 xi Planckmassen, 4,5e-12 kg",
+      abs(mtr / 2.176434e-8 / (8 / (3 * np.sqrt(3)) * xi) - 1) < 1e-9)
 from scipy.optimize import brentq
 Ms = 1.98847e30 / 2.176434e-8
-g = lambda xx: 2 * Ms * (1 - xx) * (4 * np.pi * xx * rmax / (3 * Ms)) ** (1 / 3)
-lin = brentq(lambda L: g(1 - 10**L) - 1, -300, np.log10(0.75))
-print(f"   1 Sonnenmasse: innerer Horizont bei 1 - rho/rho_max = 10^{lin:.2f}")
-check("Sonnenmasse: innerer Horizont kurz vor der Umkehr (1-rho/rho_max < 1e-10)", lin < -10)
+g = lambda d: 2 * Ms * d * (4 * np.pi * (1 - d) * rmax / (3 * Ms)) ** (1 / 3)      # d = 1 - rho/rho_max
+lin = brentq(lambda L: g(10**L) - 1, -60, np.log10(0.75))
+print(f"   1 Sonnenmasse: innerer Horizont bei 1 - rho/rho_max = {10**lin:.1e}")
+check("Sonnenmasse: innerer Horizont kurz vor der Umkehr, 1 - rho/rho_max = 8e-29", 7.9e-29 < 10**lin < 8.3e-29)
 
 print(f"\n{ok}/{tot} PASS")
