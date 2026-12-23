@@ -65,6 +65,35 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
+
+Im Bullet Cluster fliegt jetzt auch das Gas mit. Es bleibt von selbst dort zurück, wo man es sieht, denn Gas stößt und Ladung nicht. Auch die
+Stoßfront kommt heraus. In Wirklichkeit ist das Gas aber heißer als gerechnet, und warum, ist offen.
+
+Für Scheibengalaxien genügt eine Regel, wo Dok. 417 zwei brauchte: die Höfe, die um sternbildende Galaxien gemessen sind. Damit stimmen die
+Drehkurven von kleinen bis zu großen Galaxien auf rund zehn Prozent, ohne dass etwas angepasst ist.
+
+[PDF auf Deutsch](2/pdf/420_Gas_Galaxien_De.pdf) ·
+[PDF auf Englisch](2/pdf/420_Gas_Galaxien_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/420_Gas_Galaxien_De.tex) · [Python und C](2/python/Dok420_Skripte/)
+
+## Der Massenlauf im Gleichgewicht (Dok. 419) · 23. Dezember 2026
+
+In Dok. 417 gingen drei Bedingungen des Korpus um ein halbes Prozent nicht auf. Dok. 419 zeigt, warum: Sie gelten nicht heute, sondern in der einen
+Epoche, in der H = c/R* ist, und der Defekt 1/75 gehört dazu. So gestellt trifft der Halbzyklus die Messungen, ohne dass etwas angepasst ist.
+
+In derselben Epoche stehen Masse und Zeit im Gleichgewicht. Damit liegt der ganze Massenlauf fest, auch die Menge der Materie. Frei bleibt, wann wir
+leben. Dieser Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell und braucht eine freie Zahl weniger. Das
+Gleichgewicht ist allerdings erst an diesen Messungen aufgefallen, und schwache Linsen sehen etwas weniger Struktur, als es verlangt. Genauere Daten
+können es widerlegen.
+
+Der geschlossene Raum erklärt nicht, warum die Hintergrundstrahlung auf den größten Winkeln so ruhig ist. Ob es ihn gibt, entscheidet die Karte des
+Himmels nicht.
+
+[PDF auf Deutsch](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
+[PDF auf Englisch](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_De.tex) · [Python](2/python/Dok419_Skripte/)
+
 ## Wie sich die Ladung bewegt (Dok. 418) · 23. Dezember 2026
 
 Dok. 418 bearbeitet, was Dok. 417 offen ließ. Was geschieht, wo sich zwei Ströme der Ladung treffen? Die Phase allein kann das nicht beschreiben. Mit dem
@@ -88,7 +117,8 @@ werden. Die FFGFT hat es schon: die Erhaltungsgröße des Zeitzyklus aus Dok. 41
 
 Der Massenlauf besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spiegelbild unter dem Tausch von Masse und Zeit. Das Spiegelbild des
 Lichts ist die Abschlussskala aus Dok. 312. Mit H₀ aus ξ passt das zu Hintergrundstrahlung, DESI, Supernovae und Lichtablenkung besser als das
-Λ-Modell, bei gleich vielen freien Zahlen. Ein Beweis ist das nicht, und der Halbzyklus aus Dok. 313 geht dabei nur auf ein halbes Prozent auf.
+Λ-Modell, bei gleich vielen freien Zahlen. Ein Beweis ist das nicht, und der Halbzyklus aus Dok. 313 geht dabei nur auf ein halbes Prozent auf. Den Grund
+nennt Dok. 419.
 
 Dieselbe Ladung erklärt den sichtbaren Anteil in Galaxienhaufen und den Ort des Linsenbilds im Bullet Cluster. Das Gesetz aus Dok. 416 bleibt als
 Beschreibung der Galaxien, nicht als eigene Kraft. Wie sich die Ladung bewegt und woher a₀ kommt, steht in Dok. 418.

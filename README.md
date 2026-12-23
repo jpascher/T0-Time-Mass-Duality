@@ -63,6 +63,33 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Gas and galaxies (Doc. 420) · 23 December 2026
+
+In the Bullet Cluster the gas now takes part in the flight. It stays behind by itself where it is seen, because gas collides and charge does not. The
+shock front comes out as well. In reality, however, the gas is hotter than calculated, and the reason is open.
+
+For disc galaxies one rule is enough where Doc. 417 needed two: the haloes that have been measured around star-forming galaxies. With them the rotation
+curves agree from small to large galaxies to within about ten per cent, without anything being adjusted.
+
+[English PDF](2/pdf/420_Gas_Galaxien_En.pdf) ·
+[German PDF](2/pdf/420_Gas_Galaxien_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/420_Gas_Galaxien_En.tex) · [Python and C](2/python/Dok420_Skripte/)
+
+## The mass drift in equilibrium (Doc. 419) · 23 December 2026
+
+In Doc. 417 three conditions of the corpus missed each other by half a percent. Doc. 419 shows why: they hold not today but in the one epoch in which
+H = c/R*, and the defect 1/75 belongs to them. Put in this way, the half cycle matches the measurements without anything being adjusted.
+
+In the same epoch mass and time are in equilibrium. This fixes the whole mass drift, including the amount of matter. What remains free is when we live.
+This course fits the background radiation, DESI and the supernovae better than the Λ model and needs one free number less. The equilibrium was, however,
+noticed only in these measurements, and weak lenses see somewhat less structure than it requires. More precise data can refute it.
+
+The closed space does not explain why the background radiation is so calm at the largest angles. Whether it exists is not decided by the map of the sky.
+
+[English PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
+[German PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_En.tex) · [Python](2/python/Dok419_Skripte/)
+
 ## How the charge moves (Doc. 418) · 23 December 2026
 
 Doc. 418 treats what Doc. 417 left open. What happens where two streams of the charge meet? The phase alone cannot describe that. With the magnitude of
@@ -87,6 +114,7 @@ by the light. FFGFT already has it: the conserved quantity of the time cycle fro
 The mass drift consists of two pairs, matter and light, each with its mirror image under the exchange of mass and time. The mirror image of light is
 the closure scale from Doc. 312. With H₀ from ξ this fits the background radiation, DESI, supernovae and the deflection of light better than the
 Λ model, with the same number of free numbers. That is not a proof, and the half cycle from Doc. 313 comes out only to within half a percent.
+The reason is given in Doc. 419.
 
 The same charge explains the visible share in galaxy clusters and the position of the lens image in the Bullet Cluster. The law from Doc. 416 remains
 as a description of galaxies, not as a force of its own. How the charge moves and where a₀ comes from is shown in Doc. 418.

@@ -2140,3 +2140,46 @@ Nachgezogen sind Dok. 308, 414, 416 und 417.
 
 **Prüfskript:** `2/python/Dok418_Skripte/pruef_418_bewegung.py` (24/24, braucht für einen Teil camb), Simulation `durchflug_418.py` und `durchflug_418.c`, Abbildung `abb_418.py`
 **Register:** R196 (offene Punkte aus Dok. 414, 416 und 417 geschlossen).
+
+## 23. Dezember 2026 — Dok. 419: Der Massenlauf im Gleichgewicht
+
+### Dok. 419 — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel (De/En, je 12 Seiten)
+
+Die drei Bedingungen aus Dok. 309, 312 und 313 gingen in Dok. 417 um 0,5 % nicht auf. Sie waren dort für heute verlangt. Nach Dok. 408 gelten sie in der einen Epoche mit H = c/R*, und der
+Halbzyklus schließt den Defekt 1/75 ein [B]. Ohne jede Vorgabe kommt der Lichtweg bis zu dieser Epoche auf 1,014 ± 0,006 πR*, gefordert sind 1,0135 [K].
+
+In derselben Epoche sind Materie und ihr Spiegelbild gleich groß [SETZUNG], und das Spiegelbild des Lichts trägt die Hälfte: Faktor κ = 3/2 statt 1, wie in Einsteins statischer Lösung für einen
+Raum voller Licht [S]. Damit liegen Umkehrpunkt, Integrationskonstante und Menge der Materie fest [B]; frei bleibt, wann wir leben. Vergleich mit Hintergrundstrahlung, DESI DR2, Pantheon+ und
+ACT: χ² = 34,1 bei vier freien Zahlen, im Λ-Modell 44,3 bei fünf [K]. Mit freier Länge verlangen die Messungen c/R* = 66,68 ± 0,17 km/s/Mpc, aus ξ folgen 66,82 [K]. Vorhersagen: H₀ = 67,96 ± 0,06,
+in der üblichen Beschreibung w₀ ≈ −0,86 und wₐ ≈ −0,30.
+
+Schwache Linsen (KiDS-Legacy, DES Y6, HSC Y3) sehen 2,8 Standardabweichungen weniger Struktur, als das Gleichgewicht verlangt; mit ihnen steht es 42,2 gegen 45,0 [K]. Lässt man eine der
+Bedingungen frei, bleibt es bei gut 37. Alle drei Bedingungen für heute verlangt sind widerlegt [X].
+
+Der geschlossene Raum senkt den Quadrupol der Hintergrundstrahlung um 11 %, nicht auf ein Sechstel, wie Dok. 313 erwartet hatte [X]. Eine Suche an der WMAP-Karte über 120 000 Lagen bis ℓ = 40
+bestätigt ihn nicht und schließt ihn nicht aus [K].
+
+Offen: eine Herleitung des Faktors 3/2 für den flachen Torus, ob das Gleichgewicht genau oder nur auf rund 5 % gilt, die gemeinsame Wirkung [S].
+
+Nachgezogen sind Dok. 312, 313, 404, 415, 417 und 418.
+
+**Prüfskript:** `2/python/Dok419_Skripte/pruef_419_gleichgewicht.py` (38/38, braucht für einen Teil camb), Rechnungen `verlauf_419.py`, `linsen_419.py`, `winkel_419.py`, Abbildungen `abb_419.py`
+**Register:** R197 (Unstimmigkeit der drei Bedingungen aus Dok. 417 geschlossen, Prüfung C3 aus Dok. 312 ausgeführt, Aussagen in Dok. 313 und 415 berichtigt).
+
+## 23. Dezember 2026 — Dok. 420: Gas und Galaxien
+
+### Dok. 420 — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien (De/En, je 10 Seiten)
+
+Das Gas im Bullet Cluster, in Dok. 418 nur eingesetzt, ist mitgerechnet: 230 000 Teilchen, eigenes SPH-Programm. Es bleibt von selbst zurück, beide Gipfel auf rund 35 kpc genau, und die Stoßfront
+kommt mit Machzahl 2,6 heraus, gemessen sind 3,0 ± 0,4 [K]. Zu kalt ist es um ein Drittel, mit der größeren Haufenmasse aus den Linsen um ein Fünftel [K]; der Grund ist offen [S].
+
+Berichtigt ist eine Auslassung in Dok. 418: Die dort benutzte Linsenmessung gibt für den großen Haufen 15,1 × 10¹⁴ Sonnenmassen, angesetzt waren 10 × 10¹⁴. Aus der sichtbaren Materie folgt die Masse
+nicht eindeutig, je nach Reichweite des Gases sind es 10 bis 25 × 10¹⁴ [K].
+
+Für Scheibengalaxien genügt eine Regel statt der zwei aus Dok. 417: die Höfe, die um sternbildende Galaxien gemessen sind [Q]. Sie trifft die Drehkurven ab 3 × 10⁸ Sonnenmassen auf 6 bis 13 %, ohne
+Anpassung [K]. Das Gesetz aus Dok. 416 folgt auch aus ihr, mit a₀ = 0,85 bis 0,95 × 10⁻¹⁰ m/s² [K].
+
+Nachgezogen sind Dok. 417 und 418.
+
+**Prüfskript:** `2/python/Dok420_Skripte/pruef_420_gas_galaxien.py` (19/19), Simulation `gas_420.py` und `gas_420.c`, Rechnung `galaxien_420.py`, Abbildungen `abb_420.py`
+**Register:** R198 (Gas aus Dok. 418 und die zwei Regeln aus Dok. 417 geschlossen).

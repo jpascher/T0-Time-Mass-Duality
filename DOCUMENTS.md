@@ -1,6 +1,6 @@
 # FFGFT — Document list
 
-340 numbered documents (English versions), generated automatically on 2026-12-22 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
+344 numbered documents (English versions), generated automatically on 2026-12-23 from the PDFs in `2/pdf/` and `2/ipi/` with `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Corrections to individual documents are kept in the register, Doc. 190.
 
 | Doc. | Title | PDF |
 |---|---|---|
@@ -355,3 +355,5 @@
 | 416 | Galaxies in Equilibrium — The mass side and the time side balance each other | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |
 | 417 | The Charge of the Time Cycle in the Sky — Peaks of the background radiation, a mass drift in two pairs, clusters and galaxies | [PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) |
 | 418 | How the Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a₀ | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
+| 419 | The Mass Drift in Equilibrium — The conditions on the course in their epoch, weak lenses and the closed space in the sky | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) |
+| 420 | Gas and Galaxies — The passage in the Bullet Cluster with gas, and one rule for all disc galaxies | [PDF](2/pdf/420_Gas_Galaxien_En.pdf) |

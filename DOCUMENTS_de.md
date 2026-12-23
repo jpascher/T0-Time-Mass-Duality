@@ -1,6 +1,6 @@
 # FFGFT — Dokumentenliste
 
-341 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-22 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
+345 nummerierte Dokumente (deutsche Fassungen), automatisch erzeugt am 2026-12-23 aus den PDFs in `2/pdf/` und `2/ipi/` mit `2/python/Werkzeuge/erzeuge_dokumentenliste.py`. Korrekturen zu einzelnen Dokumenten stehen im Register Dok. 190.
 
 | Dok. | Titel | PDF |
 |---|---|---|
@@ -356,3 +356,5 @@
 | 416 | Galaxien im Gleichgewicht — Masseseite und Zeitseite halten sich die Waage | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
 | 417 | Die Ladung des Zeitzyklus am Himmel — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien | [PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) |
 | 418 | Wie sich die Ladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a₀ | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
+| 419 | Der Massenlauf im Gleichgewicht — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) |
+| 420 | Gas und Galaxien — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien | [PDF](2/pdf/420_Gas_Galaxien_De.pdf) |
