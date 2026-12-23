@@ -63,6 +63,38 @@ therefore not derived.
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## How the charge moves (Doc. 418) · 23 December 2026
+
+Doc. 418 treats what Doc. 417 left open. What happens where two streams of the charge meet? The phase alone cannot describe that. With the magnitude of
+the field, which the corpus already has in Doc. 201, the streams pass through each other undisturbed, like matter that does not collide. The rate of this
+field is not the cosmic revolution but that of a mass. Which mass it is remains open.
+
+The passage in the Bullet Cluster has been calculated with 345,000 particles. It compresses both clusters, and afterwards their cores agree within the
+measurement errors. For the large satellites of the Milky Way the mass fits independently determined haloes in six of eight cases.
+
+The acceleration a₀ of the galaxies is twice the attraction at the centre of their haloes. It lies close to the value from ξ but is not a law of nature of its own.
+
+[English PDF](2/pdf/418_Ladung_Bewegung_En.pdf) ·
+[German PDF](2/pdf/418_Ladung_Bewegung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_En.tex) · [Python and C](2/python/Dok418_Skripte/)
+
+## The charge of the time cycle in the sky (Doc. 417) · 23 December 2026
+
+Does FFGFT need dark matter? Doc. 417 calculates the heights of the peaks in the background radiation for the first time, and they give the answer. If
+only ordinary matter attracted, the first peak would be almost three times as high as measured. Something is needed that attracts without being pushed
+by the light. FFGFT already has it: the conserved quantity of the time cycle from Doc. 414. It is not a particle.
+
+The mass drift consists of two pairs, matter and light, each with its mirror image under the exchange of mass and time. The mirror image of light is
+the closure scale from Doc. 312. With H₀ from ξ this fits the background radiation, DESI, supernovae and the deflection of light better than the
+Λ model, with the same number of free numbers. That is not a proof, and the half cycle from Doc. 313 comes out only to within half a percent.
+
+The same charge explains the visible share in galaxy clusters and the position of the lens image in the Bullet Cluster. The law from Doc. 416 remains
+as a description of galaxies, not as a force of its own. How the charge moves and where a₀ comes from is shown in Doc. 418.
+
+[English PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
+[German PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_En.tex) · [Python](2/python/Dok417_Skripte/)
+
 ## Galaxies in equilibrium (Doc. 416) · 22 December 2026, revised 23 December
 
 Why do masses in galaxies attract each other more strongly than their visible matter allows? According to Doc. 416 it is an equilibrium. Two sides
@@ -70,10 +102,10 @@ pull at every place, the mass and the closed space around it, and the two are re
 follows from this. Dark matter as a substance of its own does not occur in it.
 
 The equilibrium is unique, and in the calculation it establishes itself from every starting point. In 147 measured galaxies it matches the accelerations to 4
-to 15 % on average, with the background from ξ and without fitting. The visible matter is then also sufficient for the growth of structure.
+to 15 % on average, with the background from ξ and without fitting.
 
-For planets and star clusters to come out right, a mass may count for the time side only in smoothed form, over about 50 to 250 parsecs. Where this length
-comes from is open. Galaxy clusters, the Bullet Cluster and some dwarf galaxies remain unsolved.
+This equilibrium is not a force of its own. The background radiation, the growth of structure and galaxy clusters need the charge of the time cycle
+(Doc. 417). The earlier statement that the visible matter is sufficient for growth is withdrawn.
 
 [English PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
@@ -81,15 +113,14 @@ comes from is open. Galaxy clusters, the Bullet Cluster and some dwarf galaxies 
 
 ## Mass drift without dark components (Doc. 415) · 22 December 2026
 
-Doc. 415 asks whether FFGFT really needs dark energy and dark matter in a static universe. For the course of the redshift it needs neither. They
-came in through the Friedmann equation, and in a closed space that equation does not follow from Gauss's law.
+Doc. 415 asks whether FFGFT really needs dark energy and dark matter in a static universe. For the course of the redshift alone it needs neither. For
+the peaks of the background radiation it needs the charge of the time cycle, as Doc. 417 shows.
 
-It is replaced by a law that treats mass and time alike and by the light that fills the closed space. If the half cycle is required in addition, the
+For the distances they are replaced by a law that treats mass and time alike and by the light that fills the closed space. If the half cycle is required in addition, the
 course has as many free parameters as the Λ model. It matches the distances from DESI, the supernovae of Pantheon+ and the angle of the background
 radiation equally well. Whether assumptions of the Λ model are contained in the data themselves has been checked; the result does not depend on it.
 
-What this does not solve is why unevenly distributed masses attract each other more strongly than their visible matter allows. This concerns the
-galaxies and the growth of structure.
+Doc. 417 takes this approach further: with the mean density as the drive and with two turning points instead of one.
 
 [English PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
 [German PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
@@ -104,7 +135,7 @@ field law it contradicts the measurements at Saturn, as a pure law of inertia th
 A symmetry goes further. No point on the time cycle is special, and from this a conserved quantity follows. It dilutes like matter but is not a
 particle. The same field also gives the constant term of dark energy. The cosmic share of 0.276, open until now, thus has a carrier.
 
-What is stipulated is that the position on the cycle is a field. How the charge arranges itself in galaxies is open.
+What is stipulated is that the position on the cycle is a field. How the charge shows itself in the sky is calculated in Doc. 417.
 
 [English PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
 [German PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·

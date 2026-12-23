@@ -354,3 +354,5 @@
 | 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a₀, zwei Berichtigungen und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
 | 415 | Massenlauf ohne dunkle Bestandteile — Wo das Λ-Modell hereinkam, und was Dualität und geschlossener Raum stattdessen geben | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
 | 416 | Galaxien im Gleichgewicht — Masseseite und Zeitseite halten sich die Waage | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
+| 417 | Die Ladung des Zeitzyklus am Himmel — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien | [PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) |
+| 418 | Wie sich die Ladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a₀ | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |

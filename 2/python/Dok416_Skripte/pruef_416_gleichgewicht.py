@@ -145,14 +145,14 @@ S=np.array([vsoll(q) for q in(1,4,10)]); fmt=lambda v:" ".join(f"{x:.2f}" for x 
 print(f"     v bei r = 1, 4, 10; Soll {fmt(S)}; "+"; ".join(f"{k}: {fmt(v)}" for k,v in V.items())); ab_=lambda k:np.max(np.abs(V[k]/S-1))
 check("ein Stoff mit fester Menge findet nicht ins Gleichgewicht, nur einer, der entstehen und vergehen kann", all((ab_(k)>.3) if "fest" in k else (ab_(k)<.13) for k in V))
 
-print("--- 7 Wachstum der Strukturen, nur sichtbare Materie, Verlauf aus Dok. 415")
+print("--- 7 Wachstum einzelner Kugeln, nur sichtbare Materie, Verlauf aus Dok. 415 (fuer die wirklichen Anfaenge siehe Dok. 417: dort reicht sie nicht)")
 hh=.684; Mpc=pc*1e6; H0=100*hh*1e3/Mpc; OL=4.15e-5/hh**2; Aq,gq=.582,-.60; nq_=(Aq+1/Aq+gq)/(1-OL*(1+Aq**-4)); cq=OL*nq_/Aq**2; Hh=lambda a:H0*math.sqrt(((Aq/a)+(a/Aq)+gq+cq*((Aq/a)**2+(a/Aq)**2))/nq_)/a; rb0=.02237/hh**2*3*H0**2/(8*math.pi*Gs)
 def wachs(x,d0,zwei=True):
     def f(la,y):
         a=math.exp(la); H=Hh(a); e=1e-4; dlH=(math.log(Hh(a*(1+e)))-math.log(Hh(a*(1-e))))/(2*e); q=4*math.pi*Gs/3*rb0*a**-3*max(y[0],0)*x*Mpc*a; return [y[1],3*q*(math.sqrt(1+2*b0/q) if zwei else 1)/(x*Mpc*a*H*H)-(2+dlH)*y[1]]
     s=solve_ivp(f,[math.log(1/1091),0],[d0,d0],rtol=1e-7,atol=1e-12,events=lambda la,y:y[0]-1); t=s.t_events[0]; return s.y[0,-1],(math.exp(-t[0])-1 if len(t) else None)
 Wx={x:(wachs(x,3e-5),wachs(x,1e-4)) for x in(1,12,30,100)}; print(f"     Newton: {wachs(12,1e-4,False)[0]/1e-4:.0f}-fach. Zwei Seiten, Anfang 3e-5 / 1e-4: "+"; ".join(f"{x} Mpc: "+(f"Unterschied 1 bei z = {u[1]:.1f} / {v[1]:.1f}" if v[1] else f"heute {u[0]:.2f} / {v[0]:.2f}") for x,(u,v) in Wx.items()))
-check("mit den zwei Seiten genuegt die sichtbare Materie fuer das Wachstum, fast unabhaengig vom Anfang", Wx[12][1][1]>.5 and abs(Wx[12][0][0]/Wx[12][1][0]-1)<.1)
+check("einzelne Kugeln mit gleichem Anfang wachsen mit den zwei Seiten genug, fast unabhaengig vom Anfang", Wx[12][1][1]>.5 and abs(Wx[12][0][0]/Wx[12][1][0]-1)<.1)
 
 print("--- 8 Haufen und Bullet Cluster")
 y=Gk*.15*6e14/1250.**2/A0; v=math.sqrt(1+1/y); print(f"     Haufen mit 15 % sichtbarer Masse (6e14 Sonnenmassen in 1,25 Mpc): gesamt/sichtbar {v:.1f} statt {1/.15:.1f}")

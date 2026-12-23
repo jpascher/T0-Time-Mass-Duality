@@ -65,6 +65,38 @@ ist damit nicht hergeleitet.
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Wie sich die Ladung bewegt (Dok. 418) · 23. Dezember 2026
+
+Dok. 418 bearbeitet, was Dok. 417 offen ließ. Was geschieht, wo sich zwei Ströme der Ladung treffen? Die Phase allein kann das nicht beschreiben. Mit dem
+Betrag des Felds, den der Korpus schon in Dok. 201 hat, gehen die Ströme ungestört durcheinander, wie Materie, die nicht zusammenstößt. Der Takt dieses
+Felds ist nicht der kosmische Umlauf, sondern der einer Masse. Welche das ist, bleibt offen.
+
+Der Durchflug im Bullet Cluster ist mit 345 000 Teilchen gerechnet. Er verdichtet beide Haufen, und danach stimmen ihre Kerne im Rahmen der Messfehler.
+Bei den großen Begleitern der Milchstraße passt die Masse in sechs von acht Fällen zu Höfen, die unabhängig davon bestimmt sind.
+
+Die Beschleunigung a₀ der Galaxien ist die doppelte Anziehung in der Mitte ihrer Höfe. Sie liegt nahe am Wert aus ξ, ist aber kein eigenes Naturgesetz.
+
+[PDF auf Deutsch](2/pdf/418_Ladung_Bewegung_De.pdf) ·
+[PDF auf Englisch](2/pdf/418_Ladung_Bewegung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_De.tex) · [Python und C](2/python/Dok418_Skripte/)
+
+## Die Ladung des Zeitzyklus am Himmel (Dok. 417) · 23. Dezember 2026
+
+Braucht die FFGFT Dunkle Materie? Dok. 417 rechnet zum ersten Mal die Höhen der Gipfel in der Hintergrundstrahlung, und sie geben die Antwort. Zöge
+nur die gewöhnliche Materie, wäre der erste Gipfel fast dreimal so hoch wie gemessen. Es braucht etwas, das zieht, ohne vom Licht gestoßen zu
+werden. Die FFGFT hat es schon: die Erhaltungsgröße des Zeitzyklus aus Dok. 414. Ein Teilchen ist sie nicht.
+
+Der Massenlauf besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spiegelbild unter dem Tausch von Masse und Zeit. Das Spiegelbild des
+Lichts ist die Abschlussskala aus Dok. 312. Mit H₀ aus ξ passt das zu Hintergrundstrahlung, DESI, Supernovae und Lichtablenkung besser als das
+Λ-Modell, bei gleich vielen freien Zahlen. Ein Beweis ist das nicht, und der Halbzyklus aus Dok. 313 geht dabei nur auf ein halbes Prozent auf.
+
+Dieselbe Ladung erklärt den sichtbaren Anteil in Galaxienhaufen und den Ort des Linsenbilds im Bullet Cluster. Das Gesetz aus Dok. 416 bleibt als
+Beschreibung der Galaxien, nicht als eigene Kraft. Wie sich die Ladung bewegt und woher a₀ kommt, steht in Dok. 418.
+
+[PDF auf Deutsch](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
+[PDF auf Englisch](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_De.tex) · [Python](2/python/Dok417_Skripte/)
+
 ## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026, überarbeitet am 23. Dezember
 
 Warum ziehen sich Massen in Galaxien stärker an, als ihre sichtbare Materie es zulässt? Nach Dok. 416 ist es ein Gleichgewicht. An jedem Ort
@@ -72,10 +104,10 @@ ziehen zwei Seiten, die Masse und der geschlossene Raum um sie herum, und beide 
 aus Dok. 308. Dunkle Materie als eigener Stoff kommt darin nicht vor.
 
 Das Gleichgewicht ist eindeutig, und in der Rechnung stellt es sich von jedem Anfang her ein. In 147 gemessenen Galaxien trifft es die Beschleunigungen im
-Mittel auf 4 bis 15 %, mit dem Hintergrund aus ξ und ohne Anpassung. Auch für das Wachstum der Strukturen genügt damit die sichtbare Materie.
+Mittel auf 4 bis 15 %, mit dem Hintergrund aus ξ und ohne Anpassung.
 
-Damit Planeten und Sternhaufen stimmen, darf eine Masse für die Zeitseite nur geglättet zählen, über etwa 50 bis 250 Parsec. Woher diese Länge kommt, ist
-offen. Nicht gelöst sind Galaxienhaufen, der Bullet Cluster und einige Zwerggalaxien.
+Eine eigene Kraft ist dieses Gleichgewicht nicht. Für die Hintergrundstrahlung, das Wachstum der Strukturen und die Galaxienhaufen braucht es die Ladung
+des Zeitzyklus (Dok. 417). Die frühere Aussage, die sichtbare Materie genüge für das Wachstum, ist zurückgenommen.
 
 [PDF auf Deutsch](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
@@ -84,15 +116,13 @@ offen. Nicht gelöst sind Galaxienhaufen, der Bullet Cluster und einige Zwerggal
 ## Massenlauf ohne dunkle Bestandteile (Dok. 415) · 22. Dezember 2026
 
 Dok. 415 geht der Frage nach, ob die FFGFT im statischen Universum wirklich Dunkle Energie und Dunkle Materie braucht. Für den Verlauf der
-Rotverschiebung braucht sie beide nicht. Sie kamen mit der Friedmann-Gleichung herein, und die folgt in einem geschlossenen Raum nicht aus dem
-Gaußschen Gesetz.
+Rotverschiebung allein braucht sie beide nicht. Für die Gipfel der Hintergrundstrahlung braucht sie die Ladung des Zeitzyklus, wie Dok. 417 zeigt.
 
-An ihre Stelle treten ein Gesetz, das Masse und Zeit gleich behandelt, und das Licht, das den geschlossenen Raum füllt. Verlangt man dazu den
+Bei den Entfernungen treten an ihre Stelle ein Gesetz, das Masse und Zeit gleich behandelt, und das Licht, das den geschlossenen Raum füllt. Verlangt man dazu den
 Halbzyklus, hat der Verlauf gleich viele freie Zahlen wie das Λ-Modell. Er trifft die Entfernungen von DESI, die Supernovae von Pantheon+ und den
 Winkel der Hintergrundstrahlung ebenso gut. Ob in den Daten selbst Annahmen des Λ-Modells stecken, ist geprüft; das Ergebnis hängt nicht daran.
 
-Nicht gelöst ist damit, warum sich ungleich verteilte Massen stärker anziehen, als ihre sichtbare Materie es zulässt. Das betrifft die Galaxien
-und das Wachstum der Strukturen.
+Dok. 417 führt diesen Ansatz weiter: mit der mittleren Dichte als Antrieb und mit zwei Umkehrpunkten statt einem.
 
 [PDF auf Deutsch](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
 [PDF auf Englisch](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
@@ -108,7 +138,7 @@ Weiter trägt eine Symmetrie. Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, u
 Materie, ist aber kein Teilchen. Dasselbe Feld gibt auch den konstanten Term der Dunklen Energie. Damit hat der bisher offene kosmische Anteil
 von 0,276 einen Träger.
 
-Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Offen ist, wie sich die Ladung in Galaxien anordnet.
+Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Ladung am Himmel zeigt, rechnet Dok. 417.
 
 [PDF auf Deutsch](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
 [PDF auf Englisch](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·

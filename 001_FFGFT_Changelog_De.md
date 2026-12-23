@@ -2071,13 +2071,72 @@ Massenverteilung genau eine Lösung [B], und in der Rechnung stellt sie sich von
 0,14 oder 0,13 dex; der Hintergrund hängt über vier Zehnerpotenzen nicht von der Masse ab [K]. Milchstraße bei der Sonne 203 statt 229 km/s [K].
 
 Planeten und Sternhaufen folgen Newton, wenn eine Masse für die Zeitseite nur geglättet zählt [SETZUNG]. Pal 4, Pal 14 und die Zwerggalaxien verlangen dafür eine Länge
-von etwa 50 bis 250 pc [K]; ξ²R_H = 80 pc liegt darin, ist aber nicht hergeleitet [S]. Für das Wachstum der Strukturen genügt die sichtbare Materie, bei 100 Mpc
-ist es eher zu stark [K].
+von etwa 50 bis 250 pc [K]; ξ²R_H = 80 pc liegt darin, ist aber nicht hergeleitet [S]. Für das Wachstum einzelner Kugeln genügt die sichtbare Materie [K], für das
+wirkliche Universum nicht (Dok. 417) [X].
 
-Nicht gelöst: Galaxienhaufen (3,7- statt 6,7-fach), der Bullet Cluster (Linsenbild am falschen Ort), nahe Begleiter der Milchstraße sowie DF2, DF4 und DF9 [K]. Die Aussage
+Hier nicht gelöst (siehe Dok. 417): Galaxienhaufen (3,7- statt 6,7-fach), der Bullet Cluster (Linsenbild am falschen Ort), nahe Begleiter der Milchstraße sowie DF2, DF4 und DF9 [K]. Die Aussage
 der ersten Fassung, der Ort des Linsenbilds passe, war falsch.
 
 Nachgezogen sind Dok. 308, 414 und 415.
 
 **Prüfskript:** `2/python/Dok416_Skripte/pruef_416_gleichgewicht.py` (26/26), Simulation `sim_416.c`, Abbildung `abb_416.py`
 **Register:** R194 (Kraftgesetz aus Dok. 308 folgt aus dem Gleichgewicht von Masse und Zeit; Aussagen in Dok. 308 und 414 berichtigt).
+
+## 23. Dezember 2026 — Dok. 417: Die Ladung des Zeitzyklus am Himmel
+
+### Dok. 417 — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien (De/En, je 14 Seiten)
+
+Zum ersten Mal sind die Höhen der Gipfel in der Hintergrundstrahlung gerechnet. Zöge nur die gewöhnliche Materie, wäre der erste Gipfel 15 920 statt 5733 µK² hoch und
+läge an der falschen Stelle [K]; dass sie genügt, ist ausgeschlossen [X]. Mit der Ladung des Zeitzyklus aus Dok. 414 stimmen die vier Gipfel auf 1,3 % [K]. Ihr Anteil
+kommt bei 0,268 bis 0,273 heraus, Dok. 414 gab 0,276.
+
+Mit dem Zeitteil des Gaußschen Gesetzes kann eine gleichmäßige Dichte im geschlossenen Raum nicht ruhen; sie treibt den Massenlauf [B]. Was sich zusammenzieht und was den
+Verlauf treibt, ist dieselbe Menge, Verhältnis 0,997 ± 0,005 [K]. Der Verlauf besteht aus zwei Paaren, Materie und Licht mit ihren Spiegelbildern unter m ↔ T̃, jedes mit
+eigenem Umkehrpunkt [SETZUNG]. Das Spiegelbild des Lichts ist die Abschlussskala aus Dok. 312. Der dort offene Faktor κ kommt mit dem Halbzyklus auf 1,05 ± 0,17 [K].
+
+Vergleich mit Hintergrundstrahlung, DESI DR2, Pantheon+ und Linsenstärke (ACT): mit κ = 1 und H₀ aus ξ χ² = 37,6, im Λ-Modell 44,3, bei je fünf freien Zahlen [K]. Der
+Lichtweg kommt dann auf 1,005 ± 0,002 πR_H. Alle drei Bedingungen aus Dok. 309, 312 und 313 zugleich: 44,9 bei vier freien Zahlen [K].
+
+Wachstum und Lichtablenkung stimmen mit der Ladung, mit den zwei Seiten aus Dok. 416 allein nicht [K]. In Galaxienhaufen sind 15,8 % der Masse sichtbar, gemessen sind 15,9 % [K]. Im
+Bullet Cluster liegt das Linsenbild bei den Galaxien; die Stärke seiner Kerne behandelt Dok. 418 [K]. In Galaxien trifft die Ladung die Rotationskurven etwa so gut wie
+das Gesetz aus Dok. 416; dieses ist keine eigene Kraft [X].
+
+Offen: die Abweichung von 0,5 % zwischen den drei Bedingungen und die gemeinsame Wirkung [S]. Umkehrpunkt, Integrationskonstante und der Wert von a₀ stehen in Dok. 418.
+
+Am selben Tag berichtigt: Beim großen Haufen des Bullet Clusters war die Masse in einem Kreis mit einem Messwert für zwei Kreise verglichen, und bei den Zwerggalaxien stand der am
+Himmel gesehene Radius statt des räumlichen (4- bis 140-fache statt 3- bis 105-fache Masse). Das Prüfskript brach ohne camb ab; das ist behoben, das Rechenwerk steht jetzt in
+`rechenwerk_417.py`.
+
+Nachgezogen sind Dok. 308, 312, 313, 404, 408, 409, 414, 415 und 416. Zurückgenommen ist die Aussage in Dok. 415 und 416, das Wachstum der Strukturen komme mit der sichtbaren
+Materie aus.
+
+**Prüfskript:** `2/python/Dok417_Skripte/pruef_417_ladung.py` (36/36, braucht camb), Abbildungen `abb_417.py`
+**Register:** R195 (Höhen der Gipfel aus Dok. 415 und Faktor κ aus Dok. 312 geschlossen; Aussagen in Dok. 415 und 416 berichtigt).
+
+## 23. Dezember 2026 — Dok. 418: Wie sich die Ladung bewegt
+
+### Dok. 418 — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a₀ (De/En, je 11 Seiten)
+
+Dok. 418 bearbeitet die in Dok. 414 und 417 offenen Punkte. Treffen sich zwei Ströme der Ladung, reicht die Phase allein nicht aus. Mit Betrag und Phase, dem Feld aus Dok. 201 [SETZUNG],
+gehen sie durcheinander hindurch wie stoßfreie Materie [B], und das in Dok. 414 gesetzte Minimum von P folgt [B]. Der Umlauf dauert weniger als vier Stunden [Q]; der kosmische
+Umlauf scheidet als Takt der Ladung aus [X].
+
+Der Durchflug im Bullet Cluster ist als Simulation mit 345 000 Teilchen gerechnet, dazu vier Läufe mit anderen Massen, anderem Versatz und anderer Schärfe. Er verdichtet den kleinen Hof
+auf das 1,6- bis 1,7-Fache und den großen auf das 1,2- bis 1,3-Fache. Danach liegen in den Kreisen von 150 kpc 1,48 und 0,65 × 10¹⁴ Sonnenmassen, gemessen sind 1,37 ± 0,12 und
+0,58 ± 0,07 [K].
+
+Für acht Begleiter der Milchstraße folgt die Masse aus Höfen, die unabhängig bestimmt sind, im Mittel auf 14 %; Fornax und Sextans sind um das 2,5-Fache zu schwer gerechnet [K]. Draco
+verlangt einen Hof, der um zwei Standardabweichungen schärfer ist als der Durchschnitt [K].
+
+a₀ ist die doppelte Anziehung in der Mitte der Höfe: 2 × 4,98 statt 2 × 5,17 × 10⁻¹¹ m/s² aus ξ [K]. Als Naturgesetz gilt a₀ = cH₀/2π damit nicht [S]. Vorhersage: in Haufen
+fünfmal so groß, in Galaxien bei z = 2 das 1,6-Fache von heute.
+
+Von Umkehrpunkt und Integrationskonstante des Massenlaufs bleibt mit den drei Bedingungen nur die Menge der Materie als offene Zahl [B]. Als Krümmung des Raums ist die Konstante
+ausgeschlossen, χ² = 155 statt 37,6 [X].
+
+Offen: welche Masse den Takt der Ladung vorgibt, die gemeinsame Wirkung, die 0,5 % zwischen den drei Bedingungen, die zwei Regeln für leichte und schwere Galaxien, Sextans [S].
+
+Nachgezogen sind Dok. 308, 414, 416 und 417.
+
+**Prüfskript:** `2/python/Dok418_Skripte/pruef_418_bewegung.py` (24/24, braucht für einen Teil camb), Simulation `durchflug_418.py` und `durchflug_418.c`, Abbildung `abb_418.py`
+**Register:** R196 (offene Punkte aus Dok. 414, 416 und 417 geschlossen).

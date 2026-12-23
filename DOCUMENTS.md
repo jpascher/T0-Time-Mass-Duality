@@ -353,3 +353,5 @@
 | 414 | Dark Matter as the Charge of the Time Cycle — Transition at a₀, two corrections and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
 | 415 | Mass Drift Without Dark Components — Where the Λ model came in, and what duality and the closed space give instead | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
 | 416 | Galaxies in Equilibrium — The mass side and the time side balance each other | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |
+| 417 | The Charge of the Time Cycle in the Sky — Peaks of the background radiation, a mass drift in two pairs, clusters and galaxies | [PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) |
+| 418 | How the Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a₀ | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
