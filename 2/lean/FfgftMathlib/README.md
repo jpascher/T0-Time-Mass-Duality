@@ -119,12 +119,42 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
     zusätzlich, dass das Vakuum eine endliche Eigenzeit hat
   - Higgs-Potential: Minimum bei |Φ|² > 0 genau für μ² < 0; Restgruppe von Q
   - sin²θ_W = 2/9 gibt 80,41 < M_W < 80,43 GeV
+- `Massenlauf.lean` – Dok. 408, 415, 417, 418, 419
+  - ΛR² = (1 + 3w)/(1 + w): Staub 1, Licht 3/2, und 3/2 nur für w = 1/3
+  - der Verlauf aus Dok. 419, Gl. (3), folgt aus drei Bedingungen in einer Epoche; der Beitrag der
+    Materie ist das Quadrat (√y − 1/√y)², gleich unter y ↔ 1/y, bei y = 1 mit Wert und Steigung null
+  - H = c/R* genau einmal; der Lauf steht nie still; der Lichtweg fällt streng mit x, der Halbzyklus
+    lässt also höchstens ein x zu
+  - erstes Integral von u″ = B₁ sinh(u − u₁) + 2B₂ sinh 2(u − u₂) und Umkehrung; ∫∇² ln m = 0 im
+    geschlossenen Raum; mit dem Zeitteil (u′)² = (8πG/3)ρ̄(m/m₀)²; Wellen k = 2πn/L
+  - nicht bewiesen: der Zahlenwert x = 0,290 und der Vergleich mit Messungen (Prüfskript)
+- `Kollaps.lean` – Dok. 412, 413
+  - H² = (8πG/3)ρ(1 − ρ/ρ_max) aus b → sin(bT₀)/T₀, |H| ≤ 1/(2T₀); Lösung für Staub; Außenraum F
+  - Horizont genau für 27(GM)² ≥ 64T₀², M_min = (8/(3√3))ξm_P, dort Temperatur null
+  - am inneren Horizont ist die erlaubte Rate genau ab GM = 2T₀ überschritten, dem 3√3/4 ≈ 1,299-Fachen
+    der kleinsten Masse
+  - Schichten treffen sich genau für dt_b/d ln m > (2/3)T₀; Stoß v = MT₀/(πx²); Lebensdauer 8πM²/(3T₀)
+- `ZweiSeiten.lean` – Dok. 414, 416, 417, 418
+  - zwei Seiten mit festem Produkt: a = √(a_N² + a_N a₀) mit a₀ = 2a_bg; v⁴ → GMa₀; Newton nahe der Masse
+  - der Fluss ist streng monoton, also höchstens ein Gleichgewicht je Verteilung der Masse
+  - Summe über Umläufe a_N/(1 − e^{−s}) mit Schranken; ρ = −P + √X·J/a³ exakt; c_s² = ε/(2 + 3ε)
+  - P = (X − μ²)²/(2λ) aus Betrag und Phase; ein einziger zusammenlaufender Strom endet nach endlicher
+    Zeit; über einen Streifen addieren sich die Dichten; Gipfel gleich groß oder abwechselnd
+- `Ausrollen.lean` – Dok. 408, 409, 410, 411, 412
+  - ν = n + φ/2π; Schließen genau nach Vielfachen von q; Rand der Karte bei π; q₀ = 1/π für einen
+    Halbzyklus in jeder Epoche
+  - Verschiebung um einen Umlauf selbstadjungiert genau für φ = 0 und φ = π (in Dok. 408 ergänzt)
+  - Gleichbehandlung von m und T̃ erzwingt c = 0, β = 1 − c/2; Welle und Windung geben (−1)^⟨β,Aα⟩
+  - |σ_k| ≤ r_k für fallende Gewichte, schärfer als die Schranke 2r_k/√3 (in Dok. 410 ergänzt)
+  - Einzelmasse für beliebiges κ, endliche Horizontfläche nur für κ = 2; tri-bimaximale Mischung;
+    sin²θ_W = 3/8
 
 ## Prüfung der Prüfung
 
-Kein `sorry`, keine eigenen Axiome. `#print axioms` zeigt für alle 285 Sätze der Module nur die
+Kein `sorry`, keine eigenen Axiome. `#print axioms` zeigt für alle 412 Sätze der Module nur die
 Standardaxiome von Mathlib (`propext`, `Classical.choice`, `Quot.sound`). Sechs absichtlich
 falsche Varianten (etwa sin²θ_W = 3/8 für vier Farben oder m_μ/m_e = 206 aus der Leiter) hat
-der Prüfkern mit denselben Taktiken abgelehnt.
+der Prüfkern mit denselben Taktiken abgelehnt. Für die vier Module zu Dok. 408–419 (127 Sätze) waren
+es zehn weitere, etwa der Faktor 4/3 statt 3/2 für Licht oder 63 statt 64 in der Horizontbedingung.
 
 Numerische Integrale (χ² gegen DESI, η∞) bleiben in `2/python/DunkleEnergie_Skripte/`.

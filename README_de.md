@@ -92,7 +92,7 @@ Himmels nicht.
 
 [PDF auf Deutsch](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_De.tex) · [Python](2/python/Dok419_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_De.tex) · [Python](2/python/Dok419_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## Wie sich die Ladung bewegt (Dok. 418) · 23. Dezember 2026
 
@@ -107,7 +107,7 @@ Die Beschleunigung a₀ der Galaxien ist die doppelte Anziehung in der Mitte ihr
 
 [PDF auf Deutsch](2/pdf/418_Ladung_Bewegung_De.pdf) ·
 [PDF auf Englisch](2/pdf/418_Ladung_Bewegung_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_De.tex) · [Python und C](2/python/Dok418_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_De.tex) · [Python und C](2/python/Dok418_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## Die Ladung des Zeitzyklus am Himmel (Dok. 417) · 23. Dezember 2026
 
@@ -125,7 +125,7 @@ Beschreibung der Galaxien, nicht als eigene Kraft. Wie sich die Ladung bewegt un
 
 [PDF auf Deutsch](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
 [PDF auf Englisch](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_De.tex) · [Python](2/python/Dok417_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_De.tex) · [Python](2/python/Dok417_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## Galaxien im Gleichgewicht (Dok. 416) · 22. Dezember 2026, überarbeitet am 23. Dezember
 
@@ -141,7 +141,7 @@ des Zeitzyklus (Dok. 417). Die frühere Aussage, die sichtbare Materie genüge f
 
 [PDF auf Deutsch](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
 [PDF auf Englisch](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_De.tex) · [Python](2/python/Dok416_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_De.tex) · [Python](2/python/Dok416_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## Massenlauf ohne dunkle Bestandteile (Dok. 415) · 22. Dezember 2026
 
@@ -156,7 +156,7 @@ Dok. 417 führt diesen Ansatz weiter: mit der mittleren Dichte als Antrieb und m
 
 [PDF auf Deutsch](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
 [PDF auf Englisch](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_De.tex) · [Python](2/python/Dok415_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_De.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## Dunkle Materie als Ladung des Zeitzyklus (Dok. 414) · 22. Dezember 2026
 
@@ -172,7 +172,7 @@ Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Ladung 
 
 [PDF auf Deutsch](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
 [PDF auf Englisch](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_De.tex) · [Python](2/python/Dok414_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_De.tex) · [Python](2/python/Dok414_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## Wie Schwarze Löcher enden (Dok. 413) · 22. Dezember 2026
 
@@ -188,7 +188,7 @@ Gesetzt ist, wie sich die Gleichung über den Stoß hinweg fortsetzt. Offen sind
 
 [PDF auf Deutsch](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) ·
 [PDF auf Englisch](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_De.tex) · [Python](2/python/Dok413_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_De.tex) · [Python](2/python/Dok413_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
 ## Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen (Dok. 412) · 22. Dezember 2026
 
@@ -204,7 +204,7 @@ von Neutrinos und Quarks, die nicht funktionieren.
 
 [PDF auf Deutsch](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
 [PDF auf Englisch](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_De.tex) · [Python](2/python/Dok412_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_De.tex) · [Python](2/python/Dok412_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
 ## Drei Generationen und ihre Mischung (Dok. 411) · 22. Dezember 2026
 
@@ -220,7 +220,7 @@ Offen bleiben der Cabibbo-Winkel und die Frage, warum die Spiegelung gerade so g
 
 [PDF auf Deutsch](2/pdf/411_Generationen_Mischung_De.pdf) ·
 [PDF auf Englisch](2/pdf/411_Generationen_Mischung_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_De.tex) · [Python](2/python/Dok411_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_De.tex) · [Python](2/python/Dok411_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
 ## Farbe, Kraftfeld und Wirkung (Dok. 410) · 22. Dezember 2026
 
@@ -236,7 +236,7 @@ statischen Einstein-Gleichung überein. Gesetzt bleibt der Rahmen, offen das Inn
 
 [PDF auf Deutsch](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
 [PDF auf Englisch](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_De.tex) · [Python](2/python/Dok410_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_De.tex) · [Python](2/python/Dok410_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
 ## Offene Brücken schließen (Dok. 409) · 22. Dezember 2026
 
@@ -253,7 +253,7 @@ die beiden Restpunkte der Hawking-Rechnung sind erledigt.
 
 [PDF auf Deutsch](2/pdf/409_Offene_Bruecken_De.pdf) ·
 [PDF auf Englisch](2/pdf/409_Offene_Bruecken_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_De.tex) · [Python](2/python/Dok409_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_De.tex) · [Python](2/python/Dok409_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
 ## Vom Eingerollten zum Ausgerollten (Dok. 408) · 22. Dezember 2026
 
@@ -269,7 +269,7 @@ Abschlusslänge, gemessen am mitlaufenden Kammerton. Gesetzt bleibt ihr Zahlenwe
 
 [PDF auf Deutsch](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
 [PDF auf Englisch](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_De.tex) · [Python](2/python/Dok408_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_De.tex) · [Python](2/python/Dok408_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
 ---
 

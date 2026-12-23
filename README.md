@@ -88,7 +88,7 @@ The closed space does not explain why the background radiation is so calm at the
 
 [English PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_En.tex) · [Python](2/python/Dok419_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_En.tex) · [Python](2/python/Dok419_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## How the charge moves (Doc. 418) · 23 December 2026
 
@@ -103,7 +103,7 @@ The acceleration a₀ of the galaxies is twice the attraction at the centre of t
 
 [English PDF](2/pdf/418_Ladung_Bewegung_En.pdf) ·
 [German PDF](2/pdf/418_Ladung_Bewegung_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_En.tex) · [Python and C](2/python/Dok418_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_En.tex) · [Python and C](2/python/Dok418_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## The charge of the time cycle in the sky (Doc. 417) · 23 December 2026
 
@@ -121,7 +121,7 @@ as a description of galaxies, not as a force of its own. How the charge moves an
 
 [English PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
 [German PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_En.tex) · [Python](2/python/Dok417_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/417_Ladung_am_Himmel_En.tex) · [Python](2/python/Dok417_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## Galaxies in equilibrium (Doc. 416) · 22 December 2026, revised 23 December
 
@@ -137,7 +137,7 @@ This equilibrium is not a force of its own. The background radiation, the growth
 
 [English PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) ·
 [German PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_En.tex) · [Python](2/python/Dok416_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/416_Galaxien_Gleichgewicht_En.tex) · [Python](2/python/Dok416_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## Mass drift without dark components (Doc. 415) · 22 December 2026
 
@@ -152,7 +152,7 @@ Doc. 417 takes this approach further: with the mean density as the drive and wit
 
 [English PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
 [German PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_En.tex) · [Python](2/python/Dok415_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_En.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
 ## Dark matter as the charge of the time cycle (Doc. 414) · 22 December 2026
 
@@ -167,7 +167,7 @@ What is stipulated is that the position on the cycle is a field. How the charge 
 
 [English PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
 [German PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_En.tex) · [Python](2/python/Dok414_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/414_Dunkle_Materie_Ladung_En.tex) · [Python](2/python/Dok414_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
 ## How black holes end (Doc. 413) · 22 December 2026
 
@@ -183,7 +183,7 @@ What is stipulated is how the equation continues across the shock. Pressure, rot
 
 [English PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) ·
 [German PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_En.tex) · [Python](2/python/Dok413_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/413_Ende_Schwarzer_Loecher_En.tex) · [Python](2/python/Dok413_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
 ## Collapse with a smallest time and the meeting point of the couplings (Doc. 412) · 22 December 2026
 
@@ -199,7 +199,7 @@ that do not work are recorded as well.
 
 [English PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) ·
 [German PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_En.tex) · [Python](2/python/Dok412_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/412_Kollaps_Kopplungen_En.tex) · [Python](2/python/Dok412_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Kollaps.lean)
 
 ## Three generations and their mixing (Doc. 411) · 22 December 2026
 
@@ -215,7 +215,7 @@ angle remains open, as does the question why the reflection is broken in just th
 
 [English PDF](2/pdf/411_Generationen_Mischung_En.pdf) ·
 [German PDF](2/pdf/411_Generationen_Mischung_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_En.tex) · [Python](2/python/Dok411_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/411_Generationen_Mischung_En.tex) · [Python](2/python/Dok411_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
 ## Colour, force field and action (Doc. 410) · 22 December 2026
 
@@ -231,7 +231,7 @@ equation. The framework remains stipulated, and the interior in a collapse remai
 
 [English PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_En.pdf) ·
 [German PDF](2/pdf/410_Farbe_Kraftfeld_Wirkung_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_En.tex) · [Python](2/python/Dok410_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/410_Farbe_Kraftfeld_Wirkung_En.tex) · [Python](2/python/Dok410_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
 ## Closing open bridges (Doc. 409) · 22 December 2026
 
@@ -248,7 +248,7 @@ two remaining points of the Hawking calculation are settled.
 
 [English PDF](2/pdf/409_Offene_Bruecken_En.pdf) ·
 [German PDF](2/pdf/409_Offene_Bruecken_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_En.tex) · [Python](2/python/Dok409_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/409_Offene_Bruecken_En.tex) · [Python](2/python/Dok409_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean)
 
 ## From rolled-up to unrolled (Doc. 408) · 22 December 2026
 
@@ -263,7 +263,7 @@ against the co-running reference tone. Its numerical value, the cosmic anchor, r
 
 [English PDF](2/pdf/408_Einrollen_Ausrollen_En.pdf) ·
 [German PDF](2/pdf/408_Einrollen_Ausrollen_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_En.tex) · [Python](2/python/Dok408_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/408_Einrollen_Ausrollen_En.tex) · [Python](2/python/Dok408_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean)
 
 ---
 

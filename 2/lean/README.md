@@ -44,6 +44,10 @@ Vier weitere Module prüfen die exakten Bruch- und Körperrechnungen weiterer Do
 
 Die fünf neuen Module verwenden keine zusätzlichen Axiome: `#print axioms` zeigt bei 62 von 68 Sätzen gar keine, bei den übrigen nur die Kernaxiome `propext` und `Quot.sound` und bei einem Satz, der `omega` benutzt, zusätzlich `Classical.choice`. Als Gegenprobe wurden neun absichtlich falsche Varianten (etwa 1151 statt 1152 Automorphismen oder 4/9 statt 2/9) mit denselben Taktiken geprüft; der Prüfkern hat alle neun abgelehnt.
 
+`FfgftPilot/ZweiHaelften.lean` gehört zu Dok. 407: zwei Händigkeiten zu je acht Drehungen, τ = A·B, die gemeinsamen Fixpunkte und die Lie-Algebra der 28 Moden mit dem dort gewählten Vorzeichen.
+
+`FfgftPilot/FarbeFixpunkte.lean` setzt das für Dok. 408 bis 411 fort (22 Sätze). Das Vorzeichen ε(u,v) = (−1)^(u·Av) folgt aus der Dreiheit A allein und erfüllt alle Regeln; die 28 Moden bilden damit eine Lie-Algebra, auf der A ohne Zusatzphase wirkt, und acht Bahnsummen bleiben fest, mit nicht entarteter Killing-Form. Verlangt man, dass A·B die Richtung x₄ festhält, bleibt genau ein Partner B. Die acht Bahnen füllen die acht von null verschiedenen Klassen von D4/(1−A)D4, und acht monomiale 3×3-Matrizen über ℤ[ω] erfüllen alle 64 Kommutatoren: Das ist das Farbtriplett aus Dok. 410, Satz A, treu und irreduzibel. Die Orbits f₂, f₃ und f₄ sind Basen von GF(27) über GF(3), f₁ hat die Summe null. Dass die acht Moden Gluonen und die drei Kopien Generationen sind, ist nicht Gegenstand des Beweises. Vier absichtlich falsche Varianten hat der Prüfkern abgelehnt.
+
 Für die Quark-Faktoren rᵢ aus Dok. 006 gibt es bewusst kein Lean-Modul: Sie sind Strukturwahlen, und ihre Verhältnisse wären reine Bruchrechnung mit den eingegebenen Werten. Ein solcher „Beweis“ würde nur die Eingabe wiederholen und keine Aussage des Dokuments prüfen.
 
 Die GitHub-Action prüft zusätzlich, dass keine Lean-Quelle das Platzhalterwort `sorry` enthält; ein unvollständiger Beweis lässt den Lauf damit scheitern.

@@ -20,3 +20,4 @@ import FfgftPilot.CliffordGF9
 import FfgftPilot.Harmonik
 import FfgftPilot.GF9
 import FfgftPilot.ZweiHaelften
+import FfgftPilot.FarbeFixpunkte

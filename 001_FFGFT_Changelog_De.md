@@ -2183,3 +2183,16 @@ Nachgezogen sind Dok. 417 und 418.
 
 **Prüfskript:** `2/python/Dok420_Skripte/pruef_420_gas_galaxien.py` (19/19), Simulation `gas_420.py` und `gas_420.c`, Rechnung `galaxien_420.py`, Abbildungen `abb_420.py`
 **Register:** R198 (Gas aus Dok. 418 und die zwei Regeln aus Dok. 417 geschlossen).
+
+## 23. Dezember 2026 — Lean-Beweise zu Dok. 408–419
+
+### Fünf neue Module, Marker [L] in zwölf Dokumenten (De+En)
+
+Die mathematischen Schritte aus Dok. 408 bis 419 sind in Lean 4 formal bewiesen: 149 Sätze in fünf Modulen, ohne offene Lücken und ohne eigene Axiome. Lean prüft, ob aus den Voraussetzungen wirklich folgt, was im Dokument steht. Die Setzungen selbst, die Simulationen und die Vergleiche mit Messungen gehören nicht dazu; dafür bleiben die Python-Prüfskripte. An 90 Stellen je Sprache steht jetzt [B][L] statt [B], und jedes Dokument nennt seine Module.
+
+Ein Fehler kam dabei nicht heraus, aber drei Aussagen sind genauer geworden. In Dok. 408 ist die Verschiebung um einen Umlauf nicht nur bei φ = 0 selbstadjungiert, sondern auch bei φ = π. In Dok. 410 gilt für fallende Gewichte sogar |σ_k| ≤ r_k statt 2r_k/√3. In Dok. 413 liegt die Schwelle, ab der eine Störung am inneren Horizont zu schnell wächst, genau bei GM/c³ = 2T₀, dem 1,30-Fachen der kleinsten Masse.
+
+Noch ohne Lean-Beweis sind unter anderem die Eindeutigkeit der statischen Wirkung und Satz C in Dok. 410, die Schrödinger-Gleichung als Grenzfall in Dok. 418 und alle Zahlenwerte, die aus einer Anpassung kommen.
+
+**Lean:** `2/lean/FfgftMathlib/FfgftMathlib/` mit `Massenlauf.lean`, `Kollaps.lean`, `ZweiSeiten.lean`, `Ausrollen.lean` (127 Sätze); `2/lean/Dok339_Pilot/FfgftPilot/FarbeFixpunkte.lean` (22 Sätze). Geprüft mit Lean 4.20.0 und Mathlib v4.20.0; 14 absichtlich falsche Varianten hat der Prüfkern abgelehnt. Die GitHub-Action „Lean-Prüfung“ wiederholt das bei jedem Push.
+**Register:** kein Eintrag.

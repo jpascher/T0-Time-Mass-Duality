@@ -16,3 +16,7 @@ import FfgftMathlib.Operator
 import FfgftMathlib.AlphaEinheiten
 import FfgftMathlib.VierDrittel
 import FfgftMathlib.Grundrelation
+import FfgftMathlib.Massenlauf
+import FfgftMathlib.Kollaps
+import FfgftMathlib.ZweiSeiten
+import FfgftMathlib.Ausrollen
