@@ -2241,3 +2241,11 @@ Der neunte Band der Gesamtserie enthält die Dokumente 396 bis 420 in fünf Teil
 In allen Bänden zeigen Verweise und Zitatnummern jetzt auf das eigene Dokument. Bisher nahm LaTeX bei gleichen Schlüsseln in mehreren Dokumenten den letzten, und einzelne Nummern zeigten auf eine falsche Quelle oder Gleichung. Die Regel steht in `2/Sources/pri-end/T0_preamble_book_schluessel.tex`; Teil 1 bis 8 sind damit neu gesetzt. In Dok. 093 (De) ist das Literaturverzeichnis ergänzt, in Dok. 085 eine Quelle.
 
 Register: kein Eintrag.
+
+## 24. Dezember 2026 — Neutrinos in zwei Büchern
+
+### „Quanten, Bell und Quantenrechner“ und „FFGFT-Narrativ“ (De/En)
+
+Beide Bücher trennen jetzt, was die Algebra festlegt und was Lesart ist. Bewiesen ist die Selbstinversheit der Orbits von ν₁ und ν₂ [B]; dass diese Neutrinos deshalb physikalisch ihre eigenen Antiteilchen sind, ist eine Lesart [S] (Dok. 344). Das Narrativ nennt dazu die zweite Lesart mit drei Dirac-Neutrinos, die Werte für den neutrinolosen doppelten Betazerfall und die aktuelle Spanne der KamLAND-Zen-Grenze.
+
+Register: kein Eintrag, der Punkt steht in R183.
