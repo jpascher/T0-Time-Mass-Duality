@@ -1,3 +1,6 @@
+> **Historischer Stand, nicht mehr gültig.** Die Texte beschreiben einen frühen Ansatz. Ein eigenes Faktorisierungsverfahren hat die FFGFT nicht (R65), und schneller als die bekannten klassischen Verfahren ist der Ansatz nicht. Hohe Trefferquoten für „harmonische“ Verhältnisse entstehen schon durch die Breite der Toleranzfenster.
+> Gültig sind [Dok. 176](../2/pdf/176_T0_Shor_Photon_De.pdf), [Dok. 253](../2/pdf/253_Xi_Zahlenraum_Analyse_De.pdf) und [Dok. 343](../2/pdf/343_Zeta_Galois_FFGFT_De.pdf).
+
 # ξ-Harmonische Quantentheorie: Vollständige Entwicklung
 
 ## Ausgangsfrage: FFT-Spektral-Theorie für Zahlen

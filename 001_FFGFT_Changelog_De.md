@@ -2249,3 +2249,15 @@ Register: kein Eintrag.
 Beide Bücher trennen jetzt, was die Algebra festlegt und was Lesart ist. Bewiesen ist die Selbstinversheit der Orbits von ν₁ und ν₂ [B]; dass diese Neutrinos deshalb physikalisch ihre eigenen Antiteilchen sind, ist eine Lesart [S] (Dok. 344). Das Narrativ nennt dazu die zweite Lesart mit drei Dirac-Neutrinos, die Werte für den neutrinolosen doppelten Betazerfall und die aktuelle Spanne der KamLAND-Zen-Grenze.
 
 Register: kein Eintrag, der Punkt steht in R183.
+
+## 24. Dezember 2026 — Webseiten, READMEs und Kurzfassung auf dem Stand R198
+
+### Dok. 384 — FFGFT in Kurzfassung (De/En, je 24 Seiten)
+
+Die Kurzfassung reicht jetzt bis Dok. 420. Neu gefasst sind der kosmische Sektor (Verlauf der Massen, Dok. 415 bis 419) und die Dunkle Materie als Ladung des Zeitzyklus (Dok. 414, 417, 418, 420). Im elektroschwachen Sektor gelten 2/9 und 11/8 als Näherungen. Die zweite, abweichende Statuslegende ist entfallen. Die HTML-Fassung zeigt jetzt auch die verbindliche Legende. Prüfskript `2/python/Dok384_Skripte/pruef_384_zusammenfassung.py` 121/121. Teil 8 der Gesamtserie enthält noch die Fassung davor.
+
+### Webseiten und Textdateien
+
+Die Seiten unter `2/html/` und die Startseite zeigen H₀ in der Form mit Exponent 10 statt 41/4, 2/9 und 11/8 als Näherungen und den Verlauf der Massen statt eines ausgeklammerten kosmischen Sektors. Die Einordnung in README De/En ist nachgezogen, `CITATION.cff` nennt v1.5.4. Frühe Textdateien in `2/` und `rsa/` tragen oben den Hinweis „Historischer Stand“ mit Verweis auf die gültigen Dokumente; `rsa/harmonic_eulerEn.md` ist jetzt englisch.
+
+Register: kein Eintrag, die Punkte stehen in R153, R160, R161, R174 und R192 bis R198.

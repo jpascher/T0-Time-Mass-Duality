@@ -1,3 +1,6 @@
+> **Historischer Stand, nicht mehr gültig.** Der Text stammt aus der Frühzeit des T0-Modells. Energieverlust des Lichts und eine von der Wellenlänge abhängige Rotverschiebung vertritt die FFGFT nicht mehr: Die Rotverschiebung ist für alle Wellenlängen gleich.
+> Gültig sind die [Kurzfassung, Dok. 384](pdf/384_FFGFT_Kurzfassung_De.pdf) und [Dok. 392](pdf/392_Darstellungen_Trennung_De.pdf).
+
 # Ontologische Grundlagen: T0-Modell vs. Standardmodell
 
 ## Einleitung

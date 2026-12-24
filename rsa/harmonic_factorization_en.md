@@ -1,3 +1,6 @@
+> **Historical document, no longer valid.** The text describes an early approach. FFGFT has no factorisation method of its own (R65), and the approach is not faster than the known classical methods. High hit rates for "harmonic" ratios already arise from the width of the tolerance windows.
+> Valid are [Doc. 176](../2/pdf/176_T0_Shor_Photon_En.pdf), [Doc. 253](../2/pdf/253_Xi_Zahlenraum_Analyse_En.pdf) and [Doc. 343](../2/pdf/343_Zeta_Galois_FFGFT_En.pdf).
+
 # Harmonic Factorization: The Music of Mathematics
 ## Extended Research and the Logarithmic Breakthrough
 

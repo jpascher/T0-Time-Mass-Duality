@@ -1,3 +1,6 @@
+> **Historischer Stand, nicht mehr gültig.** Diese Datei ist der Entwurf vom Juli 2026. Eine Auflösung der Hubble-Spannung beansprucht die FFGFT nicht mehr (R174).
+> Gültig sind [Dok. 309](pdf/309_Skalenanker_LCDM_FFGFT_De.pdf) und für den Verlauf der Massen [Dok. 419](pdf/419_Massenlauf_Gleichgewicht_De.pdf).
+
 # Dok. 309 — Das Skalenanker-Problem: ΛCDM und FFGFT im Vergleich
 
 **Entwurf — Johann Pascher, Juli 2026**

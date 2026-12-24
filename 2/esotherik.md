@@ -1,3 +1,5 @@
+> **Historischer Stand, nicht mehr gültig.** Gesprächsprotokoll aus der Frühzeit des T0-Modells, kein Dokument des Korpus.
+> Den heutigen Stand gibt die [Kurzfassung, Dok. 384](pdf/384_FFGFT_Kurzfassung_De.pdf) wieder.
 
 # Konversation über das T0-Modell und physikalische Wechselwirkungen
 

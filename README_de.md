@@ -496,13 +496,13 @@ ist aber prinzipiell messbar (Dok. 230).
 
 ---
 
-## Wo die FFGFT derzeit steht (Stand R150, 9. Oktober 2026)
+## Wo die FFGFT derzeit steht (Stand R198, 24. Dezember 2026)
 
-**Wo die Geometrie die Zahlen festlegt, geht es nur noch um Genauigkeit.** Die Feinstrukturkonstante (1/α = 3700/27, 7,6 ppm), die geladenen Leptonen, die Neutrino-Hierarchie und der Weinberg-Winkel (2/9 on-shell, 0,4 %) folgen aus ξ und der T⁴/Z₃-Geometrie. Beim Higgs ist es ebenso: Die Spurregel M_W² + M_Z² + m_h² = v²/2 (Dok. 373) liefert mit gemessenem W, Z und v m_h ≈ 124,7 GeV gegenüber gemessenen 125,2 GeV. Größenordnung und Wert sind getroffen; offen ist nur der Rest von 0,5 %, der vermutlich an der Definition von v hängt (R112).
+**Wo die Geometrie die Zahlen festlegt, geht es nur noch um Genauigkeit.** Die Feinstrukturkonstante (1/α = 3700/27, 7,6 ppm), die geladenen Leptonen und die Neutrino-Hierarchie folgen aus ξ und der T⁴/Z₃-Geometrie. Im elektroschwachen Sektor gelten die einfachen Brüche nur als Näherung: Der Weinberg-Winkel 2/9 (on-shell) trifft auf 0,4 %, m_h/M_Z = 11/8 und die Spurregel M_W² + M_Z² + m_h² = v²/2 (Dok. 373) auf Prozentniveau. Als exakte Werte sind 2/9 und 11/8 durch die Messungen von 2026 ausgeschlossen (R160, R161). Offen ist, ob sie führende Terme mit einer gemeinsamen kleinen Korrektur sind.
 
 **Bei den Quarks lautet die Frage nicht „wie genau?“, sondern „erzwungen oder gewählt?“.** Die Werte werden getroffen: Alle sechs Massen folgen aus rationalen Koeffizienten rᵢ, pᵢ auf 0,3–2 % gegenüber PDG 2024, das Up-Quark auf 5 % innerhalb seiner Messunsicherheit (Dok. 006, `2/python/calc_De.py`), und alle Yukawa-Koeffizienten liegen im Galois-Raster {2, 3, 5, 7, 11, 13} (Dok. 358). Genauer lässt sich dort gar nicht prüfen, denn die Quarkmassen selbst sind nur auf einige Prozent bekannt und hängen von Schema und Skala ab. Offen ist deshalb der Status der Koeffizienten. Bei den Leptonen sind sie durch Wicklungszahlen und Galois-Rekursion festgelegt. Bei den Quarks legen die Quantenzahlen (n, l, j) aus Dok. 006/046 nur Generation und Exponent fest, nicht den Vorfaktor rᵢ (R129), und für die Wicklungszahlen gibt es bisher nur einen Ansatz mit Farbfaktor (Dok. 189). Solange das so ist, bleibt offen, ob die Quark-rᵢ aus der Geometrie folgen oder aus einem Raster gewählt sind, das bei einigen Prozent Toleranz dicht genug ist. Das ist die größte offene Frage der FFGFT.
 
-**Der kosmische Sektor ist bewusst ausgeklammert (P39).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen und sind wegen T̃·m = 1 mit der Expansion entartet; ein statisches Universum ist dadurch nicht ausgeschlossen (R128). Was dort offen bleibt, sind dimensionslose Größen, die sich nicht umdeuten lassen: die Häufigkeiten von ⁴He und D und das Muster der CMB-Peaks.
+**Im kosmischen Sektor gibt es seit Dezember 2026 einen durchgerechneten Verlauf der Massen (Dok. 404, 414–420).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen; wachsende Massen in einem ruhenden Raum sind deshalb mit der Expansion gleichwertig (R128, Dok. 267). Der Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen; schwache Linsen verkleinern den Vorsprung (Dok. 419). Er braucht die Ladung des Zeitzyklus, die am Himmel als Dunkle Materie erscheint (Dok. 414, 417). H₀ ist nicht aus ξ hergeleitet (P20, P39). Offen bleiben unter anderem die Häufigkeiten von ⁴He und D und die gemeinsame Wirkung.
 
 Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korrekturen_De.pdf).
 
@@ -583,7 +583,7 @@ Wrapper in `Sources/wr_standalone_A4/`. A-Serie vollständig kompiliert in
 
 ### Dok. 308 — Der kosmische Sektor der FFGFT
 
-Das Universum ist in der FFGFT statisch. Die Rotverschiebung wächst mit der Strecke, 1+z = e^(ξx), und ist für alle Wellenlängen gleich [K].
+Das Universum ist in der FFGFT statisch. Die Rotverschiebung wächst mit der Strecke und ist für alle Wellenlängen gleich [K]. Die einfache Form 1+z = e^(ξx) ist als Entfernungsgesetz ausgeschlossen (R153); den Verlauf geben Dok. 417 und 419.
 Supernovae, baryonische Oszillationen und Hintergrundtemperatur können zwischen Expansion und statischer Lesart nicht unterscheiden (Dok. 267).
 Dunkle Energie ist ein Artefakt der Expansionslesart; in der statischen entspricht ihr der Verlauf der Massen (Dok. 417).
 

@@ -19,11 +19,11 @@ SRC = os.path.join(ROOT, '2', 'Sources', 'ch')
 META = {
     'De': dict(title='FFGFT in Kurzfassung',
                subtitle='Grundlagen, Ergebnisse und Status nach der Rechenprüfung',
-               date='1. Oktober 2026 (erweitert und neu formatiert am 2. Oktober 2026)',
+               date='24. Dezember 2026',
                lang='de-DE', abstract='Zusammenfassung', toc='Inhalt'),
     'En': dict(title='FFGFT in Brief',
                subtitle='Foundations, results and status after the calculation review',
-               date='1 October 2026 (extended and reformatted 2 October 2026)',
+               date='24 December 2026',
                lang='en-GB', abstract='Abstract', toc='Contents'),
 }
 AUTHOR = 'Johann Pascher, ORCID 0009-0000-6518-4064'
@@ -131,6 +131,9 @@ def prepare(tex, lang):
 def run(lang, docx_dir=None):
     m = META[lang]
     tex = open(os.path.join(SRC, f'384_FFGFT_Kurzfassung_{lang}_ch.tex'), encoding='utf-8').read()
+    # Statuslegende einsetzen: pandoc arbeitet in einem temporären Ordner und findet \\input nicht
+    leg = open(os.path.join(SRC, f'000_Statusmarker_Legende_{lang}_ch.tex'), encoding='utf-8').read()
+    tex = tex.replace('\\input{../ch/000_Statusmarker_Legende_' + lang + '_ch}', '\n' + leg)
     src = prepare(tex, lang)
     with tempfile.TemporaryDirectory() as td:
         p_tex = os.path.join(td, 'in.tex'); open(p_tex, 'w', encoding='utf-8').write(src)

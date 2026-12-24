@@ -485,13 +485,13 @@ but measurable in principle (Dok. 230).
 
 ---
 
-## Where FFGFT stands (as of R150, 9 October 2026)
+## Where FFGFT stands (as of R198, 24 December 2026)
 
-**Where the geometry fixes the numbers, only precision remains open.** The fine-structure constant (1/α = 3700/27, 7.6 ppm), the charged leptons, the neutrino hierarchy and the Weinberg angle (2/9 on-shell, 0.4 %) follow from ξ and the T⁴/Z₃ geometry. The Higgs is the same: the trace rule M_W² + M_Z² + m_h² = v²/2 (Doc. 373) gives, with measured W, Z and v, m_h ≈ 124.7 GeV against the measured 125.2 GeV. Order of magnitude and value are hit; only the 0.5 % residual is open, probably tied to the definition of v (R112).
+**Where the geometry fixes the numbers, only precision remains open.** The fine-structure constant (1/α = 3700/27, 7.6 ppm), the charged leptons and the neutrino hierarchy follow from ξ and the T⁴/Z₃ geometry. In the electroweak sector the simple fractions hold only as approximations: the Weinberg angle 2/9 (on-shell) agrees to 0.4 %, m_h/M_Z = 11/8 and the trace rule M_W² + M_Z² + m_h² = v²/2 (Doc. 373) at the per cent level. As exact values, 2/9 and 11/8 are excluded by the 2026 measurements (R160, R161). Whether they are leading terms with a common small correction is open.
 
 **For the quarks the question is not "how precise?" but "forced or selected?".** The values are hit: all six masses follow from rational coefficients rᵢ, pᵢ to 0.3–2 % against PDG 2024, the up quark to 5 %, within its measurement uncertainty (Doc. 006, `2/python/calc_De.py`), and all Yukawa coefficients lie in the Galois grid {2, 3, 5, 7, 11, 13} (Doc. 358). A sharper test is not possible there, because the quark masses themselves are known only to a few per cent and depend on scheme and scale. What is open is therefore the status of the coefficients. For the leptons they are fixed by winding numbers and the Galois recursion. For the quarks, the quantum numbers (n, l, j) in Doc. 006/046 fix only generation and exponent, not the prefactor rᵢ (R129), and for the winding numbers there is so far only an ansatz with a colour factor (Doc. 189). As long as this holds, it remains open whether the quark rᵢ follow from the geometry or are selected from a grid that is dense enough at a few per cent tolerance. This is the largest open question of FFGFT.
 
-**The cosmic sector is deliberately bracketed (P39).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios and, because of T̃·m = 1, are degenerate with expansion; a static universe is therefore not excluded (R128). What remains open there are dimensionless quantities that cannot be reinterpreted: the abundances of ⁴He and D and the pattern of the CMB peaks.
+**In the cosmic sector, a fully computed course of the masses has been available since December 2026 (Docs. 404, 414–420).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios; growing masses in a space at rest are therefore equivalent to expansion (R128, Doc. 267). The course fits the background radiation, DESI and supernovae better than the Λ model, with the same number of free parameters; weak lensing reduces the margin (Doc. 419). It needs the charge of the time cycle, which appears in the sky as dark matter (Docs. 414, 417). H₀ is not derived from ξ (P20, P39). Still open are, among other things, the abundances of ⁴He and D and the common action.
 
 The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.pdf).
 
@@ -572,7 +572,7 @@ wrappers in `Sources/wr_standalone_A4/`. A-Series fully compiled in
 
 ### Doc. 308 — The cosmic sector of FFGFT
 
-In FFGFT the universe is static. The redshift grows with distance, 1+z = e^(ξx), and is the same for all wavelengths [K]. Supernovae, baryon
+In FFGFT the universe is static. The redshift grows with distance and is the same for all wavelengths [K]. The simple form 1+z = e^(ξx) is excluded as a distance law (R153); Docs. 417 and 419 give the course. Supernovae, baryon
 oscillations and the background temperature cannot distinguish between expansion and the static reading (Doc. 267). Dark energy is an artefact of the
 expansion reading; in the static one the course of the masses corresponds to it (Doc. 417).
 

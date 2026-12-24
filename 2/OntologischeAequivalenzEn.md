@@ -1,4 +1,5 @@
-Here's the complete updated document on the ontological foundations comparing the T0 Model and Standard Model:
+> **Historical document, no longer valid.** The text dates from the early days of the T0 model. FFGFT no longer holds that light loses energy or that redshift depends on wavelength: the redshift is the same for all wavelengths.
+> Valid are the [summary, Doc. 384](pdf/384_FFGFT_Kurzfassung_En.pdf) and [Doc. 392](pdf/392_Darstellungen_Trennung_En.pdf).
 
 # Ontological Foundations: T0 Model vs. Standard Model
 

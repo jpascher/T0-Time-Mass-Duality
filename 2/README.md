@@ -1,3 +1,6 @@
+> **Historischer Stand, nicht mehr gültig.** Diese Datei beschreibt die Auslieferung v1.1.2 vom Mai 2026.
+> Den heutigen Stand geben das [README im Hauptordner](../README_de.md) und die [Dokumentenliste](../DOCUMENTS_de.md) wieder.
+
 # FFGFT v1.1.2 — Komplett-Auslieferung (Mai 2026, Update Juni 2026)
 
 **DOI:** [10.5281/zenodo.20474821](https://doi.org/10.5281/zenodo.20474821)
