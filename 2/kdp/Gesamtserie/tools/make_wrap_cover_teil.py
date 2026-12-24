@@ -18,7 +18,7 @@ def spine(pages): return (pages + pages % 2) * 0.002252
 TXT = {
 'de': dict(
   t1='Fundamentale Fraktal-Geometrische<br>Feldtheorie (FFGFT)', t2='oder T0-Theorie: Zeit-Masse-Dualität',
-  teil='Teil {n} von 8', sub='Kerndokumente', spine='FFGFT / T0-Theorie: Zeit-Masse-Dualität — Gesamtwerk Teil {n}',
+  teil='Teil {n}', sub='Kerndokumente', spine='FFGFT / T0-Theorie: Zeit-Masse-Dualität — Gesamtwerk Teil {n}',
   head='Alle Naturkonstanten aus einer einzigen geometrischen Zahl?',
   paras=[
    'Die T0-Theorie (Zeit-Masse-Dualität) formuliert die Grundlagen der theoretischen Physik neu: Nicht Zeit ist relativ, sondern Masse — verankert an einer absoluten Zeit T₀. Aus dieser Umkehrung folgt eine universelle geometrische Konstante <b>ξ = 4/30000</b>, die Teilchenmassen, Kopplungsstärken und Fundamentalkonstanten in einem gemeinsamen Rahmen vereint.',
@@ -27,7 +27,7 @@ TXT = {
   bio='Johann Pascher ist unabhängiger theoretischer Physiker und Autor der FFGFT / T0-Theorie. In über 300 Dokumenten entwickelt er einen geometrischen Rahmen, der die Fundamentalkonstanten der Physik aus einem einzigen dimensionslosen Parameter ξ herleitet. Alle Arbeiten sind offen zugänglich.'),
 'en': dict(
   t1='Fundamental Fractal-Geometric<br>Field Theory (FFGFT)', t2='or T0 Theory – Time-Mass Duality',
-  teil='Part {n} of 8', sub='Core Documents', spine='FFGFT / T0 Theory: Time-Mass Duality — Complete Works Part {n}',
+  teil='Part {n}', sub='Core Documents', spine='FFGFT / T0 Theory: Time-Mass Duality — Complete Works Part {n}',
   head='All constants of nature from a single geometric number?',
   paras=[
    'The T0 theory (time–mass duality) reformulates the foundations of theoretical physics: it is not time that is relative but mass — anchored to an absolute time T₀. This inversion yields a universal geometric constant <b>ξ = 4/30000</b> that unites particle masses, coupling strengths and fundamental constants in a single framework.',

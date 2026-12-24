@@ -34,12 +34,13 @@ Paperback 450/423, 420/388, 428/399, 367/350, 428/409, 364/347, 355/329, 422/396
 Hardcover 458/430, 427/391, 431/407, 370/353, 432/414, 374/356, 363/338, 431/408.
 Umschläge überall neu erzeugt, wo sich die Seitenzahl geändert hat: Paperback
 Teil 2 De, 4 En, 6 De/En, 7 De/En, 8 De/En; Hardcover Teil 1 De/En, 2 De/En,
-3 De/En, 4 En, 6 De, 7 De/En, 8 De/En. Die KPF-Dateien stammen noch vom alten Stand
-und müssen in Kindle Create aus den neuen eBook-PDFs erzeugt werden; der Upload auf
-KDP steht aus.
+3 De/En, 4 En, 6 De, 7 De/En, 8 De/En. Die KPF-Dateien aller neun Teile sind
+am 24. Dezember 2026 in Kindle Create aus den neuen eBook-PDFs erzeugt; der Upload
+auf KDP steht aus.
 
 **Teil 9 (23. Dezember 2026):** „Quantengravitation, Zeitzyklus und Dunkle Materie“ /
 „Quantum Gravity, the Time Cycle and Dark Matter“, Dok. 396–420. Seiten De/En: Paperback
 235/219, Hardcover 238/227, eBook 230/214. Umschläge und Kindle-Cover liegen bei; das
-Kindle-Cover erzeugt `tools/make_cover_teil9.py`. Auf dem Umschlag steht „Teil 9“ ohne
-Gesamtzahl, die Bände 1 bis 8 tragen noch „von 8“.
+Kindle-Cover erzeugt `tools/make_cover_teil9.py`. Auf den Umschlägen und
+Kindle-Covern aller Bände steht seit 24. Dezember 2026 nur „Teil N“ ohne Gesamtzahl;
+die Umschläge der Teile 1 bis 8 sind dafür alle neu erzeugt.

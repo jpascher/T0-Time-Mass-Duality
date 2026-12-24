@@ -2228,7 +2228,7 @@ Alle Bücher, die Texte aus dem Korpus enthalten, sind auf dem heutigen Stand de
 
 In drei Büchern mit eigenem Text ist auch der Text nachgeführt. „Kein Anfang“: Der halbe Umlauf gilt heute auf einige Prozent [K]; der geschlossene Raum senkt den Quadrupol nur um 14 % und erklärt seine Schwäche nicht [X]; ob es gleiche Kreise am Himmel gibt, hängt an der offenen Länge des Raumkreises [S] (Dok. 408, 419). „Dunkle Materie“: Träger ist die Ladung des Zeitzyklus; das Kraftgesetz ist eine Regel für Galaxien und kein Grundgesetz; der Bullet Cluster und die Prüfgröße der Dunklen Energie stehen auf dem Stand von Dok. 414 bis 420. „FFGFT-Narrativ“: Die Bell-Korrelation trägt eine Dämpfung, die Kopplung ist nichtlokal, die Schranke ist 2√2 (Dok. 055, 147, 230, 401).
 
-Umschläge der Gesamtserie und des Buchs zur Quantengravitation sind an die neuen Seitenzahlen angepasst (`2/kdp/Gesamtserie/README_KDP.md`). Die KPF-Dateien für Kindle sind noch nicht neu erzeugt.
+Umschläge der Gesamtserie und des Buchs zur Quantengravitation sind an die neuen Seitenzahlen angepasst (`2/kdp/Gesamtserie/README_KDP.md`). Die KPF-Dateien für Kindle sind am 24. Dezember 2026 für alle neu gebauten Bücher neu erzeugt.
 
 Register: kein Eintrag.
 
