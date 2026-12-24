@@ -61,7 +61,7 @@ PARTS_DE = {
    'Den Abschluss bildet die epistemische Selbstpositionierung in Dok. 262: Akzeptanz ohne Anschauung und die Innensicht der dekompaktifizierten Zeit.']),
  6: dict(sub='Holografie, HLV-Brücke<br>und die Struktur der Zeit',
   head='Wie wird aus dem kompakten T⁴ die beobachtete Welt?',
-  paras=['Band 6 umfasst die Dokumente 263 bis 310. Er beginnt mit dem holografischen Prinzip in fraktaler Lesart, der kosmologischen Entartung zwischen ΛCDM und FFGFT und den CMB-Peak-Verhältnissen aus dem T⁴.',
+  paras=['Band 6 umfasst die Dokumente 263 bis 310. Er beginnt mit dem holografischen Prinzip in fraktaler Lesart, der kosmologischen Entartung zwischen ΛCDM und FFGFT und der Frage, woher die Gipfel der Hintergrundstrahlung kommen.',
    'Es folgt die Projektionskette vom T⁴ in den Beobachtungsraum bis zur gerechneten Brücke zum Helix-Light-Vortex-Ansatz. Der dynamische Sektor trennt Betrag und Phase in den vier Fermion-Sektoren und zeigt die doppelte Herkunft des Winkels <b>θ = 2/9</b>.',
    'Zeit und Information bilden den vierten Teil: Zeit als logarithmische Spirale, Information als Ausgang statt Grundeinheit, die native Zeit-Energie-Reziprozität.']),
  7: dict(sub='Gitter im Hilbertraum,<br>Spektraltheorie und Galois-Struktur',
@@ -78,7 +78,7 @@ PARTS_DE = {
   head='Ein Kreis, der sich nicht ganz schließt.',
   paras=['Band 9 umfasst die Dokumente 396 bis 420 aus der Zeit von Oktober bis Dezember 2026. Die FFGFT quantisiert die Gravitation nicht. Sie führt Quantenmechanik und Gravitation auf denselben Träger zurück und folgt dem Kollaps eines Körpers bis zum Ende Schwarzer Löcher.',
    'Aus dem Gitter D₄ allein folgen eine Dreiheit in zwei Händigkeiten und die Algebra <b>su(3)</b>, dazu ein umkehrbarer Weg vom eingerollten Zeitzyklus zur ausgerollten Zeit.',
-   'Der Zeitzyklus hat eine Erhaltungsgröße, seine Ladung. Sie verhält sich wie Dunkle Materie, ohne ein Teilchen zu sein. Geprüft wird sie an Galaxien, an der Hintergrundstrahlung, am Bullet Cluster und an schwachen Linsen.']),
+   'Der Zeitzyklus hat eine Erhaltungsgröße, die Zyklusladung. Sie verhält sich wie Dunkle Materie, ohne ein Teilchen zu sein. Geprüft wird sie an Galaxien, an der Hintergrundstrahlung, am Bullet Cluster und an schwachen Linsen.']),
 }
 
 PARTS_EN = {
@@ -104,7 +104,7 @@ PARTS_EN = {
    'The volume closes with the epistemic self-positioning of Doc. 262: acceptance without visualisation and the inside view of decompactified time.']),
  6: dict(sub='Holography, the HLV Bridge<br>and the Structure of Time',
   head='How does the compact T⁴ become the observed world?',
-  paras=['Volume 6 covers Docs. 263 to 310. It opens with the holographic principle in its fractal reading, the cosmological degeneracy between ΛCDM and FFGFT, and the CMB peak ratios derived from T⁴.',
+  paras=['Volume 6 covers Docs. 263 to 310. It opens with the holographic principle in its fractal reading, the cosmological degeneracy between ΛCDM and FFGFT, and the question of where the peaks of the background radiation come from.',
    'Next comes the projection chain from T⁴ to observation space, up to the computed bridge to the Helix–Light–Vortex approach. The dynamical sector separates modulus and phase in the four fermion sectors and shows the twofold origin of the angle <b>θ = 2/9</b>.',
    'Time and information form the fourth part: time as a logarithmic spiral, information as an output rather than a basic unit, and the native time–energy reciprocity.']),
  7: dict(sub='The Lattice in Hilbert Space,<br>Spectral Theory and Galois Structure',
@@ -121,7 +121,7 @@ PARTS_EN = {
   head='A circle that does not quite close.',
   paras=['Volume 9 covers Docs. 396 to 420 from October to December 2026. FFGFT does not quantise gravity. It traces quantum mechanics and gravity back to the same carrier and follows the collapse of a body to the end of black holes.',
    'The D₄ lattice alone yields a triad in two handednesses and the algebra <b>su(3)</b>, together with a reversible route from the rolled-up time cycle to unrolled time.',
-   'The time cycle has a conserved quantity, its charge. It behaves like dark matter without being a particle. It is tested on galaxies, on the background radiation, on the Bullet Cluster and on weak lensing.']),
+   'The time cycle has a conserved quantity, the cycle charge. It behaves like dark matter without being a particle. It is tested on galaxies, on the background radiation, on the Bullet Cluster and on weak lensing.']),
 }
 PARTS = {'de': PARTS_DE, 'en': PARTS_EN}
 

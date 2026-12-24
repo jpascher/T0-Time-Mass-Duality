@@ -496,7 +496,7 @@ ist aber prinzipiell messbar (Dok. 230).
 
 ---
 
-## Wo die FFGFT derzeit steht (Stand R199, 24. Dezember 2026)
+## Wo die FFGFT derzeit steht (Stand R200, 24. Dezember 2026)
 
 **Wo die Geometrie die Zahlen festlegt, geht es nur noch um Genauigkeit.** Die Feinstrukturkonstante (1/α = 3700/27, 7,6 ppm), die geladenen Leptonen und die Neutrino-Hierarchie folgen aus ξ und der T⁴/Z₃-Geometrie. Im elektroschwachen Sektor gelten die einfachen Brüche nur als Näherung: Der Weinberg-Winkel 2/9 (on-shell) trifft auf 0,4 %, m_h/M_Z = 11/8 und die Spurregel M_W² + M_Z² + m_h² = v²/2 (Dok. 373) auf Prozentniveau. Als exakte Werte sind 2/9 und 11/8 durch die Messungen von 2026 ausgeschlossen (R160, R161). Offen ist, ob sie führende Terme mit einer gemeinsamen kleinen Korrektur sind.
 

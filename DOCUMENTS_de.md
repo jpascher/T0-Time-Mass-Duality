@@ -36,7 +36,7 @@
 | 023b | Antwort und Analyse zum T0-Theorie-Framework im Kontext der Bellschen Ungleichungen | [PDF](2/pdf/023b_Bell-video_De.pdf) |
 | 024 | T0-Theorie: Netzwerkdarstellung und Dimensionsanalyse | [PDF](2/pdf/024_T0_netze_De.pdf) |
 | 025 | T0-Theorie: Kosmologie | [PDF](2/pdf/025_T0_Kosmologie_De.pdf) |
-| 026 | T0-Kosmologie: Rotverschiebung als geometrischer Pfad-Effekt — Was die Wegverlängerung leistet, wo sie nicht reicht, und die Hubble-Konstante in der Grundform | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_De.pdf) |
+| 026 | T0-Kosmologie: Rotverschiebung und Wegverlängerung — Was die Wegverlängerung leistet, wo sie nicht reicht, und die Hubble-Konstante in der Grundform | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_De.pdf) |
 | 027 | Analyse des MNRAS-Papiers 544: Eine Falsifizierung modifizierter Gravitationsmodelle und eine indirekte Bestätigung der T0-Theorie | [PDF](2/pdf/027_T0_Analyse_MNRAS_Widerlegung_De.pdf) |
 | 028 | T0-Theorie: Die sieben Rätsel der Physik | [PDF](2/pdf/028_T0_7-fragen-3_De.pdf) |
 | 029 | Ein-Uhr-Metrologie und Drei-Uhren-Experiment | [PDF](2/pdf/029_T0_threeclock_De.pdf) |
@@ -72,7 +72,7 @@
 | 061 | Temperatureinheiten in natürlichen Einheiten: T0-Theorie und statisches Universum — -basierte universelle Methodik mit vollständigen CMB-Berechnungen | [PDF](2/pdf/061_TempEinheitenCMB_De.pdf) |
 | 062 | T0-Modell: Universelle Energiebeziehungen für Mol- und Candela-Einheiten | [PDF](2/pdf/062_Moll_Candela_De.pdf) |
 | 063 | T0-Theorie: Kosmische Beziehungen | [PDF](2/pdf/063_cosmic_De.pdf) |
-| 064 | Die Hubble-Konstante im T0-Modell: Energieverlust durch das universelle -Feld | [PDF](2/pdf/064_Ho_De.pdf) |
+| 064 | Die Hubble-Konstante im T0-Modell: warum ein Energieverlust des Photons ausscheidet | [PDF](2/pdf/064_Ho_De.pdf) |
 | 066 | Parameter-Systemabhängigkeit im T0-Modell | [PDF](2/pdf/066_ParameterSystemdipendent_De.pdf) |
 | 067 | Von Zeitdilatation zu Massenvariation | [PDF](2/pdf/067_MathZeitMasseLagrange_De.pdf) |
 | 068 | Konzeptioneller Vergleich von Einheitlichen Natürlichen Einheiten und Erweitertem Standardmodell | [PDF](2/pdf/068_T0vsESM_ConceptualAnalysis_De.pdf) |
@@ -207,7 +207,7 @@
 | 264 | Ferrotoroidizitaet | [PDF](2/pdf/264_Ferrotoroidizitaet_De.pdf) |
 | 265 | Dok. 265 – Formalismus-Korrespondenz: — FFGFT und Blume-Maleev | [PDF](2/pdf/265_Formalismus_Korrespondenz_De.pdf) |
 | 267 | Dok. 267 – Kosmologische Entartung: — CDM und FFGFT | [PDF](2/pdf/267_Kosmologische_Entartung_De.pdf) |
-| 268 | Dok. 268 – CMB-Peaks aus dem T^4: — Herleitung der Winkelspektrum-Verhältnisse | [PDF](2/pdf/268_CMB_Peaks_T4_De.pdf) |
+| 268 | Dok. 268 – Die Gipfel der Hintergrundstrahlung und das T^4-Gitter | [PDF](2/pdf/268_CMB_Peaks_T4_De.pdf) |
 | 269 | Dok. 269 – FFGFT und RA/PMT: — ein bidirektionaler Strukturvergleich | [PDF](2/pdf/269_FFGFT_RAPMT_Vergleich_De.pdf) |
 | 270 | Dimensionswechsel in der FFGFT — Geometrische Reduktion (T^4 T^0) und repräsentationelle Übersetzung | [PDF](2/pdf/270_Projektionskette_T4_T0_De.pdf) |
 | 271 | FFGFT (T0) und Helix–Light–Vortex (HLV) im Vergleich — Strukturelle Gegenüberstellung: Substrat, triadische Zeit, spektrale Gabel | [PDF](2/pdf/271_FFGFT_HLV_Vergleich_De.pdf) |
@@ -215,7 +215,7 @@
 | 274 | FFGFT (T0) im IPI-Feld — Eine Landkarte: Substrat- und Primitiv-Achsen | [PDF](2/pdf/274_FFGFT_IPI_Feld_De.pdf) |
 | 275 | Von zu : Rekursive Skalenhierarchie — Spektrale Lückenstruktur von FFGFT T^4 und HLV G-Lattice | [PDF](2/pdf/275_xi_Rekursion_phi_De.pdf) |
 | 276 | Homologie-Test der HLV-Vortex-Hypothese — Zell-form-unabhängige b_1-Filtration, Deformations-Null-Test und N-Skalierung | [PDF](2/pdf/276_HLV_Homologie_De.pdf) |
-| 277 | Wellenausbreitung und Energie — Lokale Erhaltung, Rotverschiebung als Buchhaltungswechsel und der Wegfall dunkler Anteile im statischen T^4-Kosmos | [PDF](2/pdf/277_Wellenausbreitung_Energie_De.pdf) |
+| 277 | Wellenausbreitung und Energie — Lokale Erhaltung, Rotverschiebung als Buchhaltungswechsel und die Bilanz wachsender Massen | [PDF](2/pdf/277_Wellenausbreitung_Energie_De.pdf) |
 | 279 | Casimir, CMB und H_0 — die gemeinsame -Skala — Schritt-für-Schritt-Herleitung der Verbindungsformel — mit Konsistenzprüfung der SI-Umrechnung | [PDF](2/pdf/279_T0_Casimir_CMB_H0_De.pdf) |
 | 280 | Rotverschiebung in der FFGFT: wachsende Massen, achromatisch — und die Umrechnung von z in Zeit — im Vergleich mit den Messungen (Dok. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_De.pdf) |
 | 281 | Der Goldene Schnitt in FFGFT — Notation, Rollen und Status – eine konsolidierende Klärung | [PDF](2/pdf/281_Goldener_Schnitt_De.pdf) |

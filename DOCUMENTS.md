@@ -36,7 +36,7 @@
 | 023b | Response and Analysis of the T0 Theory Framework in the Context of Bell's Inequalities | [PDF](2/pdf/023b_Bell-video_En.pdf) |
 | 024 | T0-Theory: Network Representation and Dimensional Analysis | [PDF](2/pdf/024_T0_netze_En.pdf) |
 | 025 | T0-Theory: Cosmology | [PDF](2/pdf/025_T0_Kosmologie_En.pdf) |
-| 026 | T0 Cosmology: Redshift as a Geometric Path Effect — What path lengthening achieves, where it falls short, and the Hubble constant in the basic form | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_En.pdf) |
+| 026 | T0 Cosmology: Redshift and Path Lengthening — What path lengthening achieves, where it falls short, and the Hubble constant in the basic form | [PDF](2/pdf/026_T0_Geometrische_Kosmologie_En.pdf) |
 | 027 | Analysis of MNRAS Paper 544: A Refutation of Modified Gravity Models and an Indirect Confirmation of the T0-Theory | [PDF](2/pdf/027_T0_Analyse_MNRAS_Widerlegung_En.pdf) |
 | 028 | T0-Theory: The Seven Riddles of Physics | [PDF](2/pdf/028_T0_7-fragen-3_En.pdf) |
 | 029 | Single-Clock Metrology and the Three-Clock Experiment | [PDF](2/pdf/029_T0_threeclock_En.pdf) |
@@ -71,7 +71,7 @@
 | 061 | Temperature Units in Natural Units: T0 Theory and Static Universe — -Based Universal Methodology with Complete CMB Calculations | [PDF](2/pdf/061_TempEinheitenCMB_En.pdf) |
 | 062 | T0 Model: Universal Energy Relations for Mol and Candela Units | [PDF](2/pdf/062_Moll_Candela_En.pdf) |
 | 063 | T0-Theory: Cosmic Relations | [PDF](2/pdf/063_cosmic_En.pdf) |
-| 064 | The Hubble Constant in the T0 Model: Energy Loss Through the Universal -Field | [PDF](2/pdf/064_Ho_En.pdf) |
+| 064 | The Hubble Constant in the T0 Model: Why an Energy Loss of the Photon Is Ruled Out | [PDF](2/pdf/064_Ho_En.pdf) |
 | 066 | Parameter System-Dependency in T0-Model | [PDF](2/pdf/066_ParameterSystemdipendent_En.pdf) |
 | 067 | From Time Dilation to Mass Variation | [PDF](2/pdf/067_MathZeitMasseLagrange_En.pdf) |
 | 068 | Conceptual Comparison of Unified Natural Units and Extended Standard Model | [PDF](2/pdf/068_T0vsESM_ConceptualAnalysis_En.pdf) |
@@ -206,7 +206,7 @@
 | 264 | Ferrotoroidizitaet | [PDF](2/pdf/264_Ferrotoroidizitaet_En.pdf) |
 | 265 | Doc. 265 – Formalism Correspondence: — FFGFT and Blume-Maleev | [PDF](2/pdf/265_Formalismus_Korrespondenz_En.pdf) |
 | 267 | Doc. 267 – Cosmological Degeneracy: — CDM and FFGFT | [PDF](2/pdf/267_Kosmologische_Entartung_En.pdf) |
-| 268 | Doc. 268 – CMB Peaks from the T^4: — Derivation of the Angular-Spectrum Ratios | [PDF](2/pdf/268_CMB_Peaks_T4_En.pdf) |
+| 268 | Doc. 268 – The Peaks of the Background Radiation and the T^4 Lattice | [PDF](2/pdf/268_CMB_Peaks_T4_En.pdf) |
 | 269 | Doc. 269 – FFGFT and RA/PMT: — a bidirectional structural comparison | [PDF](2/pdf/269_FFGFT_RAPMT_Vergleich_En.pdf) |
 | 270 | Changing Dimension in FFGFT — Geometric Reduction (T^4 T^0) and Representational Translation | [PDF](2/pdf/270_Projektionskette_T4_T0_En.pdf) |
 | 271 | FFGFT (T0) and Helix–Light–Vortex (HLV) Compared — A Structural Side-by-Side: Substrate, Triadic Time, Spectral Fork | [PDF](2/pdf/271_FFGFT_HLV_Vergleich_En.pdf) |
@@ -214,7 +214,7 @@
 | 274 | FFGFT (T0) in the IPI Field — A map: substrate and primitive axes | [PDF](2/pdf/274_FFGFT_IPI_Feld_En.pdf) |
 | 275 | From to : Recursive Scale Hierarchy — Spectral Gap Structure of FFGFT T^4 and HLV G-Lattice | [PDF](2/pdf/275_xi_Rekursion_phi_En.pdf) |
 | 276 | Homology Test of the HLV Vortex Hypothesis — Cell-shape-independent b_1 filtration, deformation null test, and N-scaling | [PDF](2/pdf/276_HLV_Homologie_En.pdf) |
-| 277 | Wave Propagation and Energy — Local conservation, redshift as a change of bookkeeping, and the disappearance of the dark sector in the static T^4 cosmos | [PDF](2/pdf/277_Wellenausbreitung_Energie_En.pdf) |
+| 277 | Wave Propagation and Energy — Local conservation, redshift as a change of bookkeeping, and the balance of growing masses | [PDF](2/pdf/277_Wellenausbreitung_Energie_En.pdf) |
 | 279 | Casimir, CMB and H_0 — the shared scale — Step-by-step derivation of the connection formula — with a consistency check of the SI conversion | [PDF](2/pdf/279_T0_Casimir_CMB_H0_En.pdf) |
 | 280 | Redshift in FFGFT: growing masses, achromatic — and the conversion of z into time — in comparison with the measurements (Doc. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_En.pdf) |
 | 281 | The Golden Ratio in FFGFT — Notation, Roles and Status – a Consolidating Clarification | [PDF](2/pdf/281_Goldener_Schnitt_En.pdf) |

@@ -2269,3 +2269,19 @@ Register: kein Eintrag, die Punkte stehen in R153, R160, R161, R174 und R192 bis
 Die Erhaltungsgröße des Zeitzyklus heißt jetzt durchgehend Zyklusladung, englisch cycle charge. Das Wort Ladung allein ist für die elektrische Ladung vergeben. Am Inhalt ändert sich nichts: Dunkle Materie ist in der FFGFT kein Teilchen, sondern diese Erhaltungsgröße; am Himmel wirkt sie wie kalte Dunkle Materie. Dateinamen und Skriptnamen bleiben. Webseiten, READMEs und Register sind angeglichen. Teil 9 der Gesamtserie und die eigenen Texte der Einzelbücher folgen beim nächsten Satz.
 
 Register: kein Eintrag.
+
+## 24. Dezember 2026 — Dok. 268 neu gefasst: Woher die Gipfel der Hintergrundstrahlung kommen
+
+### Dok. 268 — Die Gipfel der Hintergrundstrahlung und das T⁴-Gitter (De/En, je 12 Seiten)
+
+Die Lage der Gipfel folgt aus der Schwingung von Licht und gewöhnlicher Materie, bevor der Raum durchsichtig wurde. Mit dem Verlauf der Massen aus Dok. 419 kommen die ersten vier Gipfel auf 0,5 % der Planck-Ablesung von 2015 heraus [K]; die Mengen von gewöhnlicher Materie und Zyklusladung sind dabei an den Messungen bestimmt. Moden eines T⁴-Gitters und einer schwingenden Fläche scheiden als Ursache aus [X]. Das Verhältnis √6 : √14 : √26 bleibt als Zahlenvergleich. Die Abschnitte zur Skala R_H und zum Schwarzschild-Radius sind inhaltlich unverändert. Prüfskript `2/python/Dok267_268_Skripte/pruef_268_gipfel.py` 9/9.
+
+Angeglichen sind Dok. 267, 277, 183, 384, 392, 409, 269, 271 und 272, dazu die Aussagen über Hintergrundstrahlung und Strukturbildung in Dok. 061, 063, 067, 069, 078, 086 und 156. Dok. 277 nennt jetzt die Erhaltungsgröße des Massenverlaufs [B].
+
+Register: R200.
+
+### Bücher — Neubau
+
+Neu gesetzt sind Teil 1 bis 9 der Gesamtserie (Paperback, Hardcover, eBook, De/En), das Gesamtbuch der A-Serie, „Dunkle Materie“, „Kein Anfang“ und das Narrativ. Sie enthalten die Änderungen zur Ursache der Rotverschiebung (R199), zur Zyklusladung und zu den Gipfeln (R200). Umschläge sind dort neu erzeugt, wo sich Seitenzahl oder Rückseitentext geändert haben. Die KPF-Dateien der eBooks müssen neu erzeugt werden.
+
+Register: kein Eintrag.

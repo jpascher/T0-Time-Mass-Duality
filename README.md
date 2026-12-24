@@ -485,7 +485,7 @@ but measurable in principle (Dok. 230).
 
 ---
 
-## Where FFGFT stands (as of R199, 24 December 2026)
+## Where FFGFT stands (as of R200, 24 December 2026)
 
 **Where the geometry fixes the numbers, only precision remains open.** The fine-structure constant (1/α = 3700/27, 7.6 ppm), the charged leptons and the neutrino hierarchy follow from ξ and the T⁴/Z₃ geometry. In the electroweak sector the simple fractions hold only as approximations: the Weinberg angle 2/9 (on-shell) agrees to 0.4 %, m_h/M_Z = 11/8 and the trace rule M_W² + M_Z² + m_h² = v²/2 (Doc. 373) at the per cent level. As exact values, 2/9 and 11/8 are excluded by the 2026 measurements (R160, R161). Whether they are leading terms with a common small correction is open.
 

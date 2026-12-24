@@ -1,1127 +1,251 @@
 % ============================================================================
-% Dok. 268 -- CMB-Akustikpeaks aus der T4-Gitterstruktur
+% Dok. 268 -- Die Gipfel der Hintergrundstrahlung und das T4-Gitter
 %
-% Zweck: Schrittweise Herleitung der CMB-Peak-Verhältnisse aus der
-%        T4-Topologie der FFGFT. Nur was tatsächlich gerechnet und
-%        geprüft wurde. Keine Behauptungen ohne Grundlage.
-%
+% Zweck: Woher die Lage der Gipfel kommt (Dok. 417, 419), und wie weit der
+%        Vergleich mit den Moden eines T4-Gitters reicht.
 % Autor: Johann Pascher
-% Datum: Juni 2026
-% Status: Verhältnis-Match = Retrodiktion (Schritt 4/17.1). Forward-Gehalt
-%         = geometrische Anharmonizität (Kodimension-1 J0, Schritt 17).
-%         Faktor 3 gesetzt, Peak-Selektion offen (P29/P30). Naive
-%         Bessel-Projektion unzureichend.
+% Datum: Juni 2026, neu gefasst Dezember 2026
 % ============================================================================
 
-\section*{Überblick}
+\section*{Worum es geht}
 
-Dieses Dokument untersucht den Zusammenhang zwischen der
-T$^4$-Gitterstruktur der FFGFT und den beobachteten CMB-Peak-Verhältnissen.
-Alle Zahlen sind direkt nachrechenbar. Was Konsistenzprüfung (rückwärts) und
-was echte Vorwärts-Vorhersage ist, wird ab Schritt~17 klar getrennt.
+Die Hintergrundstrahlung ist nicht ganz gleichmäßig. Ordnet man ihre Flecken nach
+der Größe, so sind einige Größen stärker vertreten als andere: Das sind die Gipfel im
+Winkelspektrum. Dieses Dokument beantwortet zwei Fragen.
 
-\textbf{Zwei getrennte Aussagen, die nicht verwechselt werden dürfen:}
-\begin{itemize}
-  \item \textbf{(A) Verhältnis-Befund (Konsistenzprüfung, rückwärts).}
-        Die Werte $|n|^2 = 3, 18, 42, 78$ erzeugen Verhältnisse
-        $1\,:\,2{,}449\,:\,3{,}742\,:\,5{,}099$, die mit den beobachteten
-        CMB-Peaks ($1\,:\,2{,}441\,:\,3{,}682\,:\,5{,}091$) auf $<2\%$
-        übereinstimmen. \emph{Aber:} die Folge $\{1,6,14,26\}$ (vor dem
-        Faktor~3) wurde aus den \emph{gemessenen} CMB-Verhältnissen
-        abgelesen (Schritt~4), nicht vorwärts aus T$^4$ erzeugt. Dies ist
-        eine erfolgreiche \emph{Retrodiktion}, keine parameterfreie
-        Vorhersage (siehe Schritt~17.1).
-  \item \textbf{(B) Anharmonizität-Befund (Vorwärts, neu).}
-        Forward erzeugt T$^4$ entweder ein dichtes Modenspektrum oder --
-        bei symmetrischer Resonanz -- die \emph{harmonische} Reihe
-        $1:2:3:4:5$. Der CMB ist aber \emph{anharmonisch}
-        ($1:2{,}44:3{,}68:5{,}09$). Diese Anharmonizität folgt
-        \emph{vorwärts und parameterfrei} aus der Kodimension-1-Projektion
-        in der fraktalen Geometrie ($D_f-1 \approx 2 \Rightarrow$
-        Bessel-Index $\nu\approx0 \Rightarrow J_0$-Membran), die die
-        beobachtete Serie auf $\sim5\%$ trifft -- ohne Modenauswahl
-        (Schritt~17). Dies ist die konzeptuell sauberere Aussage und der
-        eigentliche Fortschritt dieses Dokuments.
-\end{itemize}
+\textbf{Woher kommt die Lage der Gipfel?} Aus der Schwingung, die Licht und gewöhnliche
+Materie ausführten, solange der Raum undurchsichtig war. Mit dem Verlauf der Massen aus
+Dok.~419 kommen die ersten vier Gipfel auf $0{,}5\,\%$ heraus \textbf{[K]}. Ihre Höhen
+verlangen die Zyklusladung (Dok.~417).
 
-\textbf{Ehrliche Kurzfassung:} Der Verhältnis-Match ist real, aber
-rückwärts gefunden. Der Forward-Gehalt liegt in der \emph{Anharmonizität}
-als geometrischem Effekt der flachen Kodimension-1-Projektion. Der
-strenge Selektionsmechanismus für genau $\{3,18,42,78\}$ bleibt offen
-(P29/P30, Dok.~190): der Faktor~3 vor $\{1,6,14,26\}$ ist eine Setzung,
-die sich aus der Projektion auf drei Raumrichtungen nicht ergibt (Schritt~8),
-und $|n|^2=30$ wird durch den Faktor-3-Filter nicht ausgeschlossen
-(Schritt~17.1).
+\textbf{Sind sie die Eigenschwingungen eines T$^4$-Gitters?} Nein. Die Verhältnisse
+$\sqrt6:\sqrt{14}:\sqrt{26}$ liegen zwar auf $2\,\%$ bei den gemessenen. Die Zahlen sind aber
+aus den Daten abgelesen, der dritte Gipfel liegt mehr als sechs Standardabweichungen daneben,
+und vorwärts gerechnet kommt eine andere Reihe heraus \textbf{[X]}. Übrig bleibt ein
+Zahlenvergleich.
+
+Die zweite Hälfte des Dokuments behandelt die Skala $R_H$ und ihre Beziehung zum
+Schwarzschild-Radius. Sie hängt vom Ergebnis für die Gipfel nicht ab.
+
+\medskip\noindent\textbf{Statusmarker.}
+\input{../ch/000_Statusmarker_Legende_De_ch}
 
 % ============================================================================
-\section{Schritt 1: Der T\textsuperscript{4}-Zustandsraum}
+\section{Was gemessen ist}
 % ============================================================================
 
-Auf dem T$^4$-Torus hat jede Mode eine ganzzahlige Wicklungszahl in
-vier Richtungen:
-\[
-  \vec{n} = (n_1, n_2, n_3, n_4) \in \mathbb{Z}^4
-\]
-Der Radius (die Quantenzahl) einer Mode ist:
-\[
-  |\vec{n}| = \sqrt{n_1^2 + n_2^2 + n_3^2 + n_4^2}
-\]
-
-Die niedrigsten Stufen mit je einem Beispiel-Tupel:
+Das Teleskop misst die Temperatur für jede Richtung am Himmel. Aus der Karte folgt, wie
+stark Flecken einer bestimmten Winkelgröße sind. Die Nummer $\ell$ gibt die Größe an: Zu
+$\ell=220$ gehören Flecken von rund $0{,}8°$. Planck hat die Gipfel zweimal abgelesen
+\textbf{[Q]} (Planck 2015 XI, arXiv:1507.02704, Tab.~E.2; Planck 2018 I, arXiv:1807.06205, Tab.~5):
 
 \begin{center}
-\begin{tabular}{rrlr}
+\begin{tabular}{lrrrr}
 \toprule
-$|n|^2$ & $|n|$ & Beispiel-Tupel & Entartung $g$ \\
+Gipfel & 2015 & 2018 & Verhältnis zum ersten, 2015 & 2018 \\
 \midrule
-1 & 1{,}0000 & $(-1,0,0,0)$ & 8 \\
-2 & 1{,}4142 & $(-1,-1,0,0)$ & 24 \\
-3 & 1{,}7321 & $(-1,-1,-1,0)$ & 32 \\
-4 & 2{,}0000 & $(-2,0,0,0)$ & 24 \\
-5 & 2{,}2361 & $(-2,-1,0,0)$ & 48 \\
-6 & 2{,}4495 & $(-2,-1,-1,0)$ & 96 \\
-7 & 2{,}6458 & $(-2,-1,-1,-1)$ & 64 \\
-8 & 2{,}8284 & $(-2,-2,0,0)$ & 24 \\
-9 & 3{,}0000 & $(-3,0,0,0)$ & 104 \\
-10 & 3{,}1623 & $(-3,-1,0,0)$ & 144 \\
+1 & $220{,}0\pm0{,}5$ & $220{,}6\pm0{,}6$ & $1$ & $1$ \\
+2 & $537{,}5\pm0{,}7$ & $538{,}1\pm1{,}3$ & $2{,}443$ & $2{,}439$ \\
+3 & $810{,}8\pm0{,}7$ & $809{,}8\pm1{,}0$ & $3{,}685$ & $3{,}671$ \\
+4 & $1120{,}9\pm1{,}0$ & $1147{,}8\pm2{,}3$ & $5{,}095$ & $5{,}203$ \\
+5 & $1444{,}2\pm1{,}1$ & $1446{,}8\pm1{,}6$ & $6{,}565$ & $6{,}558$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Wichtig:} Die Entartung $g(|n|^2)$ ist \emph{nicht} monoton.
-Bei $|n|^2 = 6$ springt sie auf 96 -- zwölfmal mehr als bei $|n|^2 = 1$.
-Das folgt aus der Jacobi-Formel für die Darstellungsanzahl als Summe
-von vier Quadraten: $g(n) = 8 \sum_{d | n,\, 4\nmid d} d$.
+Beim vierten Gipfel gehen die beiden Ablesungen um $2{,}4\,\%$ auseinander, weit mehr als die
+angegebenen Fehler. Die Lage eines breiten Gipfels hängt davon ab, wie man sie bestimmt.
+Deshalb wird hier mit beiden verglichen.
 
 % ============================================================================
-\section{Schritt 2: Thermische Besetzung (Bose-Einstein)}
+\section{Woher die Gipfel kommen}
 % ============================================================================
 
-Die Energie einer Mode mit Radius $r = |n|$ ist (aus der Kalibrierung
-$L_\mathrm{tor} = 1/(k_B T_\mathrm{CMB})$, Dok.~025):
-\[
-  E_r = r \cdot k_B T_\mathrm{CMB}
-\]
-Die thermische Besetzung nach Bose-Einstein mit $\mu = 0$:
-\[
-  \langle N(r) \rangle = \frac{1}{e^r - 1}
-\]
-Die spektrale Dichte -- wie viel Energie insgesamt in Stufe $r$ steckt:
-\[
-  \boxed{I(r) = g(r) \cdot \langle N(r) \rangle \cdot r}
-\]
+Am Anfang waren die Massen klein, und das Licht hielt die Atome zerlegt (Dok.~025, 415).
+Licht und gewöhnliche Materie bildeten ein Gemisch. Die Anziehung zog es zusammen, der Druck
+des Lichts trieb es auseinander, und so schwang es. Als die Massen auf rund ein
+Elfhundertstel der heutigen gewachsen waren, konnten Atome bestehen. Der Raum wurde
+durchsichtig, und das Licht trägt seither das Bild dieses Augenblicks.
 
-Numerische Werte für die niedrigsten Stufen:
+Bis dahin war die Schwingung eine bestimmte Strecke weit gekommen, die Schallweite $r_s$.
+Wellen, die in dieser Zeit gerade eine halbe, eine ganze, anderthalb Schwingungen geschafft
+hatten, waren am stärksten ausgelenkt. Sie geben die Gipfel. Der Schritt von Gipfel zu
+Gipfel folgt aus der Schallweite und dem Lichtweg $D$ bis zu uns:
+\[
+  \ell_A=\frac{\pi\,D}{r_s}=302\qquad\text{mit } r_s=144{,}5\,\text{Mpc},\quad D=13\,880\,\text{Mpc}
+  \quad\textbf{[K]}
+\]
+(Verlauf aus Dok.~419, Längen mit heutigen Maßstäben). Die Gipfel selbst liegen etwas
+tiefer als bei $302$, $604$, $906$:
+\[
+  \ell_m=\ell_A\,(m-\varphi),\qquad \varphi=0{,}21\ \text{bis}\ 0{,}31 .
+\]
+Die Verschiebung $\varphi$ entsteht, weil die Anziehung sich änderte, während das Gemisch schwang.
+Sie ist der Grund, warum die Verhältnisse nicht $1:2:3:4$ lauten. Eine Gerade durch die fünf
+gemessenen Gipfel hat die Steigung $303{,}2$, und das ist $\ell_A$ auf ein halbes Prozent.
 
 \begin{center}
-\begin{tabular}{rrrrrr}
+\begin{tabular}{lrrr}
 \toprule
-$|n|^2$ & $|n|$ & $g$ & $\langle N\rangle$ & $I = g\cdot N\cdot |n|$ & Lok. Max.? \\
+Gipfel & gerechnet & Abstand zu 2015 & Abstand zu 2018 \\
 \midrule
-1  & 1{,}0000 & 8   & 0{,}582 & 4{,}66  & \\
-2  & 1{,}4142 & 24  & 0{,}321 & 10{,}90 & \\
-3  & 1{,}7321 & 32  & 0{,}215 & 11{,}91 & \textbf{Ja} \\
-4  & 2{,}0000 & 24  & 0{,}157 & 7{,}51  & \\
-5  & 2{,}2361 & 48  & 0{,}120 & 12{,}84 & \\
-6  & 2{,}4495 & 96  & 0{,}094 & 22{,}22 & \textbf{Ja} \\
-7  & 2{,}6458 & 64  & 0{,}076 & 12{,}93 & \\
-8  & 2{,}8284 & 24  & 0{,}063 & 4{,}26  & \\
-9  & 3{,}0000 & 104 & 0{,}052 & 16{,}35 & \\
-10 & 3{,}1623 & 144 & 0{,}044 & 20{,}13 & \textbf{Ja} \\
+1 & $220{,}3$ & $+0{,}2\,\%$ & $-0{,}1\,\%$ \\
+2 & $536{,}2$ & $-0{,}3\,\%$ & $-0{,}4\,\%$ \\
+3 & $812{,}9$ & $+0{,}3\,\%$ & $+0{,}4\,\%$ \\
+4 & $1126{,}4$ & $+0{,}5\,\%$ & $-1{,}9\,\%$ \\
+5 & $1421{,}2$ & $-1{,}6\,\%$ & $-1{,}8\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Gerechnet ist hier das Maximum der Kurve \textbf{[K]}, Planck legt Glockenkurven an. Beim flachen fünften
+Gipfel, der auf einem steilen Abfall sitzt, macht das den größten Unterschied. Verglichen mit
+allen Messpunkten statt mit den Gipfeln passt die Kurve (Dok.~417, 419).
+
+\textbf{Vorhersage oder nicht?} In diese Rechnung gehen die Menge der gewöhnlichen Materie und
+die der Zyklusladung ein; beide sind an den Messungen bestimmt. Aus $\xi$ folgt die Länge
+$R^*$, mit gesetztem Exponenten. Die Lage der Gipfel ist also erklärt, aber nicht allein aus
+$\xi$ hergeleitet. Die Beschreibung mit Expansion rechnet dieselbe Schwingung und kommt zu
+denselben Zahlen, wenn der Verlauf derselbe ist (Dok.~267) \textbf{[B]}.
+
+% ============================================================================
+\section{Das Spektrum eines T\textsuperscript{4}-Gitters}
+% ============================================================================
+
+Auf einem Torus mit vier Richtungen hat jede Mode vier ganze Wicklungszahlen,
+$\vec n=(n_1,n_2,n_3,n_4)$, und die Größe $|n|=\sqrt{n_1^2+n_2^2+n_3^2+n_4^2}$. Wie viele Moden
+zu einem Wert gehören, gibt die Formel von Jacobi \textbf{[E]}:
+\[
+  g(|n|^2)=8\sum_{d\,|\,|n|^2,\ 4\nmid d}d .
+\]
+Besetzt man sie thermisch, mit einer Kantenlänge $L_{\mathrm{tor}}=\hbar c/(k_BT_{\mathrm{CMB}})$ (Dok.~025),
+so liegt auf der Stufe $|n|$ die Energie
+\[
+  I(|n|)=g\cdot\frac{|n|}{e^{|n|}-1} .
+\]
+
+\begin{center}
+\begin{tabular}{rrrl@{\qquad}rrrl}
+\toprule
+$|n|^2$ & $g$ & $I$ & Maximum? & $|n|^2$ & $g$ & $I$ & Maximum? \\
+\midrule
+1 & 8 & $4{,}66$ & & 14 & 192 & $17{,}45$ & ja \\
+2 & 24 & $10{,}90$ & & 18 & 312 & $19{,}30$ & ja \\
+3 & 32 & $11{,}91$ & ja & 22 & 288 & $12{,}52$ & ja \\
+4 & 24 & $7{,}51$ & & 26 & 336 & $10{,}52$ & ja \\
+5 & 48 & $12{,}84$ & & 30 & 576 & $13{,}25$ & ja \\
+6 & 96 & $22{,}22$ & ja & 42 & 768 & $7{,}64$ & ja \\
+10 & 144 & $20{,}13$ & ja & 78 & 1344 & $1{,}73$ & ja \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Eine Auswahl der lokalen Maxima bis $|n|^2 = 80$:
+Die örtlichen Maxima bis $80$ liegen bei
+$3$, $6$, $10$, $14$, $18$, $22$, $26$, $30$, $34$, $38$, $42$, $45$, $50$, $54$, $58$, $60$, $63$, $66$, $70$, $75$, $78$
+\textbf{[B]}. Sie liegen dicht. $\xi$ kommt in $I$ nicht vor.
+
+% ============================================================================
+\section{Der Vergleich mit den Gipfeln}
+% ============================================================================
+
+Gehört zu einer Mode ein Winkel, so ist $\ell$ proportional zu $|n|$. Quadriert man die gemessenen
+Verhältnisse, erhält man $5{,}97$, $13{,}6$ und $26{,}0$, also nahezu $6$, $14$ und $26$. Mit einem
+Faktor~$3$ davor werden daraus $3, 18, 42, 78$, und das sind vier der Maxima.
 
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{lrrr}
 \toprule
-Peak & $|n|^2$ & $|n|$ & $I$ \\
+ & Gipfel 2 & Gipfel 3 & Gipfel 4 \\
 \midrule
-1 & 3  & 1{,}7321 & 11{,}91 \\
-2 & 6  & 2{,}4495 & 22{,}22 \\
-3 & 10 & 3{,}1623 & 20{,}13 \\
-4 & 14 & 3{,}7417 & 17{,}45 \\
-5 & 18 & 4{,}2426 & 19{,}30 \\
-6 & 22 & 4{,}6904 & 12{,}52 \\
-7 & 26 & 5{,}0990 & 10{,}52 \\
-8 & 30 & 5{,}4772 & 13{,}25 \\
-9 & 42 & 6{,}4807 & 7{,}64  \\
-10 & 66 & 8{,}1240 & 2{,}77 \\
-11 & 78 & 8{,}8318 & 1{,}73 \\
-\bottomrule
-\end{tabular}
-\end{center}
-Die vollständige Liste der lokalen Maxima von $I(r)$ bis $|n|^2=80$ lautet
-$3, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 45, 50, 54, 58, 60, 63, 66, 70, 75, 78$;
-in der Tabelle nicht aufgeführt sind $34$ ($I=7{,}42$), $38$ ($6{,}24$),
-$45$ ($5{,}12$), $50$ ($4{,}47$), $54$ ($4{,}54$), $58$ ($2{,}70$),
-$60$ ($1{,}93$), $63$ ($2{,}36$), $70$ ($2{,}24$) und $75$ ($1{,}49$).
-
-% ============================================================================
-\section{Schritt 3: Projektion auf Multipolmomente}
-% ============================================================================
-
-Das beobachtbare Multipolmoment $\ell$ ist proportional zur
-Wellenzahl der Mode:
-\[
-  \ell \propto |\vec{n}| = \sqrt{|n|^2}
-\]
-Damit sind die \emph{Verhältnisse} der Peak-$\ell$-Werte direkt die
-Verhältnisse der $\sqrt{|n|^2}$-Werte -- unabhängig von der absoluten
-Skala (die $D_A$ und $L_\mathrm{tor}$ enthält):
-\[
-  \frac{\ell_k}{\ell_1} = \frac{\sqrt{|n|^2_k}}{\sqrt{|n|^2_1}}
-\]
-
-% ============================================================================
-\section{Schritt 4: Der entscheidende Befund}
-% ============================================================================
-
-Die CMB-Verhältnisse \emph{quadriert} geben direkt die nötigen
-$|n|^2$-Verhältnisse:
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-CMB-Peak & $\ell_\mathrm{obs}$ & $\ell/\ell_1$ & $(\ell/\ell_1)^2$ & nächstes $|n|^2$ \\
-\midrule
-1 & 220  & 1{,}000 & 1{,}00  & 1 \\
-2 & 537  & 2{,}441 & 5{,}96  & \textbf{6} \\
-3 & 810  & 3{,}682 & 13{,}56 & \textbf{14} \\
-4 & 1120 & 5{,}091 & 25{,}92 & \textbf{26} \\
-5 & 1440 & 6{,}545 & 42{,}84 & \textbf{43} \\
+Gitter $\sqrt6,\sqrt{14},\sqrt{26}$ & $2{,}449$ & $3{,}742$ & $5{,}099$ \\
+gemessen 2015 & $2{,}443$ & $3{,}685$ & $5{,}095$ \\
+\quad Abstand in Standardabweichungen & $1{,}0$ & $6{,}3$ & $0{,}3$ \\
+gemessen 2018 & $2{,}439$ & $3{,}671$ & $5{,}203$ \\
+\quad Abstand in Standardabweichungen & $1{,}2$ & $6{,}5$ & $5{,}9$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Wenn der \emph{erste} CMB-Peak bei $|n|^2 = X$ liegt, dann
-liegen die weiteren bei $X \cdot 6$, $X \cdot 14$, $X \cdot 26$, \ldots
+Auf $2\,\%$ stimmen die Zahlen. Vier Gründe sprechen dagegen, dass mehr dahintersteckt:
 
-Für $X = 3$: Die Peaks liegen bei $|n|^2 = 3, 18, 42, 78$.
+\begin{enumerate}
+  \item \textbf{Die Folge ist abgelesen.} $6$, $14$ und $26$ kommen aus den Daten, nicht aus dem
+        Gitter. Ganze Zahlen unter $60$ liegen so dicht, dass sich zu drei beliebigen Verhältnissen
+        rund jedes fünfte Mal eine ebenso gute Folge findet \textbf{[K]}.
+  \item \textbf{Der dritte Gipfel passt nicht.} Er liegt in beiden Ablesungen mehr als sechs
+        Standardabweichungen neben $\sqrt{14}$.
+  \item \textbf{Der Faktor~$3$ ist gesetzt.} Sieht man von der Mode nur die drei Raumrichtungen, so ist
+        $n_1^2+n_2^2+n_3^2\le|n|^2$. Eine solche Projektion macht die Zahl kleiner, nie dreimal so groß
+        \textbf{[B]}.
+  \item \textbf{Die Auswahl fehlt.} Zwischen $18$ und $42$ liegt das Maximum bei $30$, und es ist stärker
+        als die bei $42$ und $78$. Am Himmel ist dort, bei $\ell\approx696$, ein Tal. Darauf hat
+        O.~Teker hingewiesen.
+\end{enumerate}
 
-\begin{tcolorbox}[colback=red!4!white, colframe=red!55!black,
-  title={Ehrliche Einordnung von Schritt~4 (Richtung der Schlussfolgerung)}]
-Die Folge $\{1,6,14,26\}$ entsteht hier durch \emph{Quadrieren der
-gemessenen} CMB-Verhältnisse und Runden auf die nächste ganze Zahl --
-also \emph{aus den Daten}, nicht vorwärts aus T$^4$. Schritt~5 prüft
-anschließend, ob $3\cdot\{1,6,14,26\}$ echte lokale Maxima des
-T$^4$-Spektrums sind (sie sind es). Das ist eine \textbf{Konsistenzprüfung
-(Retrodiktion)}, keine Vorhersage. Die Richtung läuft
-$\text{Daten}\to\{1,6,14,26\}\to{\times3}$, nicht $\text{T}^4\to\text{Daten}$.
-Der echte Forward-Gehalt -- die Anharmonizität als geometrischer Effekt --
-wird in Schritt~17 entwickelt.
-\end{tcolorbox}
-
-% ============================================================================
-\section{Schritt 5: Vergleich mit den T\textsuperscript{4}-Peaks}
-% ============================================================================
-
-Sind $|n|^2 = 3, 18, 42, 78$ echte lokale Maxima im T$^4$-Spektrum?
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-$|n|^2$ & $g$ & $I$ & $I_\mathrm{links}$ & Lokales Maximum? \\
-\midrule
-3  & 32   & 11{,}91 & 10{,}90 & \textbf{Ja} \\
-18 & 312  & 19{,}30 & 9{,}77  & \textbf{Ja} \\
-42 & 768  & 7{,}64  & 3{,}57  & \textbf{Ja} \\
-78 & 1344 & 1{,}73  & 1{,}04  & \textbf{Ja} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Alle vier sind echte lokale Maxima. Die Verhältnisse:
-
-\begin{center}
-\begin{tabular}{rllll}
-\toprule
- & Peak 1 & Peak 2 & Peak 3 & Peak 4 \\
-\midrule
-$|n|^2$ & 3 & 18 & 42 & 78 \\
-$\sqrt{|n|^2}$ & 1{,}7321 & 4{,}2426 & 6{,}4807 & 8{,}8318 \\
-Verhältnis zu Peak 1 & 1{,}000 & 2{,}449 & 3{,}742 & 5{,}099 \\
-CMB-Verhältnis & 1{,}000 & 2{,}441 & 3{,}682 & 5{,}091 \\
-Abweichung & 0{,}0\% & $+0{,}3\%$ & $+1{,}6\%$ & $+0{,}2\%$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Abweichung $< 2\%$.}
-
-Dass die vier Werte echte lokale Maxima sind, folgt aus der
-Jacobi-Entartungsstruktur des T$^4$-Gitters und der Bose-Einstein-Statistik.
-Die Auswahl $\{1,6,14,26\}$ ist dagegen aus den Daten abgelesen (Schritt~4),
-und der Faktor~3 ist gesetzt (Schritt~8).
+Als Ursache der Gipfel scheidet das Gitter damit aus \textbf{[X]}.
 
 % ============================================================================
-\section{Schritt 6: Was die absolute Skala bestimmt}
+\section{Vorwärts gerechnet}
 % ============================================================================
 
-Die Verhältnisse sind skalenunabhängig. Die absolute Position
-des ersten Peaks ($\ell_1 \approx 220$) hängt von:
-\[
-  \ell_1 = \frac{\pi \cdot D_A}{L_\mathrm{tor} / \sqrt{3}}
-\]
-mit der Winkeldistanz $D_A$ (externer Parameter, P20) und
-$L_\mathrm{tor} = 1/(k_B T_\mathrm{CMB})$ (über die gemessene
-CMB-Temperatur; ihre Relation zu $\xi$ ist eine einheitenabhängige
-Übereinstimmung, keine Herleitung).
-Dies bestimmt $A \approx 303{,}6$ in der Trompetenformel (Dok.~267).
-
-% ============================================================================
-\section{Schritt 7: Was noch offen ist (P29)}
-% ============================================================================
-
-Das T$^4$-Spektrum hat Peaks bei $|n|^2 = 3, 6, 10, 14, 18, 22, 26, 30, \ldots$
-Die CMB zeigt nur die Teilmenge $3, 18, 42, 78$.
-
-Zwischen diesen liegen starke Peaks -- insbesondere $|n|^2 = 6$ mit
-$I = 22{,}22$, dem größten Wert im ganzen Spektrum.
-
-\textbf{Frage (P29):} Welche Auswahlregel erklärt, warum
-$|n|^2 = 6, 10, 14, 22, 26, 30$ nicht als CMB-Peaks sichtbar sind?
-
-\textbf{Diese Frage ist offen.} Der Beobachter misst im 3D-Raum (plus
-Zeitentfaltung) und sieht nur die räumliche Projektion
-$k_\mathrm{obs}^2 = (n_1^2 + n_2^2 + n_3^2)/L^2$. Diese Projektion kann den
-Faktor~3 in der sichtbaren Serie $3\cdot\{1,6,14,26\} = \{3,18,42,78\}$
-jedoch nicht erzeugen, weil die projizierte Wellenzahl die volle nie
-übersteigt (Schritt~8); der Faktor ist eine Setzung.
-
-Auch die vollständige sphärische Projektion der T$^4$-Moden auf das
-Winkelleistungsspektrum $C_\ell$ mit sphärischen Bessel-Funktionen
-(Dok.~190, P30) liefert die Auswahl nicht: in der naiven Form ergibt sie ein
-Quasi-Kontinuum (Schritt~17.1). Die Peak-Selektion bleibt insgesamt offen.
-Die Verhältnisse selbst sind gerechnet und stehen fest.
-
-% ============================================================================
-\section{Zusammenfassung}
-% ============================================================================
-
-\begin{center}
-\begin{tabular}{p{4cm}p{8cm}}
-\toprule
-\textbf{Schritt} & \textbf{Ergebnis} \\
-\midrule
-1. T$^4$-Zustandsraum &
-  Wicklungszahlen $\vec{n} \in \mathbb{Z}^4$,
-  Jacobi-Entartung $g(|n|^2)$ nicht monoton \\
-\addlinespace
-2. Bose-Einstein &
-  $I(r) = g(r) \cdot \frac{1}{e^r-1} \cdot r$,
-  lokale Maxima bei $|n|^2 = 3, 6, 10, 14, 18, \ldots$ \\
-\addlinespace
-3. Projektion &
-  $\ell \propto \sqrt{|n|^2}$,
-  Verhältnisse skalenunabhängig \\
-\addlinespace
-4. CMB-Verhältnisse &
-  $(\ell/\ell_1)^2 \approx 1, 6, 14, 26$ für $|n|^2 = 1, 6, 14, 26$
-  (oder $\times 3$ für $|n|^2 = 3, 18, 42, 78$) \\
-\addlinespace
-5. Übereinstimmung &
-  $\sqrt{3}:\sqrt{18}:\sqrt{42}:\sqrt{78} = 1:2{,}449:3{,}742:5{,}099$
-  vs. CMB $1:2{,}441:3{,}682:5{,}091$, Abweichung $< 2\%$ \\
-\addlinespace
-6. Absolute Skala &
-  $\ell_1 \approx 220$ aus $D_A$ (extern) und $L_\mathrm{tor}$
-  (über $T_\mathrm{CMB}$) \\
-\addlinespace
-7. P29/P30 &
-  Auswahlregel für die Teilmenge $3, 18, 42, 78$ offen: Faktor~3
-  gesetzt (Schritt~8), naive $C_\ell$-Projektion (P30) unzureichend
-  (Schritt~17.1) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent\textbf{Bezug:} Dok.~025 ($T_\mathrm{CMB}$),
-Dok.~050 (T$^4$-Topologie, Spinstruktur),
-Dok.~190 (P14a Wegverlängerung, P20 $R_H$ als externer Parameter),
-Dok.~203 (Rekursionsoperator $\mathcal{R}$),
-Dok.~267 (Kosmologische Entartung, Trompetenformel).
-
-\noindent\emph{Python-Skript:} \texttt{ffgft\_cmb\_t4\_peaks.py}
-
-% ============================================================================
-\section{Schritt 8: Woher kommen $k^2$ und der Faktor 3?}
-% ============================================================================
-
-\subsection*{8.1 Woher kommt das $k^2$?}
-
-Das $^2$ in $k_\mathrm{eff}^2$ kommt nicht aus dem Faktor~3 --
-es kommt aus der Wellengleichung selbst.
-Die Wellengleichung für ein masseloses Feld ($m=0$, Photon):
-\[
-  \left(\frac{\partial^2}{\partial t^2} - c^2\,\Delta\right)\phi = 0
-\]
-Der Laplace-Operator $\Delta$ enthält \emph{zweite} Ableitungen.
-Fourier-Ansatz $\phi \sim e^{i(\mathbf{k}\cdot\mathbf{x}-\omega t)}$
-einsetzen ergibt:
-\[
-  -\omega^2 + c^2 k^2 = 0
-  \quad\Rightarrow\quad
-  \omega^2 = c^2 k^2
-  \quad\Rightarrow\quad
-  E = \hbar\omega = \hbar c\,k
-\]
-Das $^2$ ist universell -- es gilt für jede Wellengleichung,
-unabhängig von FFGFT.
-
-\subsection*{8.2 Der Faktor 3 ist eine Setzung}
-
-Der Beobachter lebt in \textbf{3 Raumdimensionen + Zeitentfaltung}.
-Er nimmt den T$^4$-Torus durch seine 3 Raumrichtungen wahr.
-Die vierte Torusrichtung ist die Zeitentfaltung -- sie ist nicht
-eine weitere Raumrichtung, sondern der Mechanismus durch den der
-Beobachter überhaupt existiert.
-
-Konkret: Eine T$^4$-Mode mit Wicklungszahl
-$\vec{n} = (n_1, n_2, n_3, n_4)$ erscheint dem 3D-Beobachter
-mit der beobachtbaren 3D-Wellenzahl:
-\[
-  k_\mathrm{obs}^2 = \frac{n_1^2 + n_2^2 + n_3^2}{L_\mathrm{tor}^2}
-\]
-Die $n_4$-Komponente ist in der Zeitentfaltung ``versteckt''.
-
-Für die T$^4$-Mode $(1,1,1,0)$ -- alle drei Raumrichtungen
-gleichwertig, $n_4 = 0$ -- gilt:
-\[
-  k_\mathrm{obs}^2 = \frac{1^2+1^2+1^2}{L_\mathrm{tor}^2}
-  = \frac{3}{L_\mathrm{tor}^2},
-\]
-zugleich ist aber auch $|n|^2 = 3$: die Projektion ändert hier nichts.
-Allgemein gilt $n_1^2+n_2^2+n_3^2 \le |n|^2$ -- die projizierte Wellenzahl
-übersteigt die volle nie. Eine räumliche Projektion kann den Faktor~3 vor
-der Folge $\{1,6,14,26\}$ daher \textbf{nicht} erzeugen; der Faktor~3 ist
-eine Setzung.
-
-\subsection*{8.3 Die beobachtbare Serie}
-
-Das beobachtbare Multipolmoment ist
-$\ell \propto k_\mathrm{obs} \cdot D_A$:
-\[
-  \ell^2 \propto k_\mathrm{obs}^2 \cdot D_A^2
-  = \frac{n_1^2+n_2^2+n_3^2}{L_\mathrm{tor}^2} \cdot D_A^2
-\]
-Für Moden der Form $(n,n,n,0)$ ist $n_1^2+n_2^2+n_3^2=3n^2=|n|^2$, also
-$\ell^2\propto|n|^2$. Die Serie $\{3,18,42,78\}$ entsteht erst, wenn man den
-Faktor~3 vor die Folge $\{1,6,14,26\}$ setzt:
-\[
-  \ell^2 \propto 3 \cdot |n|^2 \qquad (|n|^2 \in \{1,6,14,26\},\ \text{Faktor~3 gesetzt})
-\]
-Die sichtbaren Peaks $\{3, 18, 42, 78\} = 3\cdot\{1, 6, 14, 26\}$:
-
-\begin{center}
-\begin{tabular}{rllll}
-\toprule
- & Peak 1 & Peak 2 & Peak 3 & Peak 4 \\
-\midrule
-T$^4$-Grundpeak $|n|^2$ & 1 & 6 & 14 & 26 \\
-$\times 3$ (gesetzt) & 3 & 18 & 42 & 78 \\
-$\ell \propto \sqrt{3\cdot|n|^2}$ & 1{,}732 & 4{,}243 & 6{,}481 & 8{,}832 \\
-Verhältnis zu Peak~1 & 1{,}000 & 2{,}449 & 3{,}742 & 5{,}099 \\
-CMB-Verhältnis & 1{,}000 & 2{,}441 & 3{,}682 & 5{,}091 \\
-Abweichung & $0{,}0\%$ & $+0{,}3\%$ & $+1{,}6\%$ & $+0{,}2\%$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection*{8.4 Was noch offen ist}
-
-Auch im Mittel über alle Moden eines $|n|^2$-Niveaus ergibt die
-Projektion $\langle n_1^2+n_2^2+n_3^2\rangle = \tfrac{3}{4}|n|^2$
-(isotrope T$^4$-Verteilung), also weniger als $|n|^2$, nicht $3\cdot|n|^2$.
-
-Warum gerade $3\cdot\{1,6,14,26\}=\{3,18,42,78\}$ sichtbar ist, ist damit
-nicht hergeleitet: der Faktor~3 ist gesetzt, und die naive sphärische
-Projektion der T$^4$-Moden auf $C_\ell$ reproduziert die Serie nicht
-(Schritt~17.1). Die Peak-Selektion bleibt offen (P29, P30).
-
-% ============================================================================
-\section{Schritt 9: Überblick der Retrodiktion}
-% ============================================================================
-
-Die Retrodiktion der CMB-Peak-Verhältnisse in drei Schritten:
-
-\begin{center}
-\begin{tabular}{c p{2.1cm} p{6.3cm} p{3.8cm}}
-\toprule
-Schritt & Eingabe & Mechanismus & Ausgabe \\
-\midrule
-1 & --- ($\xi$-frei) &
-  Jacobi-Entartung $g(|n|^2)$, Bose-Einstein $N(r)$ &
-  T$^4$-Peaks bei $|n|^2 = 1, 6, 14, 26$ \\
-\addlinespace
-2 & Faktor~3 (gesetzt) &
-  keiner -- die 3D-Projektion
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ erzeugt ihn nicht (Schritt~8) &
-  Faktor~3 in $\ell^2 \propto 3\cdot|n|^2$ \\
-\addlinespace
-3 & Schritte 1+2 &
-  $\ell \propto \sqrt{3\cdot|n|^2}$ &
-  Verhältnisse $1:2{,}449:3{,}742:5{,}099$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Beobachtet: $1:2{,}441:3{,}682:5{,}091$. Abweichung $< 2\%$.
-
-\textbf{Das $^2$} in $k_\mathrm{obs}^2$ kommt aus der Wellengleichung
-(zweite Ableitungen des Laplace-Operators) -- universell, keine FFGFT-Spezialität.
-
-\textbf{Der Faktor~3} ist gesetzt: der Beobachter in 3D + Zeitentfaltung
-sieht nur $n_1^2+n_2^2+n_3^2 \le |n|^2$, eine solche Projektion kann ihn
-nicht erzeugen (Schritt~8).
-
-\textbf{Offener Schritt:} Die Peak-Selektion insgesamt -- Herkunft des
-Faktors~3 und Auswahl der Folge $\{1,6,14,26\}$ -- ist nicht hergeleitet.
-
-\textbf{Wichtige Einordnung (siehe Schritt~17):} Die in der Tabelle als
-``Ausgabe'' von Schritt~1 genannte Folge $\{1,6,14,26\}$ ist \emph{nicht}
-vorwärts aus T$^4$ erzeugt, sondern aus den gemessenen CMB-Verhältnissen
-abgelesen (Schritt~4). Dieser ``Überblick'' beschreibt also die
-\emph{Retrodiktion}. Der eigentliche Forward-Gehalt -- die Anharmonizität
-aus der Kodimension-1-Projektion -- steht in Schritt~17.
-
-% ============================================================================
-\section{Zusammenfassung (aktualisiert)}
-% ============================================================================
-
-\begin{center}
-\begin{tabular}{p{3.5cm}p{8.5cm}}
-\toprule
-\textbf{Schritt} & \textbf{Ergebnis} \\
-\midrule
-1. T$^4$-Zustandsraum &
-  Jacobi-Entartung $g(|n|^2)$ nicht monoton \\
-\addlinespace
-2. Bose-Einstein &
-  Lokale Maxima bei $|n|^2 = 3, 6, 10, 14, 18, \ldots$ \\
-\addlinespace
-3. Beobachter in 3D &
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$;
-  Faktor~3 gesetzt, aus der Projektion nicht erzeugbar;
-  $^2$ aus Wellengleichung (Laplace) \\
-\addlinespace
-4. CMB-Serie &
-  $3 \cdot \{1, 6, 14, 26\} = \{3, 18, 42, 78\}$,
-  alle echte T$^4$-Peaks \\
-\addlinespace
-5. Verhältnisse &
-  $1:2{,}449:3{,}742:5{,}099$ vs.\ CMB $1:2{,}441:3{,}682:5{,}091$,
-  Abweichung $< 2\%$ \\
-\addlinespace
-6. Absolute Skala &
-  $D_A$ extern (P20), $L_\mathrm{tor}$ über $T_\mathrm{CMB}$ \\
-\addlinespace
-7. Noch offen &
-  Peak-Selektion: Herkunft des Faktors~3 und
-  Auswahl der Folge $\{1,6,14,26\}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent\textbf{Bezug:} Dok.~025 ($T_\mathrm{CMB}$),
-Dok.~050/051 (T$^4$-Topologie, Dirac-Struktur),
-Dok.~190 (P14a, P20, P29, P30),
-Dok.~203 (Rekursionsoperator $\mathcal{R}$),
-Dok.~267 (Kosmologische Entartung).
-
-% ============================================================================
-\section{Schritt 10: Die physikalische Intuition -- Doppel-Resonator}
-% ============================================================================
-
-\subsection*{10.1 Offenes und geschlossenes Rohr}
-
-In der klassischen Akustik bestimmen die Randbedingungen welche Moden
-resonieren:
-
-\begin{center}
-\begin{tabular}{p{3.8cm}p{3.4cm}p{5.2cm}}
-\toprule
-\textbf{System} & \textbf{Randbedingung} & \textbf{Moden-Verhältnisse} \\
-\midrule
-Geschlossenes Rohr & beide Enden fest & $1:2:3:4:5$ (alle) \\
-Halboffenes Rohr & ein Ende offen & $1:3:5:7$ (nur ungerade) \\
-Kreismembran (2D) & Rand fest & $1:2{,}30:3{,}60:4{,}90$ \\
-\midrule
-\textbf{Fraktaler T$^4$} & \textbf{zwei gekoppelte Systeme} &
-  $\mathbf{1:2{,}449:3{,}742:5{,}099}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Der reine T$^4$ (ganzzahlige Dimension $D=4$, vollständig kompakt)
-entspricht einem \emph{geschlossenen} System -- alle Moden resonieren.
-Der fraktale T$^4$ (Dimension $D_f = 3-\xi < 4$) hat eine
-qualitativ andere Resonanzstruktur.
-
-\subsection*{10.2 Der fraktale T$^4$ als Doppel-Resonator}
-
-Die Analogie zum halboffenen Rohr (das einen Faktor~2 erzeugt) liegt
-nahe -- aber sie ist nicht vollständig. Der fraktale T$^4$ ist
-kein einfach offenes oder einfach geschlossenes System. Er wirkt
-als \textbf{Doppel-Resonator}: zwei überlagerte Resonanzstrukturen,
-deren Koinzidenzen die sichtbaren Peaks bestimmen.
-
-\begin{center}
-\begin{tabular}{p{3cm}p{5cm}p{5cm}}
-\toprule
- & \textbf{System 1} & \textbf{System 2} \\
- & T$^4$-Gitter & 3D-Beobachterprojektion \\
-\midrule
-Resonanzen & $|n|^2 = 1, 6, 14, 26, \ldots$ &
-  Projiziert auf $n_1^2+n_2^2+n_3^2$ \\
-Bedingung & Lokales Maximum in $I(r)$ &
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ \\
-Herkunft & Jacobi-Entartung $g(|n|^2)$ &
-  Faktor~3 gesetzt (aus der Projektion nicht erzeugbar) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In diesem Bild wären die sichtbaren Peaks \textbf{Koinzidenz-Resonanzen}
--- Moden, bei denen beide Systeme gleichzeitig resonieren:
-\[
-  |n|^2_\mathrm{sichtbar}
-  = 3 \cdot |n|^2_\mathrm{Gitter}
-  = 3 \cdot \{1,\,6,\,14,\,26\}
-  = \{3,\,18,\,42,\,78\}
-\]
-System~2 kann den Faktor~3 jedoch nicht liefern (Schritt~8). Der
-Doppel-Resonator ist daher eine Analogie mit gesetztem Faktor~3, kein
-hergeleiteter Selektionsmechanismus.
-
-\subsection*{10.3 Nicht alle Koinzidenzen sind sichtbar}
-
-Die Doppel-Resonanzbedingung liefert mehr Kandidaten als nur
-$\{3, 18, 42, 78\}$:
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-$|n|^2$ & $|n|^2/3$ & Peak in Sys.~1? & $I$ & CMB-Peak? \\
-\midrule
-3  & 1  & nein & 11{,}91 & \textbf{Ja} \\
-18 & 6  & \textbf{Ja} & 19{,}30 & \textbf{Ja} \\
-30 & 10 & \textbf{Ja} & 13{,}25 & Nein \\
-42 & 14 & \textbf{Ja} & 7{,}64  & \textbf{Ja} \\
-54 & 18 & \textbf{Ja} & 4{,}54  & Nein \\
-66 & 22 & \textbf{Ja} & 2{,}77  & Nein \\
-78 & 26 & \textbf{Ja} & 1{,}73  & \textbf{Ja} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Die Peaks $|n|^2 = 30, 54, 66$ erfüllen die Doppel-Resonanzbedingung
-ebenfalls, erscheinen aber nicht als CMB-Peaks. Thermische Stärke erklärt
-das nicht: $|n|^2 = 30$ ist mit $I = 13{,}25$ stärker als $42$ ($I = 7{,}64$)
-und $78$ ($I = 1{,}73$), und auch $66$ ($I = 2{,}77$) ist stärker als $78$.
-Eine Auswahl nach dem stärksten Koinzidenz-Peak je Bereich trägt daher nicht
-(Schritt~17.1); warum gerade $18, 42, 78$ sichtbar sind, ist offen.
-
-\subsection*{10.4 Die physikalische Bedeutung}
-
-Der Übergang von $D = 4$ (reiner T$^4$, ganzzahlig kompakt) zu
-$D_f = 3 - \xi$ (fraktaler T$^4$) entspricht dem Übergang von einem
-vollständig geschlossenen zu einem \emph{fraktal-teiloffenen} System:
+Was gibt ein Resonanzraum, wenn man nicht auf die Daten schaut?
 
 \begin{itemize}
-  \item \textbf{$D = 4$ (rein kompakt):} Alle vier Torusrichtungen
-        schwingen gleichberechtigt. Jedes $|n|^2$ kann resonieren.
-        Das entspricht einem Resonator mit $4$ gleichwertigen,
-        geschlossenen Richtungen.
-
-  \item \textbf{$D_f = 3 - \xi$ (fraktal):} Die vierte Richtung ist
-        nicht mehr ganzzahlig-kompakt, sondern fraktal-granuliert.
-        Sie verhält sich wie eine Richtung mit \emph{kontinuierlichem
-        Spektrum} -- analog zur offenen Seite eines halboffenen Rohrs.
-        Der Beobachter im 3D-Raum sieht nur die drei räumlichen
-        Komponenten $n_1^2+n_2^2+n_3^2$ (die vierte ist Zeitentfaltung);
-        den Faktor~3 erzeugt diese Projektion nicht (Schritt~8).
+  \item \textbf{Alle Moden des T$^4$, auf den Himmel projiziert,}
+        $C_\ell=\sum_n N\,|j_\ell(kD)|^2$: Die Gipfel verschwimmen, übrig bleibt ein fast stetiger
+        Verlauf mit dem stärksten Wert bei $\ell\approx122$.
+  \item \textbf{Nur die drei Raumrichtungen:} Maxima bei $2, 5, 9, 14, 17, 21, 26,\ldots$, also wieder dicht.
+  \item \textbf{Nur die Moden $(n,n,n)$:} $1:2:3:4:5$, gleiche Abstände ohne Verschiebung.
+  \item \textbf{Eine schwingende Kreisscheibe,} weil die Streuwand eine Fläche ist: $1:2{,}295:3{,}598:4{,}903$
+        (Nullstellen von $J_0$). Das liegt $2$ bis $6\,\%$ unter den gemessenen Verhältnissen und damit $6$ bis $23$
+        Standardabweichungen daneben. Eine etwas kleinere Dimension, $1{,}86$ statt $2$, würde besser passen, sie
+        folgt aber nicht aus $\xi$: Die Abweichung $D_f-3=-\xi$ ist tausendmal zu klein.
 \end{itemize}
 
-\textbf{Kurz:} Der fraktale T$^4$ ist kein geschlossener und kein
-offener Resonator -- er ist ein \emph{Doppel-Resonator} mit gekoppelten
-Systemen. In diesem Bild markieren die CMB-Peaks Koinzidenzen von
-T$^4$-Gittergeometrie und 3D-Beobachterprojektion -- mit gesetztem
-Faktor~3; ein Selektionsmechanismus ist damit nicht hergeleitet.
-
-\subsection*{10.5 Vergleich der Resonator-Typen}
-
-\begin{center}
-\begin{tabular}{p{3.5cm}p{3.5cm}p{5cm}}
-\toprule
-\textbf{Analogie} & \textbf{Mechanismus} & \textbf{Selektiert} \\
-\midrule
-Geschlossenes Rohr & eine Randbedingung & alle Ganzzahlen \\
-Halboffenes Rohr & eine Randbedingung & nur Ungerade \\
-Kreismembran & 2D-Geometrie & Bessel-Nullstellen \\
-\midrule
-\textbf{Fraktaler T$^4$} &
-  \textbf{Koinzidenz zweier} \newline \textbf{Resonatorsysteme} &
-  $3 \cdot \{$Gitter-Peaks$\}$ (Faktor gesetzt) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In diesem Bild wäre die CMB-Peakserie $1:2{,}449:3{,}742:5{,}099$ die
-Signatur eines fraktal-teiloffenen, vierdimensionalen Resonanzraums --
-nicht eines Plasmas, nicht einer einfachen Membrane, sondern der
-spezifischen Kombination aus T$^4$-Topologie und fraktaler Dimension
-$D_f = 3 - \xi$. Solange Faktor~3 und Auswahl nicht hergeleitet sind,
-bleibt das eine Deutung.
-
-\subsection*{10.6 Was aus den Peaks folgt: zwei Filter}
-
-Die diskreten, scharfen Peaks folgen aus zwei zusammenwirkenden
-Eigenschaften desselben vollständigen T$^4$ -- gesehen aus zwei
-Bezugspunkten:
-
-\begin{center}
-\begin{tabular}{p{2.2cm}p{4.6cm}p{4.6cm}}
-\toprule
- & \textbf{Filter~1: Kompaktheit} & \textbf{Filter~2: Fraktalität} \\
- & (T$^4$ als Ganzes, von außen) & (von innen, dekompaktifiziert) \\
-\midrule
-Wirkung & erzeugt \emph{diskretes} Spektrum &
-  gewichtet die Moden ungleich \\
-\addlinespace
-erzwingt & \emph{Existenz} scharfer Peaks &
-  \emph{Lage} der dominanten Peaks \\
-\addlinespace
-Herkunft & endliche, geschlossene Topologie &
-  Jacobi-Entartung $g(|n|^2)$ + Bose-Einstein \\
-\addlinespace
-Ergebnis & gleichförmiges Modengitter &
-  Peaks bei $|n|^2 = 3, 6, 10, 14, \ldots$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Beide sind keine zwei Objekte}, sondern zwei Bezugspunkte auf
-denselben vollständigen T$^4$: von außen kompakt-endlich (Filter~1),
-von innen fraktal-granuliert bis $L_0 = \xi\cdot\ell_P$ (Filter~2).
-Die fraktale Ungeschlossenheit ist damit keine \emph{zweite}, der
-Kompaktheit widersprechende Eigenschaft, sondern die Innenansicht
-desselben geschlossenen Torus -- eine Bezugspunkt-Angelegenheit
-(Innen/Außen, P20).
-
-\textbf{Erst beide Filter zusammen} geben die beobachtete Struktur:
-\begin{itemize}
-  \item Filter~1 allein: gleichförmiges diskretes Gitter -- jedes
-        $|n|^2$ gleich, keine bevorzugten Peaks.
-  \item Filter~2 allein: braucht ein diskretes Gitter, auf dem er
-        wirken kann -- ohne Kompaktheit kein Gitter.
-  \item Filter~1 $+$ Filter~2: dominante Peaks an bestimmten $|n|^2$,
-        die mit dem gesetzten Faktor~3 (Schritt~8) die CMB-Serie ergeben.
-\end{itemize}
-
-\textbf{Was daraus ableitbar ist:} Die diskreten Peaks sprechen
-\emph{für} ein kompaktes (endliches) Universum und \emph{gegen} ein
-rein-unendlich-offenes -- ein rein offener Raum gäbe ein Kontinuum
-ohne scharfe Peaks. Das ist die stärkste strukturelle Aussage, die
-sich aus den Peaks ziehen lässt.
-
-\textbf{Ehrliche Abgrenzung:} Dieser Schluss ist FFGFT-intern. Die
-Peaks \emph{zwingen} die Raumkompaktheit nicht -- $\Lambda$CDM erzeugt
-dieselben diskreten Peaks aus einer \emph{zeitlichen} Schranke (dem
-Schallhorizont bei Rekombination) in einem räumlich unendlichen
-Universum. Die Peaks allein unterscheiden räumliche Kompaktheit
-(FFGFT) und zeitliche Schranke ($\Lambda$CDM) nicht; das ist die
-kosmologische Entartung (Dok.~267).
+Keine dieser Rechnungen gibt die gemessene Reihe \textbf{[X]}. Der Grund ist einfach: Die Verschiebung
+$\varphi$ kommt aus dem zeitlichen Ablauf der Schwingung, und den hat ein ruhendes Gitter nicht.
 
 % ============================================================================
-% Schritt 10.7 (Frequenzanalyse-Perspektive) -- eingebaut Juni 2026
-\subsection*{10.7 Was die Peak-Verhältnisse modellfrei aussagen}
-
-Dieser Abschnitt betrachtet die gemessenen Peak-Positionen ausschließlich
-mit den Methoden der Spektral-/Frequenzanalyse -- ohne jede
-T$^4$-Annahme. Die Frage: Was lässt sich aus den reinen Zahlen
-$\ell \approx 220, 537, 810, 1120, 1450$ ablesen, und wo lauern
-typische Fehlinterpretationen durch Differenzbildung und Abtastgrenzen?
-
-\subsubsection*{10.7.0 Begriffsklärung: ,,akustisch`` führt in die Irre}
-
-Die CMB-Peaks heißen historisch ,,akustische Peaks``. Der Begriff
-schickt jeden, der ihn zum ersten Mal hört, in die falsche Richtung,
-denn es ist \emph{nichts} mit Schall im Spiel:
-
-\begin{itemize}
-  \item \textbf{Kein Schall:} Es gibt kein hörbares Signal, keine
-        Druckwelle in Luft.
-  \item \textbf{Keine Zeitschwingung:} Die CMB ist ein eingefrorenes
-        Standbild, kein zeitliches Signal. Gemessen wird nichts in Hertz.
-  \item \textbf{Keine direkte Wellenmessung:} Das Teleskop misst die
-        Temperatur als Funktion der \emph{Himmelsrichtung} -- eine Karte
-        aus heißen und kalten Flecken. Ausgewertet wird die
-        \emph{räumliche Verteilung am Himmel}, nicht eine Schwingung.
-\end{itemize}
-
-Das Wort ,,akustisch`` stammt aus dem $\Lambda$CDM-\emph{Erklärungsmodell}:
-dort werden die Flecken als eingefrorene Druckwellen im Photon-Baryon-Plasma
-\emph{vor} der Rekombination gedeutet. Das ist eine modellabhängige
-Deutung des \emph{Mechanismus} -- sie steckt bereits im Namen, noch bevor
-irgendetwas gemessen ist. Die \emph{Messgröße} selbst ist neutral: ein
-räumliches Interferenzmuster am Himmel, beschrieben durch das
-Winkelspektrum $C_\ell$.
-
-\textbf{Zwei verschiedene ,,Frequenzen`` -- nicht verwechseln.} Bei der
-CMB tragen zwei völlig verschiedene Dinge den Namen ,,Frequenz``:
-
-\begin{center}
-\begin{tabular}{p{1cm}p{5.3cm}p{5.3cm}}
-\toprule
- & \textbf{(A) Photonen-Frequenz} & \textbf{(B) Fleckenmuster} \\
-\midrule
-Was & Farbe/Energie des Lichts & Winkelstruktur der Flecken \\
-Wert & $\sim 160$\,GHz & $\ell = 220, 537, \ldots$ \\
-Einheit & Hertz (zeitlich) & dimensionslos / Winkel (räumlich) \\
-gemessen als & Radiometer (Photonenenergie) & Winkel am Himmel \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Die Peak-Verhältnisse $1:2{,}44:3{,}68:\ldots$ gehören zu \textbf{(B)},
-dem \emph{räumlichen} Winkelmuster. Mit (A), der Photonenfrequenz, haben
-sie nichts zu tun. Eine Umrechnung der Multipole in eine Hertz-Frequenz
-wäre künstlich und irreführend -- sie würde ein räumliches Muster in
-eine fiktive Zeitschwingung übersetzen, die so nicht existiert.
-
-\textbf{Sprachregelung in diesem Dokument:} Wir vermeiden ,,akustisch``
-wo möglich und schreiben \emph{Winkelspektrum-Peaks} oder schlicht
-\emph{CMB-Peaks}. Die Resonator-Analogie (offenes/geschlossenes Rohr,
-Doppel-Resonator) bleibt als rein \emph{mathematische} Analogie für ein
-diskretes Eigenmoden-Spektrum -- nicht als Behauptung, dass dort Schall
-war. Ob die Resonanzen aus Druckwellen ($\Lambda$CDM) oder aus
-geometrischen Gittermoden (FFGFT) stammen, ist genau die offene Frage,
-die der Name ,,akustisch`` vorschnell zugunsten von $\Lambda$CDM
-entscheidet.
-
-\subsubsection*{10.7.1 Erste und zweite Differenz: die Anharmonizität ist real}
-
-Die Abstände aufeinanderfolgender Peaks sind \emph{nicht} konstant:
-\[
-  \Delta\ell = 317,\; 273,\; 310,\; 330.
-\]
-Eine reine harmonische Serie (gerade Obertöne $1:2:3:4:5$) hätte
-konstante Abstände. Die Verhältnisse $1:2{,}44:3{,}68:5{,}09:6{,}59$
-liegen durchweg \emph{über} der harmonischen Reihe $1:2:3:4:5$
-($2{,}44>2$, $3{,}68>3$, $5{,}09>4$, $6{,}59>5$), und die Abstände fallen
-nicht monoton. Diese Abweichung von konstanten Abständen ist deutlich größer
-als die Messunsicherheit der Peak-Positionen ($\sim 1$--$3\,\%$ bei breiten
-Peaks). Sie ist daher \emph{kein} Differenzbildungs-Artefakt, sondern
-ein reales Merkmal des Spektrums.
-
-\textbf{Folgerung 1:} Gerade Obertöne (eine einfache harmonische
-Grundschwingung) sind ausgeschlossen.
-
-\subsubsection*{10.7.2 Die Falle: ,,missing fundamental`` beim linearen Lesen}
-
-Aus der Praxis der Frequenzanalyse ist bekannt: Misst man nur Obertöne
-und fehlt der Grundton, suggerieren die Abstände eine Grundschwingung,
-die real nicht angeregt ist. Liest man die CMB-Peaks linear
-($\ell_n = A + B\,n$), ergibt der Fit:
-\[
-  A = -72, \qquad B = 297.
-\]
-Der Offset $A$ ist \textbf{negativ}. Die lineare Fortsetzung verlangt
-also einen ,,Grundton`` bei $\ell < 0$ -- physikalisch sinnlos. Genau das
-ist das missing-fundamental-Artefakt: Wer die Peaks als ,,Obertöne einer
-verschobenen Grundschwingung`` deutet, konstruiert eine Grundmode, die
-es nicht gibt.
-
-\textbf{Folgerung 2:} Die lineare Deutung (gerade Obertöne plus Versatz)
-ist ein Differenzbildungs-Artefakt und scheidet aus.
-
-\subsubsection*{10.7.3 Der Grundton im Gitter-Sinn ist rekonstruierbar}
-
-Prüft man stattdessen, ob die Peaks $\sqrt{\text{Ganzzahl}}$-Vielfache
-eines gemeinsamen Grundtons sind, also $\ell = c\cdot\sqrt{|n|^2}$ mit
-$|n|^2 = 3, 18, 42, 78$, so ist $c = \ell/\sqrt{|n|^2}$ nahezu konstant:
-\[
-  c = 127{,}0;\; 126{,}6;\; 125{,}0;\; 126{,}8
-  \quad(\text{Streuung } 1{,}6\,\%).
-\]
-Es existiert also ein gemeinsamer \textbf{Gitter-Grundton}
-$c \approx 126$. Das ist die sparsamste Deutung der Anharmonizität:
-\emph{ein} Parameter (die Skala $c$) genügt, denn die Anharmonizität selbst
-steckt in den festen Gitterzahlen $3, 18, 42, 78$.
-
-\begin{center}
-\begin{tabular}{p{4.5cm}p{3.5cm}p{3.5cm}}
-\toprule
- & \textbf{harmonisch} & \textbf{Gitter ($\sqrt{|n|^2}$)} \\
-\midrule
-Grundton-Definition & $\ell_n = f_0\cdot n$ & $\ell = c\cdot\sqrt{|n|^2}$ \\
-Konstanz-Test & $\ell/n = 220\ldots290$ & $\ell/\sqrt{|n|^2} \approx 126$ \\
-Parameter & 2 (Offset $+$ Steigung) & 1 (nur Skala $c$) \\
-Offset & $A = -72$ (unphysikalisch) & keiner nötig \\
-Ergebnis & scheitert & $c \approx 126$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Folgerung 3:} Der Grundton ist rekonstruierbar -- aber nur im
-Gitter-Sinn ($\ell = c\sqrt{|n|^2}$), nicht im harmonischen. Der Wert
-$c \approx 126$ entspricht der Mode $|n|^2 = 1$.
-
-\subsubsection*{10.7.4 Der rekonstruierte Grundton ist nicht der erste Peak}
-
-Der Gitter-Grundton $c \approx 126$ entspricht $\ell \approx 126$ für
-$|n|^2 = 1$. Der erste \emph{sichtbare} Peak liegt aber bei
-$|n|^2 = 3$, also $\ell \approx 219$. Es gibt somit eine \textbf{echte,
-aber als Peak unsichtbare} Grundmode:
-\[
-  |n|^2 = 1 \;\to\; \ell \approx 126
-  \quad(\text{Grundmode, kein Peak}),
-\]
-\[
-  |n|^2 = 3 \;\to\; \ell \approx 219
-  \quad(\text{erster sichtbarer Peak}).
-\]
-Bemerkenswert: $\ell \approx 126$ liegt \emph{mitten im beobachteten
-Bereich}, aber dort ist kein Akustik-Peak, sondern das ansteigende
-Sachs-Wolfe-Plateau. Das ist konsistent damit, dass $|n|^2=1$ kein
-lokales Maximum des Spektrums $I(r)$ ist (Schritt~11.1); das erste lokale
-Maximum liegt bei $|n|^2=3$.
-
-\textbf{Folgerung 4:} Es gibt eine reale, tieferliegende Grundmode bei
-$\ell \approx 126$, die als Skalensetzer wirkt, aber nicht als Peak
-erscheint. Dies ist eine schwach
-falsifizierbare Konsistenzbedingung: der aus den oberen Peaks
-rekonstruierte Grundton $c$ muss zur Stelle passen, an der das Spektrum
-vom Plateau in den ersten Peak übergeht.
-
-\subsubsection*{10.7.5 Keine Größe des Universums aus den Schwingungen}
-
-Aus den Winkel-Schwingungen lässt sich \emph{keine absolute Größe}
-ablesen -- weder die Größe der Strukturen noch die des Universums.
-Der gemessene Winkel eines Peaks ist
-\[
-  \theta = \frac{L_\mathrm{struktur}}{D_A},
-\]
-also nur das \emph{Verhältnis} aus physischer Strukturgröße
-$L_\mathrm{struktur}$ und Distanz $D_A$ (Winkeldistanz zur
-Ursprungsfläche). Derselbe Winkel passt zu ,,große Struktur, weit weg``
-ebenso wie zu ,,kleine Struktur, nah dran``:
-
-\begin{center}
-\begin{tabular}{p{4cm}p{4cm}}
-\toprule
-\textbf{angenommenes $D_A$} & \textbf{$\to L_\mathrm{struktur}$ (bei $\theta\approx0{,}8°$)} \\
-\midrule
-$14\,000$\,Mpc & $\approx 200$\,Mpc \\
-$100$\,Mpc & $\approx 1{,}4$\,Mpc \\
-$1$\,Mpc & $\approx 0{,}01$\,Mpc \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Um aus dem Winkel eine absolute Länge zu machen, braucht man $D_A$ --
-und $D_A$ ist keine Messgröße, sondern ein \textbf{Modell-Output}:
-\begin{itemize}
-  \item $\Lambda$CDM: $D_A = \int c/H(z)\,dz$ -- erfordert $H_0$,
-        $\Omega_m$, $\Omega_\Lambda$, das Rekombinations-$z_*$.
-  \item FFGFT: $D_A = R_H\ln(1+z_*)$ -- erfordert $R_H$, den externen
-        Parameter (P20), der nicht aus $\xi$ allein folgt.
-\end{itemize}
-
-In beiden Fällen kommt die Distanz aus dem Modell, nicht aus der
-Messung. Die Winkel-Messung ist \textbf{maßstabslos}: sie zeigt die
-\emph{Form} des Musters (die Verhältnisse), aber nicht seine absolute
-Größe -- wie ein Foto ohne Maßstab die Form eines Objekts zeigt, nicht
-seine Größe. Das ist exakt dieselbe Grenze wie bei den
-Peak-Verhältnissen: die \emph{Form} folgt aus der Geometrie, die
-\emph{absolute Skala} braucht einen externen Parameter (P20).
-
-\textbf{Warum die Resonator-Methode hier nicht hilft.} Bei einem echten
-Resonator vor uns -- einer Orgelpfeife etwa -- steckt die Größe sehr wohl
-in der Grundschwingung: misst man die Grundwellenlänge $\lambda_0$
-\emph{in Metern} und kennt das Medium (Schallgeschwindigkeit
-$c_\mathrm{Medium}$), folgt die Länge direkt, $L = \lambda_0/2$. Diese
-Methode braucht zwei Dinge, die bei der CMB beide fehlen:
-
-\begin{itemize}
-  \item \textbf{Eine Wellenlänge in Metern} -- nicht nur einen Winkel.
-        Die Orgelpfeife liegt vor uns; wir messen ihre Länge direkt.
-        Der CMB-,,Resonator`` ist unerreichbar weit weg; wir sehen nur
-        seinen Winkel am Himmel, nicht seine Länge. Der Schritt vom
-        Winkel zur Länge braucht $D_A$ -- den unbekannten Modell-Output.
-  \item \textbf{Ein bekanntes Medium.} Bei der Orgelpfeife ist
-        $c_\mathrm{Medium}$ eine bekannte Konstante. Im
-        $\Lambda$CDM-Plasma-Bild ist die ,,Schallgeschwindigkeit``
-        $c_s(z) = c/\sqrt{3(1+R(z))}$ keine Konstante, sondern eine
-        \emph{aus dem Modell gerechnete Funktion}: sie erfordert die
-        Baryonen- und Photonendichte als Funktion der Zeit, die
-        Expansionsgeschichte und den Rekombinationszustand. Das
-        ,,Medium`` ist hier kein Stoff, den man wie Luft vor sich hat
-        und dessen $c$ man misst -- es entsteht erst \emph{indirekt} aus
-        der angenommenen Krümmung und Expansion. ,,Früher dichter`` ist
-        bereits eine Aussage über die Geometrie, nicht über ein
-        unabhängig existierendes Medium.
-\end{itemize}
-
-Damit ist die Rückrechnung im $\Lambda$CDM-Bild gleich dreifach
-modellabhängig: die ,,Wellenlänge`` ist nur ein Winkel, das ,,Medium``
-$c_s(z)$ ist aus Dichte, Expansion und Metrik herausgerechnet, und die
-Distanz $D_A$ ist ebenfalls ein Modell-Output. Keine der drei Zutaten ist
-eine modellfreie Messung; das ,,Medium`` ist sogar die am stärksten
-abgeleitete Größe. FFGFT braucht im Gegenzug \emph{kein} Medium und
-\emph{keine} Schallgeschwindigkeit -- die Peaks sind Eigenmoden einer
-Geometrie, kein Schall in einem Stoff -- benötigt aber für die absolute
-Skala $R_H$ als externen Parameter (P20). Nicht annahmenfrei, sondern
-eine andere \emph{Art} von Annahme: eine geometrische Skala statt einer
-ganzen Plasma- und Expansionsgeschichte.
-
-\subsubsection*{10.7.6 Was sicher ist und was nicht -- die Abtastgrenze}
-
-\textbf{Sicher ablesbar (modellfrei):}
-\begin{itemize}
-  \item Keine geraden Obertöne -- die Anharmonizität ist real, kein
-        Artefakt; die Verhältnisse liegen über der harmonischen Reihe.
-  \item Ein diskretes Modengitter mit $\sqrt{|n|^2}$-Skalierung ist die
-        sparsamste Deutung (ein Parameter, $c \approx 126$).
-  \item Es gibt keine harmonische Grundschwingung ,,unter`` dem ersten
-        Peak; der lineare Fit dorthin ist ein missing-fundamental-Artefakt.
-  \item Es lässt sich \emph{keine absolute Größe} (des Universums oder der
-        Strukturen) ablesen -- der Winkel gibt nur $L/D_A$, und $D_A$ ist
-        ein Modell-Output.
-\end{itemize}
-
-\textbf{Nicht ablesbar (Grenze der Methode):}
-\begin{itemize}
-  \item Ob die Anharmonizität von einem $\sqrt{\text{Ganzzahl-Gitter}}$
-        (FFGFT) oder von akustischer $\Lambda$CDM-Dispersion stammt --
-        beide erzeugen dieselbe Form (kosmologische Entartung, Dok.~267).
-  \item Feinunterschiede zwischen anharmonischen Gesetzen: die CMB-Peaks sind
-        \emph{breit} (Halbwertsbreite $\Delta\ell \sim 100$--$200$), die
-        Positionen nur auf $\sim 1$--$3\,\%$ bestimmbar. Das reicht zum
-        \emph{Ausschluss} gerader Obertöne, nicht zur Unterscheidung der
-        anharmonischen Gesetze.
-\end{itemize}
-
-\textbf{Fazit dieses Abschnitts:} Die reine Frequenzanalyse -- ohne jede
-T$^4$-Annahme -- liefert drei robuste Aussagen: (i)~keine harmonische
-Obertonreihe, (ii)~die Anharmonizität ist real (Verhältnisse über der
-harmonischen Reihe), (iii)~ein
-Gitter-Grundton $c \approx 126$ existiert und entspricht einer echten,
-aber unsichtbaren $|n|^2{=}1$-Mode. Diese Aussagen sind unabhängig von
-der FFGFT-Herleitung gewonnen und stützen sie von der Messseite her,
-ohne die kosmologische Entartung (FFGFT vs.\ $\Lambda$CDM) aufzuheben.
-
-% ============================================================================
-\section{Schritt 11: Kein Fit -- was hergeleitet ist und was offen bleibt}
+\section{Wo sich der geschlossene Raum zeigen müsste}
 % ============================================================================
 
-Die Übereinstimmung der Peak-Verhältnisse auf $< 2\%$ kommt
-\emph{nicht} aus einem Fit. Dieser Abschnitt zeigt explizit
-was woher kommt.
-
-\subsection*{11.1 Was vorwärts folgt -- und was nicht}
-
-\begin{tcolorbox}[colback=red!4!white, colframe=red!55!black,
-  title={Einordnung der Folge $\{1,6,14,26\}$}]
-Die Folge $\{1,6,14,26\}$ folgt \emph{nicht} aus $\xi$ als lokale Maxima;
-$I(r)$ enthält $\xi$ gar nicht. Die echten lokalen Maxima des vollen thermisch gewichteten T$^4$-Spektrums
-liegen bei $|n|^2 = 3, 6, 10, 14, 18, 22, 26, 30, \ldots$ (dicht). Davon
-sind $6,14,26$ lokale Maxima, aber $1$ ist es \emph{nicht}, und $10$
-(ein lokales Maximum) fehlt in der Folge. $\{1,6,14,26\}$ ist also
-\emph{keine} natürliche Forward-Teilmenge -- sie wurde aus den Daten
-abgelesen (Schritt~4). Was vorwärts aus T$^4$ folgt, ist in Schritt~17
-sauber getrennt.
-\end{tcolorbox}
-
-\begin{center}
-\begin{tabular}{p{4cm}p{8cm}}
-\toprule
-\textbf{Größe} & \textbf{Herkunft} \\
-\midrule
-T$^4$-Spektrum-Maxima bei \newline $|n|^2 = 3,6,10,14,18,22,26,30,\ldots$ &
-  Lokale Maxima von $I(r) = g(r)\cdot N(r)\cdot r$;
-  $g$ aus Jacobi-Formel (exakt), $N$ aus Bose-Einstein.
-  Eingabe: keine -- $I(r)$ enthält $\xi$ nicht, die Maxima sind $\xi$-unabhängig. \emph{Forward, aber dicht.} \\
-\addlinespace
-Harmonisches Rückgrat $1:2:3:4:5$ &
-  Symmetrische Resonanz $(n,n,n)$: $k^2_\mathrm{obs}=3n^2$.
-  \emph{Forward}, aber harmonisch -- ``zu sauber''. \\
-\addlinespace
-Anharmonizität (Streckung) &
-  Kodimension-1-Projektion $D_f-1\approx2 \Rightarrow J_0$-Bessel.
-  \emph{Forward, parameterfrei} (Schritt~17). \\
-\addlinespace
-Auswahl genau $\{1,6,14,26\}$ &
-  \emph{Aus den CMB-Daten abgelesen} (Schritt~4), nicht vorwärts. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Was forward ist:} das dichte Spektrum, das harmonische Rückgrat
-und die geometrische Anharmonizität. \textbf{Was rückwärts ist:} die
-konkrete Auswahl der vier sichtbaren Peaks.
-
-\subsection*{11.2 Was noch nicht streng hergeleitet ist}
-
-\begin{center}
-\begin{tabular}{p{4cm}p{4cm}p{4cm}}
-\toprule
-\textbf{Annahme} & \textbf{Status} & \textbf{Konsequenz} \\
-\midrule
-$L_\mathrm{tor} = 1/(k_BT_\mathrm{CMB})$ &
-  Physikalisch motiviert, nicht streng bewiesen &
-  Betrifft nur die absolute Skala, \emph{nicht} die Verhältnisse \\
-\addlinespace
-$k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ &
-  Beobachter in 3D + Zeitentfaltung,\newline $n_4$ = Zeitentfaltung &
-  Erzeugt den Faktor~3 nicht (Schritt~8); der Faktor ist gesetzt \\
-\addlinespace
-$D_A$ (Winkeldistanz) &
-  Externer Parameter $R_H$ nötig (P20) &
-  Betrifft nur $\ell_1 \approx 220$, nicht die Verhältnisse \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection*{11.3 Was die Verhältnisse beweisen und was nicht}
-
-Die Verhältnisse $1:2{,}449:3{,}742:5{,}099$ stimmen mit CMB auf
-$< 2\%$ überein; die Auswahl $\{1,6,14,26\}$ ist dabei aus den Daten
-abgelesen, der Faktor~3 gesetzt. Das zeigt:
-
-\begin{itemize}
-  \item Die so gewählte Serie $\{3,18,42,78\}$ fällt auf echte lokale
-        Maxima des T$^4$-Spektrums (Schritt~5).
-  \item Die Abweichung von $< 2\%$ liegt innerhalb der
-        Messungenauigkeit der rohen CMB-Peak-Positionen
-        (ohne $\Lambda$CDM-Template-Fit).
-\end{itemize}
-
-Das beweist \emph{nicht}:
-
-\begin{itemize}
-  \item Dass Faktor~3 und Auswahl aus der Geometrie folgen: der Faktor~3
-        ist aus der Projektion nicht erzeugbar (Schritt~8), und die naive
-        sphärische $C_\ell$-Projektion reproduziert die Serie nicht
-        (Schritt~17.1; P29, P30 offen).
-  \item Dass keine andere Theorie dieselben Verhältnisse erzeugen kann.
-  \item Dass FFGFT den gesamten CMB korrekt beschreibt
-        (Amplituden, Polarisation, Frühphasen-Physik offen).
-\end{itemize}
-
-\textbf{Der Status ist:} eine Retrodiktion -- die aus den Daten
-abgelesene Serie fällt mit gesetztem Faktor~3 auf echte T$^4$-Maxima und
-trifft die beobachteten Verhältnisse auf $< 2\%$. Der Forward-Gehalt liegt
-in der Anharmonizität (Schritt~17).
+Die Gipfel belegen den geschlossenen Raum nicht, und sie widersprechen ihm nicht. Ein geschlossener
+Raum lässt nur bestimmte Wellen zu. Bei den kleinen Winkeln der Gipfel liegen diese so dicht, dass man
+nichts davon merkt. Sichtbar wird es nur bei den größten Winkeln: Der Quadrupol sinkt um $14\,\%$, und
+ab $\ell=4$ ändert sich höchstens $1{,}5\,\%$. Ob sich Orte am Himmel wiederholen, hat Dok.~419 in der Karte gesucht. Das
+Ergebnis hängt davon ab, wie lang der Raumkreis ist.
 
 % ============================================================================
-\section{Schritt 12: Schwarzschild-Verbindung und $R_H$}
+\section{Keine absolute Größe aus den Winkeln}
 % ============================================================================
 
-\subsection*{12.1 Die zwei Schwarzschild-Radien in FFGFT}
+Ein Gipfel gibt einen Winkel, und ein Winkel ist ein Verhältnis: Länge der Struktur durch
+Entfernung. Derselbe Winkel passt zu einer großen, fernen und zu einer kleinen, nahen
+Struktur. Für eine Länge in Metern braucht man die Entfernung $D$, und die kommt in jedem
+Modell aus dem Verlauf, im $\Lambda$-Modell aus der Expansion, in der FFGFT aus dem Wachstum der
+Massen (Dok.~419). In beiden steckt eine Skala: dort $H_0$, hier $R^*$, deren Exponent gesetzt
+ist (P20). Ein von jedem Modell unabhängiges $H_0$ gibt es aus den Gipfeln nicht.
+
+Bei einer Orgelpfeife ist das anders. Ihre Länge misst man mit dem Maßstab, und die
+Schallgeschwindigkeit der Luft ist bekannt. Beim Gemisch aus Licht und Materie folgt die
+Schallgeschwindigkeit $c/\sqrt{3(1+R)}$ aus dem Verhältnis $R$ der beiden, und das wird aus
+den Höhen der Gipfel bestimmt.
+
+\smallskip\noindent Prüfskript für die Abschnitte bis hierher:
+\texttt{pruef\_268\_gipfel.py} im Ordner
+\texttt{2/python/Dok267\_268\_Skripte} (9/9).
+
+\subsection*{Wörter, die in die Irre führen}
+
+Die Gipfel heißen auch \enquote{akustische Peaks}. Gemeint ist die Schwingung des Gemischs, kein
+hörbarer Schall. Gemessen wird sie nicht als Ton, sondern als Bild: Die Zahlen $220$, $538$, $810$
+sind Winkelgrößen, keine Frequenzen. Mit der Frequenz des Lichts selbst, rund $160\,$GHz, haben sie
+nichts zu tun.
+
+% ============================================================================
+\section{Schwarzschild-Verbindung und $R_H$}
+% ============================================================================
+
+\subsection*{Die zwei Schwarzschild-Radien in FFGFT}
 
 FFGFT hat zwei Skalen die gleichzeitig Schwarzschild-Radien sind
 (Dok.~190, P4; Dok.~182):
@@ -1158,7 +282,7 @@ Beide Checks numerisch:
   \quad\checkmark
 \]
 
-\subsection*{12.2 Die Umrechnung: $R_H$ aus den zwei Schwarzschild-Bedingungen}
+\subsection*{Die Umrechnung: $R_H$ aus den zwei Schwarzschild-Bedingungen}
 
 Division der zwei Schwarzschild-Formeln:
 \[
@@ -1178,7 +302,7 @@ Das ist eine reine Umrechnung -- kein Modell, keine Annahme.
 Sie zeigt: $R_H$ folgt direkt aus $L_0$ und dem Massenverhältnis
 $M_U/M_0$.
 
-\subsection*{12.3 Was das bedeutet}
+\subsection*{Was das bedeutet}
 
 $L_0 = \xi\cdot\ell_P$ ist vollständig aus $\xi$ hergeleitet.
 $M_0 = \xi\cdot m_P/2$ ebenso.
@@ -1192,7 +316,7 @@ In Dok.~182 wird $M_U$ über die Strukturform $E_H = \frac{\pi}{2}\,\xi^{10}\,m_
 Die Schwarzschild-Umrechnung zeigt denselben $R_H$ von einer anderen
 Seite -- als direkte Konsequenz der Massenskala des Universums.
 
-\subsection*{12.4 Offene Frage: $M_U$ unabhängig aus $\xi$?}
+\subsection*{Offene Frage: $M_U$ unabhängig aus $\xi$?}
 
 Die Verbindung $R_H = 2\ell_P M_U/m_P$ ist exakt.
 Offen ist: kann $M_U$ aus der T$^4$-Modenstruktur hergeleitet werden
@@ -1203,10 +327,10 @@ ohne die kalibrierte Skala als Eingabe zu brauchen.
 Das ist eine offene Herleitung, kein prinzipielles Hindernis.
 
 % ============================================================================
-\section{Schritt 13: Das Messproblem -- was FFGFT kann, was $\Lambda$CDM nicht kann}
+\section{Das Messproblem -- was FFGFT kann, was $\Lambda$CDM nicht kann}
 % ============================================================================
 
-\subsection*{13.1 Die Skala der Strukturform ist äquivalent zu $H_0$}
+\subsection*{Die Skala der Strukturform ist äquivalent zu $H_0$}
 
 Aus $E_H = \frac{\pi}{2}\,\xi^{n}\,m_e$ und $H_0 = E_H/\hbar$ folgt:
 \[
@@ -1232,7 +356,7 @@ alle $H_0$-Messungen geben denselben Exponenten auf $\sim 0{,}1\%$. Die
 ältere Form $E_0\,\xi^{41/4}$ ($66{,}2$~km/s/Mpc) ist über die
 Hintergrundtemperatur ausgeschlossen (Dok.~388).
 
-\subsection*{13.2 Das Messproblem}
+\subsection*{Das Messproblem}
 
 Eine modellfreie Messung von $H_0$ gibt es nicht.
 Jede Messung setzt Modellannahmen voraus:
@@ -1260,11 +384,10 @@ FFGFT (Strukturform) &
 
 In FFGFT wird $H_0$ in der Massenlesart gelesen: als Kehrwert der Skala
 $R_H = c/H_0$, über die Uhren, Maßstäbe und Lichtweg gemeinsam laufen.
-Diese Lesart ist zum flachen Friedmann-Modell konform äquivalent; die
-fraktale Wegverlängerung beschreibt darin den Lichtweg (Dok.~190, P14a;
-Dok.~392).
+Diese Lesart ist zum flachen Friedmann-Modell konform äquivalent; den Verlauf
+der Massen geben Dok.~415 und~419.
 
-\subsection*{13.3 Was FFGFT kann, was $\Lambda$CDM nicht kann}
+\subsection*{Was FFGFT kann, was $\Lambda$CDM nicht kann}
 
 \begin{center}
 \begin{tabular}{p{5cm}p{4.5cm}p{4.5cm}}
@@ -1275,13 +398,9 @@ $H_0$ &
   Freier Parameter\newline (aus Daten bestimmt) &
   Strukturform $\frac{\pi}{2}\xi^{10}m_e$, Skala kalibriert\newline (Vorhersage erst, wenn Exponent und Vorfaktor hergeleitet) \\
 \addlinespace
-CMB-Peak-Verhältnisse &
-  Aus $r_s(z^*)$ und $D_A(z^*)$\newline (braucht $H_0$, $\Omega_b$, \ldots) &
-  Retrodiktion: T$^4$-Maxima,\newline Faktor~3 gesetzt, Auswahl aus Daten \\
-\addlinespace
-Absolute Peak-Position $\ell_1$ &
-  Aus $H_0$, $z^*$, $r_s$ &
-  Aus $R_H$ (Strukturform)\newline + offene Verbindung P20 \\
+Lage der CMB-Peaks &
+  Aus Schallweite und Weg\newline (Mengen von Materie und\newline Dunkler Materie aus den Daten) &
+  dieselbe Schwingung, Weg aus dem\newline Verlauf der Massen (Dok.~419) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1301,10 +420,10 @@ in dieser Hinsicht gleich: beide brauchen eine kosmologische
 Skala als Eingabe.
 
 % ============================================================================
-\section{Schritt 14: Die universelle Compton-Schwarzschild-Relation}
+\section{Die universelle Compton-Schwarzschild-Relation}
 % ============================================================================
 
-\subsection*{14.1 Jede Länge hat zwei zugeordnete Massen}
+\subsection*{Jede Länge hat zwei zugeordnete Massen}
 
 Zu jeder Länge $R$ gehören zwei Massen:
 \[
@@ -1324,7 +443,7 @@ Ihr Produkt ist \emph{unabhängig von $R$}:
   = \frac{m_P^2}{2}}
 \]
 
-\subsection*{14.2 Anwendung auf das Elektron}
+\subsection*{Anwendung auf das Elektron}
 
 Äquivalent in Längen: zu jeder Masse $m$ gehören Compton-Wellenlänge
 $\lambda = \hbar/(mc)$ und Schwarzschild-Radius $r_S = 2Gm/c^2$, mit
@@ -1351,7 +470,7 @@ $\lambda_e = \hbar/(m_e c)$ & $3{,}86\times10^{-13}$\,m & Compton (oben) \\
 \end{tabular}
 \end{center}
 
-\subsection*{14.3 Anwendung auf $R_H$}
+\subsection*{Anwendung auf $R_H$}
 
 Dieselbe Relation gilt für den Hubble-Radius:
 \[
@@ -1369,7 +488,7 @@ mit
   \quad\checkmark
 \]
 
-\subsection*{14.4 Was diese Relation leistet und was nicht}
+\subsection*{Was diese Relation leistet und was nicht}
 
 \textbf{Sie leistet:} Eine elegante interne Konsistenz.
 Die Schwarzschild-Masse des Universums $M_U$ und die
@@ -1396,10 +515,10 @@ braucht. Die Compton-Schwarzschild-Relation erklärt die \emph{Struktur}
 der Skalenhierarchie, aber nicht den \emph{Wert} von $E_H$.
 
 % ============================================================================
-\section{Schritt 15: Die T$^4$-Länge ist ein Schwarzschild-Radius}
+\section{Die T$^4$-Länge ist ein Schwarzschild-Radius}
 % ============================================================================
 
-\subsection*{15.1 Die fundamentale Identität (Dok.~010, 066, 067)}
+\subsection*{Die fundamentale Identität (Dok.~010, 066, 067)}
 
 Die FFGFT-Dokumente definieren die T0-Länge eines Objekts als:
 \[
@@ -1413,7 +532,7 @@ Schwarzschild-Radius überein}. Dok.~010 schreibt $r_0 = 2GE$
 \textbf{Das bedeutet:} Jede charakteristische T0-Länge \emph{ist}
 ein Schwarzschild-Radius -- nicht analog, sondern identisch.
 
-\subsection*{15.2 Warum verschiedene Formeln in den Dokumenten?}
+\subsection*{Warum verschiedene Formeln in den Dokumenten?}
 
 Es ist dieselbe Formel in verschiedenen Einheitensystemen:
 
@@ -1442,7 +561,7 @@ $c^2$ und $G$ ein- oder ausblendet. Sobald in SI-Einheiten gerechnet
 wird, erscheinen $c^2$ und $G$ explizit; in natürlichen Einheiten
 verschwinden sie. Die Physik ist in allen Fällen identisch.
 
-\subsection*{15.3 ``ein Schwarzschild-Radius'' vs.\ ``der Schwarzschild-Radius''}
+\subsection*{``ein Schwarzschild-Radius'' vs.\ ``der Schwarzschild-Radius''}
 
 In der Standardphysik spricht man von \emph{dem} Schwarzschild-Radius
 eines Objekts -- die eine Länge bei der diese Masse zum Schwarzen Loch wird.
@@ -1475,7 +594,7 @@ $R_\mathrm{Torus}(m) = \hbar/(mc)$. Die universelle Untergrenze $L_0$
 gilt für alle; eine universelle Obergrenze existiert nicht --
 $R_H$ ist nur die Obergrenze des kosmologischen Sektors.
 
-\subsection*{15.4 Was das für $R_H$ bedeutet}
+\subsection*{Was das für $R_H$ bedeutet}
 
 $R_H$ \emph{deckt sich exakt} mit dem Schwarzschild-Radius von $M_U$ --
 das ist in den Dokumenten korrekt formuliert und keine Näherung.
@@ -1491,10 +610,10 @@ Universums -- das Universum sitzt an seiner eigenen
 Schwarzschild-Grenze.
 
 % ============================================================================
-\section{Schritt 16: Warum die Schwarzschild-Relation $R_H$ nicht herleitet}
+\section{Warum die Schwarzschild-Relation $R_H$ nicht herleitet}
 % ============================================================================
 
-\subsection*{16.1 Die verlockende, aber falsche Schlussfolgerung}
+\subsection*{Die verlockende, aber falsche Schlussfolgerung}
 
 Aus zwei wahren Formeln entstand ein Trugschluss:
 \begin{align}
@@ -1507,7 +626,7 @@ Annahme: dass man in Relation (B) die Elektronmasse $m_e$ durch die
 Universumsmasse $M_U$ ersetzen kann, \emph{während man $\lambda_e$
 beibehält}, und so $R_H = r_S(M_U)$ herausbekommt.
 
-\subsection*{16.2 Der genaue Fehler}
+\subsection*{Der genaue Fehler}
 
 Relation (B) verbindet zwei Größen \emph{derselben} Masse. Beim Elektron:
 \[
@@ -1537,7 +656,7 @@ einzige Masse gilt. Tatsächlich:
 \]
 -- um den Faktor $10^{83}$ daneben.
 
-\subsection*{16.3 Zwei getrennte Systeme}
+\subsection*{Zwei getrennte Systeme}
 
 Elektron und Universum sind zwei verschiedene Systeme, jedes in sich
 konsistent:
@@ -1551,7 +670,7 @@ konsistent:
 \]
 Zwischen den Systemen gibt es \emph{keine} Brücke aus dieser Relation.
 
-\subsection*{16.4 Die Schwarzschild-Formel erzeugt keine Information}
+\subsection*{Die Schwarzschild-Formel erzeugt keine Information}
 
 Der tiefere Grund: $r_S = 2GM/c^2$ ist eine \emph{Umrechnung}
 zwischen Masse und Länge. Wie bei jedem Objekt:
@@ -1577,7 +696,7 @@ Universum gleichermaßen. Um $R_H$ zu kennen, muss eine der vier
 \]
 Sie bilden einen Ring von Umrechnungen -- aber keinen Eingang.
 
-\subsection*{16.5 Wo FFGFT die Eingabe liefert}
+\subsection*{Wo FFGFT die Eingabe liefert}
 
 FFGFT liefert genau eine kosmologische Eingabe:
 \[
@@ -1594,160 +713,3 @@ kosmologische Skala nicht \emph{erzeugen} -- dafür braucht es die
 eine Eingabe $E_H$. Der frühere Eindruck, die zwei Formeln (A) und (B)
 würden $R_H$ herleiten, beruhte auf der stillschweigenden Ersetzung
 $m_e \to M_U$, die zwei verschiedene Massen vermischt.
-
-% ============================================================================
-\section{Schritt 17: Forward-Test -- Anharmonizität aus der Kodimension-1-Projektion}
-% ============================================================================
-
-Dieser Schritt trennt sauber, was \emph{vorwärts} (ohne Datenblick) aus
-T$^4$ folgt und was \emph{rückwärts} (Konsistenzprüfung) ist. Er
-dokumentiert das Ergebnis einer expliziten Forward-Untersuchung und ist
-der konzeptuelle Fortschritt gegenüber den Schritten 1--11. Alle hier
-genannten Zahlen sind mit den beiliegenden Skripten
-(\texttt{python/Dok267\_268\_Skripte/}) nachrechenbar.
-
-\subsection*{17.1 Was die naive Vorwärts-Rechnung ergibt -- und was nicht}
-
-Drei Forward-Rechnungen, alle ohne jeden Blick auf die Daten:
-
-\begin{enumerate}
-  \item \textbf{Symmetrischer T$^4$, sphärische $C_\ell$-Bessel-Projektion}
-        ($C_\ell = \sum_n N_\mathrm{BE}\,|j_\ell(k_\mathrm{obs}D_A)|^2$):
-        reproduziert $\{3,18,42,78\}$ \emph{nicht}. Das Ergebnis ist ein
-        Quasi-Kontinuum, dominiert von den niedrigsten Moden
-        (stärkster Peak bei $\ell\approx122$). Die naive Bessel-Projektion
-        ist \emph{unzureichend}.
-  \item \textbf{3+Zeit (T$^3$-Raumspektrum):} lokale Maxima bei
-        $|n|^2=2,5,9,14,17,21,26,\ldots$ -- dicht, und \emph{nicht}
-        $\{1,6,14,26\}$.
-  \item \textbf{Symmetrische Raumresonanz $(n,n,n)$:} $k^2_\mathrm{obs}=3n^2$
-        $\Rightarrow$ Serie $\{3,12,27,48,75\}$, Verhältnisse
-        $\sqrt{3}:\sqrt{12}:\sqrt{27}:\ldots = 1:2:3:4:5$
-        (\emph{harmonisch}).
-\end{enumerate}
-
-\textbf{Folgerung:} Forward erzeugt T$^4$ entweder ein dichtes Spektrum
-oder das harmonische Rückgrat $1:2:3:4:5$. Die spärliche, anharmonische
-Serie $\{3,18,42,78\}$ ist \emph{kein} Forward-Output; sie entsteht nur
-durch die aus den Daten abgelesene Auswahl $\{1,6,14,26\}$.
-
-\textbf{Konkret offen ($|n|^2=30$, von O.~Teker geschärft):} $30=3\cdot10$,
-und $|n|^2=10$ ist ein echtes lokales Maximum ($I=20{,}1$). Damit erfüllt
-$30$ den Faktor-3-Filter. Thermisch ist es sogar \emph{stärker} als zwei
-der sichtbaren Peaks: $I(30)=13{,}2 > I(42)=7{,}6 > I(78)=1{,}7$. Trotzdem
-zeigt der CMB bei $|n|^2=30$ ($\ell\approx696$, im Tal zwischen Peak~2 und
-Peak~3) keinen Peak. Eine Auswahl nach dem stärksten Peak im Bereich
-(Abschnitt~10.3) trägt daher nicht. Der Faktor~3 ist zudem selbst gesetzt
-(Schritt~8); die Peak-Selektion bleibt insgesamt offen (P29, P30).
-
-\subsection*{17.2 Der eigentliche Forward-Befund: Anharmonizität ist geometrisch}
-
-Das harmonische Rückgrat $1:2:3:4:5$ ist ``zu sauber'' -- wie die idealen
-Obertöne einer steifigkeitsfreien Saite. Reale Saiten sind durch ihre
-Steifigkeit \emph{inharmonisch} (gestreckte Klavierstimmung). Analog
-\emph{erwarten} wir Anharmonizität, weil die Raumzeit aus unserer Sicht
-gekrümmt ist und die Projektion nicht-linear (fraktale Wegverlängerung).
-
-Akustische Resonatoren zeigen, dass Anharmonizität rein \emph{geometrisch}
-ist (forward, ohne Fit, ohne Medium):
-
-\begin{center}
-\begin{tabular}{p{5.5cm}p{4.5cm}p{2cm}}
-\toprule
-\textbf{Resonator (Dimension $D$)} & \textbf{Verhältnisse} & \textbf{Abw. zu CMB} \\
-\midrule
-Rohr/Kugel $j_0$ ($D=3$, $\nu=\tfrac12$) & $1:2:3:4$ (harmonisch) & $-18$ bis $-24\%$ \\
-\textbf{Kreismembran $J_0$ ($D=2$, $\nu=0$)} & $\mathbf{1:2{,}30:3{,}60:4{,}90}$ & $\mathbf{-2}$ bis $\mathbf{-6\%}$ \\
-S$^3$-Laplace & $1:1{,}63:2{,}24$ & $-33$ bis $-48\%$ \\
-S$^2$ (Y$_{\ell m}$) & $1:1{,}73:2{,}45$ & zu dicht \\
-\midrule
-\textbf{CMB beobachtet} & $1:2{,}44:3{,}68:5{,}09$ & --- \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Schlüsselfakt:} Der radiale Bessel-Index ist $\nu = D/2-1$. Die
-Anharmonizität ist \emph{maximal bei $D=2$} ($\nu=0$, $J_0$) und
-verschwindet bei $D=1$ und $D=3$ (beide harmonisch). Die CMB-Serie sitzt
-genau bei $D\approx2$ -- der Dimension maximaler Anharmonizität.
-
-\textbf{Wichtig:} Der Match ist zur \emph{flachen} Kreismembran ($J_0$),
-\emph{nicht} zur gekrümmten 2-Sphäre (Y$_{\ell m}$, gibt $1:1{,}73:\ldots$,
-falsch). Die richtige Erwartung ist eine \emph{flache begrenzte Scheibe},
-keine Sphäre -- denn die CMB-Peaks kommen aus der \emph{radialen}
-Projektion, nicht aus den Eigenwerten der Beobachtungsfläche.
-
-\subsection*{17.3 Herleitung: flache Scheibe aus der fraktalen Kodimension-1}
-
-Die Letztstreufläche ist eine \textbf{Kodimension-1-Hyperfläche} im
-fraktalen Raum:
-\[
-  D_\mathrm{eff} = D_f - 1 = (3-\xi) - 1 = 2 - \xi \approx 2.
-\]
-Radiale Moden in $D$ Dimensionen sind Nullstellen von $J_{D/2-1}$. Für
-$D = 2-\xi$:
-\[
-  \nu = \frac{D}{2}-1 = \frac{2-\xi}{2}-1 = -\frac{\xi}{2}
-      \approx -6{,}7\times10^{-5} \approx 0
-  \;\Rightarrow\; J_0\text{-Membran}.
-\]
-Das gibt forward, \textbf{parameterfrei und ohne Modenauswahl}, die
-anharmonische Serie $1:2{,}30:3{,}60:4{,}90$ -- Treffer auf $\sim5\%$.
-Die Anharmonizität folgt aus der Kodimension-1-Projektion in der
-fraktalen Geometrie, genau wie aus der Krümmung erwartet.
-
-\subsection*{17.4 Die kleine Restabweichung -- ehrlich offen}
-
-Der Best-Fit liegt bei $\nu\approx-0{,}07$, also effektiver Dimension
-$D\approx1{,}86$ -- knapp \emph{unter} 2. Die naheliegende physikalische
-Quelle wäre die \emph{Spektral-Dimension} $d_s$ (maßgeblich für
-Wellenausbreitung auf einem Fraktal), die generell unter der
-Hausdorff-Dimension liegt: $d_s = 2D_f/d_w$ mit Walk-Dimension $d_w>2$.
-
-Die explizite Rechnung schließt diese Quelle jedoch aus:
-\begin{itemize}
-  \item Das FFGFT-Fraktal ist \emph{zu schwach fraktal}: mit
-        $D_f=3-\xi$ ist $d_w = 2+O(\xi)$, also $d_s(\text{Fläche})\approx2{,}00$.
-        $\xi$ ist $\sim1000\times$ zu klein, um $D$ auf $1{,}86$ zu drücken.
-  \item Für $d_s=1{,}86$ bräuchte man $d_w\approx2{,}15$ (starke
-        Fraktalität), unvereinbar mit $D_f=2-\xi$.
-\end{itemize}
-\textbf{Die Restabweichung ist nicht aus $\xi$ herleitbar.} Zudem ist sie
-von der Größenordnung der Messunsicherheit: die reine $J_0$-Vorhersage
-($D=2$) ist mit den Peaks~3 und~4 innerhalb $\sim2\sigma$ konsistent; nur
-Peak~2 sitzt bei $\sim4\sigma$. Der ``Best-Fit $1{,}86$'' ist damit
-weitgehend Messrauschen; auf einen exakten Wert (etwa $13/7$) zu zeigen
-wäre Zahlenspielerei, die die Datenqualität nicht hergibt.
-
-\subsection*{17.5 Zusammenfassung -- geschichtete, ehrliche Struktur}
-
-\begin{center}
-\begin{tabular}{p{5.5cm}p{6.5cm}}
-\toprule
-\textbf{Schicht} & \textbf{Status} \\
-\midrule
-$D=3\to2$ (Kodimension-1, $J_0$) &
-  \textbf{forward, parameterfrei, hergeleitet}; $\sim5\%$ \\
-Anharmonizität geometrisch &
-  hergeleitet (maximal bei $D=2$) \\
-Verhältnis-Match $\{3,18,42,78\}$ &
-  Retrodiktion (aus Daten), \emph{nicht} Vorhersage \\
-$D=2\to1{,}86$ (Sub-2) &
-  nicht aus $\xi$; weitgehend Messrauschen; offen \\
-Ausschluss $|n|^2=30$ &
-  offen (Peak-Selektion, P29/P30) \\
-Peak-2-Rest ($\sim4\sigma$) &
-  kleiner genuiner offener Punkt, vermutlich andere Physik \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Verteidigbare Aussage (statt ``Fit auf $D=1{,}86$''):} Die
-fraktale Kodimension-1-Projektion erzeugt forward und parameterfrei das
-$J_0$-Membran-Spektrum ($D\approx2$) und trifft die CMB-Anharmonizität auf
-$\sim5\%$ -- im Rahmen der Messfehler. Das harmonische Rückgrat kommt aus
-der symmetrischen T$^4$-Resonanz; die Streckung aus der Geometrie der
-Beobachtung. Diese Formulierung ist konzeptuell sauberer als die
-Modenauswahl der Schritte~4--11, weil sie \emph{keine} Auswahl aus den Daten benötigt und
-damit den Zirkularitätseinwand (O.~Teker) ausräumt. Der strenge
-Selektionsmechanismus für die diskreten Einzelpeaks bleibt offen.

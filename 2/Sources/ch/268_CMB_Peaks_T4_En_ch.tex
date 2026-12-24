@@ -1,1115 +1,249 @@
 % ============================================================================
-% Doc. 268 -- CMB acoustic peaks from the T4 lattice structure
+% Doc. 268 -- The peaks of the background radiation and the T4 lattice
 %
-% Purpose: Step-by-step derivation of the CMB peak ratios from the
-%          T4 topology of FFGFT. Only what was actually computed and
-%          checked. No claims without basis.
-%
+% Purpose: Where the positions of the peaks come from (Docs. 417, 419), and how
+%          far the comparison with the modes of a T4 lattice reaches.
 % Author: Johann Pascher
-% Date: June 2026
-% Status: Ratio match = retrodiction (Step 4/17.1). Forward content = geometric
-%         anharmonicity (codimension-1 J0, Step 17). Factor 3 set, peak
-%         selection open (P29/P30). Naive Bessel projection insufficient.
+% Date: June 2026, rewritten December 2026
 % ============================================================================
 
-\section*{Overview}
+\section*{What this is about}
 
-This document examines the relation between the T$^4$ lattice structure of
-FFGFT and the observed CMB peak ratios. All numbers are directly
-reproducible. What is a consistency check (backward) and what is a genuine
-forward prediction is clearly separated from Step~17 on.
+The background radiation is not perfectly uniform. If its spots are sorted by size, some sizes
+are more strongly represented than others: these are the peaks in the angular spectrum. This
+document answers two questions.
 
-\textbf{Two separate statements that must not be conflated:}
-\begin{itemize}
-  \item \textbf{(A) Ratio finding (consistency check, backward).}
-        The values $|n|^2 = 3, 18, 42, 78$ produce ratios
-        $1\,:\,2{.}449\,:\,3{.}742\,:\,5{.}099$, which agree with the observed
-        CMB peaks ($1\,:\,2{.}441\,:\,3{.}682\,:\,5{.}091$) to $<2\%$.
-        \emph{However:} the sequence $\{1,6,14,26\}$ (before the factor~3) was
-        \emph{read off} the measured CMB ratios (Step~4), not produced forward
-        from T$^4$. This is a successful \emph{retrodiction}, not a
-        parameter-free prediction (see Step~17.1).
-  \item \textbf{(B) Anharmonicity finding (forward, new).}
-        Forward, T$^4$ produces either a dense mode spectrum or -- for
-        symmetric resonance -- the \emph{harmonic} series $1:2:3:4:5$. The CMB
-        is \emph{anharmonic} ($1:2{.}44:3{.}68:5{.}09$). This anharmonicity
-        follows \emph{forward and parameter-free} from the codimension-1
-        projection in the fractal geometry ($D_f-1 \approx 2 \Rightarrow$
-        Bessel index $\nu\approx0 \Rightarrow J_0$ membrane), matching the
-        observed series to $\sim5\%$ -- with no mode selection (Step~17). This
-        is the conceptually cleaner statement and the actual progress of this
-        document.
-\end{itemize}
+\textbf{Where do the positions of the peaks come from?} From the oscillation that light and
+ordinary matter performed as long as space was opaque. With the course of the masses from
+Doc.~419 the first four peaks come out to within $0.5\,\%$ \textbf{[K]}. Their heights require the
+cycle charge (Doc.~417).
 
-\textbf{Honest summary:} the ratio match is real but found backward. The
-forward content lies in the \emph{anharmonicity} as a geometric effect of the
-flat codimension-1 projection. The rigorous selection mechanism for exactly
-$\{3,18,42,78\}$ remains open (P29/P30, Doc.~190): the factor~3 in front of
-$\{1,6,14,26\}$ is set, it does not arise from the projection onto three spatial
-directions (Step~8), and $|n|^2=30$ is \emph{not} excluded by the factor-3
-filter (Step~17.1).
+\textbf{Are they the eigenmodes of a T$^4$ lattice?} No. The ratios $\sqrt6:\sqrt{14}:\sqrt{26}$ do
+lie within $2\,\%$ of the measured ones. But the numbers were read off the data, the third peak is
+more than six standard deviations away, and a forward calculation gives a different series
+\textbf{[X]}. What remains is a comparison of numbers.
+
+The second half of the document deals with the scale $R_H$ and its relation to the Schwarzschild
+radius. It does not depend on the result for the peaks.
+
+\medskip\noindent\textbf{Status markers.}
+\input{../ch/000_Statusmarker_Legende_En_ch}
 
 % ============================================================================
-\section{Step 1: The T\textsuperscript{4} state space}
+\section{What is measured}
 % ============================================================================
 
-On the T$^4$ torus every mode has an integer winding number in
-four directions:
-\[
-  \vec{n} = (n_1, n_2, n_3, n_4) \in \mathbb{Z}^4
-\]
-The radius (the quantum number) of a mode is:
-\[
-  |\vec{n}| = \sqrt{n_1^2 + n_2^2 + n_3^2 + n_4^2}
-\]
-
-The lowest levels, each with an example tuple:
+The telescope measures the temperature for every direction in the sky. The map shows how strong
+the spots of a given angular size are. The number $\ell$ states the size: $\ell=220$ belongs to spots
+of about $0.8°$. Planck has read off the peaks twice \textbf{[Q]} (Planck 2015 XI, arXiv:1507.02704,
+Tab.~E.2; Planck 2018 I, arXiv:1807.06205, Tab.~5):
 
 \begin{center}
-\begin{tabular}{rrlr}
+\begin{tabular}{lrrrr}
 \toprule
-$|n|^2$ & $|n|$ & Example tuple & Degeneracy $g$ \\
+Peak & 2015 & 2018 & ratio to the first, 2015 & 2018 \\
 \midrule
-1 & 1{.}0000 & $(-1,0,0,0)$ & 8 \\
-2 & 1{.}4142 & $(-1,-1,0,0)$ & 24 \\
-3 & 1{.}7321 & $(-1,-1,-1,0)$ & 32 \\
-4 & 2{.}0000 & $(-2,0,0,0)$ & 24 \\
-5 & 2{.}2361 & $(-2,-1,0,0)$ & 48 \\
-6 & 2{.}4495 & $(-2,-1,-1,0)$ & 96 \\
-7 & 2{.}6458 & $(-2,-1,-1,-1)$ & 64 \\
-8 & 2{.}8284 & $(-2,-2,0,0)$ & 24 \\
-9 & 3{.}0000 & $(-3,0,0,0)$ & 104 \\
-10 & 3{.}1623 & $(-3,-1,0,0)$ & 144 \\
+1 & $220.0\pm0.5$ & $220.6\pm0.6$ & $1$ & $1$ \\
+2 & $537.5\pm0.7$ & $538.1\pm1.3$ & $2.443$ & $2.439$ \\
+3 & $810.8\pm0.7$ & $809.8\pm1.0$ & $3.685$ & $3.671$ \\
+4 & $1120.9\pm1.0$ & $1147.8\pm2.3$ & $5.095$ & $5.203$ \\
+5 & $1444.2\pm1.1$ & $1446.8\pm1.6$ & $6.565$ & $6.558$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Important:} The degeneracy $g(|n|^2)$ is \emph{not} monotonic.
-At $|n|^2 = 6$ it jumps to 96 -- twelve times more than at $|n|^2 = 1$.
-This follows from the Jacobi formula for the number of representations as
-a sum of four squares: $g(n) = 8 \sum_{d | n,\, 4\nmid d} d$.
+For the fourth peak the two readings differ by $2.4\,\%$, far more than the stated errors. The
+position of a broad peak depends on how it is determined. The comparison is therefore made with
+both.
 
 % ============================================================================
-\section{Step 2: Thermal occupation (Bose-Einstein)}
+\section{Where the peaks come from}
 % ============================================================================
 
-The energy of a mode with radius $r = |n|$ is (from the calibration
-$L_\mathrm{tor} = 1/(k_B T_\mathrm{CMB})$, Doc.~025):
-\[
-  E_r = r \cdot k_B T_\mathrm{CMB}
-\]
-The thermal occupation by Bose-Einstein with $\mu = 0$:
-\[
-  \langle N(r) \rangle = \frac{1}{e^r - 1}
-\]
-The spectral density -- how much energy in total sits in level $r$:
-\[
-  \boxed{I(r) = g(r) \cdot \langle N(r) \rangle \cdot r}
-\]
+At the beginning the masses were small, and the light kept the atoms broken apart (Docs.~025,
+415). Light and ordinary matter formed a mixture. Attraction pulled it together, the pressure of
+the light drove it apart, and so it oscillated. When the masses had grown to about one
+eleven-hundredth of today's values, atoms could exist. Space became transparent, and since then the
+light has carried the picture of that moment.
 
-Numerical values for the lowest levels:
+By then the oscillation had travelled a certain distance, the sound range $r_s$. Waves that had
+just completed half an oscillation, a whole one or one and a half in this time were displaced
+most strongly. They give the peaks. The step from peak to peak follows from the sound range and
+the light path $D$ to us:
+\[
+  \ell_A=\frac{\pi\,D}{r_s}=302\qquad\text{with } r_s=144.5\,\text{Mpc},\quad D=13\,880\,\text{Mpc}
+  \quad\textbf{[K]}
+\]
+(course from Doc.~419, lengths in today's rulers). The peaks themselves lie somewhat lower than
+$302$, $604$, $906$:
+\[
+  \ell_m=\ell_A\,(m-\varphi),\qquad \varphi=0.21\ \text{to}\ 0.31 .
+\]
+The shift $\varphi$ arises because the attraction changed while the mixture was oscillating. It is the
+reason why the ratios are not $1:2:3:4$. A straight line through the five measured peaks has the
+slope $303.2$, and this is $\ell_A$ to within half a percent.
 
 \begin{center}
-\begin{tabular}{rrrrrr}
+\begin{tabular}{lrrr}
 \toprule
-$|n|^2$ & $|n|$ & $g$ & $\langle N\rangle$ & $I = g\cdot N\cdot |n|$ & Local max.? \\
+Peak & calculated & distance to 2015 & distance to 2018 \\
 \midrule
-1  & 1{.}0000 & 8   & 0{.}582 & 4{.}66  & \\
-2  & 1{.}4142 & 24  & 0{.}321 & 10{.}90 & \\
-3  & 1{.}7321 & 32  & 0{.}215 & 11{.}91 & \textbf{Yes} \\
-4  & 2{.}0000 & 24  & 0{.}157 & 7{.}51  & \\
-5  & 2{.}2361 & 48  & 0{.}120 & 12{.}84 & \\
-6  & 2{.}4495 & 96  & 0{.}094 & 22{.}22 & \textbf{Yes} \\
-7  & 2{.}6458 & 64  & 0{.}076 & 12{.}93 & \\
-8  & 2{.}8284 & 24  & 0{.}063 & 4{.}26  & \\
-9  & 3{.}0000 & 104 & 0{.}052 & 16{.}35 & \\
-10 & 3{.}1623 & 144 & 0{.}044 & 20{.}13 & \textbf{Yes} \\
+1 & $220.3$ & $+0.2\,\%$ & $-0.1\,\%$ \\
+2 & $536.2$ & $-0.3\,\%$ & $-0.4\,\%$ \\
+3 & $812.9$ & $+0.3\,\%$ & $+0.4\,\%$ \\
+4 & $1126.4$ & $+0.5\,\%$ & $-1.9\,\%$ \\
+5 & $1421.2$ & $-1.6\,\%$ & $-1.8\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The calculation takes the maximum of the curve \textbf{[K]}, Planck fits bell curves. For the flat fifth
+peak, which sits on a steep slope, this makes the largest difference. Compared with all data points
+instead of with the peaks, the curve fits (Docs.~417, 419).
+
+\textbf{Prediction or not?} The amounts of ordinary matter and of the cycle charge enter this
+calculation; both are determined from the measurements. What follows from $\xi$ is the length $R^*$,
+with a stipulated exponent. The positions of the peaks are thus explained, but not derived from
+$\xi$ alone. The description with expansion calculates the same oscillation and arrives at the same
+numbers if the course is the same (Doc.~267) \textbf{[B]}.
+
+% ============================================================================
+\section{The spectrum of a T\textsuperscript{4} lattice}
+% ============================================================================
+
+On a torus with four directions every mode has four integer winding numbers,
+$\vec n=(n_1,n_2,n_3,n_4)$, and the size $|n|=\sqrt{n_1^2+n_2^2+n_3^2+n_4^2}$. How many modes belong to
+one value is given by Jacobi's formula \textbf{[E]}:
+\[
+  g(|n|^2)=8\sum_{d\,|\,|n|^2,\ 4\nmid d}d .
+\]
+If they are occupied thermally, with an edge length $L_{\mathrm{tor}}=\hbar c/(k_BT_{\mathrm{CMB}})$ (Doc.~025),
+the energy on the level $|n|$ is
+\[
+  I(|n|)=g\cdot\frac{|n|}{e^{|n|}-1} .
+\]
+
+\begin{center}
+\begin{tabular}{rrrl@{\qquad}rrrl}
+\toprule
+$|n|^2$ & $g$ & $I$ & maximum? & $|n|^2$ & $g$ & $I$ & maximum? \\
+\midrule
+1 & 8 & $4.66$ & & 14 & 192 & $17.45$ & yes \\
+2 & 24 & $10.90$ & & 18 & 312 & $19.30$ & yes \\
+3 & 32 & $11.91$ & yes & 22 & 288 & $12.52$ & yes \\
+4 & 24 & $7.51$ & & 26 & 336 & $10.52$ & yes \\
+5 & 48 & $12.84$ & & 30 & 576 & $13.25$ & yes \\
+6 & 96 & $22.22$ & yes & 42 & 768 & $7.64$ & yes \\
+10 & 144 & $20.13$ & yes & 78 & 1344 & $1.73$ & yes \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-A selection of the local maxima up to $|n|^2 = 80$:
+The local maxima up to $80$ lie at
+$3$, $6$, $10$, $14$, $18$, $22$, $26$, $30$, $34$, $38$, $42$, $45$, $50$, $54$, $58$, $60$, $63$, $66$, $70$, $75$, $78$
+\textbf{[B]}. They are dense. $\xi$ does not occur in $I$.
+
+% ============================================================================
+\section{The comparison with the peaks}
+% ============================================================================
+
+If an angle belongs to a mode, $\ell$ is proportional to $|n|$. Squaring the measured ratios gives
+$5.97$, $13.6$ and $26.0$, that is, almost $6$, $14$ and $26$. With a factor~$3$ in front they become
+$3, 18, 42, 78$, and these are four of the maxima.
 
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{lrrr}
 \toprule
-Peak & $|n|^2$ & $|n|$ & $I$ \\
+ & peak 2 & peak 3 & peak 4 \\
 \midrule
-1 & 3  & 1{.}7321 & 11{.}91 \\
-2 & 6  & 2{.}4495 & 22{.}22 \\
-3 & 10 & 3{.}1623 & 20{.}13 \\
-4 & 14 & 3{.}7417 & 17{.}45 \\
-5 & 18 & 4{.}2426 & 19{.}30 \\
-6 & 22 & 4{.}6904 & 12{.}52 \\
-7 & 26 & 5{.}0990 & 10{.}52 \\
-8 & 30 & 5{.}4772 & 13{.}25 \\
-9 & 42 & 6{.}4807 & 7{.}64  \\
-10 & 66 & 8{.}1240 & 2{.}77 \\
-11 & 78 & 8{.}8318 & 1{.}73 \\
-\bottomrule
-\end{tabular}
-\end{center}
-The complete list of local maxima of $I(r)$ up to $|n|^2=80$ is
-$3, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 45, 50, 54, 58, 60, 63, 66, 70, 75, 78$;
-not listed in the table are $34$ ($I=7.42$), $38$ ($6.24$), $45$ ($5.12$),
-$50$ ($4.47$), $54$ ($4.54$), $58$ ($2.70$), $60$ ($1.93$), $63$ ($2.36$),
-$70$ ($2.24$) and $75$ ($1.49$).
-
-% ============================================================================
-\section{Step 3: Projection onto multipole moments}
-% ============================================================================
-
-The observable multipole moment $\ell$ is proportional to the
-wavenumber of the mode:
-\[
-  \ell \propto |\vec{n}| = \sqrt{|n|^2}
-\]
-Thus the \emph{ratios} of the peak $\ell$ values are directly the
-ratios of the $\sqrt{|n|^2}$ values -- independent of the absolute
-scale (which contains $D_A$ and $L_\mathrm{tor}$):
-\[
-  \frac{\ell_k}{\ell_1} = \frac{\sqrt{|n|^2_k}}{\sqrt{|n|^2_1}}
-\]
-
-% ============================================================================
-\section{Step 4: The decisive finding}
-% ============================================================================
-
-The CMB ratios \emph{squared} give directly the required
-$|n|^2$ ratios:
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-CMB peak & $\ell_\mathrm{obs}$ & $\ell/\ell_1$ & $(\ell/\ell_1)^2$ & nearest $|n|^2$ \\
-\midrule
-1 & 220  & 1{.}000 & 1{.}00  & 1 \\
-2 & 537  & 2{.}441 & 5{.}96  & \textbf{6} \\
-3 & 810  & 3{.}682 & 13{.}56 & \textbf{14} \\
-4 & 1120 & 5{.}091 & 25{.}92 & \textbf{26} \\
-5 & 1440 & 6{.}545 & 42{.}84 & \textbf{43} \\
+lattice $\sqrt6,\sqrt{14},\sqrt{26}$ & $2.449$ & $3.742$ & $5.099$ \\
+measured 2015 & $2.443$ & $3.685$ & $5.095$ \\
+\quad distance in standard deviations & $1.0$ & $6.3$ & $0.3$ \\
+measured 2018 & $2.439$ & $3.671$ & $5.203$ \\
+\quad distance in standard deviations & $1.2$ & $6.5$ & $5.9$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-If the \emph{first} CMB peak lies at $|n|^2 = X$, then the
-further ones lie at $X \cdot 6$, $X \cdot 14$, $X \cdot 26$, \ldots
+The numbers agree to $2\,\%$. Four reasons speak against there being more behind it:
 
-For $X = 3$: the peaks lie at $|n|^2 = 3, 18, 42, 78$.
+\begin{enumerate}
+  \item \textbf{The sequence was read off.} $6$, $14$ and $26$ come from the data, not from the lattice.
+        Integers below $60$ are so dense that for three arbitrary ratios an equally good sequence is
+        found about every fifth time \textbf{[K]}.
+  \item \textbf{The third peak does not fit.} In both readings it lies more than six standard deviations
+        away from $\sqrt{14}$.
+  \item \textbf{The factor~$3$ is stipulated.} If only the three spatial directions of a mode are seen, then
+        $n_1^2+n_2^2+n_3^2\le|n|^2$. Such a projection makes the number smaller, never three times as large
+        \textbf{[B]}.
+  \item \textbf{The selection is missing.} Between $18$ and $42$ lies the maximum at $30$, and it is stronger
+        than those at $42$ and $78$. In the sky there is a trough at this place, at $\ell\approx696$.
+        O.~Teker pointed this out.
+\end{enumerate}
 
-\begin{tcolorbox}[colback=red!4!white, colframe=red!55!black,
-  title={Honest reading of Step~4 (direction of inference)}]
-The sequence $\{1,6,14,26\}$ here arises by \emph{squaring the measured} CMB
-ratios and rounding to the nearest integer -- i.e.\ \emph{from the data}, not
-forward from T$^4$. Step~5 then checks whether $3\cdot\{1,6,14,26\}$ are
-genuine local maxima of the T$^4$ spectrum (they are). This is a
-\textbf{consistency check (retrodiction)}, not a prediction. The inference
-runs $\text{data}\to\{1,6,14,26\}\to{\times3}$, not $\text{T}^4\to\text{data}$.
-The genuine forward content -- anharmonicity as a geometric effect -- is
-developed in Step~17.
-\end{tcolorbox}
-
-% ============================================================================
-\section{Step 5: Comparison with the T\textsuperscript{4} peaks}
-% ============================================================================
-
-Are $|n|^2 = 3, 18, 42, 78$ genuine local maxima in the T$^4$ spectrum?
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-$|n|^2$ & $g$ & $I$ & $I_\mathrm{left}$ & Local maximum? \\
-\midrule
-3  & 32   & 11{.}91 & 10{.}90 & \textbf{Yes} \\
-18 & 312  & 19{.}30 & 9{.}77  & \textbf{Yes} \\
-42 & 768  & 7{.}64  & 3{.}57  & \textbf{Yes} \\
-78 & 1344 & 1{.}73  & 1{.}04  & \textbf{Yes} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-All four are genuine local maxima. The ratios:
-
-\begin{center}
-\begin{tabular}{rllll}
-\toprule
- & Peak 1 & Peak 2 & Peak 3 & Peak 4 \\
-\midrule
-$|n|^2$ & 3 & 18 & 42 & 78 \\
-$\sqrt{|n|^2}$ & 1{.}7321 & 4{.}2426 & 6{.}4807 & 8{.}8318 \\
-Ratio to Peak 1 & 1{.}000 & 2{.}449 & 3{.}742 & 5{.}099 \\
-CMB ratio & 1{.}000 & 2{.}441 & 3{.}682 & 5{.}091 \\
-Deviation & 0{.}0\% & $+0{.}3\%$ & $+1{.}6\%$ & $+0{.}2\%$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Deviation $< 2\%$.}
-
-That the four values are genuine local maxima follows from the Jacobi
-degeneracy structure of the T$^4$ lattice and Bose-Einstein statistics.
-The selection $\{1,6,14,26\}$, by contrast, is read off the data (Step~4),
-and the factor~3 is set (Step~8).
+The lattice is thus ruled out as the cause of the peaks \textbf{[X]}.
 
 % ============================================================================
-\section{Step 6: What determines the absolute scale}
+\section{Calculated forward}
 % ============================================================================
 
-The ratios are scale-independent. The absolute position of the
-first peak ($\ell_1 \approx 220$) depends on:
-\[
-  \ell_1 = \frac{\pi \cdot D_A}{L_\mathrm{tor} / \sqrt{3}}
-\]
-with the angular distance $D_A$ (external parameter, R20) and
-$L_\mathrm{tor} = 1/(k_B T_\mathrm{CMB})$ (via the measured CMB
-temperature; its relation to $\xi$ is a unit-dependent agreement, not a
-derivation).
-This sets $A \approx 303{.}6$ in the trumpet formula (Doc.~267).
-
-% ============================================================================
-\section{Step 7: What is still open (R29)}
-% ============================================================================
-
-The T$^4$ spectrum has peaks at $|n|^2 = 3, 6, 10, 14, 18, 22, 26, 30, \ldots$
-The CMB shows only the subset $3, 18, 42, 78$.
-
-Between these lie strong peaks -- in particular $|n|^2 = 6$ with
-$I = 22{.}22$, the largest value in the whole spectrum.
-
-\textbf{Question (R29):} What selection rule explains why
-$|n|^2 = 6, 10, 14, 22, 26, 30$ are not visible as CMB peaks?
-
-\textbf{This question is open.} The observer measures in 3D space (plus
-time-unfolding) and sees only the spatial projection
-$k_\mathrm{obs}^2 = (n_1^2 + n_2^2 + n_3^2)/L^2$. This projection cannot,
-however, produce the factor~3 in the visible series
-$3\cdot\{1,6,14,26\} = \{3,18,42,78\}$, because the projected wavenumber
-never exceeds the full one (Step~8); the factor is set.
-
-The full spherical projection of the T$^4$ modes onto the angular power
-spectrum $C_\ell$ with spherical Bessel functions (Doc.~190, R30) does not
-supply the selection either: in its naive form it gives a quasi-continuum
-(Step~17.1). The peak selection remains open as a whole. The ratios
-themselves are computed and stand.
-
-% ============================================================================
-\section{Summary}
-% ============================================================================
-
-\begin{center}
-\begin{tabular}{p{4cm}p{8cm}}
-\toprule
-\textbf{Step} & \textbf{Result} \\
-\midrule
-1. T$^4$ state space &
-  Winding numbers $\vec{n} \in \mathbb{Z}^4$,
-  Jacobi degeneracy $g(|n|^2)$ non-monotonic \\
-\addlinespace
-2. Bose-Einstein &
-  $I(r) = g(r) \cdot \frac{1}{e^r-1} \cdot r$,
-  local maxima at $|n|^2 = 3, 6, 10, 14, 18, \ldots$ \\
-\addlinespace
-3. Projection &
-  $\ell \propto \sqrt{|n|^2}$,
-  ratios scale-independent \\
-\addlinespace
-4. CMB ratios &
-  $(\ell/\ell_1)^2 \approx 1, 6, 14, 26$ for $|n|^2 = 1, 6, 14, 26$
-  (or $\times 3$ for $|n|^2 = 3, 18, 42, 78$) \\
-\addlinespace
-5. Agreement &
-  $\sqrt{3}:\sqrt{18}:\sqrt{42}:\sqrt{78} = 1:2{.}449:3{.}742:5{.}099$
-  vs. CMB $1:2{.}441:3{.}682:5{.}091$, deviation $< 2\%$ \\
-\addlinespace
-6. Absolute scale &
-  $\ell_1 \approx 220$ from $D_A$ (external) and $L_\mathrm{tor}$
-  (via $T_\mathrm{CMB}$) \\
-\addlinespace
-7. R29/R30 &
-  Selection rule for the subset $3, 18, 42, 78$ open: factor~3
-  set (Step~8), naive $C_\ell$ projection (R30) insufficient
-  (Step~17.1) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent\textbf{Related:} Doc.~025 ($T_\mathrm{CMB}$),
-Doc.~050 (T$^4$ topology, spin structure),
-Doc.~190 (R14a path-lengthening, R20 $R_H$ as external parameter),
-Doc.~203 (recursion operator $\mathcal{R}$),
-Doc.~267 (cosmological degeneracy, trumpet formula).
-
-\noindent\emph{Python script:} \texttt{ffgft\_cmb\_t4\_peaks.py}
-
-% ============================================================================
-\section{Step 8: Where do $k^2$ and the factor 3 come from?}
-% ============================================================================
-
-\subsection*{8.1 Where does the $k^2$ come from?}
-
-The $^2$ in $k_\mathrm{eff}^2$ does not come from the factor~3 --
-it comes from the wave equation itself.
-The wave equation for a massless field ($m=0$, photon):
-\[
-  \left(\frac{\partial^2}{\partial t^2} - c^2\,\Delta\right)\phi = 0
-\]
-The Laplace operator $\Delta$ contains \emph{second} derivatives.
-Inserting the Fourier ansatz $\phi \sim e^{i(\mathbf{k}\cdot\mathbf{x}-\omega t)}$
-gives:
-\[
-  -\omega^2 + c^2 k^2 = 0
-  \quad\Rightarrow\quad
-  \omega^2 = c^2 k^2
-  \quad\Rightarrow\quad
-  E = \hbar\omega = \hbar c\,k
-\]
-The $^2$ is universal -- it holds for any wave equation,
-independent of FFGFT.
-
-\subsection*{8.2 The factor 3 is set}
-
-The observer lives in \textbf{3 spatial dimensions + time-unfolding}.
-They perceive the T$^4$ torus through their 3 spatial directions.
-The fourth torus direction is the time-unfolding -- it is not
-another spatial direction but the mechanism through which the
-observer exists at all.
-
-Concretely: a T$^4$ mode with winding number
-$\vec{n} = (n_1, n_2, n_3, n_4)$ appears to the 3D observer
-with the observable 3D wavenumber:
-\[
-  k_\mathrm{obs}^2 = \frac{n_1^2 + n_2^2 + n_3^2}{L_\mathrm{tor}^2}
-\]
-The $n_4$ component is ``hidden'' in the time-unfolding.
-
-For the T$^4$ mode $(1,1,1,0)$ -- all three spatial directions
-equal, $n_4 = 0$ -- one has:
-\[
-  k_\mathrm{obs}^2 = \frac{1^2+1^2+1^2}{L_\mathrm{tor}^2}
-  = \frac{3}{L_\mathrm{tor}^2},
-\]
-but at the same time $|n|^2 = 3$: the projection changes nothing here.
-In general $n_1^2+n_2^2+n_3^2 \le |n|^2$ -- the projected wavenumber never
-exceeds the full one. A spatial projection therefore \textbf{cannot} produce
-the factor~3 in front of the sequence $\{1,6,14,26\}$; the factor~3 is set.
-
-\subsection*{8.3 The observable series}
-
-The observable multipole moment is
-$\ell \propto k_\mathrm{obs} \cdot D_A$:
-\[
-  \ell^2 \propto k_\mathrm{obs}^2 \cdot D_A^2
-  = \frac{n_1^2+n_2^2+n_3^2}{L_\mathrm{tor}^2} \cdot D_A^2
-\]
-For modes of the form $(n,n,n,0)$ one has $n_1^2+n_2^2+n_3^2=3n^2=|n|^2$,
-hence $\ell^2\propto|n|^2$. The series $\{3,18,42,78\}$ arises only when the
-factor~3 is set in front of the sequence $\{1,6,14,26\}$:
-\[
-  \ell^2 \propto 3 \cdot |n|^2 \qquad (|n|^2 \in \{1,6,14,26\},\ \text{factor~3 set})
-\]
-The visible peaks $\{3, 18, 42, 78\} = 3\cdot\{1, 6, 14, 26\}$:
-
-\begin{center}
-\begin{tabular}{rllll}
-\toprule
- & Peak 1 & Peak 2 & Peak 3 & Peak 4 \\
-\midrule
-T$^4$ ground peak $|n|^2$ & 1 & 6 & 14 & 26 \\
-$\times 3$ (set) & 3 & 18 & 42 & 78 \\
-$\ell \propto \sqrt{3\cdot|n|^2}$ & 1{.}732 & 4{.}243 & 6{.}481 & 8{.}832 \\
-Ratio to Peak~1 & 1{.}000 & 2{.}449 & 3{.}742 & 5{.}099 \\
-CMB ratio & 1{.}000 & 2{.}441 & 3{.}682 & 5{.}091 \\
-Deviation & $0{.}0\%$ & $+0{.}3\%$ & $+1{.}6\%$ & $+0{.}2\%$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection*{8.4 What is still open}
-
-Averaged over all modes of an $|n|^2$ level, too, the projection gives
-$\langle n_1^2+n_2^2+n_3^2\rangle = \tfrac{3}{4}|n|^2$ (isotropic T$^4$
-distribution), i.e.\ less than $|n|^2$, not $3\cdot|n|^2$.
-
-Why precisely $3\cdot\{1,6,14,26\}=\{3,18,42,78\}$ is visible is therefore
-not derived: the factor~3 is set, and the naive spherical projection of the
-T$^4$ modes onto $C_\ell$ does not reproduce the series (Step~17.1). The peak
-selection remains open (R29, R30).
-
-% ============================================================================
-\section{Step 9: Overview of the retrodiction}
-% ============================================================================
-
-The retrodiction of the CMB peak ratios in three steps:
-
-\begin{center}
-\begin{tabular}{c p{2.1cm} p{6.3cm} p{3.8cm}}
-\toprule
-Step & Input & Mechanism & Output \\
-\midrule
-1 & --- ($\xi$-free) &
-  Jacobi degeneracy $g(|n|^2)$, Bose-Einstein $N(r)$ &
-  T$^4$ peaks at $|n|^2 = 1, 6, 14, 26$ \\
-\addlinespace
-2 & Factor~3 (set) &
-  none -- the 3D projection
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ does not produce it (Step~8) &
-  Factor~3 in $\ell^2 \propto 3\cdot|n|^2$ \\
-\addlinespace
-3 & Steps 1+2 &
-  $\ell \propto \sqrt{3\cdot|n|^2}$ &
-  Ratios $1:2{.}449:3{.}742:5{.}099$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Observed: $1:2{.}441:3{.}682:5{.}091$. Deviation $< 2\%$.
-
-\textbf{The $^2$} in $k_\mathrm{obs}^2$ comes from the wave equation
-(second derivatives of the Laplace operator) -- universal, not an FFGFT specialty.
-
-\textbf{The factor~3} is set: the observer in 3D + time-unfolding sees
-only $n_1^2+n_2^2+n_3^2 \le |n|^2$, and such a projection cannot produce it
-(Step~8).
-
-\textbf{Open step:} the peak selection as a whole -- origin of the factor~3
-and selection of the sequence $\{1,6,14,26\}$ -- is not derived.
-
-\textbf{Important reading (see Step~17):} The sequence $\{1,6,14,26\}$ listed
-as the ``Output'' of Step~1 is \emph{not} produced forward from T$^4$; it is
-read off the measured CMB ratios (Step~4). This ``overview'' therefore
-describes the \emph{retrodiction}. The genuine forward content -- the
-anharmonicity from the codimension-1 projection -- is in Step~17.
-
-% ============================================================================
-\section{Summary (updated)}
-% ============================================================================
-
-\begin{center}
-\begin{tabular}{p{3.5cm}p{8.5cm}}
-\toprule
-\textbf{Step} & \textbf{Result} \\
-\midrule
-1. T$^4$ state space &
-  Jacobi degeneracy $g(|n|^2)$ non-monotonic \\
-\addlinespace
-2. Bose-Einstein &
-  Local maxima at $|n|^2 = 3, 6, 10, 14, 18, \ldots$ \\
-\addlinespace
-3. Observer in 3D &
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$;
-  factor~3 set, cannot arise from the projection;
-  $^2$ from wave equation (Laplace) \\
-\addlinespace
-4. CMB series &
-  $3 \cdot \{1, 6, 14, 26\} = \{3, 18, 42, 78\}$,
-  all genuine T$^4$ peaks \\
-\addlinespace
-5. Ratios &
-  $1:2{.}449:3{.}742:5{.}099$ vs.\ CMB $1:2{.}441:3{.}682:5{.}091$,
-  deviation $< 2\%$ \\
-\addlinespace
-6. Absolute scale &
-  $D_A$ external (R20), $L_\mathrm{tor}$ via $T_\mathrm{CMB}$ \\
-\addlinespace
-7. Still open &
-  Peak selection: origin of the factor~3 and
-  selection of the sequence $\{1,6,14,26\}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent\textbf{Related:} Doc.~025 ($T_\mathrm{CMB}$),
-Doc.~050/051 (T$^4$ topology, Dirac structure),
-Doc.~190 (R14a, R20, R29, R30),
-Doc.~203 (recursion operator $\mathcal{R}$),
-Doc.~267 (cosmological degeneracy).
-
-% ============================================================================
-\section{Step 10: The physical intuition -- double resonator}
-% ============================================================================
-
-\subsection*{10.1 Open and closed pipe}
-
-In classical acoustics the boundary conditions determine which modes
-resonate:
-
-\begin{center}
-\begin{tabular}{p{3.8cm}p{3.4cm}p{5.2cm}}
-\toprule
-\textbf{System} & \textbf{Boundary condition} & \textbf{Mode ratios} \\
-\midrule
-Closed pipe & both ends fixed & $1:2:3:4:5$ (all) \\
-Half-open pipe & one end open & $1:3:5:7$ (odd only) \\
-Circular membrane (2D) & rim fixed & $1:2{.}30:3{.}60:4{.}90$ \\
-\midrule
-\textbf{Fractal T$^4$} & \textbf{two coupled systems} &
-  $\mathbf{1:2{.}449:3{.}742:5{.}099}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The pure T$^4$ (integer dimension $D=4$, fully compact)
-corresponds to a \emph{closed} system -- all modes resonate.
-The fractal T$^4$ (dimension $D_f = 3-\xi < 4$) has a
-qualitatively different resonance structure.
-
-\subsection*{10.2 The fractal T$^4$ as a double resonator}
-
-The analogy to the half-open pipe (which produces a factor~2) is
-tempting -- but it is not complete. The fractal T$^4$ is
-neither a simply open nor a simply closed system. It acts
-as a \textbf{double resonator}: two superimposed resonance structures
-whose coincidences determine the visible peaks.
-
-\begin{center}
-\begin{tabular}{p{3cm}p{5cm}p{5cm}}
-\toprule
- & \textbf{System 1} & \textbf{System 2} \\
- & T$^4$ lattice & 3D observer projection \\
-\midrule
-Resonances & $|n|^2 = 1, 6, 14, 26, \ldots$ &
-  Projected onto $n_1^2+n_2^2+n_3^2$ \\
-Condition & Local maximum in $I(r)$ &
-  $k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ \\
-Origin & Jacobi degeneracy $g(|n|^2)$ &
-  factor~3 set (cannot arise from the projection) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In this picture the visible peaks would be \textbf{coincidence
-resonances} -- modes where both systems resonate simultaneously:
-\[
-  |n|^2_\mathrm{visible}
-  = 3 \cdot |n|^2_\mathrm{lattice}
-  = 3 \cdot \{1,\,6,\,14,\,26\}
-  = \{3,\,18,\,42,\,78\}
-\]
-System~2 cannot supply the factor~3, however (Step~8). The double resonator
-is therefore an analogy with the factor~3 set, not a derived selection
-mechanism.
-
-\subsection*{10.3 Not all coincidences are visible}
-
-The double resonance condition yields more candidates than just
-$\{3, 18, 42, 78\}$:
-
-\begin{center}
-\begin{tabular}{rrrrl}
-\toprule
-$|n|^2$ & $|n|^2/3$ & Peak in Sys.~1? & $I$ & CMB peak? \\
-\midrule
-3  & 1  & no & 11{.}91 & \textbf{Yes} \\
-18 & 6  & \textbf{Yes} & 19{.}30 & \textbf{Yes} \\
-30 & 10 & \textbf{Yes} & 13{.}25 & No \\
-42 & 14 & \textbf{Yes} & 7{.}64  & \textbf{Yes} \\
-54 & 18 & \textbf{Yes} & 4{.}54  & No \\
-66 & 22 & \textbf{Yes} & 2{.}77  & No \\
-78 & 26 & \textbf{Yes} & 1{.}73  & \textbf{Yes} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The peaks $|n|^2 = 30, 54, 66$ satisfy the double resonance condition as
-well but do not appear as CMB peaks. Thermal strength does not explain this:
-$|n|^2 = 30$ with $I = 13{.}25$ is stronger than $42$ ($I = 7{.}64$) and $78$
-($I = 1{.}73$), and $66$ ($I = 2{.}77$) is also stronger than $78$. A
-selection by the strongest coincidence peak per range therefore does not hold
-(Step~17.1); why precisely $18, 42, 78$ are visible is open.
-
-\subsection*{10.4 The physical meaning}
-
-The transition from $D = 4$ (pure T$^4$, integer compact) to
-$D_f = 3 - \xi$ (fractal T$^4$) corresponds to the transition from a
-fully closed to a \emph{fractally partly-open} system:
+What does a resonant space give if one does not look at the data?
 
 \begin{itemize}
-  \item \textbf{$D = 4$ (purely compact):} All four torus directions
-        oscillate on equal footing. Every $|n|^2$ can resonate.
-        This corresponds to a resonator with $4$ equivalent,
-        closed directions.
-
-  \item \textbf{$D_f = 3 - \xi$ (fractal):} The fourth direction is
-        no longer integer-compact but fractally granulated.
-        It behaves like a direction with a \emph{continuous
-        spectrum} -- analogous to the open side of a half-open pipe.
-        The observer in 3D space sees only the three spatial
-        components $n_1^2+n_2^2+n_3^2$ (the fourth is time-unfolding);
-        this projection does not produce the factor~3 (Step~8).
+  \item \textbf{All modes of the T$^4$, projected onto the sky,}
+        $C_\ell=\sum_n N\,|j_\ell(kD)|^2$: the peaks blur, and an almost continuous curve remains, with its
+        strongest value at $\ell\approx122$.
+  \item \textbf{Only the three spatial directions:} maxima at $2, 5, 9, 14, 17, 21, 26,\ldots$, dense again.
+  \item \textbf{Only the modes $(n,n,n)$:} $1:2:3:4:5$, equal steps without a shift.
+  \item \textbf{A vibrating circular disc,} because the scattering wall is a surface: $1:2.295:3.598:4.903$
+        (zeros of $J_0$). This lies $2$ to $6\,\%$ below the measured ratios and thus $6$ to $23$ standard deviations
+        away. A slightly smaller dimension, $1.86$ instead of $2$, would fit better, but it does not follow from
+        $\xi$: the deviation $D_f-3=-\xi$ is a thousand times too small.
 \end{itemize}
 
-\textbf{In brief:} The fractal T$^4$ is neither a closed nor an
-open resonator -- it is a \emph{double resonator} with coupled
-systems. In this picture the CMB peaks mark coincidences of T$^4$
-lattice geometry and 3D observer projection -- with the factor~3 set; no
-selection mechanism is derived by this.
-
-\subsection*{10.5 Comparison of resonator types}
-
-\begin{center}
-\begin{tabular}{p{3.5cm}p{3.5cm}p{5cm}}
-\toprule
-\textbf{Analogy} & \textbf{Mechanism} & \textbf{Selects} \\
-\midrule
-Closed pipe & one boundary condition & all integers \\
-Half-open pipe & one boundary condition & odd only \\
-Circular membrane & 2D geometry & Bessel zeros \\
-\midrule
-\textbf{Fractal T$^4$} &
-  \textbf{coincidence of two} \newline \textbf{resonator systems} &
-  $3 \cdot \{$lattice peaks$\}$ (factor set) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In this picture the CMB peak series $1:2{.}449:3{.}742:5{.}099$ would be
-the resonance signature of a fractally partly-open, four-dimensional
-resonance space -- not of a plasma, not of a simple membrane, but of the
-specific combination of T$^4$ topology and fractal dimension
-$D_f = 3 - \xi$. As long as the factor~3 and the selection are not derived,
-this remains an interpretation.
-
-\subsection*{10.6 What follows from the peaks: two filters}
-
-The discrete, sharp peaks follow from two properties of the same
-complete T$^4$ acting together -- seen from two reference points:
-
-\begin{center}
-\begin{tabular}{p{2.2cm}p{4.6cm}p{4.6cm}}
-\toprule
- & \textbf{Filter~1: compactness} & \textbf{Filter~2: fractality} \\
- & (T$^4$ as a whole, from outside) & (from inside, decompactified) \\
-\midrule
-Effect & produces \emph{discrete} spectrum &
-  weights the modes unequally \\
-\addlinespace
-forces & \emph{existence} of sharp peaks &
-  \emph{location} of the dominant peaks \\
-\addlinespace
-Origin & finite, closed topology &
-  Jacobi degeneracy $g(|n|^2)$ + Bose-Einstein \\
-\addlinespace
-Result & uniform mode lattice &
-  peaks at $|n|^2 = 3, 6, 10, 14, \ldots$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{The two are not two objects} but two reference points on
-the same complete T$^4$: compact-finite from outside (Filter~1),
-fractally granulated inside down to $L_0 = \xi\cdot\ell_P$ (Filter~2).
-The fractal non-closure is therefore not a \emph{second} property
-contradicting compactness, but the inside view of the same closed
-torus -- a matter of reference point (inside/outside, R20).
-
-\textbf{Only both filters together} give the observed structure:
-\begin{itemize}
-  \item Filter~1 alone: uniform discrete lattice -- every
-        $|n|^2$ equal, no preferred peaks.
-  \item Filter~2 alone: needs a discrete lattice to act on --
-        no lattice without compactness.
-  \item Filter~1 $+$ Filter~2: dominant peaks at specific $|n|^2$,
-        which with the factor~3 set (Step~8) give the CMB series.
-\end{itemize}
-
-\textbf{What can be deduced:} The discrete peaks argue \emph{for}
-a compact (finite) universe and \emph{against} a purely-infinite-open
-one -- a purely open space would give a continuum without sharp
-peaks. This is the strongest structural statement that can be drawn
-from the peaks.
-
-\textbf{Honest caveat:} This conclusion is FFGFT-internal. The peaks
-do \emph{not} force spatial compactness -- $\Lambda$CDM produces the
-same discrete peaks from a \emph{temporal} bound (the sound horizon
-at recombination) in a spatially infinite universe. The peaks alone
-do not distinguish spatial compactness (FFGFT) from a temporal bound
-($\Lambda$CDM); this is the cosmological degeneracy (Doc.~267).
+None of these calculations gives the measured series \textbf{[X]}. The reason is simple: the shift $\varphi$
+comes from the course of the oscillation in time, and a lattice at rest has no such course.
 
 % ============================================================================
-\subsection*{10.7 What the peak ratios state model-free}
-
-This section considers the measured peak positions purely with the
-methods of spectral / frequency analysis -- without any T$^4$
-assumption. The question: what can be read from the bare numbers
-$\ell \approx 220, 537, 810, 1120, 1450$, and where do typical
-misinterpretations from differencing and sampling limits lurk?
-
-\subsubsection*{10.7.0 Clarification: ``acoustic'' is misleading}
-
-The CMB peaks are historically called ``acoustic peaks''. The term
-sends anyone who hears it for the first time in the wrong direction,
-because there is \emph{nothing} to do with sound:
-
-\begin{itemize}
-  \item \textbf{No sound:} there is no audible signal, no pressure
-        wave in air.
-  \item \textbf{No oscillation in time:} the CMB is a frozen still
-        image, not a time signal. Nothing is measured in hertz.
-  \item \textbf{No direct wave measurement:} the telescope measures
-        the temperature as a function of \emph{sky direction} -- a map
-        of hot and cold spots. What is evaluated is the \emph{spatial
-        distribution on the sky}, not an oscillation.
-\end{itemize}
-
-The word ``acoustic'' comes from the $\Lambda$CDM \emph{explanatory
-model}: there the spots are interpreted as frozen pressure waves in
-the photon-baryon plasma \emph{before} recombination. That is a
-model-dependent interpretation of the \emph{mechanism} -- it already
-sits in the name, before anything is measured. The \emph{measured
-quantity} itself is neutral: a spatial interference pattern on the
-sky, described by the angular power spectrum $C_\ell$.
-
-\textbf{Two different ``frequencies'' -- do not confuse them.} At the
-CMB two completely different things carry the name ``frequency'':
-
-\begin{center}
-\begin{tabular}{p{1cm}p{5.3cm}p{5.3cm}}
-\toprule
- & \textbf{(A) Photon frequency} & \textbf{(B) Spot pattern} \\
-\midrule
-What & colour/energy of the light & angular structure of the spots \\
-Value & $\sim 160$\,GHz & $\ell = 220, 537, \ldots$ \\
-Unit & hertz (temporal) & dimensionless / angle (spatial) \\
-measured as & radiometer (photon energy) & angle on the sky \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The peak ratios $1:2{.}44:3{.}68:\ldots$ belong to \textbf{(B)},
-the \emph{spatial} angular pattern. They have nothing to do with (A),
-the photon frequency. Converting the multipoles into a hertz frequency
-would be artificial and misleading -- it would translate a spatial
-pattern into a fictitious temporal oscillation that does not exist.
-
-\textbf{Convention in this document:} we avoid ``acoustic'' where
-possible and write \emph{angular-spectrum peaks} or simply
-\emph{CMB peaks}. The resonator analogy (open/closed pipe, double
-resonator) remains a purely \emph{mathematical} analogy for a discrete
-eigenmode spectrum -- not a claim that there was sound. Whether the
-resonances arise from pressure waves ($\Lambda$CDM) or from geometric
-lattice modes (FFGFT) is exactly the open question that the name
-``acoustic'' prematurely decides in favour of $\Lambda$CDM.
-
-\subsubsection*{10.7.1 First and second difference: the anharmonicity is real}
-
-The spacings of successive peaks are \emph{not} constant:
-\[
-  \Delta\ell = 317,\; 273,\; 310,\; 330.
-\]
-A pure harmonic series (integer overtones $1:2:3:4:5$)
-would have constant spacings. The ratios $1:2{.}44:3{.}68:5{.}09:6{.}59$
-lie throughout \emph{above} the harmonic series $1:2:3:4:5$ ($2.44>2$,
-$3.68>3$, $5.09>4$, $6.59>5$), and the spacings do not decrease
-monotonically. This departure from constant spacings is much larger than
-the measurement uncertainty of the peak positions ($\sim 1$--$3\,\%$ for
-broad peaks). It is therefore \emph{not} a differencing artefact but a real
-feature of the spectrum.
-
-\textbf{Conclusion 1:} integer overtones (a simple harmonic
-fundamental) are excluded.
-
-\subsubsection*{10.7.2 The trap: ``missing fundamental'' when reading linearly}
-
-From the practice of frequency analysis it is known: if one measures
-only overtones and the fundamental is missing, the spacings suggest a
-fundamental that is not actually excited. Reading the CMB peaks
-linearly ($\ell_n = A + B\,n$), the fit gives:
-\[
-  A = -72, \qquad B = 297.
-\]
-The offset $A$ is \textbf{negative}. The linear continuation thus
-demands a ``fundamental'' at $\ell < 0$ -- physically meaningless.
-This is exactly the missing-fundamental artefact: whoever reads the
-peaks as ``overtones of a shifted fundamental'' constructs a
-fundamental mode that does not exist.
-
-\textbf{Conclusion 2:} the linear reading (integer overtones plus
-offset) is a differencing artefact and is ruled out.
-
-\subsubsection*{10.7.3 The fundamental in the lattice sense is reconstructible}
-
-If one instead checks whether the peaks are
-$\sqrt{\text{integer}}$ multiples of a common fundamental, i.e.
-$\ell = c\cdot\sqrt{|n|^2}$ with $|n|^2 = 3, 18, 42, 78$, then
-$c = \ell/\sqrt{|n|^2}$ is nearly constant:
-\[
-  c = 127{.}0;\; 126{.}6;\; 125{.}0;\; 126{.}8
-  \quad(\text{scatter } 1{.}6\,\%).
-\]
-There thus exists a common \textbf{lattice fundamental}
-$c \approx 126$. This is the most parsimonious reading of the
-anharmonicity: \emph{one} parameter (the scale $c$) suffices, since the
-anharmonicity itself sits in the fixed lattice numbers $3, 18, 42, 78$.
-
-\begin{center}
-\begin{tabular}{p{4.5cm}p{3.5cm}p{3.5cm}}
-\toprule
- & \textbf{harmonic} & \textbf{lattice ($\sqrt{|n|^2}$)} \\
-\midrule
-Fundamental definition & $\ell_n = f_0\cdot n$ & $\ell = c\cdot\sqrt{|n|^2}$ \\
-Constancy test & $\ell/n = 220\ldots290$ & $\ell/\sqrt{|n|^2} \approx 126$ \\
-Parameters & 2 (offset $+$ slope) & 1 (scale $c$ only) \\
-Offset & $A = -72$ (unphysical) & none needed \\
-Result & fails & $c \approx 126$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Conclusion 3:} the fundamental is reconstructible -- but only
-in the lattice sense ($\ell = c\sqrt{|n|^2}$), not the harmonic one.
-The value $c \approx 126$ corresponds to the mode $|n|^2 = 1$.
-
-\subsubsection*{10.7.4 The reconstructed fundamental is not the first peak}
-
-The lattice fundamental $c \approx 126$ corresponds to $\ell \approx 126$
-for $|n|^2 = 1$. The first \emph{visible} peak, however, lies at
-$|n|^2 = 3$, i.e. $\ell \approx 219$. There is thus a \textbf{real but
-peak-invisible} fundamental mode:
-\[
-  |n|^2 = 1 \;\to\; \ell \approx 126
-  \quad(\text{fundamental, not a peak}),
-\]
-\[
-  |n|^2 = 3 \;\to\; \ell \approx 219
-  \quad(\text{first visible peak}).
-\]
-Remarkably, $\ell \approx 126$ lies \emph{in the middle of the
-observed range}, but there is no peak there, rather the rising
-Sachs-Wolfe plateau. This is consistent with $|n|^2=1$ not being a local
-maximum of the spectrum $I(r)$ (Step~11.1); the first local maximum lies at
-$|n|^2=3$.
-
-\textbf{Conclusion 4:} there is a real, lower-lying fundamental mode at
-$\ell \approx 126$ that acts as a scale-setter but does not appear as a
-peak. This is a weakly falsifiable
-consistency condition: the fundamental $c$ reconstructed from the upper
-peaks must match the place where the spectrum passes from the plateau
-into the first peak.
-
-\subsubsection*{10.7.5 No size of the universe from the oscillations}
-
-No \emph{absolute size} can be read from the angular oscillations --
-neither the size of the structures nor that of the universe. The
-measured angle of a peak is
-\[
-  \theta = \frac{L_\mathrm{structure}}{D_A},
-\]
-i.e. only the \emph{ratio} of physical structure size
-$L_\mathrm{structure}$ and distance $D_A$ (angular distance to the
-source surface). The same angle fits ``large structure, far away''
-just as well as ``small structure, nearby'':
-
-\begin{center}
-\begin{tabular}{p{4cm}p{4cm}}
-\toprule
-\textbf{assumed $D_A$} & \textbf{$\to L_\mathrm{structure}$ (at $\theta\approx0{.}8°$)} \\
-\midrule
-$14\,000$\,Mpc & $\approx 200$\,Mpc \\
-$100$\,Mpc & $\approx 1{.}4$\,Mpc \\
-$1$\,Mpc & $\approx 0{.}01$\,Mpc \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-To turn the angle into an absolute length one needs $D_A$ -- and
-$D_A$ is not a measured quantity but a \textbf{model output}:
-\begin{itemize}
-  \item $\Lambda$CDM: $D_A = \int c/H(z)\,dz$ -- requires $H_0$,
-        $\Omega_m$, $\Omega_\Lambda$, the recombination $z_*$.
-  \item FFGFT: $D_A = R_H\ln(1+z_*)$ -- requires $R_H$, the external
-        parameter (R20), which does not follow from $\xi$ alone.
-\end{itemize}
-
-In both cases the distance comes from the model, not from the
-measurement. The angular measurement is \textbf{scaleless}: it shows
-the \emph{form} of the pattern (the ratios), but not its absolute
-size -- like a photograph without a scale bar shows the form of an
-object, not its size. This is exactly the same limit as for the peak
-ratios: the \emph{form} follows from the geometry, the \emph{absolute
-scale} needs an external parameter (R20).
-
-\textbf{Why the resonator method does not help here.} For a real
-resonator in front of us -- an organ pipe, say -- the size does sit in
-the fundamental: measuring the fundamental wavelength $\lambda_0$
-\emph{in metres} and knowing the medium (sound speed
-$c_\mathrm{medium}$) gives the length directly, $L = \lambda_0/2$. This
-method needs two things, both of which are absent at the CMB:
-
-\begin{itemize}
-  \item \textbf{A wavelength in metres} -- not just an angle. The organ
-        pipe is in front of us; we measure its length directly. The
-        CMB ``resonator'' is unreachably far away; we see only its
-        angle on the sky, not its length. The step from angle to length
-        needs $D_A$ -- the unknown model output.
-  \item \textbf{A known medium.} For the organ pipe $c_\mathrm{medium}$
-        is a known constant. In the $\Lambda$CDM plasma picture the
-        ``sound speed'' $c_s(z) = c/\sqrt{3(1+R(z))}$ is not a constant
-        but a \emph{function computed from the model}: it requires the
-        baryon and photon densities as functions of time, the expansion
-        history and the recombination state. Here the ``medium'' is not
-        a substance one has in front of one and whose $c$ one measures
-        -- it arises only \emph{indirectly} from the assumed curvature
-        and expansion. ``Denser in the past'' is already a statement
-        about the geometry, not about an independently existing medium.
-\end{itemize}
-
-Thus in the $\Lambda$CDM picture the back-calculation is triply
-model-dependent: the ``wavelength'' is only an angle, the ``medium''
-$c_s(z)$ is computed from density, expansion and metric, and the
-distance $D_A$ is likewise a model output. None of the three
-ingredients is a model-free measurement; the ``medium'' is even the
-most derived quantity. FFGFT in turn needs \emph{no} medium and
-\emph{no} sound speed -- the peaks are eigenmodes of a geometry, not
-sound in a substance -- but does need $R_H$ as an external parameter
-for the absolute scale (R20). Not assumption-free, but a different
-\emph{kind} of assumption: a geometric scale instead of a whole plasma
-and expansion history.
-
-\subsubsection*{10.7.6 What is certain and what is not -- the sampling limit}
-
-\textbf{Certainly readable (model-free):}
-\begin{itemize}
-  \item No integer overtones -- the anharmonicity is real, not an
-        artefact; the ratios lie above the harmonic series.
-  \item A discrete mode lattice with $\sqrt{|n|^2}$ scaling is the
-        most parsimonious reading (one parameter, $c \approx 126$).
-  \item There is no harmonic fundamental ``below'' the first peak;
-        the linear fit there is a missing-fundamental artefact.
-  \item No \emph{absolute size} (of the universe or the structures)
-        can be read -- the angle gives only $L/D_A$, and $D_A$ is a
-        model output.
-\end{itemize}
-
-\textbf{Not readable (limit of the method):}
-\begin{itemize}
-  \item Whether the anharmonicity stems from a
-        $\sqrt{\text{integer lattice}}$ (FFGFT) or from acoustic
-        $\Lambda$CDM dispersion -- both produce the same form
-        (cosmological degeneracy, Doc.~267).
-  \item Fine differences between anharmonic laws: the CMB peaks are
-        \emph{broad} (half-width $\Delta\ell \sim 100$--$200$), the
-        positions determinable only to $\sim 1$--$3\,\%$. This suffices
-        to \emph{exclude} integer overtones, not to distinguish the
-        anharmonic laws.
-\end{itemize}
-
-\textbf{Conclusion of this section:} pure frequency analysis -- without
-any T$^4$ assumption -- yields three robust statements: (i)~no harmonic
-overtone series, (ii)~the anharmonicity is real (ratios above the
-harmonic series), (iii)~a
-lattice fundamental $c \approx 126$ exists and corresponds to a real
-but invisible $|n|^2{=}1$ mode. These statements are obtained
-independently of the FFGFT derivation and support it from the
-measurement side, without removing the cosmological degeneracy (FFGFT
-vs.\ $\Lambda$CDM).
-
-% ============================================================================
-\section{Step 11: No fit -- what is derived and what remains open}
+\section{Where the closed space would have to show}
 % ============================================================================
 
-The agreement of the peak ratios to $< 2\%$ does \emph{not} come from
-a fit. This section shows explicitly what comes from where.
-
-\subsection*{11.1 What follows forward -- and what does not}
-
-\begin{tcolorbox}[colback=red!4!white, colframe=red!55!black,
-  title={Reading of the sequence $\{1,6,14,26\}$}]
-The sequence $\{1,6,14,26\}$ does \emph{not} follow from $\xi$ as local
-maxima; $I(r)$ does not contain $\xi$ at all. The genuine local maxima
-of the full thermally weighted T$^4$ spectrum lie at
-$|n|^2 = 3, 6, 10, 14, 18, 22, 26, 30, \ldots$ (dense). Of these, $6,14,26$
-are local maxima, but $1$ is \emph{not}, and $10$ (a local maximum) is missing
-from the sequence. So $\{1,6,14,26\}$ is \emph{not} a natural forward subset --
-it was read off the data (Step~4). What follows forward from T$^4$ is cleanly
-separated in Step~17.
-\end{tcolorbox}
-
-\begin{center}
-\begin{tabular}{p{4cm}p{8cm}}
-\toprule
-\textbf{Quantity} & \textbf{Origin} \\
-\midrule
-T$^4$ spectrum maxima at \newline $|n|^2 = 3,6,10,14,18,22,26,30,\ldots$ &
-  Local maxima of $I(r) = g(r)\cdot N(r)\cdot r$;
-  $g$ from the Jacobi formula (exact), $N$ from Bose-Einstein.
-  Input: none -- $I(r)$ does not contain $\xi$, the maxima are $\xi$-independent. \emph{Forward, but dense.} \\
-\addlinespace
-Harmonic backbone $1:2:3:4:5$ &
-  Symmetric resonance $(n,n,n)$: $k^2_\mathrm{obs}=3n^2$.
-  \emph{Forward}, but harmonic -- ``too clean''. \\
-\addlinespace
-Anharmonicity (stretch) &
-  Codimension-1 projection $D_f-1\approx2 \Rightarrow J_0$ Bessel.
-  \emph{Forward, parameter-free} (Step~17). \\
-\addlinespace
-Selection of exactly $\{1,6,14,26\}$ &
-  \emph{Read off the CMB data} (Step~4), not forward. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Forward:} the dense spectrum, the harmonic backbone and the geometric
-anharmonicity. \textbf{Backward:} the concrete selection of the four visible
-peaks.
-
-\subsection*{11.2 What is not yet rigorously derived}
-
-\begin{center}
-\begin{tabular}{p{4cm}p{4cm}p{4cm}}
-\toprule
-\textbf{Assumption} & \textbf{Status} & \textbf{Consequence} \\
-\midrule
-$L_\mathrm{tor} = 1/(k_BT_\mathrm{CMB})$ &
-  Physically motivated, not rigorously proved &
-  Affects only the absolute scale, \emph{not} the ratios \\
-\addlinespace
-$k_\mathrm{obs}^2 = (n_1^2+n_2^2+n_3^2)/L^2$ &
-  Observer in 3D + time-unfolding,\newline $n_4$ = time-unfolding &
-  Does not produce the factor~3 (Step~8); the factor is set \\
-\addlinespace
-$D_A$ (angular distance) &
-  External parameter $R_H$ needed (R20) &
-  Affects only $\ell_1 \approx 220$, not the ratios \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection*{11.3 What the ratios prove and what they do not}
-
-The ratios $1:2{.}449:3{.}742:5{.}099$ agree with the CMB to
-$< 2\%$; the selection $\{1,6,14,26\}$ is read off the data and the
-factor~3 is set. This shows:
-
-\begin{itemize}
-  \item The series $\{3,18,42,78\}$ chosen in this way falls on genuine
-        local maxima of the T$^4$ spectrum (Step~5).
-  \item The deviation of $< 2\%$ lies within the measurement
-        uncertainty of the raw CMB peak positions
-        (without a $\Lambda$CDM template fit).
-\end{itemize}
-
-It does \emph{not} prove:
-
-\begin{itemize}
-  \item That the factor~3 and the selection follow from the geometry:
-        the factor~3 cannot arise from the projection (Step~8), and the
-        naive spherical $C_\ell$ projection does not reproduce the series
-        (Step~17.1; R29, R30 open).
-  \item That no other theory can produce the same ratios.
-  \item That FFGFT correctly describes the entire CMB
-        (amplitudes, polarisation, early-phase physics open).
-\end{itemize}
-
-\textbf{The status is:} a retrodiction -- the series read off the data
-falls, with the factor~3 set, on genuine T$^4$ maxima and matches the
-observed ratios to $< 2\%$. The forward content lies in the anharmonicity
-(Step~17).
+The peaks do not prove the closed space, and they do not contradict it. A closed space admits only
+certain waves. At the small angles of the peaks these are so dense that nothing of it is noticed. It
+becomes visible only at the largest angles: the quadrupole drops by $14\,\%$, and from $\ell=4$ on the change
+is at most $1.5\,\%$. Doc.~419 has searched the map for places in the sky that repeat. The result depends on
+how long the circumference of space is.
 
 % ============================================================================
-\section{Step 12: Schwarzschild connection and $R_H$}
+\section{No absolute size from the angles}
 % ============================================================================
 
-\subsection*{12.1 The two Schwarzschild radii in FFGFT}
+A peak gives an angle, and an angle is a ratio: length of the structure divided by its distance.
+The same angle fits a large, distant structure and a small, near one. For a length in metres one
+needs the distance $D$, and in every model it comes from the course, in the $\Lambda$ model from the
+expansion, in FFGFT from the growth of the masses (Doc.~419). Both contain a scale: $H_0$ there, $R^*$
+here, whose exponent is stipulated (P20). The peaks do not give an $H_0$ that is independent of every
+model.
+
+With an organ pipe this is different. Its length is measured with a ruler, and the speed of sound
+in air is known. For the mixture of light and matter the speed of sound $c/\sqrt{3(1+R)}$ follows from
+the ratio $R$ of the two, and this is determined from the heights of the peaks.
+
+\smallskip\noindent Check script for the sections up to here:
+\texttt{pruef\_268\_gipfel.py} in the folder
+\texttt{2/python/Dok267\_268\_Skripte} (9/9).
+
+\subsection*{Words that mislead}
+
+The peaks are also called \enquote{acoustic peaks}. What is meant is the oscillation of the mixture, not
+audible sound. It is not measured as a tone but as a picture: the numbers $220$, $538$, $810$ are angular
+sizes, not frequencies. They have nothing to do with the frequency of the light itself, about
+$160\,$GHz.
+
+% ============================================================================
+\section{Schwarzschild connection and $R_H$}
+% ============================================================================
+
+\subsection*{The two Schwarzschild radii in FFGFT}
 
 FFGFT has two scales that are simultaneously Schwarzschild radii
 (Doc.~190, R4; Doc.~182):
@@ -1146,7 +280,7 @@ Both checks numerically:
   \quad\checkmark
 \]
 
-\subsection*{12.2 The conversion: $R_H$ from the two Schwarzschild conditions}
+\subsection*{The conversion: $R_H$ from the two Schwarzschild conditions}
 
 Dividing the two Schwarzschild formulas:
 \[
@@ -1166,7 +300,7 @@ This is a pure conversion -- no model, no assumption.
 It shows: $R_H$ follows directly from $L_0$ and the mass ratio
 $M_U/M_0$.
 
-\subsection*{12.3 What this means}
+\subsection*{What this means}
 
 $L_0 = \xi\cdot\ell_P$ is fully derived from $\xi$.
 $M_0 = \xi\cdot m_P/2$ likewise.
@@ -1180,7 +314,7 @@ In Doc.~182 $M_U$ is obtained via the structural form $E_H = \frac{\pi}{2}\,\xi^
 The Schwarzschild conversion shows the same $R_H$ from another
 side -- as a direct consequence of the mass scale of the universe.
 
-\subsection*{12.4 Open question: $M_U$ independently from $\xi$?}
+\subsection*{Open question: $M_U$ independently from $\xi$?}
 
 The connection $R_H = 2\ell_P M_U/m_P$ is exact.
 Open is: can $M_U$ be derived from the T$^4$ mode structure
@@ -1191,10 +325,10 @@ without needing the calibrated scale as input.
 This is an open derivation, no fundamental obstacle.
 
 % ============================================================================
-\section{Step 13: The measurement problem -- what FFGFT can do, what $\Lambda$CDM cannot}
+\section{The measurement problem -- what FFGFT can do, what $\Lambda$CDM cannot}
 % ============================================================================
 
-\subsection*{13.1 The scale of the structural form is equivalent to $H_0$}
+\subsection*{The scale of the structural form is equivalent to $H_0$}
 
 From $E_H = \frac{\pi}{2}\,\xi^{n}\,m_e$ and $H_0 = E_H/\hbar$ it follows:
 \[
@@ -1220,7 +354,7 @@ all $H_0$ measurements give the same exponent to $\sim 0{.}1\%$. The older
 form $E_0\,\xi^{41/4}$ ($66{.}2$~km/s/Mpc) is excluded via the background
 temperature (Doc.~388).
 
-\subsection*{13.2 The measurement problem}
+\subsection*{The measurement problem}
 
 There is no model-free measurement of $H_0$.
 Every measurement presupposes model assumptions:
@@ -1248,11 +382,10 @@ FFGFT (structural form) &
 
 In FFGFT $H_0$ is read in the mass reading: as the reciprocal of the scale
 $R_H = c/H_0$ along which clocks, rulers and light path run together.
-This reading is conformally equivalent to the flat Friedmann model; fractal
-path lengthening describes the light path within it (Doc.~190, R14a;
-Doc.~392).
+This reading is conformally equivalent to the flat Friedmann model; the course of
+the masses is given in Docs.~415 and~419.
 
-\subsection*{13.3 What FFGFT can do, what $\Lambda$CDM cannot}
+\subsection*{What FFGFT can do, what $\Lambda$CDM cannot}
 
 \begin{center}
 \begin{tabular}{p{5cm}p{4.5cm}p{4.5cm}}
@@ -1263,13 +396,9 @@ $H_0$ &
   Free parameter\newline (determined from data) &
   Structural form $\frac{\pi}{2}\xi^{10}m_e$, scale calibrated\newline (a prediction only once exponent and prefactor are derived) \\
 \addlinespace
-CMB peak ratios &
-  From $r_s(z^*)$ and $D_A(z^*)$\newline (needs $H_0$, $\Omega_b$, \ldots) &
-  Retrodiction: T$^4$ maxima,\newline factor~3 set, selection from data \\
-\addlinespace
-Absolute peak position $\ell_1$ &
-  From $H_0$, $z^*$, $r_s$ &
-  From $R_H$ (structural form)\newline + open connection R20 \\
+Positions of the CMB peaks &
+  From sound range and path\newline (amounts of matter and\newline dark matter from the data) &
+  same oscillation, path from the\newline course of the masses (Doc.~419) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1289,10 +418,10 @@ on equal footing in this respect: both need a cosmological scale
 as input.
 
 % ============================================================================
-\section{Step 14: The universal Compton-Schwarzschild relation}
+\section{The universal Compton-Schwarzschild relation}
 % ============================================================================
 
-\subsection*{14.1 Every length has two associated masses}
+\subsection*{Every length has two associated masses}
 
 To every length $R$ belong two masses:
 \[
@@ -1312,7 +441,7 @@ Their product is \emph{independent of $R$}:
   = \frac{m_P^2}{2}}
 \]
 
-\subsection*{14.2 Application to the electron}
+\subsection*{Application to the electron}
 
 Equivalently in lengths: to every mass $m$ belong the Compton
 wavelength $\lambda = \hbar/(mc)$ and the Schwarzschild radius
@@ -1340,7 +469,7 @@ $\lambda_e = \hbar/(m_e c)$ & $3{.}86\times10^{-13}$\,m & Compton (top) \\
 \end{tabular}
 \end{center}
 
-\subsection*{14.3 Application to $R_H$}
+\subsection*{Application to $R_H$}
 
 The same relation holds for the Hubble radius:
 \[
@@ -1358,7 +487,7 @@ with
   \quad\checkmark
 \]
 
-\subsection*{14.4 What this relation achieves and what it does not}
+\subsection*{What this relation achieves and what it does not}
 
 \textbf{It achieves:} an elegant internal consistency.
 The Schwarzschild mass of the universe $M_U$ and the
@@ -1385,10 +514,10 @@ The Compton-Schwarzschild relation explains the \emph{structure}
 of the scale hierarchy, but not the \emph{value} of $E_H$.
 
 % ============================================================================
-\section{Step 15: The T$^4$ length is a Schwarzschild radius}
+\section{The T$^4$ length is a Schwarzschild radius}
 % ============================================================================
 
-\subsection*{15.1 The fundamental identity (Doc.~010, 066, 067)}
+\subsection*{The fundamental identity (Doc.~010, 066, 067)}
 
 The FFGFT documents define the T0 length of an object as:
 \[
@@ -1402,7 +531,7 @@ Schwarzschild radius}. Doc.~010 writes $r_0 = 2GE$
 \textbf{This means:} every characteristic T0 length \emph{is}
 a Schwarzschild radius -- not analogous, but identical.
 
-\subsection*{15.2 Why different formulas in the documents?}
+\subsection*{Why different formulas in the documents?}
 
 It is the same formula in different unit systems:
 
@@ -1431,7 +560,7 @@ factors $c^2$ and $G$. As soon as one computes in SI units, $c^2$ and
 $G$ appear explicitly; in natural units they vanish. The physics is
 identical in all cases.
 
-\subsection*{15.3 ``a Schwarzschild radius'' vs.\ ``the Schwarzschild radius''}
+\subsection*{``a Schwarzschild radius'' vs.\ ``the Schwarzschild radius''}
 
 In standard physics one speaks of \emph{the} Schwarzschild radius
 of an object -- the one length at which this mass becomes a black hole.
@@ -1464,7 +593,7 @@ $R_\mathrm{torus}(m) = \hbar/(mc)$. The universal lower bound $L_0$
 holds for all; a universal upper bound does not exist --
 $R_H$ is only the upper bound of the cosmological sector.
 
-\subsection*{15.4 What this means for $R_H$}
+\subsection*{What this means for $R_H$}
 
 $R_H$ \emph{coincides exactly} with the Schwarzschild radius of $M_U$ --
 this is correctly stated in the documents and is not an approximation.
@@ -1480,10 +609,10 @@ universe -- the universe sits at its own
 Schwarzschild bound.
 
 % ============================================================================
-\section{Step 16: Why the Schwarzschild relation does not derive $R_H$}
+\section{Why the Schwarzschild relation does not derive $R_H$}
 % ============================================================================
 
-\subsection*{16.1 The tempting but false conclusion}
+\subsection*{The tempting but false conclusion}
 
 From two true formulas a fallacy arose:
 \begin{align}
@@ -1496,7 +625,7 @@ relation (B) one may replace the electron mass $m_e$ by the universe
 mass $M_U$ \emph{while keeping $\lambda_e$}, thus obtaining
 $R_H = r_S(M_U)$.
 
-\subsection*{16.2 The exact error}
+\subsection*{The exact error}
 
 Relation (B) connects two quantities of the \emph{same} mass. For the
 electron:
@@ -1527,7 +656,7 @@ single mass. In fact:
 \]
 -- off by a factor of $10^{83}$.
 
-\subsection*{16.3 Two separate systems}
+\subsection*{Two separate systems}
 
 Electron and universe are two different systems, each consistent in
 itself:
@@ -1541,7 +670,7 @@ itself:
 \]
 Between the systems there is \emph{no} bridge from this relation.
 
-\subsection*{16.4 The Schwarzschild formula generates no information}
+\subsection*{The Schwarzschild formula generates no information}
 
 The deeper reason: $r_S = 2GM/c^2$ is a \emph{conversion}
 between mass and length. As for any object:
@@ -1567,7 +696,7 @@ quantities must be independently known:
 \]
 They form a ring of conversions -- but no entry point.
 
-\subsection*{16.5 Where FFGFT supplies the input}
+\subsection*{Where FFGFT supplies the input}
 
 FFGFT supplies exactly one cosmological input:
 \[
@@ -1584,156 +713,3 @@ the cosmological scale -- for that the one input $E_H$ is needed.
 The earlier impression that the two formulas (A) and (B) would derive
 $R_H$ rested on the tacit substitution $m_e \to M_U$, which conflates
 two different masses.
-
-% ============================================================================
-\section{Step 17: Forward test -- anharmonicity from the codimension-1 projection}
-% ============================================================================
-
-This step cleanly separates what follows \emph{forward} (without looking at
-the data) from T$^4$ and what is a \emph{backward} consistency check. It
-documents an explicit forward investigation and is the conceptual advance over
-Steps 1--11. All numbers here are reproducible with the accompanying scripts
-(\texttt{python/Dok267\_268\_Skripte/}).
-
-\subsection*{17.1 What the naive forward computation yields -- and what it does not}
-
-Three forward computations, all without any look at the data:
-
-\begin{enumerate}
-  \item \textbf{Symmetric T$^4$, spherical $C_\ell$ Bessel projection}
-        ($C_\ell = \sum_n N_\mathrm{BE}\,|j_\ell(k_\mathrm{obs}D_A)|^2$):
-        does \emph{not} reproduce $\{3,18,42,78\}$. The result is a
-        quasi-continuum dominated by the lowest modes (strongest peak at
-        $\ell\approx122$). The naive Bessel projection is \emph{insufficient}.
-  \item \textbf{3+time (T$^3$ spatial spectrum):} local maxima at
-        $|n|^2=2,5,9,14,17,21,26,\ldots$ -- dense, and \emph{not}
-        $\{1,6,14,26\}$.
-  \item \textbf{Symmetric spatial resonance $(n,n,n)$:} $k^2_\mathrm{obs}=3n^2$
-        $\Rightarrow$ series $\{3,12,27,48,75\}$, ratios
-        $\sqrt{3}:\sqrt{12}:\sqrt{27}:\ldots = 1:2:3:4:5$ (\emph{harmonic}).
-\end{enumerate}
-
-\textbf{Conclusion:} forward, T$^4$ produces either a dense spectrum or the
-harmonic backbone $1:2:3:4:5$. The sparse, anharmonic series $\{3,18,42,78\}$
-is \emph{not} a forward output; it arises only from the data-read selection
-$\{1,6,14,26\}$.
-
-\textbf{Concretely open ($|n|^2=30$, sharpened by O.~Teker):} $30=3\cdot10$,
-and $|n|^2=10$ is a genuine local maximum ($I=20.1$). So $30$ satisfies the
-factor-3 filter. Thermally it is even \emph{stronger} than two of the visible
-peaks: $I(30)=13.2 > I(42)=7.6 > I(78)=1.7$. Yet the CMB shows no peak at
-$|n|^2=30$ ($\ell\approx696$, in the trough between peaks 2 and 3). A
-selection by the strongest peak in range (Section~10.3) therefore does not
-hold. Moreover, the factor~3 is itself set (Step~8); the peak selection
-remains open as a whole (P29, P30).
-
-\subsection*{17.2 The actual forward finding: anharmonicity is geometric}
-
-The harmonic backbone $1:2:3:4:5$ is ``too clean'' -- like the ideal overtones
-of a stiffness-free string. Real strings are \emph{inharmonic} due to their
-stiffness (stretched piano tuning). By analogy we \emph{expect} anharmonicity,
-because spacetime is curved from our viewpoint and the projection is nonlinear
-(fractal path lengthening).
-
-Acoustic resonators show that anharmonicity is purely \emph{geometric}
-(forward, no fit, no medium):
-
-\begin{center}
-\begin{tabular}{p{5.5cm}p{4.5cm}p{2cm}}
-\toprule
-\textbf{Resonator (dimension $D$)} & \textbf{Ratios} & \textbf{Dev.\ to CMB} \\
-\midrule
-Tube/sphere $j_0$ ($D=3$, $\nu=\tfrac12$) & $1:2:3:4$ (harmonic) & $-18$ to $-24\%$ \\
-\textbf{Circular membrane $J_0$ ($D=2$, $\nu=0$)} & $\mathbf{1:2.30:3.60:4.90}$ & $\mathbf{-2}$ to $\mathbf{-6\%}$ \\
-S$^3$ Laplacian & $1:1.63:2.24$ & $-33$ to $-48\%$ \\
-S$^2$ (Y$_{\ell m}$) & $1:1.73:2.45$ & too dense \\
-\midrule
-\textbf{CMB observed} & $1:2.44:3.68:5.09$ & --- \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Key fact:} the radial Bessel index is $\nu = D/2-1$. Anharmonicity is
-\emph{maximal at $D=2$} ($\nu=0$, $J_0$) and vanishes at $D=1$ and $D=3$ (both
-harmonic). The CMB series sits exactly at $D\approx2$ -- the dimension of
-maximal anharmonicity.
-
-\textbf{Important:} the match is to the \emph{flat} circular membrane ($J_0$),
-\emph{not} to the curved 2-sphere (Y$_{\ell m}$, which gives $1:1.73:\ldots$,
-wrong). The correct expectation is a \emph{flat bounded disk}, not a sphere --
-because the CMB peaks come from the \emph{radial} projection, not from the
-eigenvalues of the observation surface.
-
-\subsection*{17.3 Derivation: flat disk from the fractal codimension-1}
-
-The last-scattering surface is a \textbf{codimension-1 hypersurface} in the
-fractal space:
-\[
-  D_\mathrm{eff} = D_f - 1 = (3-\xi) - 1 = 2 - \xi \approx 2.
-\]
-Radial modes in $D$ dimensions are zeros of $J_{D/2-1}$. For $D = 2-\xi$:
-\[
-  \nu = \frac{D}{2}-1 = \frac{2-\xi}{2}-1 = -\frac{\xi}{2}
-      \approx -6.7\times10^{-5} \approx 0
-  \;\Rightarrow\; J_0\text{ membrane}.
-\]
-This gives, forward, \textbf{parameter-free and without mode selection}, the
-anharmonic series $1:2.30:3.60:4.90$ -- a match to $\sim5\%$. The anharmonicity
-follows from the codimension-1 projection in the fractal geometry, exactly as
-expected from the curvature.
-
-\subsection*{17.4 The small residual -- honestly open}
-
-The best fit lies at $\nu\approx-0.07$, i.e.\ effective dimension
-$D\approx1.86$ -- just \emph{below} 2. The obvious physical source would be the
-\emph{spectral dimension} $d_s$ (governing wave propagation on a fractal),
-which is generally below the Hausdorff dimension: $d_s = 2D_f/d_w$ with walk
-dimension $d_w>2$.
-
-The explicit computation rules this out, however:
-\begin{itemize}
-  \item The FFGFT fractal is \emph{too weakly fractal}: with $D_f=3-\xi$,
-        $d_w = 2+O(\xi)$, so $d_s(\text{surface})\approx2.00$. $\xi$ is
-        $\sim1000\times$ too small to push $D$ down to $1.86$.
-  \item For $d_s=1.86$ one would need $d_w\approx2.15$ (strong fractality),
-        incompatible with $D_f=2-\xi$.
-\end{itemize}
-\textbf{The residual is not derivable from $\xi$.} Moreover it is of the order
-of the measurement uncertainty: the pure $J_0$ prediction ($D=2$) is consistent
-with peaks 3 and 4 within $\sim2\sigma$; only peak 2 sits at $\sim4\sigma$. The
-``best fit $1.86$'' is thus largely measurement noise; pointing to an exact
-value (e.g.\ $13/7$) would be numerology unsupported by the data quality.
-
-\subsection*{17.5 Summary -- layered, honest structure}
-
-\begin{center}
-\begin{tabular}{p{5.5cm}p{6.5cm}}
-\toprule
-\textbf{Layer} & \textbf{Status} \\
-\midrule
-$D=3\to2$ (codimension-1, $J_0$) &
-  \textbf{forward, parameter-free, derived}; $\sim5\%$ \\
-Anharmonicity geometric &
-  derived (maximal at $D=2$) \\
-Ratio match $\{3,18,42,78\}$ &
-  retrodiction (from data), \emph{not} prediction \\
-$D=2\to1.86$ (sub-2) &
-  not from $\xi$; largely measurement noise; open \\
-Exclusion of $|n|^2=30$ &
-  open (peak selection, P29/P30) \\
-Peak-2 residual ($\sim4\sigma$) &
-  small genuine open point, likely other physics \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{Defensible statement (instead of ``fit to $D=1.86$''):} the fractal
-codimension-1 projection produces, forward and parameter-free, the $J_0$
-membrane spectrum ($D\approx2$) and matches the CMB anharmonicity to $\sim5\%$
--- within the measurement errors. The harmonic backbone comes from the
-symmetric T$^4$ resonance; the stretch from the geometry of observation. This
-formulation is conceptually cleaner than the mode selection of Steps~4--11
-because it
-requires \emph{no} selection from the data, thereby removing the circularity
-objection (O.~Teker). The rigorous selection mechanism for the discrete
-individual peaks remains open.
