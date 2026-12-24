@@ -52,7 +52,7 @@ FFGFT \quad / \quad 2026
 Johann Pascher\par
 '''+tr('Grundlage ist der Forschungsbeitrag Dok. 403 aus dem FFGFT-Korpus. Die Buchfassung ergänzt Rechenbeispiele, Diagramme und einen kommentierten Prüfanhang.','Based on the research contribution Doc. 403 to the FFGFT corpus. This edition adds worked examples, diagrams and a guide to the verification code.')+r'''\par
 \bigskip
-'''+tr('Quellenstand','Source snapshot')+r''' \texttt{a786cebf} \par
+'''+tr('Quellenstand','Source snapshot')+r''' \texttt{2e4ea4ba} \par
 '''+tr('Begleitdateien','Companion files')+r''' \texttt{bd5a7ff0}\par
 \url{https://github.com/jpascher/T0-Time-Mass-Duality}\par
 \vfill

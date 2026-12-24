@@ -1,0 +1,76 @@
+% -----------------------------------------------------------------------------
+% Verweise und Zitate je Dokument getrennt halten: Im Band tragen mehrere
+% Dokumente dieselben Schlüssel (\bibitem{Planck}, \label{sec:einleitung}).
+% Beim Einlesen bekommt jeder Schlüssel, den das Dokument selbst anlegt, eine
+% Vorsilbe; Verweise auf andere Dokumente bleiben unverändert.
+% -----------------------------------------------------------------------------
+% Lua-Text ohne Paket luacode, damit die Datei auch nach \begin{document} geht
+\begingroup
+\catcode`\%=12 \catcode`\#=12 \catcode`\~=12 \catcode`\^=12 \catcode`\_=12
+\catcode`\$=12 \catcode`\&=12 \catcode`\"=12 \catcode`\<=1 \catcode`\>=2
+\catcode`\{=12 \catcode`\}=12 \catcode`\|=0 \catcode`\\=12 |endlinechar=10
+|directlua<
+FFGFTkeys = { n = 0, own = nil }
+local K = FFGFTkeys
+local function collect(name, own, seen)
+  local p = kpse.find_file(name, "tex") or kpse.find_file(name .. ".tex", "tex")
+  if not p or seen[p] then return end
+  seen[p] = true
+  local h = io.open(p, "r"); if not h then return end
+  local s = h:read("*a"); h:close()
+  s = ("\n" .. s):gsub("([^\\])%%[^\n]*", "%1")
+  for k in s:gmatch("\\label%s*{([^}]*)}") do own[k] = true end
+  for k in s:gmatch("\\bibitem%s*{([^}]*)}") do own[k] = true end
+  for k in s:gmatch("\\bibitem%s*%b[]%s*{([^}]*)}") do own[k] = true end
+  for f in s:gmatch("\\input%s*{([^}]*)}") do collect(f, own, seen) end
+end
+local cmds = { "label", "ref", "eqref", "cref", "Cref", "autoref", "pageref", "nameref",
+  "bibitem", "cite", "citep", "citet" }
+local function keys(list)
+  return (list:gsub("[^,]+", function(w)
+    local a, k, b = w:match("^(%s*)(.-)(%s*)$")
+    if K.own[k] then return a .. "d" .. K.n .. "/" .. k .. b end
+    if K.defs[k] then return a .. K.defs[k] .. "/" .. k .. b end
+  end))
+end
+local function line(s)
+  if not K.own then return nil end
+  for _, n in ipairs(cmds) do
+    if s:find("\\" .. n, 1, true) then
+      s = s:gsub("(\\" .. n .. "%*?%s*){([^{}]*)}", function(c, a) return c .. "{" .. keys(a) .. "}" end)
+      s = s:gsub("(\\" .. n .. "%*?%s*%b[]%s*){([^{}]*)}", function(c, a) return c .. "{" .. keys(a) .. "}" end)
+    end
+  end
+  s = s:gsub("(\\hyperref%s*)%[([^%]]*)%]", function(c, a) return c .. "[" .. keys(a) .. "]" end)
+  return s
+end
+function K.start(name)
+  K.n = K.n + 1; K.own = {}; collect(name, K.own, {})
+end
+-- Verweise auf ein anderes Dokument des Bands: aus der .aux des vorigen Laufs
+K.defs = {}
+do local h = io.open(tex.jobname .. ".aux", "r")
+  if h then
+    for l in h:lines() do
+      local d, k = l:match("^\\bibcite{(d%d+)/([^}]*)}")
+      if not d then d, k = l:match("^\\newlabel{(d%d+)/([^}]*)}") end
+      if d and not K.defs[k] then K.defs[k] = d end
+    end
+    h:close()
+  end
+end
+function K.stop() K.own = nil end
+-- Bände, die ihre Dokumente mit \input einlesen (Teil 1 bis 5): Beginn und Ende
+-- am Dateinamen erkennen. Eingeschaltet mit \FFGFTschluesselauto.
+K.auto = false
+local function lineauto(s)
+  if K.auto then
+    local f = (status.filename or ""):match("([^/]*)$")
+    if f:match("%-end_%a%a%.tex$") then K.own = nil
+    elseif not K.own and f:match("_ch%.tex$") then K.start((status.filename:gsub("%.tex$", ""))) end
+  end
+  return line(s)
+end
+luatexbase.add_to_callback("process_input_buffer", lineauto, "FFGFT.keys")
+>|catcode37=14 |endgroup%
+\newcommand\FFGFTschluesselauto{\directlua{FFGFTkeys.auto = true}}

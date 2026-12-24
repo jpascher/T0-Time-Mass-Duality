@@ -2219,3 +2219,25 @@ nichtlokal gekoppelt (Dok. 230, 401) mit der Schranke 2√2, vermindert um die D
 
 **Prüfskript:** `2/python/Dok186_Skripte/pruef_186_055_kohaerenz_bell.py` (17/17), Abbildungen `abb_186_055.py`
 **Register:** kein Eintrag.
+
+## 23. Dezember 2026 — Bücher neu gebaut
+
+### Gesamtserie, A-Serie und Einzelbücher (De/En)
+
+Alle Bücher, die Texte aus dem Korpus enthalten, sind auf dem heutigen Stand der Dokumente neu gesetzt: die acht Teile der Gesamtserie (Paperback, Hardcover, eBook), das Gesamtbuch der A-Serie, „Quanten, Bell und Quantenrechner“, das Hyperbit-Buch und „Quantengravitation in der FFGFT“ (Dok. 403). Beim Ikosaeder-Buch und bei „Felder in der FFGFT“ (Dok. 366) hat sich kein Satz geändert; ihre Dateien bleiben.
+
+In drei Büchern mit eigenem Text ist auch der Text nachgeführt. „Kein Anfang“: Der halbe Umlauf gilt heute auf einige Prozent [K]; der geschlossene Raum senkt den Quadrupol nur um 14 % und erklärt seine Schwäche nicht [X]; ob es gleiche Kreise am Himmel gibt, hängt an der offenen Länge des Raumkreises [S] (Dok. 408, 419). „Dunkle Materie“: Träger ist die Ladung des Zeitzyklus; das Kraftgesetz ist eine Regel für Galaxien und kein Grundgesetz; der Bullet Cluster und die Prüfgröße der Dunklen Energie stehen auf dem Stand von Dok. 414 bis 420. „FFGFT-Narrativ“: Die Bell-Korrelation trägt eine Dämpfung, die Kopplung ist nichtlokal, die Schranke ist 2√2 (Dok. 055, 147, 230, 401).
+
+Umschläge der Gesamtserie und des Buchs zur Quantengravitation sind an die neuen Seitenzahlen angepasst (`2/kdp/Gesamtserie/README_KDP.md`). Die KPF-Dateien für Kindle sind noch nicht neu erzeugt.
+
+Register: kein Eintrag.
+
+## 23. Dezember 2026 — Gesamtserie: Teil 9
+
+### Teil 9 — Quantengravitation, Zeitzyklus und Dunkle Materie (De/En, 235/219 Seiten im Paperback)
+
+Der neunte Band der Gesamtserie enthält die Dokumente 396 bis 420 in fünf Teilen: Vorab-Festlegung, Bell, Einzellauf und Hyperladung; Quantengravitation, Dunkle Energie und Galaxienrotation; Nichtschließung, Dreiheit und Generationen; Kollaps und das Ende Schwarzer Löcher; die Ladung des Zeitzyklus. Er liegt als Paperback, Hardcover und eBook vor, mit Einleitung, Umschlägen und Kindle-Cover.
+
+In allen Bänden zeigen Verweise und Zitatnummern jetzt auf das eigene Dokument. Bisher nahm LaTeX bei gleichen Schlüsseln in mehreren Dokumenten den letzten, und einzelne Nummern zeigten auf eine falsche Quelle oder Gleichung. Die Regel steht in `2/Sources/pri-end/T0_preamble_book_schluessel.tex`; Teil 1 bis 8 sind damit neu gesetzt. In Dok. 093 (De) ist das Literaturverzeichnis ergänzt, in Dok. 085 eine Quelle.
+
+Register: kein Eintrag.

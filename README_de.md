@@ -714,7 +714,7 @@ protokolliert alle laufenden Änderungen am Korpus chronologisch (ab v1.3.4).
 
 ## Bücher (Amazon KDP)
 
-Der Korpus erscheint als **achtbändige Gesamtausgabe** „FFGFT oder T0-Theorie:
+Der Korpus erscheint als **neunbändige Gesamtausgabe** „FFGFT oder T0-Theorie:
 Zeit-Masse-Dualität – Gesamtwerk“ auf Amazon KDP — jeder Band als Kindle-eBook,
 Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englisch.
 
@@ -727,7 +727,8 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 5 | Schichten, Hilbertraum-Brücke und jüngste Klärungen (Dok. 185–262) |
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
-| Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–389) |
+| Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–420) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht

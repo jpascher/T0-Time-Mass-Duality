@@ -1,4 +1,4 @@
-# KDP-Gesamtserie — Stand 12. Dezember 2026
+# KDP-Gesamtserie — Stand 23. Dezember 2026
 
 Serie „FFGFT oder T0-Theorie: Zeit-Masse-Dualität – Gesamtwerk" (KDP-Serie 6485K6G2SSF).
 
@@ -19,10 +19,27 @@ Teil 4 Koide-Relation, Myon g-2, Qubit, Torus-Geometrie;
 Teil 5 Hilbertraum, Informationsphysik, Feldtheorie, Erkenntnistheorie;
 Teil 6 Holografie, CMB, Struktur der Zeit, Fermionen;
 Teil 7 Galois-Theorie, Spektraltheorie, Weinberg-Winkel, Neutrinomassen;
-Teil 8 Standardmodell, Leptonmassen, Koide-Formel, Higgs.
+Teil 8 Standardmodell, Leptonmassen, Koide-Formel, Higgs;
+Teil 9 Quantengravitation, Dunkle Materie, Dunkle Energie, Schwarze Löcher.
 
 **12. Dezember 2026:** Teil 3 und Teil 8 nach der Bücher-Überarbeitung (Changelog
 001, Eintrag 12. Dez.) in allen Formaten neu gebaut (Teil 3: 428/399 S. Paperback,
 433/410 S. Hardcover; Teil 8: 420/395 bzw. 426/405 S.), Ränder geprüft. Umschläge
 Teil 3 Paperback En und Hardcover De/En neu erzeugt. KPFs Teil 3/8 neu aus Kindle
 Create; Upload auf KDP steht aus.
+
+**23. Dezember 2026:** Alle acht Teile in allen drei Formaten und beiden Sprachen
+neu gebaut (Changelog 001, Eintrag 23. Dez., Bücher), Ränder geprüft. Seiten De/En:
+Paperback 450/423, 420/388, 428/399, 367/350, 428/409, 364/347, 355/329, 422/396;
+Hardcover 458/430, 427/391, 431/407, 370/353, 432/414, 374/356, 363/338, 431/408.
+Umschläge überall neu erzeugt, wo sich die Seitenzahl geändert hat: Paperback
+Teil 2 De, 4 En, 6 De/En, 7 De/En, 8 De/En; Hardcover Teil 1 De/En, 2 De/En,
+3 De/En, 4 En, 6 De, 7 De/En, 8 De/En. Die KPF-Dateien stammen noch vom alten Stand
+und müssen in Kindle Create aus den neuen eBook-PDFs erzeugt werden; der Upload auf
+KDP steht aus.
+
+**Teil 9 (23. Dezember 2026):** „Quantengravitation, Zeitzyklus und Dunkle Materie“ /
+„Quantum Gravity, the Time Cycle and Dark Matter“, Dok. 396–420. Seiten De/En: Paperback
+235/219, Hardcover 238/227, eBook 230/214. Umschläge und Kindle-Cover liegen bei; das
+Kindle-Cover erzeugt `tools/make_cover_teil9.py`. Auf dem Umschlag steht „Teil 9“ ohne
+Gesamtzahl, die Bände 1 bis 8 tragen noch „von 8“.

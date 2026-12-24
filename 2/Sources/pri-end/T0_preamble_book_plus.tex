@@ -49,6 +49,7 @@
   \def\mitiota{iota}\def\iota{iota}\def\mitxi{xi}\def\mittheta{theta}%
 }
 
+\input{../pri-end/T0_preamble_book_schluessel.tex}
 % -----------------------------------------------------------------------------
 % \FFGFTdoc{<Kapiteltitel>}{<ch-Datei>}      — normales Einzeldokument
 % \FFGFTdocDemote{<Kapiteltitel>}{<ch-Datei>} — Dokument, das intern
@@ -94,7 +95,9 @@
   \begingroup
     \FFGFT@neutralize
     \renewcommand\chapter{\@ifstar{\@gobble}{\FFGFT@origsection}}%
+    \directlua{FFGFTkeys.start("\luaescapestring{#2}")}%
     \input{#2}%
+    \directlua{FFGFTkeys.stop()}%
   \endgroup
 }
 \newcommand\FFGFTdocDemote[2]{%
@@ -106,7 +109,9 @@
     \let\subsection\FFGFT@origsubsubsection
     % Dok. 311–314 enden mit \end{document}: dort nur die Datei beenden
     \let\end\FFGFT@end
+    \directlua{FFGFTkeys.start("\luaescapestring{#2}")}%
     \input{#2}%
+    \directlua{FFGFTkeys.stop()}%
   \endgroup
 }
 \makeatother

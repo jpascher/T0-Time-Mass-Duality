@@ -74,6 +74,11 @@ PARTS_DE = {
   paras=['Band 8 umfasst die Dokumente 344 bis 395 und schließt die Sammlung auf dem Stand Oktober 2026 ab. Aus <b>GF(27)*</b> folgen Ladungsquantisierung, die Gell-Mann-Nishijima-Relation, die Generationenstruktur und die SU(2)<sub>L</sub>-Chiralität.',
    'Die Leptonmassen werden aus mehreren Richtungen erschlossen: Koide-Amplitude d/c = √2, θ = p₀ = 2/9 als zwei Lesarten eines Quotienten, Ikosaeder, Matrixelement-Prinzip und der Yukawa-Mechanismus als Folge von <b>T̃·m = 1</b>.',
    'Harmonik und Algebra erweisen sich als dieselbe Mathematik; die Schnittstellen zu anderen Rahmen sind vollständig dokumentiert. Für den Überblick: Dok. 384 (Kurzfassung), für offene Abweichungen Dok. 387.']),
+ 9: dict(teil='Teil 9', sub='Quantengravitation, Zeitzyklus<br>und Dunkle Materie',
+  head='Ein Kreis, der sich nicht ganz schließt.',
+  paras=['Band 9 umfasst die Dokumente 396 bis 420 aus der Zeit von Oktober bis Dezember 2026. Die FFGFT quantisiert die Gravitation nicht. Sie führt Quantenmechanik und Gravitation auf denselben Träger zurück und folgt dem Kollaps eines Körpers bis zum Ende Schwarzer Löcher.',
+   'Aus dem Gitter D₄ allein folgen eine Dreiheit in zwei Händigkeiten und die Algebra <b>su(3)</b>, dazu ein umkehrbarer Weg vom eingerollten Zeitzyklus zur ausgerollten Zeit.',
+   'Der Zeitzyklus hat eine Erhaltungsgröße, seine Ladung. Sie verhält sich wie Dunkle Materie, ohne ein Teilchen zu sein. Geprüft wird sie an Galaxien, an der Hintergrundstrahlung, am Bullet Cluster und an schwachen Linsen.']),
 }
 
 PARTS_EN = {
@@ -112,6 +117,11 @@ PARTS_EN = {
   paras=['Volume 8 covers Docs. 344 to 395 and brings the collection up to its October 2026 state. From <b>GF(27)*</b> follow charge quantisation, the Gell-Mann–Nishijima relation, the generation structure and SU(2)<sub>L</sub> chirality.',
    'The lepton masses are approached from several directions: the Koide amplitude d/c = √2, θ = p₀ = 2/9 as two readings of one quotient, the icosahedron, the matrix-element principle and the Yukawa mechanism as a consequence of <b>T̃·m = 1</b>.',
    'Harmonics and algebra turn out to be the same mathematics; the interfaces with other frameworks are fully documented. For an overview: Doc. 384 (summary); for remaining deviations: Doc. 387.']),
+ 9: dict(teil='Part 9', sub='Quantum Gravity, the Time Cycle<br>and Dark Matter',
+  head='A circle that does not quite close.',
+  paras=['Volume 9 covers Docs. 396 to 420 from October to December 2026. FFGFT does not quantise gravity. It traces quantum mechanics and gravity back to the same carrier and follows the collapse of a body to the end of black holes.',
+   'The D₄ lattice alone yields a triad in two handednesses and the algebra <b>su(3)</b>, together with a reversible route from the rolled-up time cycle to unrolled time.',
+   'The time cycle has a conserved quantity, its charge. It behaves like dark matter without being a particle. It is tested on galaxies, on the background radiation, on the Bullet Cluster and on weak lensing.']),
 }
 PARTS = {'de': PARTS_DE, 'en': PARTS_EN}
 

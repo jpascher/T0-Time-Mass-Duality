@@ -692,7 +692,7 @@ Older entries up to v1.3.3: [`000_FFGFT_Changelog_De.md`](000_FFGFT_Changelog_De
 
 ## Books (Amazon KDP)
 
-The corpus appears as the **eight-volume complete edition** "FFGFT or T0 Theory:
+The corpus appears as the **nine-volume complete edition** "FFGFT or T0 Theory:
 Time-Mass Duality – Complete Works" on Amazon KDP — each volume as Kindle eBook,
 paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 
@@ -705,7 +705,8 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 5 | Layers, Hilbert-space bridge and recent clarifications (Docs. 185–262) |
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
-| Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–389) |
+| Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–420) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained
