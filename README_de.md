@@ -69,7 +69,7 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 ## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
 
 Im Bullet Cluster sind zwei Galaxienhaufen durcheinander geflogen. In der Rechnung fliegt auch das Gas mit, und es bleibt von selbst zurück, denn Gas
-stößt und Ladung nicht. Auch die Stoßfront kommt heraus. Wie genau der Ort des Gases stimmt, hängt an der Masse des großen Haufens: Mit dem Wert aus der
+stößt und Zyklusladung nicht. Auch die Stoßfront kommt heraus. Wie genau der Ort des Gases stimmt, hängt an der Masse des großen Haufens: Mit dem Wert aus der
 sichtbaren Materie trifft er auf rund 35 kpc, mit dem größeren aus den Linsenbildern liegt ein Teil des Gases rund 100 kpc daneben. In Wirklichkeit ist
 das Gas heißer als gerechnet, und warum, ist offen.
 
@@ -100,9 +100,9 @@ passt die Karte, ohne zu entscheiden. Der Maßstab ist im geschlossenen Raum üb
 [PDF auf Englisch](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_De.tex) · [Python](2/python/Dok419_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Wie sich die Ladung bewegt (Dok. 418) · 23. Dezember 2026
+## Wie sich die Zyklusladung bewegt (Dok. 418) · 23. Dezember 2026
 
-Was geschieht, wo sich zwei Ströme der Ladung treffen? Ihr Feld hat neben der Phase auch einen Betrag, wie es Dok. 201 schon hat. Deshalb gehen die Ströme
+Was geschieht, wo sich zwei Ströme der Zyklusladung treffen? Ihr Feld hat neben der Phase auch einen Betrag, wie es Dok. 201 schon hat. Deshalb gehen die Ströme
 ungestört durcheinander, wie Materie, die nicht zusammenstößt. Der Takt dieses Felds ist der einer Masse. Welche das ist, ist offen.
 
 Der Durchflug im Bullet Cluster ist mit 345 000 Teilchen gerechnet. Er verdichtet beide Haufen, und danach stimmen ihre Kerne im Rahmen der Messfehler.
@@ -115,7 +115,7 @@ für Galaxien.
 [PDF auf Englisch](2/pdf/418_Ladung_Bewegung_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_De.tex) · [Python und C](2/python/Dok418_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## Die Ladung des Zeitzyklus am Himmel (Dok. 417) · 23. Dezember 2026
+## Die Zyklusladung am Himmel (Dok. 417) · 23. Dezember 2026
 
 Braucht die FFGFT Dunkle Materie? Die Höhen der Gipfel in der Hintergrundstrahlung geben die Antwort. Zöge nur die gewöhnliche Materie, wäre der erste
 Gipfel fast dreimal so hoch wie gemessen. Es braucht etwas, das zieht, ohne vom Licht gestoßen zu werden. Die FFGFT hat es: die Erhaltungsgröße des
@@ -125,7 +125,7 @@ Der Massenlauf besteht aus zwei Paaren, Materie und Licht, jedes mit seinem Spie
 ist die Abschlussskala aus Dok. 312. Dunkle Energie ist in dieser Lesart kein Stoff, sondern der Name für die beiden Spiegelbilder. Der Verlauf passt zu
 Hintergrundstrahlung, DESI, Supernovae und Lichtablenkung besser als das Λ-Modell und braucht eine freie Zahl weniger. Das ist ein Hinweis, kein Beweis.
 
-Dieselbe Ladung erklärt das Wachstum der Strukturen, den sichtbaren Anteil in Galaxienhaufen, den Ort des Linsenbilds im Bullet Cluster und die
+Dieselbe Zyklusladung erklärt das Wachstum der Strukturen, den sichtbaren Anteil in Galaxienhaufen, den Ort des Linsenbilds im Bullet Cluster und die
 Drehkurven der Galaxien.
 
 [PDF auf Deutsch](2/pdf/417_Ladung_am_Himmel_De.pdf) ·
@@ -134,7 +134,7 @@ Drehkurven der Galaxien.
 
 ## Galaxien im Gleichgewicht (Dok. 416) · 23. Dezember 2026
 
-In Galaxien ziehen sich Massen stärker an, als ihre sichtbare Materie es zulässt. Der Zusatz kommt von der Ladung des Zeitzyklus, die sich um sie
+In Galaxien ziehen sich Massen stärker an, als ihre sichtbare Materie es zulässt. Der Zusatz kommt von der Zyklusladung, die sich um sie
 gesammelt hat. Dok. 416 zeigt, wie viel es an jedem Ort ist. Zwei Seiten halten sich die Waage, die Masse und der geschlossene Raum um sie herum, und beide
 sind Kehrwerte voneinander wie in T̃·m = 1. Daraus folgt genau das Gesetz aus Dok. 308.
 
@@ -160,16 +160,16 @@ Umkehrpunkten weiter.
 [PDF auf Englisch](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_De.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Dunkle Materie als Ladung des Zeitzyklus (Dok. 414) · 23. Dezember 2026
+## Dunkle Materie als Zyklusladung (Dok. 414) · 23. Dezember 2026
 
-Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, und aus dieser Symmetrie folgt eine Erhaltungsgröße, seine Ladung. Sie verdünnt sich wie Materie und
+Kein Punkt auf dem Zeitzyklus ist ausgezeichnet, und aus dieser Symmetrie folgt eine Erhaltungsgröße, die Zyklusladung. Sie verdünnt sich wie Materie und
 zieht wie sie, ist aber kein Teilchen. Damit hat der Anteil von rund 0,26, den die Messungen über die gewöhnliche Materie hinaus verlangen, einen Träger.
-Einen konstanten Term bringt die Ladung nicht mit; der kommt vom Spiegelbild des Lichts (Dok. 417).
+Einen konstanten Term bringt die Zyklusladung nicht mit; der kommt vom Spiegelbild des Lichts (Dok. 417).
 
 Das Kraftgesetz aus Dok. 308 beschreibt die Drehkurven der Galaxien gut. Das Grundgesetz ist es nicht: Als Feldgesetz widerspräche es den Messungen bei
-Saturn, als reines Trägheitsgesetz der Lichtablenkung um Galaxien. Es braucht die Ladung als Träger.
+Saturn, als reines Trägheitsgesetz der Lichtablenkung um Galaxien. Es braucht die Zyklusladung als Träger.
 
-Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Ladung am Himmel zeigt, rechnet Dok. 417.
+Gesetzt ist, dass die Position auf dem Zyklus ein Feld ist. Wie sich die Zyklusladung am Himmel zeigt, rechnet Dok. 417.
 
 [PDF auf Deutsch](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
 [PDF auf Englisch](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
@@ -496,13 +496,13 @@ ist aber prinzipiell messbar (Dok. 230).
 
 ---
 
-## Wo die FFGFT derzeit steht (Stand R198, 24. Dezember 2026)
+## Wo die FFGFT derzeit steht (Stand R199, 24. Dezember 2026)
 
 **Wo die Geometrie die Zahlen festlegt, geht es nur noch um Genauigkeit.** Die Feinstrukturkonstante (1/α = 3700/27, 7,6 ppm), die geladenen Leptonen und die Neutrino-Hierarchie folgen aus ξ und der T⁴/Z₃-Geometrie. Im elektroschwachen Sektor gelten die einfachen Brüche nur als Näherung: Der Weinberg-Winkel 2/9 (on-shell) trifft auf 0,4 %, m_h/M_Z = 11/8 und die Spurregel M_W² + M_Z² + m_h² = v²/2 (Dok. 373) auf Prozentniveau. Als exakte Werte sind 2/9 und 11/8 durch die Messungen von 2026 ausgeschlossen (R160, R161). Offen ist, ob sie führende Terme mit einer gemeinsamen kleinen Korrektur sind.
 
 **Bei den Quarks lautet die Frage nicht „wie genau?“, sondern „erzwungen oder gewählt?“.** Die Werte werden getroffen: Alle sechs Massen folgen aus rationalen Koeffizienten rᵢ, pᵢ auf 0,3–2 % gegenüber PDG 2024, das Up-Quark auf 5 % innerhalb seiner Messunsicherheit (Dok. 006, `2/python/calc_De.py`), und alle Yukawa-Koeffizienten liegen im Galois-Raster {2, 3, 5, 7, 11, 13} (Dok. 358). Genauer lässt sich dort gar nicht prüfen, denn die Quarkmassen selbst sind nur auf einige Prozent bekannt und hängen von Schema und Skala ab. Offen ist deshalb der Status der Koeffizienten. Bei den Leptonen sind sie durch Wicklungszahlen und Galois-Rekursion festgelegt. Bei den Quarks legen die Quantenzahlen (n, l, j) aus Dok. 006/046 nur Generation und Exponent fest, nicht den Vorfaktor rᵢ (R129), und für die Wicklungszahlen gibt es bisher nur einen Ansatz mit Farbfaktor (Dok. 189). Solange das so ist, bleibt offen, ob die Quark-rᵢ aus der Geometrie folgen oder aus einem Raster gewählt sind, das bei einigen Prozent Toleranz dicht genug ist. Das ist die größte offene Frage der FFGFT.
 
-**Im kosmischen Sektor gibt es seit Dezember 2026 einen durchgerechneten Verlauf der Massen (Dok. 404, 414–420).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen; wachsende Massen in einem ruhenden Raum sind deshalb mit der Expansion gleichwertig (R128, Dok. 267). Der Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen; schwache Linsen verkleinern den Vorsprung (Dok. 419). Er braucht die Ladung des Zeitzyklus, die am Himmel als Dunkle Materie erscheint (Dok. 414, 417). H₀ ist nicht aus ξ hergeleitet (P20, P39). Offen bleiben unter anderem die Häufigkeiten von ⁴He und D und die gemeinsame Wirkung.
+**Im kosmischen Sektor gibt es seit Dezember 2026 einen durchgerechneten Verlauf der Massen (Dok. 404, 414–420).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen; wachsende Massen in einem ruhenden Raum sind deshalb mit der Expansion gleichwertig (R128, Dok. 267). Der Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen; schwache Linsen verkleinern den Vorsprung (Dok. 419). Er braucht die Zyklusladung, die am Himmel als Dunkle Materie erscheint (Dok. 414, 417). H₀ ist nicht aus ξ hergeleitet (P20, P39). Offen bleiben unter anderem die Häufigkeiten von ⁴He und D und die gemeinsame Wirkung.
 
 Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korrekturen_De.pdf).
 
@@ -583,16 +583,16 @@ Wrapper in `Sources/wr_standalone_A4/`. A-Serie vollständig kompiliert in
 
 ### Dok. 308 — Der kosmische Sektor der FFGFT
 
-Das Universum ist in der FFGFT statisch. Die Rotverschiebung wächst mit der Strecke und ist für alle Wellenlängen gleich [K]. Die einfache Form 1+z = e^(ξx) ist als Entfernungsgesetz ausgeschlossen (R153); den Verlauf geben Dok. 417 und 419.
+Das Universum ist in der FFGFT statisch. Die Rotverschiebung entsteht, weil die Massen wachsen: Altes Licht stammt von Atomen kleinerer Masse. Sie ist für alle Wellenlängen gleich [K]. Die einfache Form 1+z = e^(ξx) ist als Entfernungsgesetz ausgeschlossen (R153); den Verlauf geben Dok. 417 und 419.
 Supernovae, baryonische Oszillationen und Hintergrundtemperatur können zwischen Expansion und statischer Lesart nicht unterscheiden (Dok. 267).
 Dunkle Energie ist ein Artefakt der Expansionslesart; in der statischen entspricht ihr der Verlauf der Massen (Dok. 417).
 
 Die Lichtablenkung hat zwei Hälften: T̃·m = 1 gibt die Zeithälfte, die fraktale Wegverlängerung die Raumhälfte, je 0,875″, zusammen 1,750″.
 Damit ist γ_PPN = 1 exakt [K]. Dieselbe Struktur gibt die Beschleunigung a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1,033×10⁻¹⁰ m/s², unterhalb der in Galaxien die
-Ladung des Zeitzyklus überwiegt.
+Zyklusladung überwiegt.
 
-Dunkle Materie ist kein Teilchen, sondern diese Ladung (Dok. 414, 417). In Galaxien beschreibt a = √(a_N² + a_N·a₀) ihre Wirkung ohne freien
-Parameter; DDO 154 und NGC 3198 treffen auf 1 %. Beim Bullet Cluster liegt der Linsenpeak bei den Galaxien, weil die Ladung mit nichts zusammenstößt.
+Dunkle Materie ist kein Teilchen, sondern diese Zyklusladung (Dok. 414, 417). In Galaxien beschreibt a = √(a_N² + a_N·a₀) ihre Wirkung ohne freien
+Parameter; DDO 154 und NGC 3198 treffen auf 1 %. Beim Bullet Cluster liegt der Linsenpeak bei den Galaxien, weil die Zyklusladung mit nichts zusammenstößt.
 
 Verifikation: `2/python/Dok308_Skripte/` (5 Skripte, keine freien Parameter).
 Dokumente: [DE](2/pdf/308_Lambda_Lesart_Artefakt_De.pdf) · [EN](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf)

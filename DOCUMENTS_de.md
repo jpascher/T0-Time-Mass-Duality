@@ -48,7 +48,7 @@
 | 036 | Mathematische Konstrukte alternativer CMB-Modelle: Unnikrishnan und Peratt im Einklang mit der T0-Theorie — Eine detaillierte Analyse der Feldgleichungen und ih | [PDF](2/pdf/036_T0_peratt_De.pdf) |
 | 037 | T0-Theorie: Verbindungen zum Mizohata-Takeuchi-Gegenbeispiel | [PDF](2/pdf/037_Hannah_De.pdf) |
 | 038 | Markov-Ketten im Kontext der T0-Theorie: Deterministisch oder stochastisch? Ein Traktat zu Mustern, Voraussetzungen und Unsicherheit | [PDF](2/pdf/038_Markov_De.pdf) |
-| 039 | Kommentar: CMB- und Quasar-Dipol-Anomalie – Eine dramatische Bestätigung der T0-Vorhersagen! | [PDF](2/pdf/039_Zwei-Dipole-CMB_De.pdf) |
+| 039 | Kommentar: CMB- und Quasar-Dipol-Anomalie – Zwei Dipole, zwei Ursachen | [PDF](2/pdf/039_Zwei-Dipole-CMB_De.pdf) |
 | 040 | T0 Modell: Vollständiges Framework | [PDF](2/pdf/040_Hdokument_De.pdf) |
 | 041 | T0-Theorie: Vollständige Herleitung aller Parameter ohne Zirkularität | [PDF](2/pdf/041_parameterherleitung_De.pdf) |
 | 042 | Der Parameter und Teilchendifferenzierung in der T0-Theorie | [PDF](2/pdf/042_xi_parmater_partikel_De.pdf) |
@@ -217,7 +217,7 @@
 | 276 | Homologie-Test der HLV-Vortex-Hypothese — Zell-form-unabhängige b_1-Filtration, Deformations-Null-Test und N-Skalierung | [PDF](2/pdf/276_HLV_Homologie_De.pdf) |
 | 277 | Wellenausbreitung und Energie — Lokale Erhaltung, Rotverschiebung als Buchhaltungswechsel und der Wegfall dunkler Anteile im statischen T^4-Kosmos | [PDF](2/pdf/277_Wellenausbreitung_Energie_De.pdf) |
 | 279 | Casimir, CMB und H_0 — die gemeinsame -Skala — Schritt-für-Schritt-Herleitung der Verbindungsformel — mit Konsistenzprüfung der SI-Umrechnung | [PDF](2/pdf/279_T0_Casimir_CMB_H0_De.pdf) |
-| 280 | Rotverschiebung in FFGFT: statisch, achromatisch — und die zZeit-Übertragung auf das expandierende Bild — mit der kosmologischen Entartung (Dok. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_De.pdf) |
+| 280 | Rotverschiebung in der FFGFT: wachsende Massen, achromatisch — und die Umrechnung von z in Zeit — im Vergleich mit den Messungen (Dok. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_De.pdf) |
 | 281 | Der Goldene Schnitt in FFGFT — Notation, Rollen und Status – eine konsolidierende Klärung | [PDF](2/pdf/281_Goldener_Schnitt_De.pdf) |
 | 282 | FFGFT im Hilbertraum — Vom gemeinsamen Loop-Objekt zum Massenoperator | [PDF](2/pdf/282_FFGFT_HLV_CP_Teilbarkeit_De.pdf) |
 | 283 | FFGFT HLV: die Brücke und die Gabelung — Ein Z_3-Zirkulant aus Krügers C_3-Achse, getrennt durch 5- gegen 3-Zähligkeit | [PDF](2/pdf/283_FFGFT_HLV_Bruecke_De.pdf) |
@@ -351,10 +351,10 @@
 | 411 | Drei Generationen und ihre Mischung — Koide-Form und Neutrinomischung aus den drei gemeinsamen Fixpunkten | [PDF](2/pdf/411_Generationen_Mischung_De.pdf) |
 | 412 | Kollaps mit kleinster Zeit und Treffpunkt der Kopplungen — Bremsgesetz, kleinste Masse mit Horizont und die Rolle der rechten Drehung | [PDF](2/pdf/412_Kollaps_Kopplungen_De.pdf) |
 | 413 | Wie Schwarze Löcher enden — Stoßwelle, Lebensdauer und eine Vorhersage für kleine Löcher | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_De.pdf) |
-| 414 | Dunkle Materie als Ladung des Zeitzyklus — Übergang bei a_0 und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
+| 414 | Dunkle Materie als Zyklusladung — Übergang bei a_0 und ein Träger für den fehlenden Anteil | [PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) |
 | 415 | Massenlauf ohne Dunkle Energie — Was den Verlauf treibt, und was Dualität und geschlossener Raum dazu beitragen | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) |
 | 416 | Galaxien im Gleichgewicht — Masseseite und Zeitseite halten sich die Waage | [PDF](2/pdf/416_Galaxien_Gleichgewicht_De.pdf) |
-| 417 | Die Ladung des Zeitzyklus am Himmel — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien | [PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) |
-| 418 | Wie sich die Ladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a_0 | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
+| 417 | Die Zyklusladung am Himmel — Gipfel der Hintergrundstrahlung, Massenlauf in zwei Paaren, Haufen und Galaxien | [PDF](2/pdf/417_Ladung_am_Himmel_De.pdf) |
+| 418 | Wie sich die Zyklusladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a_0 | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
 | 419 | Der Massenlauf im Gleichgewicht — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) |
 | 420 | Gas und Galaxien — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien | [PDF](2/pdf/420_Gas_Galaxien_De.pdf) |

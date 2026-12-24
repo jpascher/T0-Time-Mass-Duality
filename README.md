@@ -67,7 +67,7 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 ## Gas and galaxies (Doc. 420) · 23 December 2026
 
 In the Bullet Cluster two clusters of galaxies have flown through each other. In the calculation the gas takes part in the flight, and it stays behind by
-itself, because gas collides and charge does not. The shock front comes out as well. How precisely the position of the gas agrees depends on the mass of the
+itself, because gas collides and cycle charge does not. The shock front comes out as well. How precisely the position of the gas agrees depends on the mass of the
 large cluster: with the value from the visible matter it matches to within about 35 kpc, with the larger one from the lens images part of the gas is off by
 about 100 kpc. In reality the gas is hotter than calculated, and the reason is open.
 
@@ -97,9 +97,9 @@ everywhere; calculating flat is no approximation there.
 [German PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/419_Massenlauf_Gleichgewicht_En.tex) · [Python](2/python/Dok419_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## How the charge moves (Doc. 418) · 23 December 2026
+## How the cycle charge moves (Doc. 418) · 23 December 2026
 
-What happens where two streams of the charge meet? Its field has a magnitude as well as a phase, as Doc. 201 already has it. This is why the streams pass
+What happens where two streams of the cycle charge meet? Its field has a magnitude as well as a phase, as Doc. 201 already has it. This is why the streams pass
 through each other undisturbed, like matter that does not collide. The rate of this field is that of a mass. Which mass it is remains open.
 
 The passage in the Bullet Cluster has been calculated with 345,000 particles. It compresses both clusters, and afterwards their cores agree within the
@@ -112,7 +112,7 @@ only for galaxies.
 [German PDF](2/pdf/418_Ladung_Bewegung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/418_Ladung_Bewegung_En.tex) · [Python and C](2/python/Dok418_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/ZweiSeiten.lean)
 
-## The charge of the time cycle in the sky (Doc. 417) · 23 December 2026
+## The cycle charge in the sky (Doc. 417) · 23 December 2026
 
 Does FFGFT need dark matter? The heights of the peaks in the background radiation give the answer. If only ordinary matter attracted, the first peak would be
 almost three times as high as measured. Something is needed that attracts without being pushed by the light. FFGFT has it: the conserved quantity of the time
@@ -122,7 +122,7 @@ The mass drift consists of two pairs, matter and light, each with its mirror ima
 closure scale from Doc. 312. In this reading dark energy is not a substance but the name for the two mirror images. The course fits the background radiation,
 DESI, supernovae and the deflection of light better than the Λ model and needs one free number less. This is an indication, not a proof.
 
-The same charge explains the growth of structures, the visible share in galaxy clusters, the position of the lens image in the Bullet Cluster and the
+The same cycle charge explains the growth of structures, the visible share in galaxy clusters, the position of the lens image in the Bullet Cluster and the
 rotation curves of galaxies.
 
 [English PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) ·
@@ -131,7 +131,7 @@ rotation curves of galaxies.
 
 ## Galaxies in equilibrium (Doc. 416) · 23 December 2026
 
-Masses in galaxies attract each other more strongly than their visible matter allows. The extra pull comes from the charge of the time cycle that has gathered
+Masses in galaxies attract each other more strongly than their visible matter allows. The extra pull comes from the cycle charge that has gathered
 around them. Doc. 416 shows how much there is at every place. Two sides balance each other, the mass and the closed space around it, and the two are reciprocal
 to each other as in T̃·m = 1. Exactly the law from Doc. 308 follows from this.
 
@@ -157,16 +157,16 @@ with two turning points.
 [German PDF](2/pdf/415_Massenlauf_ohne_Dunkles_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/415_Massenlauf_ohne_Dunkles_En.tex) · [Python](2/python/Dok415_Skripte/) · [Lean 4](2/lean/FfgftMathlib/FfgftMathlib/Massenlauf.lean)
 
-## Dark matter as the charge of the time cycle (Doc. 414) · 23 December 2026
+## Dark matter as the cycle charge (Doc. 414) · 23 December 2026
 
-No point on the time cycle is special, and from this symmetry a conserved quantity follows, its charge. It dilutes like matter and attracts like matter but is
-not a particle. The share of about 0.26 that the measurements require beyond ordinary matter thus has a carrier. The charge does not bring a constant term
+No point on the time cycle is special, and from this symmetry a conserved quantity follows, the cycle charge. It dilutes like matter and attracts like matter but is
+not a particle. The share of about 0.26 that the measurements require beyond ordinary matter thus has a carrier. The cycle charge does not bring a constant term
 with it; that comes from the mirror image of light (Doc. 417).
 
 The force law of Doc. 308 describes the rotation curves of galaxies well. It is not the fundamental law: as a field law it would contradict the measurements at
-Saturn, as a pure law of inertia the deflection of light around galaxies. It needs the charge as its carrier.
+Saturn, as a pure law of inertia the deflection of light around galaxies. It needs the cycle charge as its carrier.
 
-What is stipulated is that the position on the cycle is a field. How the charge shows itself in the sky is calculated in Doc. 417.
+What is stipulated is that the position on the cycle is a field. How the cycle charge shows itself in the sky is calculated in Doc. 417.
 
 [English PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) ·
 [German PDF](2/pdf/414_Dunkle_Materie_Ladung_De.pdf) ·
@@ -485,13 +485,13 @@ but measurable in principle (Dok. 230).
 
 ---
 
-## Where FFGFT stands (as of R198, 24 December 2026)
+## Where FFGFT stands (as of R199, 24 December 2026)
 
 **Where the geometry fixes the numbers, only precision remains open.** The fine-structure constant (1/α = 3700/27, 7.6 ppm), the charged leptons and the neutrino hierarchy follow from ξ and the T⁴/Z₃ geometry. In the electroweak sector the simple fractions hold only as approximations: the Weinberg angle 2/9 (on-shell) agrees to 0.4 %, m_h/M_Z = 11/8 and the trace rule M_W² + M_Z² + m_h² = v²/2 (Doc. 373) at the per cent level. As exact values, 2/9 and 11/8 are excluded by the 2026 measurements (R160, R161). Whether they are leading terms with a common small correction is open.
 
 **For the quarks the question is not "how precise?" but "forced or selected?".** The values are hit: all six masses follow from rational coefficients rᵢ, pᵢ to 0.3–2 % against PDG 2024, the up quark to 5 %, within its measurement uncertainty (Doc. 006, `2/python/calc_De.py`), and all Yukawa coefficients lie in the Galois grid {2, 3, 5, 7, 11, 13} (Doc. 358). A sharper test is not possible there, because the quark masses themselves are known only to a few per cent and depend on scheme and scale. What is open is therefore the status of the coefficients. For the leptons they are fixed by winding numbers and the Galois recursion. For the quarks, the quantum numbers (n, l, j) in Doc. 006/046 fix only generation and exponent, not the prefactor rᵢ (R129), and for the winding numbers there is so far only an ansatz with a colour factor (Doc. 189). As long as this holds, it remains open whether the quark rᵢ follow from the geometry or are selected from a grid that is dense enough at a few per cent tolerance. This is the largest open question of FFGFT.
 
-**In the cosmic sector, a fully computed course of the masses has been available since December 2026 (Docs. 404, 414–420).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios; growing masses in a space at rest are therefore equivalent to expansion (R128, Doc. 267). The course fits the background radiation, DESI and supernovae better than the Λ model, with the same number of free parameters; weak lensing reduces the margin (Doc. 419). It needs the charge of the time cycle, which appears in the sky as dark matter (Docs. 414, 417). H₀ is not derived from ξ (P20, P39). Still open are, among other things, the abundances of ⁴He and D and the common action.
+**In the cosmic sector, a fully computed course of the masses has been available since December 2026 (Docs. 404, 414–420).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios; growing masses in a space at rest are therefore equivalent to expansion (R128, Doc. 267). The course fits the background radiation, DESI and supernovae better than the Λ model, with the same number of free parameters; weak lensing reduces the margin (Doc. 419). It needs the cycle charge, which appears in the sky as dark matter (Docs. 414, 417). H₀ is not derived from ξ (P20, P39). Still open are, among other things, the abundances of ⁴He and D and the common action.
 
 The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.pdf).
 
@@ -572,16 +572,16 @@ wrappers in `Sources/wr_standalone_A4/`. A-Series fully compiled in
 
 ### Doc. 308 — The cosmic sector of FFGFT
 
-In FFGFT the universe is static. The redshift grows with distance and is the same for all wavelengths [K]. The simple form 1+z = e^(ξx) is excluded as a distance law (R153); Docs. 417 and 419 give the course. Supernovae, baryon
+In FFGFT the universe is static. The redshift arises because the masses grow: old light comes from atoms of smaller mass. It is the same for all wavelengths [K]. The simple form 1+z = e^(ξx) is excluded as a distance law (R153); Docs. 417 and 419 give the course. Supernovae, baryon
 oscillations and the background temperature cannot distinguish between expansion and the static reading (Doc. 267). Dark energy is an artefact of the
 expansion reading; in the static one the course of the masses corresponds to it (Doc. 417).
 
 The deflection of light has two halves: T̃·m = 1 gives the time half, the fractal path elongation the space half, 0.875″ each, together 1.750″. This
-makes γ_PPN = 1 exactly [K]. The same structure gives the acceleration a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1.033×10⁻¹⁰ m/s², below which the charge of the time cycle
+makes γ_PPN = 1 exactly [K]. The same structure gives the acceleration a₀ = c²ξ¹⁰/(4λ̄ₑ) = 1.033×10⁻¹⁰ m/s², below which the cycle charge
 prevails in galaxies.
 
-Dark matter is not a particle but this charge (Docs. 414, 417). In galaxies a = √(a_N² + a_N·a₀) describes its effect without a free parameter;
-DDO 154 and NGC 3198 match to 1 %. In the Bullet Cluster the lens peak lies at the galaxies, because the charge collides with nothing.
+Dark matter is not a particle but this cycle charge (Docs. 414, 417). In galaxies a = √(a_N² + a_N·a₀) describes its effect without a free parameter;
+DDO 154 and NGC 3198 match to 1 %. In the Bullet Cluster the lens peak lies at the galaxies, because the cycle charge collides with nothing.
 
 Verification: `2/python/Dok308_Skripte/` (5 scripts, no free parameters).
 Documents: [DE](2/pdf/308_Lambda_Lesart_Artefakt_De.pdf) · [EN](2/pdf/308_Lambda_Lesart_Artefakt_En.pdf)

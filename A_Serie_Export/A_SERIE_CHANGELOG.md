@@ -4,6 +4,15 @@ Alle wesentlichen Änderungen dieser Serie. Format: Datum · Dokument · Inhalt.
 
 ---
 
+## 2026-12-24
+
+- **A265** (De + En) Rotverschiebung: neu gefasst. Ursache ist das Wachstum der
+  Massen, `1+z = m_heute/m_damals`; Energieverlust am Photon und Wegverlängerung
+  als alleinige Ursache sind ausgeschlossen (R199). `c/R*` steht mit Exponent 10
+  statt `ξ^{41/4}` (R174), einziger SI-Anker ist `m_e`. Prüfskript
+  `python/A_Serie_Skripte/a265_rotverschiebung.py` 10/10.
+- **A283** (De + En): Rotverschiebung der Hintergrundstrahlung ebenso (R199).
+
 ## v1.5.1 — 2026-12-12
 
 - **A130** Feinstruktur: α = 1 als Umdefinition der Ladung formuliert —

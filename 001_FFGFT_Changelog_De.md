@@ -2261,3 +2261,11 @@ Die Kurzfassung reicht jetzt bis Dok. 420. Neu gefasst sind der kosmische Sektor
 Die Seiten unter `2/html/` und die Startseite zeigen H₀ in der Form mit Exponent 10 statt 41/4, 2/9 und 11/8 als Näherungen und den Verlauf der Massen statt eines ausgeklammerten kosmischen Sektors. Die Einordnung in README De/En ist nachgezogen, `CITATION.cff` nennt v1.5.4. Frühe Textdateien in `2/` und `rsa/` tragen oben den Hinweis „Historischer Stand“ mit Verweis auf die gültigen Dokumente; `rsa/harmonic_eulerEn.md` ist jetzt englisch.
 
 Register: kein Eintrag, die Punkte stehen in R153, R160, R161, R174 und R192 bis R198.
+
+## 24. Dezember 2026 — Dunkle Materie: „Zyklusladung“ statt „Ladung“
+
+### Dok. 025, 267, 280, 308, 313, 384, 396, 404, 405, 414 bis 420 (De/En)
+
+Die Erhaltungsgröße des Zeitzyklus heißt jetzt durchgehend Zyklusladung, englisch cycle charge. Das Wort Ladung allein ist für die elektrische Ladung vergeben. Am Inhalt ändert sich nichts: Dunkle Materie ist in der FFGFT kein Teilchen, sondern diese Erhaltungsgröße; am Himmel wirkt sie wie kalte Dunkle Materie. Dateinamen und Skriptnamen bleiben. Webseiten, READMEs und Register sind angeglichen. Teil 9 der Gesamtserie und die eigenen Texte der Einzelbücher folgen beim nächsten Satz.
+
+Register: kein Eintrag.

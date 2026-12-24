@@ -48,7 +48,7 @@
 | 036 | Mathematical Constructs of Alternative CMB Models: Unnikrishnan and Peratt in Harmony with T0 Theory — A Detailed Analysis of the Field Equations and Their Synt | [PDF](2/pdf/036_T0_peratt_En.pdf) |
 | 037 | T0-Theory: Connections to Mizohata-Takeuchi Counterexample | [PDF](2/pdf/037_Hannah_En.pdf) |
 | 038 | Markov Chains in the Context of T0 Theory: Deterministic or Stochastic? A Treatise on Patterns, Preconditions, and Uncertainty | [PDF](2/pdf/038_Markov_En.pdf) |
-| 039 | Commentary: CMB and Quasar Dipole Anomaly – A Dramatic Confirmation of T0 Predictions! | [PDF](2/pdf/039_Zwei-Dipole-CMB_En.pdf) |
+| 039 | Commentary: CMB and Quasar Dipole Anomaly – Two Dipoles, Two Causes | [PDF](2/pdf/039_Zwei-Dipole-CMB_En.pdf) |
 | 040 | T0 Model: Complete Framework Universal Energy Field Theory From Time-Energy Duality to the Universal -Constant Master Document - Comprehensive Research Overview | [PDF](2/pdf/040_Hdokument_En.pdf) |
 | 041 | T0-Theory: Complete Derivation of All Parameters Without Circularity | [PDF](2/pdf/041_parameterherleitung_En.pdf) |
 | 042 | The Parameter and Particle Differentiation in T0 Theory | [PDF](2/pdf/042_xi_parmater_partikel_En.pdf) |
@@ -216,7 +216,7 @@
 | 276 | Homology Test of the HLV Vortex Hypothesis — Cell-shape-independent b_1 filtration, deformation null test, and N-scaling | [PDF](2/pdf/276_HLV_Homologie_En.pdf) |
 | 277 | Wave Propagation and Energy — Local conservation, redshift as a change of bookkeeping, and the disappearance of the dark sector in the static T^4 cosmos | [PDF](2/pdf/277_Wellenausbreitung_Energie_En.pdf) |
 | 279 | Casimir, CMB and H_0 — the shared scale — Step-by-step derivation of the connection formula — with a consistency check of the SI conversion | [PDF](2/pdf/279_T0_Casimir_CMB_H0_En.pdf) |
-| 280 | Redshift in FFGFT: static, achromatic — and the ztime translation onto the expanding picture — with the cosmological degeneracy (Doc. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_En.pdf) |
+| 280 | Redshift in FFGFT: growing masses, achromatic — and the conversion of z into time — in comparison with the measurements (Doc. 267) | [PDF](2/pdf/280_T0_Rotverschiebung_Achromatisch_En.pdf) |
 | 281 | The Golden Ratio in FFGFT — Notation, Roles and Status – a Consolidating Clarification | [PDF](2/pdf/281_Goldener_Schnitt_En.pdf) |
 | 282 | FFGFT in Hilbert Space — From the Shared Loop Object to the Mass Operator | [PDF](2/pdf/282_FFGFT_HLV_CP_Teilbarkeit_En.pdf) |
 | 283 | FFGFT HLV: the bridge and the fork — A Z_3 circulant from Krüger's C_3 axis, separated by 5- vs 3-fold symmetry | [PDF](2/pdf/283_FFGFT_HLV_Bruecke_En.pdf) |
@@ -350,10 +350,10 @@
 | 411 | Three Generations and Their Mixing — Koide form and neutrino mixing from the three common fixed points | [PDF](2/pdf/411_Generationen_Mischung_En.pdf) |
 | 412 | Collapse with a Smallest Time and the Meeting Point of the Couplings — Braking law, smallest mass with a horizon and the role of the right-handed rotation | [PDF](2/pdf/412_Kollaps_Kopplungen_En.pdf) |
 | 413 | How Black Holes End — Shock wave, lifetime and a prediction for small holes | [PDF](2/pdf/413_Ende_Schwarzer_Loecher_En.pdf) |
-| 414 | Dark Matter as the Charge of the Time Cycle — Transition at a_0 and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
+| 414 | Dark Matter as the Cycle Charge — Transition at a_0 and a carrier for the missing share | [PDF](2/pdf/414_Dunkle_Materie_Ladung_En.pdf) |
 | 415 | Mass Drift Without Dark Energy — What drives the course, and what duality and the closed space contribute | [PDF](2/pdf/415_Massenlauf_ohne_Dunkles_En.pdf) |
 | 416 | Galaxies in Equilibrium — The mass side and the time side balance each other | [PDF](2/pdf/416_Galaxien_Gleichgewicht_En.pdf) |
-| 417 | The Charge of the Time Cycle in the Sky — Peaks of the background radiation, a mass drift in two pairs, clusters and galaxies | [PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) |
-| 418 | How the Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a_0 | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
+| 417 | The Cycle Charge in the Sky — Peaks of the background radiation, a mass drift in two pairs, clusters and galaxies | [PDF](2/pdf/417_Ladung_am_Himmel_En.pdf) |
+| 418 | How the Cycle Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a_0 | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
 | 419 | The Mass Drift in Equilibrium — The conditions on the course in their epoch, weak lenses and the closed space in the sky | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) |
 | 420 | Gas and Galaxies — The passage in the Bullet Cluster with gas, and one rule for all disc galaxies | [PDF](2/pdf/420_Gas_Galaxien_En.pdf) |

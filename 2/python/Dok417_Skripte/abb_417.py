@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Abbildungen zu Dok. 417 (De/En), Daten aus abb_417_daten.json (geschrieben von pruef_417_ladung.py --schreiben).
 417_paare_gipfel: links die vier Glieder des Verlaufs gegen die Masse (Koeffizienten des Verlaufs im Gleichgewicht), rechts
-die Hintergrundstrahlung: derselbe Verlauf, einmal zieht nur die gewoehnliche Materie, einmal auch die Ladung; Punkte: gemessene Gipfel und Taeler
+die Hintergrundstrahlung: derselbe Verlauf, einmal zieht nur die gewoehnliche Materie, einmal auch die Zyklusladung; Punkte: gemessene Gipfel und Taeler
 (Planck 2018 I, Tab. 5). 417_bullet: berechnetes Linsenbild des Bullet Clusters mit sichtbarer Materie und Ladung um die Galaxien.
 Aufruf: python3 abb_417.py [Zielordner]. numpy, matplotlib."""
 import json, os, sys
@@ -10,8 +10,8 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"abb_417_daten.json"))); Om,k1,g,Or,Lk=D["koeff"]
 TAL=[(416.3,1713,20),(675.5,1799,14),(1001.1,1049,9)]
-T={"De":dict(x="Masse $m/m_0$",y="Beitrag zu $(u')^2$ in $H_0^2$",m="Materie",mm="ihr Spie-\ngelbild",l="Licht",lm="sein Spiegelbild:\nAbschluss",h="heute",c="Hintergrundstrahlung",x2="Winkelmaß $\\ell$",y2="Schwankung $D_\\ell$ in $\\mu$K$^2$",n="nur gewöhnliche Materie zieht",q="auch die Ladung zieht",p="gemessen",kx="kpc",kl="Linsenstärke $\\kappa$",ga="Galaxien",gs="Gas"),
-   "En":dict(x="Mass $m/m_0$",y="Contribution to $(u')^2$ in $H_0^2$",m="matter",mm="its mirror\nimage",l="light",lm="its mirror image:\nclosure",h="today",c="background radiation",x2="Multipole $\\ell$",y2="Fluctuation $D_\\ell$ in $\\mu$K$^2$",n="only ordinary matter attracts",q="the charge attracts too",p="measured",kx="kpc",kl="Lens strength $\\kappa$",ga="galaxies",gs="gas")}
+T={"De":dict(x="Masse $m/m_0$",y="Beitrag zu $(u')^2$ in $H_0^2$",m="Materie",mm="ihr Spie-\ngelbild",l="Licht",lm="sein Spiegelbild:\nAbschluss",h="heute",c="Hintergrundstrahlung",x2="Winkelmaß $\\ell$",y2="Schwankung $D_\\ell$ in $\\mu$K$^2$",n="nur gewöhnliche Materie zieht",q="auch die Zyklusladung zieht",p="gemessen",kx="kpc",kl="Linsenstärke $\\kappa$",ga="Galaxien",gs="Gas"),
+   "En":dict(x="Mass $m/m_0$",y="Contribution to $(u')^2$ in $H_0^2$",m="matter",mm="its mirror\nimage",l="light",lm="its mirror image:\nclosure",h="today",c="background radiation",x2="Multipole $\\ell$",y2="Fluctuation $D_\\ell$ in $\\mu$K$^2$",n="only ordinary matter attracts",q="the cycle charge attracts too",p="measured",kx="kpc",kl="Lens strength $\\kappa$",ga="galaxies",gs="gas")}
 STIL={"font.family":"DejaVu Sans","mathtext.fontset":"dejavusans","font.size":7.5,"axes.labelsize":8,"xtick.labelsize":7,"ytick.labelsize":7,"legend.fontsize":7,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"legend.frameon":False,"axes.linewidth":.7}
 BL,OR,GR="#1f4e9c","#c8641b","#6B6B6B"
 def paare(l):

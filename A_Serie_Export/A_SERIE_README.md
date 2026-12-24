@@ -88,7 +88,7 @@ Block 3  A260–A273   Erweiterungen
          A262 c-Konvention: E = mc² = E = m
          A263 Dirac-Gleichung vollständig
          A264 Strukturelle Asymmetrien: Chiralität, Gravitation, Monopole
-         A265 Rotverschiebung: statisch, achromatisch
+         A265 Rotverschiebung: wachsende Massen, achromatisch
          A266 Einheitenprüfung und SI-Rückrechnung
          A267 Stipulation α = 1
          A270 Z₃-Sektor-Struktur und Hadron-Massenkorrektur
