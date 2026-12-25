@@ -2319,3 +2319,25 @@ Die Nummer 045 war frei; unter ihr stand bis 2025 ein früheres Dokument zum sel
 Dok. 012, 149, 383 und 387 verweisen darauf, Dok. 013 (En) nennt jetzt den richtigen Dateinamen. Prüfskript: `2/python/Dok045_Skripte/pruef_045_G_natuerlich.py` (39/39).
 
 Register: R201 (Rest der Ein-Anker-Kette aus R141 mit dem Elektron als Anker erklärt; Brückenliste angepasst).
+
+---
+
+## 25. Dezember 2026 — Bücher neu gebaut; Zeitaussage in Dok. 063, 068, 081, 095
+
+**Dok. 063, 068, 081, 095 (De/En).** Das Universum heißt dort nicht mehr „ewig“, sondern wie in
+Dok. 025: geschlossener Raum ohne Expansion, kein erster Augenblick, die Massen wachsen. Dok. 081
+nennt dazu die ausgerollte Dauer von rund 13,7 Milliarden Jahren; wie sich der Zeitkreis schließt,
+ist offen [S].
+
+**ξ-Form in den Buchtexten.** ξ = 2√G·m und G = ξ²/(4m²) stehen jetzt auch in „Gott würfelt nicht“
+(Kap. 2, 6, 7), „Das Kosmische Gehirn“ (Kap. 13) und „Von α=1“ (Kap. 6), jeweils De und En. Die
+SI-Zahlenformel mit m_e und C_conv bleibt.
+
+**Satz.** Dok. 149: Erläuterung aus der Formelzeile in den Text gezogen (Überlauf bei 6 × 9 Zoll).
+Dok. 346 En: Einleitungssatz im Theorem B wie in der deutschen Fassung. Das Häkchen ✓ fehlte in
+„Sieben Rätsel“, „Gott würfelt nicht“ und Buch 157 und wird jetzt gedruckt.
+
+**Neu gebaut.** Gesamtserie Teil 1 bis 9 (eBook, Paperback, Hardcover), A-Serie, Dunkle Materie,
+Kein Anfang, Narrativ, QM/Bell/QC, Quantengravitation (155/143 Seiten, unverändert), Sieben Rätsel,
+Gott würfelt nicht, Buch 157, Das Kosmische Gehirn, Von α=1. Seitenzahlen und Umschläge der
+Gesamtserie: `2/kdp/Gesamtserie/README_KDP.md`. Ränder und Satzprotokolle geprüft.

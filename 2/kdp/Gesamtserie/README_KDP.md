@@ -44,3 +44,13 @@ auf KDP steht aus.
 Kindle-Cover erzeugt `tools/make_cover_teil9.py`. Auf den Umschlägen und
 Kindle-Covern aller Bände steht seit 24. Dezember 2026 nur „Teil N“ ohne Gesamtzahl;
 die Umschläge der Teile 1 bis 8 sind dafür alle neu erzeugt.
+
+**25. Dezember 2026:** Alle neun Teile in allen drei Formaten und beiden Sprachen neu gebaut
+(Changelog 001, Eintrag 25. Dez., Bücher), Ränder geprüft. Seiten De/En:
+eBook 451/425, 418/386, 427/396, 363/346, 413/394, 343/326, 351/325, 419/394, 230/215;
+Paperback 451/425, 420/388, 427/396, 367/349, 428/409, 348/331, 355/329, 424/399, 235/220;
+Hardcover 458/430, 427/391, 430/405, 370/353, 432/413, 359/342, 363/338, 432/409, 238/227.
+Teil 6 ist kürzer, weil Dok. 268 neu und knapper gefasst ist. Umschläge neu erzeugt, wo sich
+die Seitenzahl geändert hat: Paperback Teil 1 De/En, 3 De/En, 4 En, 6 De/En, 8 De/En, 9 En;
+Hardcover Teil 3 De/En, 5 En, 6 De/En, 8 De/En. Die KPF-Dateien sind neu aus Kindle Create;
+der Upload auf KDP steht aus.
