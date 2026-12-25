@@ -88,11 +88,13 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
     c_e/c_μ = 5/12 fest und ohne angegebene Funktion f(D_f) keinen Wert von D_f
   - 1/α = 3700/27 bei gegebenem E₀² = 54; Ein-Anker-Kette m_i = r_i/(5π)·ξ^{p_i+4}E_P;
     T⁴ = 16H₀m³ und Ω_γ = (4096/10125)ξ
-- `Planckskala.lean` – Dok. 012, 325, 329, 350, 374, 376
+- `Planckskala.lean` – Dok. 012, 045, 325, 329, 350, 374, 376
   - Compton = Schwarzschild ⇔ m² = m_P²/2, r_s² = 2l_P², Endentropie 2π
   - n(L) = L/(√2 l_P); Matzkes Wert √2π/ln 2 zwischen 6,40 und 6,42; ln 3 als Verhältnis
   - OPH-Zelle: n = √(P/2), Grenze P = 2
-  - G = ξ²/(4m) legt bei festem G genau eine Bezugsmasse fest
+  - ξ = 2√G·m ⇔ G = ξ²/(4m²); bei festem G genau eine positive Bezugsmasse m = ξ/(2√G); ξ/2 gibt G = 1
+  - T·m = 1 ⇒ G = (ξ²/4)·T², m²G = ξ²/4
+  - Umrechnung mit einem Anker: ħc/m_P² = ξ²/(4m)·(ħc·f²/m) für f = 2m/(ξ·m_P)
 - `Messung.lean` – Dok. 230, 312 (Anhang), 328, 398, 401
   - Polübergang: Anteil (1 + z)/2 für gleichverteiltes λ, für jedes z
   - Kopplungsvorschrift: E = −cos(a − b) für alle Winkel, kein Signal, Reihenfolge gleichgültig

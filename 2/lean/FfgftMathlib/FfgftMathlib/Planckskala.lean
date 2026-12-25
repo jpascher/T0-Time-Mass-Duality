@@ -1,5 +1,5 @@
 /-
-  Planckskala und Schwellen: Dok. 012, 325, 329, 350, 374, 376, A140, A150
+  Planckskala und Schwellen: Dok. 012, 045, 325, 329, 350, 374, 376, A140, A150
 
   Planckeinheiten über ħ, c, G > 0: m_P² = ħc/G, l_P² = ħG/c³.
   Bewiesen wird:
@@ -11,8 +11,11 @@
   4. Sektorinformation zu thermischer Information: log₂3 · ln 2 = ln 3.
   5. Clausius und Bekenstein: dS = 1 entspricht |dA| = 4 l_P².
   6. OPH-Zelle L = √P l_P: E_bit = E_P/√P, n = √(P/2), r_s/L = 2/P; Grenze P = 2.
-  7. G = ξ²/(4m): bei festem G gehört dazu genau eine Masse. Die Beziehung bestimmt die
-     Bezugsmasse und gilt nicht für verschiedene Massen zugleich (Dok. 012, 350).
+  7. ξ = 2√G·m, also G = ξ²/(4m²): bei festem G gehört dazu genau eine positive Masse,
+     m = ξ/(2√G). Die Grundmasse ξ/2 (in Planck-Massen) ergibt G = 1. Mit T·m = 1 ist
+     G = (ξ²/4)·T² und m²G = ξ²/4 (Dok. 012, 045, 350).
+  8. Umrechnung mit einem Anker: ħc/m_P² = ξ²/(4m)·(ħc·f²/m) für f = 2m/(ξ·m_P)
+     (Dok. 012, 045; C_conv·K_frak = ħc·f_e²/m_e).
 -/
 import Mathlib
 
@@ -109,27 +112,55 @@ theorem oph_zelle (P l E : ℝ) (hP : 0 < P) (hl : 0 < l) :
 
 /-! ## 7. G und die Bezugsmasse -/
 
-/-- ξ²/(4m₁) = ξ²/(4m₂) nur für m₁ = m₂: G = ξ²/(4m) legt eine Bezugsmasse fest. -/
-theorem bezugsmasse (ξ m₁ m₂ : ℝ) (hξ : ξ ≠ 0) (h1 : m₁ ≠ 0) (h2 : m₂ ≠ 0) :
-    ξ ^ 2 / (4 * m₁) = ξ ^ 2 / (4 * m₂) ↔ m₁ = m₂ := by
+/-- ξ = 2√G·m ist genau die Umkehrung von G = ξ²/(4m²). -/
+theorem xi_aus_G (ξ G m : ℝ) (hξ : 0 < ξ) (hm : 0 < m) (hG : 0 < G) :
+    G = ξ ^ 2 / (4 * m ^ 2) ↔ ξ = 2 * √G * m := by
+  have hs : √G ^ 2 = G := sq_sqrt hG.le
+  have hm2 : 4 * m ^ 2 ≠ 0 := by positivity
+  rw [eq_div_iff hm2]
+  constructor
+  · intro h
+    have h2 : (2 * √G * m) ^ 2 = ξ ^ 2 := by rw [mul_pow, mul_pow, hs]; linear_combination h
+    exact ((pow_left_inj₀ (by positivity) hξ.le two_ne_zero).mp h2).symm
+  · intro h
+    rw [h, mul_pow, mul_pow, hs]; ring
+
+/-- ξ²/(4m₁²) = ξ²/(4m₂²) für positive Massen nur bei m₁ = m₂: G legt eine Bezugsmasse fest. -/
+theorem bezugsmasse (ξ m₁ m₂ : ℝ) (hξ : ξ ≠ 0) (h1 : 0 < m₁) (h2 : 0 < m₂) :
+    ξ ^ 2 / (4 * m₁ ^ 2) = ξ ^ 2 / (4 * m₂ ^ 2) ↔ m₁ = m₂ := by
   constructor
   · intro h
     rw [div_eq_div_iff (by positivity) (by positivity)] at h
-    have : ξ ^ 2 * (4 * (m₂ - m₁)) = 0 := by linear_combination h
-    rcases mul_eq_zero.mp this with h' | h'
+    have h3 : ξ ^ 2 * (m₂ ^ 2 - m₁ ^ 2) = 0 := by linear_combination h / 4
+    rcases mul_eq_zero.mp h3 with h' | h'
     · exact absurd h' (pow_ne_zero 2 hξ)
-    · linarith
+    · exact (pow_left_inj₀ h1.le h2.le two_ne_zero).mp (by linarith)
   · rintro rfl; rfl
 
-/-- Umgekehrt ist ξ = 2√(G·m) genau die Umkehrung von G = ξ²/(4m). -/
-theorem xi_aus_G (ξ G m : ℝ) (hξ : 0 < ξ) (hm : 0 < m) (hG : 0 < G) :
-    G = ξ ^ 2 / (4 * m) ↔ ξ = 2 * √(G * m) := by
+/-- Die Bezugsmasse zu festem G ist m = ξ/(2√G). -/
+theorem bezugsmasse_wert (ξ G m : ℝ) (hξ : 0 < ξ) (hm : 0 < m) (hG : 0 < G) :
+    G = ξ ^ 2 / (4 * m ^ 2) ↔ m = ξ / (2 * √G) := by
+  have hs : 0 < √G := sqrt_pos.mpr hG
+  rw [xi_aus_G ξ G m hξ hm hG, eq_div_iff (by positivity)]
+  constructor <;> intro h <;> linarith
+
+/-- Grundmasse m₀ = ξ/2 in Planck-Massen: G = 1. -/
+theorem grundmasse (ξ : ℝ) (hξ : ξ ≠ 0) : ξ ^ 2 / (4 * (ξ / 2) ^ 2) = 1 := by
+  rw [div_eq_one_iff_eq (by positivity)]; ring
+
+/-- Dok. 350, Satz A: aus T·m = 1 folgt G = (ξ²/4)·T², und m²G = ξ²/4 ist konstant. -/
+theorem kovarianz (ξ T m : ℝ) (hm : m ≠ 0) (hT : T * m = 1) :
+    ξ ^ 2 / (4 * m ^ 2) = ξ ^ 2 / 4 * T ^ 2 ∧ m ^ 2 * (ξ ^ 2 / (4 * m ^ 2)) = ξ ^ 2 / 4 := by
+  have h : T = 1 / m := by rw [eq_div_iff hm]; exact hT
   constructor
-  · intro h
-    have : G * m = (ξ / 2) ^ 2 := by rw [h]; field_simp; ring
-    rw [this, sqrt_sq (by positivity)]; ring
-  · intro h
-    have hs : √(G * m) ^ 2 = G * m := sq_sqrt (by positivity)
-    rw [h, mul_pow, hs]; field_simp; ring
+  · rw [h]; field_simp
+  · field_simp; ring
+
+/-! ## 8. Umrechnung mit einem Anker -/
+
+/-- Mit dem Teilchenfaktor f = 2m/(ξ·m_P) gilt ħc/m_P² = ξ²/(4m)·(ħc·f²/m). -/
+theorem anker_umrechnung (ξ m mP hc : ℝ) (hξ : ξ ≠ 0) (hm : m ≠ 0) (hP : mP ≠ 0) :
+    hc / mP ^ 2 = ξ ^ 2 / (4 * m) * (hc * (2 * m / (ξ * mP)) ^ 2 / m) := by
+  field_simp; ring
 
 end FfgftMathlib.Planckskala
