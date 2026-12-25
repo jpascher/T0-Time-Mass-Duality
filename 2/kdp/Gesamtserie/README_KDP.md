@@ -52,5 +52,16 @@ Paperback 451/425, 420/388, 427/396, 367/349, 428/409, 348/331, 355/329, 424/399
 Hardcover 458/430, 427/391, 430/405, 370/353, 432/413, 359/342, 363/338, 432/409, 238/227.
 Teil 6 ist kürzer, weil Dok. 268 neu und knapper gefasst ist. Umschläge neu erzeugt, wo sich
 die Seitenzahl geändert hat: Paperback Teil 1 De/En, 3 De/En, 4 En, 6 De/En, 8 De/En, 9 En;
-Hardcover Teil 3 De/En, 5 En, 6 De/En, 8 De/En. Die KPF-Dateien sind neu aus Kindle Create;
-der Upload auf KDP steht aus.
+Hardcover Teil 3 De/En, 5 En, 6 De/En, 8 De/En. Die KPF-Dateien sind neu aus Kindle Create.
+Alle 54 Ausgaben der Serie sind am 25. Dezember 2026 auf KDP eingereicht, Preise unverändert.
+KI-Angabe: Texte „Gesamtes Werk, mit umfangreicher Bearbeitung“, Bilder unverändert; Übersetzungen
+bei den englischen Bänden „Gesamtes Werk, mit umfangreicher Bearbeitung“, bei den deutschen „Keine“.
+
+**Weitere Bücher, eingereicht am 25. Dezember 2026:** Quantengravitation, Quantenmechanik ist
+deterministisch, Jenseits der Matrix, Kein Anfang kein Ende, Dunkle Materie, Das Kosmische Gehirn,
+Eine Zahl erklärt alles, Gott würfelt nicht, Sieben Rätsel, Von α = 1 (jeweils De/En, alle
+vorhandenen Formate). Der Umschlag von Das Kosmische Gehirn Hardcover De ist im Cover Creator korrigiert
+(Formeln, Randabstand, Buchrücken). Offen sind zwei Ausgaben: Seven Mysteries Hardcover En (ältere
+unveröffentlichte Änderungen) und One Number Explains Everything eBook En (auf KDP noch gesperrt).
+Buch 157 hat keinen eigenen KDP-Titel: Alle zehn Kapitel stehen auch in Gott würfelt nicht (Anhang)
+und in Teil 3 der Gesamtserie.
