@@ -2,7 +2,8 @@
 """
 pruef_045_G_natuerlich.py -- Dok. 045: G aus xi in natürlichen Einheiten.
 
-Form (hbar = c = G = 1, Massen in Planck-Massen):  xi_i = 2 sqrt(m_i),  f_i = xi_i/xi.
+Form (hbar = c = G = 1, Massen in Planck-Massen):  xi = 2 sqrt(G) m,
+also xi_i = 2 m_i,  f_i = xi_i/xi,  G = xi_i^2/(4 m_i^2) = 1.
 Leiter (Dok. 383):  m_i = 2 r_i/(pi N) xi^(p_i+4),  N = 10 (Dok. 149, angepasst) oder
 N = pi^2 (Zahl der D4-Gitterpunkte in einer Kugel mit Radius f kürzeste Schritte, geteilt durch f^4).
 Umrechnung:  G_SI = (hbar c / m_e^2) * (m_e/m_P)^2.
@@ -25,21 +26,25 @@ r = {"e": 4/3, "mu": 16/5, "tau": 25/9}
 p = {"e": 3/2, "mu": 1.0, "tau": 2/3}
 kg = MeV / c**2
 def m(l, N): return 2 * r[l] / (pi * N) * xi**(p[l] + 4)   # in Planck-Massen
-def f(l, N): return 2 * math.sqrt(m(l, N)) / xi
+def f(l, N): return 2 * m(l, N) / xi
 
 print("1. Form in natürlichen Einheiten")
 for l in mess:
     q = mess[l] / mP
-    check(f"{l}: xi_i = 2 sqrt(m_i) gibt xi_i^2/(4 m_i) = 1", abs((2*math.sqrt(q))**2/(4*q) - 1) < 1e-12)
-fm = {l: 2 * math.sqrt(mess[l] / mP) / xi for l in mess}
-check("gemessen: f_e = 9,704e-8", abs(fm['e'] - 9.704e-8) < 1e-11, f"{fm['e']:.4e}")
-check("gemessen: f_mu = 1,395e-6", abs(fm['mu'] - 1.395e-6) < 1e-9, f"{fm['mu']:.4e}")
-check("gemessen: f_tau = 5,722e-6", abs(fm['tau'] - 5.722e-6) < 1e-9, f"{fm['tau']:.4e}")
+    check(f"{l}: xi_i = 2 m_i gibt xi_i^2/(4 m_i^2) = 1", abs((2*q)**2/(4*q**2) - 1) < 1e-12)
+m0 = xi / 2
+check("Grundmasse m_0 = xi/2 (f = 1): G = xi^2/(4 m_0^2) = 1 und 2 G m_0 = xi",
+      abs(xi**2/(4*m0**2) - 1) < 1e-12 and abs(2*m0/xi - 1) < 1e-12)
+fm = {l: 2 * (mess[l] / mP) / xi for l in mess}
+check("gemessen: f_e = 6,278e-19", abs(fm['e'] - 6.278e-19) < 1e-22, f"{fm['e']:.4e}")
+check("gemessen: f_mu = 1,298e-16", abs(fm['mu'] - 1.298e-16) < 1e-19, f"{fm['mu']:.4e}")
+check("gemessen: f_tau = 2,183e-15", abs(fm['tau'] - 2.183e-15) < 1e-18, f"{fm['tau']:.4e}")
 
 print("\n2. f_i aus der Leiter")
-check("f_e = sqrt(32/(3 pi N)) xi^(7/4)", all(abs(math.sqrt(32/(3*pi*N))*xi**1.75/f('e', N) - 1) < 1e-12 for N in (10, pi**2)))
-check("f_i = sqrt(8 r_i/(pi N)) xi^(p_i/2+1)", all(abs(math.sqrt(8*r[l]/(pi*N))*xi**(p[l]/2+1)/f(l, N) - 1) < 1e-12 for l in r for N in (10, pi**2)))
-check("f_mu/f_e = sqrt(12/5) xi^(-1/4), ohne N", abs(f('mu', 10)/f('e', 10) - math.sqrt(12/5)*xi**-0.25) < 1e-9)
+check("f_e = 16/(3 pi N) xi^(9/2)", all(abs(16/(3*pi*N)*xi**4.5/f('e', N) - 1) < 1e-12 for N in (10, pi**2)))
+check("f_i = 4 r_i/(pi N) xi^(p_i+3)", all(abs(4*r[l]/(pi*N)*xi**(p[l]+3)/f(l, N) - 1) < 1e-12 for l in r for N in (10, pi**2)))
+check("f_mu/f_e = m_mu/m_e = (12/5) xi^(-1/2) = 207,85, ohne N", all(abs(f('mu', N)/f('e', N) - 12/5*xi**-0.5) < 1e-9 for N in (10, pi**2))
+      and abs(12/5*xi**-0.5 - 207.85) < 0.005)
 soll = {(10, 'e'): -1.318, (10, 'mu'): -0.803, (10, 'tau'): 0.226,
         (pi**2, 'e'): -0.014, (pi**2, 'mu'): 0.507, (pi**2, 'tau'): 1.550}
 for (N, l), s in soll.items():
@@ -59,6 +64,8 @@ K = 0.986
 def C(N): return G('e', N) * 4 * mess['e'] / xi**2 / K
 check("C_conv = 4 hbar c m_e/(xi^2 m_P^2 K): N = 10 gibt 7,58e-3", abs(C(10) - 7.58e-3) < 1e-5, f"{C(10):.4e}")
 check("N = pi^2 gibt 7,78e-3", abs(C(pi**2) - 7.78e-3) < 1e-5, f"{C(pi**2):.4e}")
+check("C_conv K = hbar c f_e^2/m_e (zweite Masse und f_e^2 stecken in C_conv)",
+      all(abs(C(N)*K / (hbar*c*f('e', N)**2/(mess['e']*kg)**2*mess['e']) - 1) < 1e-12 for N in (10, pi**2)))
 check("Dok. 012: 7,783e-3 gibt 6,6745e-11", abs(xi**2/(4*0.511)*7.783e-3*K - 6.6745e-11) < 1e-15)
 
 print("\n5. Die Zahl N")

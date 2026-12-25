@@ -287,13 +287,13 @@ print("FORMEL 2: G aus Torsionsgeometrie (Struktur-Perspektive)")
 print("-"*80)
 
 m_char = xi / 2
-G_nat = xi / 2
+G_zahl = xi / 2   # Zahlenfaktor der SI-Umrechnung, nicht G in natürlichen Einheiten
 umrechnungsfaktor_E2 = 3.47222e-2
 k_umrechnung = 2.88294e-5
-G_formel2 = G_nat * umrechnungsfaktor_E2 * k_umrechnung
+G_formel2 = G_zahl * umrechnungsfaktor_E2 * k_umrechnung
 
 print(f"""
-FORMEL: G = ξ/2 × k_umrechnung
+FORMEL: G = ξ²/(4m²), SI-Zahlenwert = ξ/2 × k_umrechnung
 
 AUFSCHLÜSSELUNG:
  ┌─────────────────────┐
@@ -305,28 +305,27 @@ AUFSCHLÜSSELUNG:
  └─────────────────────┘
 
 STUFE 1: Geometrische Berechnung:
- T0-Fundamentalformel: ξ = 2√(G·m)
+ T0-Fundamentalformel: ξ = 2√G·m
  
  Auflösen nach G:
-  ξ² = 4G·m
-  G = ξ²/(4m)
+  ξ² = 4G·m²
+  G = ξ²/(4m²)
   
  Mit m_char = ξ/2:
-  G_nat = ξ²/(4 × ξ/2)
-  G_nat = ξ²/(2ξ)
-  G_nat = ξ/2
-  G_nat = {G_nat:.10e} [dimensionslos]
+  G = ξ²/(4 × (ξ/2)²)
+  G = {xi**2 / (4 * m_char**2):.6f} (natürliche Einheiten)
 
 STUFE 2: SI-Umrechnung:
- [dimensionslos] → [E⁻²]: Faktor {umrechnungsfaktor_E2}
- [E⁻²] → [m³ kg⁻¹ s⁻²]: Faktor {k_umrechnung}
+ Zahlenfaktor ξ/2 = {G_zahl:.10e}
+ Zwischenfaktor 1/28,8: {umrechnungsfaktor_E2}
+ SI-Faktor [m³ kg⁻¹ s⁻²]: {k_umrechnung}
  
  G = {G_formel2:.12e} m³/(kg·s²)
 
 Abweichung: {abs(G_formel2 - G_exp)/G_exp * 100:.4f}%
 
 PHYSIKALISCHE INTERPRETATION:
- • G ~ ξ: Gravitation ist direkt proportional zur Torsionsspannung
+ • ξ² = 4G·m²: Die Gravitationsstärke der Grundmasse folgt aus der Torsionsspannung
  • Gravitation IST Verformung des Raum-Zeit-Gitters
  • G misst die "Elastizität" oder "Steifigkeit" der Raumzeit
  • Keine mysteriöse Kraft, sondern Geometrie

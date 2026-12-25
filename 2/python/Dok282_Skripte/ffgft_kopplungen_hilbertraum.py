@@ -32,9 +32,9 @@ alpha as an eigenvalue relation.
   prediction (R135).
 
 G in the Hilbert-space picture.
-  G enters through the same xi via the T0 fundamental relation xi = 2 sqrt(G m)
-  => G = xi^2/(4m).  Caution (R141): xi^2/(4m) has dimension [E^-1], while
-  G = l_P^2 has [E^-2]; the SI value is G = xi^2/(4 m_e) * C_conv * K_frak.
+  G enters through the same xi via the T0 fundamental relation xi = 2 sqrt(G) m
+  => G = xi^2/(4m^2), dimension [E^-2] like G = l_P^2.  The SI value with the
+  electron as anchor (Doc. 012, 045; R141) is G = xi^2/(4 m_e) * C_conv * K_frak.
   The Hilbert-space mapping supplies the SCALE: m is the
   operator scale M_T = M^2 = 1/T~ of the lepton sector.  The structural origin is
   thus fixed by the operator + xi; only the SI realisation of G (dimensionful,
@@ -108,11 +108,11 @@ assert abs(inv_alpha_corp - 137.06) < 0.05            # operator route, same fac
 
 # ---- G: structural content from the same operator scale ----------------------
 M_T = M ** 2                               # MeV  (= 1/T~ as an energy)
-print("\n  G  (structural, via xi = 2 sqrt(G m), m = operator scale M_T):")
-print(f"    G = xi^2 / (4 m),  m = M_T = {M_T:.2f} MeV")
-print(f"    G_struct = xi^2/(4 M_T) has dimension [E^-1], G = l_P^2 has [E^-2]:")
+print("\n  G  (structural, via xi = 2 sqrt(G) m, m = operator scale M_T):")
+print(f"    G = xi^2 / (4 m^2),  m = M_T = {M_T:.2f} MeV")
+print(f"    G_struct = xi^2/(4 M_T^2) has dimension [E^-2] like G = l_P^2:")
 print(f"    the SI value is G = xi^2/(4 m_e) * C_conv * K_frak (R141) -- the")
-print(f"    conversion C_conv carries the remaining dimension; not repeated here.")
+print(f"    conversion C_conv carries the second mass and the particle factor.")
 
 print("""
 SUMMARY

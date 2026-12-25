@@ -394,23 +394,23 @@ class T0VereinigterRechner:
     Level 2: Gravitationskonstante über T0-Theorie (KORRIGIERTE VERSION)
     
     KORRIGIERTE DIMENSIONSANALYSE:
-    - T0-Formel: G = ξ²/(4m) ergibt zunächst [E⁻¹] 
-    - Physikalisches G_nat benötigt [E⁻²]
-    - Umrechnungsfaktor 3.47222×10⁻² [E⁻²] korrigiert die Dimension
+    - T0-Formel: G = ξ²/(4m²) hat [E⁻²]; mit m = ξ/2 ist G = 1
+    - SI-Zahlenwert als Produkt aus ξ/2 und zwei Umrechnungszahlen
+    - Zwischenfaktor 3.47222×10⁻² = 1/28,8
     - SI-Umrechnung: 2.88294×10⁻⁵ [m³·kg⁻¹·s⁻²] ← KORRIGIERT!
-    - T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)
+    - T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)
     """
     if hasattr(self, '_level2_erledigt'):
       return
     
-    # T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)
+    # T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)
     m_char = float(self.xi) / 2
-    G_t0_dimensionless = (float(self.xi)**2) / (4 * m_char) # = ξ/2, aber [E⁻¹]
+    G_t0_dimensionless = m_char # = ξ/2, Zahlenfaktor der SI-Umrechnung (G selbst ist 1)
     
-    # KORREKTUR: Expliziter Umrechnungsfaktor für [E⁻²]
+    # Zwischenfaktor der SI-Umrechnung
     # Dieser Faktor stammt aus der T0-Theorie und korrigiert die Dimension
-    umrechnungsfaktor_nat = 3.47222e-2 # [E⁻²] - aus T0-Geometrie abgeleitet
-    G_nat = G_t0_dimensionless * umrechnungsfaktor_nat # Jetzt [E⁻²]
+    umrechnungsfaktor_nat = 3.47222e-2 # 1/28,8 - aus T0-Geometrie abgeleitet
+    G_nat = G_t0_dimensionless * umrechnungsfaktor_nat # Zwischenwert
     
     # SI-Umrechnung mit korrektem dimensionalen Faktor
     # KORRIGIERT: 2.88294×10⁻⁵ [m³·kg⁻¹·s⁻²] statt [m³·kg¹·s⁻⁶]
@@ -782,7 +782,7 @@ class T0VereinigterRechner:
     print(" ✓ g-2 Daten aktualisiert auf Stand Juni 2025")
     print(" ✓ Gravitationskonstante G dimensional korrekt: [m³·kg⁻¹·s⁻²]")
     print(" ✓ VOLLSTAENDIGE Liste aller 40+ berechneten Konstanten")
-    print(" ✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)")
+    print(" ✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)")
     print("=" * 80)
     
     # Berechne alles
@@ -819,9 +819,9 @@ class T0VereinigterRechner:
     print("-" * 80)
     
     if 'G_t0_dimensionless' in self.berechnete_konstanten:
-      print(f"{'ξ²/(4m_char)':<25} {self.berechnete_konstanten['G_t0_dimensionless']:<20.6e} {'T0-Grundwert [E⁻¹]':<35}")
+      print(f"{'ξ/2':<25} {self.berechnete_konstanten['G_t0_dimensionless']:<20.6e} {'Zahlenfaktor (G = 1 nat.)':<35}")
     if 'umrechnungsfaktor_nat' in self.berechnete_konstanten:
-      print(f"{'Umrechnungsfaktor':<25} {self.berechnete_konstanten['umrechnungsfaktor_nat']:<20.6e} {'Dimension [E⁻²]':<35}")
+      print(f"{'Umrechnungsfaktor':<25} {self.berechnete_konstanten['umrechnungsfaktor_nat']:<20.6e} {'Zwischenfaktor 1/28,8':<35}")
     if 'G_nat' in self.berechnete_konstanten:
       print(f"{'G_nat':<25} {self.berechnete_konstanten['G_nat']:<20.6e} {'Korrekte G in nat. Einh.':<35}")
     if 'SI_umrechnungsfaktor' in self.berechnete_konstanten:
@@ -960,7 +960,7 @@ class T0VereinigterRechner:
         'G_nat': self.berechnete_konstanten.get('G_nat', 0),
         'SI_umrechnungsfaktor': self.berechnete_konstanten.get('SI_umrechnungsfaktor', 0),
         'G_SI': self.berechnete_konstanten.get('G', 0),
-        'dimensionsanalyse': '[E⁻¹] → [E⁻²] → [m³·kg⁻¹·s⁻²] (KORRIGIERT)',
+        'dimensionsanalyse': '[E⁻²] → [m³·kg⁻¹·s⁻²]',
         'einheiten_korrekt': True
       },
       'g2_anomalien': self.berechnete_g2,
@@ -996,7 +996,7 @@ class T0VereinigterRechner:
       f.write("✓ g-2 Anomalie-Daten aktualisiert auf Stand Juni 2025\n")
       f.write("✓ Gravitationskonstante G dimensional korrekt: [m³·kg⁻¹·s⁻²]\n")
       f.write("✓ VOLLSTAENDIGE Liste aller 40+ berechneten Konstanten\n")
-      f.write("✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)\n\n")
+      f.write("✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)\n\n")
       
       # EINGABEPARAMETER
       f.write("EINGABEPARAMETER:\n")
@@ -1084,7 +1084,7 @@ def main():
   print("✓ g-2 Daten aktualisiert auf Stand Juni 2025")
   print("✓ Gravitationskonstante G: korrekte Einheiten [m³·kg⁻¹·s⁻²]")
   print("✓ VOLLSTAENDIGE Liste aller 40+ berechneten Konstanten")
-  print("✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)")
+  print("✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)")
   print("=" * 80)
   
   # Erstelle korrigierten Rechner

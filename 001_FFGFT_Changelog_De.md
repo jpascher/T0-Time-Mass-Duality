@@ -2316,6 +2316,6 @@ Die Nummer 045 war frei; unter ihr stand bis 2025 ein früheres Dokument zum sel
 
 **Herkunft von π².** Dok. 149 enthält eine an den Messwert angepasste 10. Zählt man statt der Zellen eines Würfels die Punkte des D₄-Gitters in einer Kugel mit dem Radius von f kürzesten Schritten, wird daraus π² [B]. Die Kugel ist gesetzt, und die Lesart wurde gefunden, als der Zahlenwert schon bekannt war [SETZUNG]. Mit dem Elektron als Anker ist G = 64/(9π⁶)·ξ¹¹·ħc/m_e² = 6,672·10⁻¹¹, das sind −0,03 % gegen den Messwert [K]. Mit Myon und Tau als Anker bleiben +1,0 % und +3,1 %, die Reste der Leiter [S].
 
-Dok. 012, 149, 383 und 387 verweisen darauf, Dok. 013 (En) nennt jetzt den richtigen Dateinamen. Prüfskript: `2/python/Dok045_Skripte/pruef_045_G_natuerlich.py` (37/37).
+Dok. 012, 149, 383 und 387 verweisen darauf, Dok. 013 (En) nennt jetzt den richtigen Dateinamen. Prüfskript: `2/python/Dok045_Skripte/pruef_045_G_natuerlich.py` (39/39).
 
 Register: R201 (Rest der Ein-Anker-Kette aus R141 mit dem Elektron als Anker erklärt; Brückenliste angepasst).

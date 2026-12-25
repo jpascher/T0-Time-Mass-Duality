@@ -31,7 +31,7 @@ lepton-spezifisch sind: r=√2 nur bei Leptonen (Koide 2/3), Up r≈1,76, Down r
 ## ffgft_kopplungen_hilbertraum.py
 Die Kopplungen α und G über die Hilbertraum-Abbildung. α als Eigenwert-Relation
 desselben Operators: α=ξ(λ_e·λ_μ/MeV)² mit λ_e·λ_μ=√(m_e m_μ)=E₀ → 1/α=138,9
-(geom.), 137,04 mit Korpus-E₀. G strukturell über ξ=2√(Gm), Skala M_T=M²=1/T̃;
+(geom.), 137,04 mit Korpus-E₀. G strukturell über ξ=2√G·m, Skala M_T=M²=1/T̃;
 SI-Umrechnung in calc-o.
 
 ## ffgft_qm_uebersetzung_erweiterung.py

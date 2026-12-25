@@ -401,23 +401,23 @@ class T0VereinigterRechner:
     Level 2: Gravitationskonstante über T0-Theorie (KORRIGIERTE VERSION)
     
     KORRIGIERTE DIMENSIONSANALYSE:
-    - T0-Formel: G = ξ²/(4m) ergibt zunächst [E⁻¹] 
-    - Physikalisches G_nat benötigt [E⁻²]
-    - Umrechnungsfaktor 3.47222×10⁻² [E⁻²] korrigiert die Dimension
+    - T0-Formel: G = ξ²/(4m²) hat [E⁻²]; mit m = ξ/2 ist G = 1
+    - SI-Zahlenwert als Produkt aus ξ/2 und zwei Umrechnungszahlen
+    - Zwischenfaktor 3.47222×10⁻² = 1/28,8
     - SI-Umrechnung: 2.88294×10⁻⁵ [m³·kg⁻¹·s⁻²] ← KORRIGIERT!
-    - T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)
+    - T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)
     """
     if hasattr(self, '_level2_erledigt'):
       return
     
-    # T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)
+    # T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)
     m_char = float(self.xi) / 2
-    G_t0_dimensionless = (float(self.xi)**2) / (4 * m_char) # = ξ/2, aber [E⁻¹]
+    G_t0_dimensionless = m_char # = ξ/2, Zahlenfaktor der SI-Umrechnung (G selbst ist 1)
     
-    # KORREKTUR: Expliziter Umrechnungsfaktor für [E⁻²]
+    # Zwischenfaktor der SI-Umrechnung
     # Dieser Faktor stammt aus der T0-Theorie und korrigiert die Dimension
-    umrechnungsfaktor_nat = 3.47222e-2 # [E⁻²] - aus T0-Geometrie abgeleitet
-    G_nat = G_t0_dimensionless * umrechnungsfaktor_nat # Jetzt [E⁻²]
+    umrechnungsfaktor_nat = 3.47222e-2 # 1/28,8 - aus T0-Geometrie abgeleitet
+    G_nat = G_t0_dimensionless * umrechnungsfaktor_nat # Zwischenwert
     
     # SI-Umrechnung mit korrektem dimensionalen Faktor
     # KORRIGIERT: 2.88294×10⁻⁵ [m³·kg⁻¹·s⁻²] statt [m³·kg¹·s⁻⁶]
@@ -789,7 +789,7 @@ class T0VereinigterRechner:
     print(" ✓ Prozentuelle Abweichungen zu allen bekannten SI-Einheiten")
     print(" ✓ Kategorienbasierte Fehlerstatistik implementiert")
     print(" ✓ Numerische Konsistenz zwischen Code und Kommentaren")
-    print(" ✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)")
+    print(" ✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)")
     print("=" * 80)
     
     # Berechne alles
@@ -826,9 +826,9 @@ class T0VereinigterRechner:
     print("-" * 80)
     
     if 'G_t0_dimensionless' in self.berechnete_konstanten:
-      print(f"{'ξ²/(4m_char)':<25} {self.berechnete_konstanten['G_t0_dimensionless']:<20.6e} {'T0-Grundwert [E⁻¹]':<35}")
+      print(f"{'ξ/2':<25} {self.berechnete_konstanten['G_t0_dimensionless']:<20.6e} {'Zahlenfaktor (G = 1 nat.)':<35}")
     if 'umrechnungsfaktor_nat' in self.berechnete_konstanten:
-      print(f"{'Umrechnungsfaktor':<25} {self.berechnete_konstanten['umrechnungsfaktor_nat']:<20.6e} {'Dimension [E⁻²]':<35}")
+      print(f"{'Umrechnungsfaktor':<25} {self.berechnete_konstanten['umrechnungsfaktor_nat']:<20.6e} {'Zwischenfaktor 1/28,8':<35}")
     if 'G_nat' in self.berechnete_konstanten:
       print(f"{'G_nat':<25} {self.berechnete_konstanten['G_nat']:<20.6e} {'Korrekte G in nat. Einh.':<35}")
     if 'SI_umrechnungsfaktor' in self.berechnete_konstanten:
@@ -913,8 +913,8 @@ class T0VereinigterRechner:
     print(f"✓ PROZENTUELLE Abweichungen: Vergleich zu allen bekannten SI-Werten")
     print(f"✓ VERBESSERTE Fehlerstatistik: kategorienbasierte Analyse")
     print(f"✓ NUMERISCHE Konsistenz: Code und Kommentare stimmen überein")
-    print(f"✓ DIMENSIONALE Korrektheit: [E⁻¹] → [E⁻²] → [m³·kg⁻¹·s⁻²]")
-    print(f"✓ T0-Fundamentalformel: ξ = 2√(G·m) korrekt implementiert")
+    print(f"✓ DIMENSIONALE Korrektheit: [E⁻²] → [m³·kg⁻¹·s⁻²]")
+    print(f"✓ T0-Fundamentalformel: ξ = 2√G·m korrekt implementiert")
     print(f"✓ Von Geometrie zur vollständigen Physik in 8 Hierarchieebenen")
     
     beste_masse = min(self.massen_fehler.items(), key=lambda x: x[1])
@@ -975,7 +975,7 @@ class T0VereinigterRechner:
         'G_nat': self.berechnete_konstanten.get('G_nat', 0),
         'SI_umrechnungsfaktor': self.berechnete_konstanten.get('SI_umrechnungsfaktor', 0),
         'G_SI': self.berechnete_konstanten.get('G', 0),
-        'dimensionsanalyse': '[E⁻¹] → [E⁻²] → [m³·kg⁻¹·s⁻²] (KORRIGIERT)',
+        'dimensionsanalyse': '[E⁻²] → [m³·kg⁻¹·s⁻²]',
         'einheiten_korrekt': True
       },
       'g2_anomalien': self.berechnete_g2,
@@ -1013,7 +1013,7 @@ class T0VereinigterRechner:
       f.write("✓ Prozentuelle Abweichungen zu allen bekannten SI-Einheiten\n")
       f.write("✓ Kategorienbasierte Fehlerstatistik implementiert\n")
       f.write("✓ Numerische Konsistenz zwischen Code und Kommentaren\n")
-      f.write("✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)\n\n")
+      f.write("✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)\n\n")
       
       # EINGABEPARAMETER
       f.write("EINGABEPARAMETER:\n")
@@ -1026,20 +1026,20 @@ class T0VereinigterRechner:
       # T0-FUNDAMENTALFORMEL (KORRIGIERT)
       f.write("T0-FUNDAMENTALFORMEL FUER GRAVITATIONSKONSTANTE (KORRIGIERT):\n")
       f.write("-" * 60 + "\n")
-      f.write("Kernbeziehung: ξ = 2√(G·m) → G = ξ²/(4m)\n")
-      f.write("Dimensionsanalyse: [ξ²]/[m] = [1]/[E] = [E⁻¹] → Korrektur für [E⁻²]\n")
-      f.write("Korrektur: G_nat = (ξ²/4m) × 3.47222×10⁻² [E⁻²]\n")
+      f.write("Kernbeziehung: ξ = 2√G·m → G = ξ²/(4m²)\n")
+      f.write("Dimensionsanalyse: [ξ²]/[m²] = [1]/[E²] = [E⁻²]\n")
+      f.write("SI-Zahlenwert: ξ/2 × 3.47222×10⁻² × 2.88294×10⁻⁵\n")
       f.write("SI-Umrechnung: G_SI = G_nat × 2.88294×10⁻⁵ [m³·kg⁻¹·s⁻²] ← KORRIGIERT!\n\n")
       
       # GRAVITATIONSKONSTANTEN-DETAILS
       f.write("GRAVITATIONSKONSTANTEN-BERECHNUNG (v3.2 KORRIGIERT):\n")
       f.write("-" * 55 + "\n")
       if 'G_t0_dimensionless' in self.berechnete_konstanten:
-        f.write(f"Schritt 1: ξ²/(4m_char) = {self.berechnete_konstanten['G_t0_dimensionless']:.6e} [dimensionslos]\n")
+        f.write(f"Schritt 1: ξ/2 = {self.berechnete_konstanten['G_t0_dimensionless']:.6e} [dimensionslos]\n")
       if 'umrechnungsfaktor_nat' in self.berechnete_konstanten:
         f.write(f"Schritt 2: × {self.berechnete_konstanten['umrechnungsfaktor_nat']:.6e} = ")
       if 'G_nat' in self.berechnete_konstanten:
-        f.write(f"{self.berechnete_konstanten['G_nat']:.6e} [E⁻²]\n")
+        f.write(f"{self.berechnete_konstanten['G_nat']:.6e} (Zwischenwert)\n")
       if 'SI_umrechnungsfaktor' in self.berechnete_konstanten:
         f.write(f"Schritt 3: × {self.berechnete_konstanten['SI_umrechnungsfaktor']:.6e} = ")
       if 'G' in self.berechnete_konstanten:
@@ -1215,7 +1215,7 @@ def main():
   print("✓ Prozentuelle Abweichungen zu allen bekannten SI-Einheiten")
   print("✓ Kategorienbasierte Fehlerstatistik implementiert")
   print("✓ Numerische Konsistenz zwischen Code und Kommentaren")
-  print("✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)")
+  print("✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)")
   print("=" * 80)
   
   # Erstelle korrigierten Rechner
@@ -1271,7 +1271,7 @@ def main():
   print(" ✓ Prozentuelle Abweichungen zu allen bekannten SI-Einheiten")
   print(" ✓ Kategorienbasierte Fehlerstatistik für realistische Analyse")
   print(" ✓ Numerische Konsistenz: Code und Kommentare stimmen überein")
-  print(" ✓ T0-Fundamentalformel: ξ = 2√(G·m) → G = ξ²/(4m)")
+  print(" ✓ T0-Fundamentalformel: ξ = 2√G·m → G = ξ²/(4m²)")
   print(" ✓ Verbesserte Konstanten-Kategorisierung für bessere Übersicht")
   print("="*80)
 

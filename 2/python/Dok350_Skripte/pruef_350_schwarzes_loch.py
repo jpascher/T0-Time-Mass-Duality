@@ -6,25 +6,25 @@ import math
 xi = 4/30000  # Galois-Zahl, Dok. 338 [K]
 
 print("Satz A: T·m = 1 — Kovarianz von G [B-intern, physikalisch S]")
-# G = ξ²/(4m) in natürlichen Einheiten (Dok. 012, R58)
-# Wenn T → k·T, dann m → m/k, dann G → k·G
+# G = ξ²/(4m²) in natürlichen Einheiten (Dok. 012, 045)
+# Wenn T → k·T, dann m → m/k, dann G → k²·G
 for k in [1, 10, 1000, 1e6]:
     m = 1.0/k           # m ∝ 1/T
     T = k
-    G = xi**2/(4*m)
+    G = xi**2/(4*m**2)
     assert abs(T*m - 1) < 1e-12, "T·m ≠ 1"
-    assert abs(G - k*xi**2/4) < 1e-20, "G skaliert nicht linear in T"
+    assert abs(G/(k**2*xi**2/4) - 1) < 1e-12, "G skaliert nicht quadratisch in T"
     print(f"  T={k:>8.0e}  m={m:.1e}  G/G0={G/(xi**2/4):.0e}  ✓")
-print("  → G ∝ T: Gravitation wird STÄRKER, nicht schwächer, wenn T wächst [S]")
+print("  → G ∝ T²: Gravitation wird STÄRKER, nicht schwächer, wenn T wächst [S]")
 print("  → Kein G→0; stattdessen G→∞ mit m→0. Physikalische Lesart: siehe Satz C.")
 
 print("\nSatz B: Keine punktförmige Singularität — Massenkopplung bleibt endlich")
-# Das Produkt m·G = ξ²/4 ist T-unabhängig
+# Das Produkt m²·G = ξ²/4 ist T-unabhängig
 for k in [1, 1e3, 1e9]:
-    m = 1.0/k; G = xi**2/(4*m)
-    assert abs(m*G - xi**2/4) < 1e-20
-print(f"  m·G = ξ²/4 = {xi**2/4:.3e} für alle T  ✓")
-print("  → Die Kopplungsstärke m·G ist konstant; eine Massensingularität")
+    m = 1.0/k; G = xi**2/(4*m**2)
+    assert abs(m**2*G - xi**2/4) < 1e-20
+print(f"  m²·G = ξ²/4 = {xi**2/4:.3e} für alle T  ✓")
+print("  → Die Kopplungsstärke m²·G ist konstant; eine Massensingularität")
 print("    mit endlichem G ist ausgeschlossen [B] (Dok. 078)")
 
 print("\nSatz C: Hierarchie der intrinsischen Zeiten (Dok. 025, τ = τ_ξ/ξⁿ)")

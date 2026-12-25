@@ -5,7 +5,7 @@ Die drei G-Formeln: Bedeutung und Zusammenhänge
 
 Wir haben drei scheinbar verschiedene Formeln für G:
 1. G = (t₀ × f)² × (c⁵/ℏ)   [T0, aus Zeitstruktur]
-2. G = ξ²/(4m)         [T0, aus Geometrie]
+2. G = ξ²/(4m²)        [T0, aus Geometrie]
 3. G = k_G / (T × π)      [T0, kosmologische Form]
 
 Was bedeuten sie und wie hängen sie zusammen?
@@ -99,10 +99,12 @@ print("="*70)
 
 print("""
 FORMEL:
- G = ξ² / (4m_char)
+ G = ξ² / (4m_char²)
  
-mit m_char = ξ/2, also:
- G = ξ² / (4 × ξ/2) = ξ² / (2ξ) = ξ/2
+mit m_char = ξ/2 (Grundmasse in Planck-Massen), also:
+ G = ξ² / (4 × (ξ/2)²) = 1
+
+Der SI-Zahlenwert ist ein reines Produkt aus m_char = ξ/2 und zwei Umrechnungszahlen:
 
 AUFSCHLÜSSELUNG:
  ┌────────────────┐
@@ -110,41 +112,40 @@ AUFSCHLÜSSELUNG:
  └────────────────┘
       ×
  ┌────────────────┐
- │ k_umrechnung  │ ← Umrechnung [E⁻²] → [m³ kg⁻¹ s⁻²]
+ │ k_umrechnung  │ ← Umrechnung → [m³ kg⁻¹ s⁻²]
  └────────────────┘
 
 BEDEUTUNG:
  ξ ist die TORSIONSKONSTANTE (4/3 × 10⁻⁴)
  
- T0-Fundamentalformel: ξ = 2√(G·m)
+ T0-Fundamentalformel: ξ = 2√G·m, also ξ² = 4G·m²
  
  Diese Formel sagt:
  - ξ beschreibt die "Spannung" im Torsionsgitter
- - G ist direkt proportional zu ξ (G ~ ξ)
- - Je größer die Torsionsspannung, desto stärker die Gravitation
+ - Die dimensionslose Gravitationsstärke G·m² der Grundmasse ist ξ²/4
  
  Physikalische Interpretation:
  - Gravitation IST Torsion im Gitter
  - G misst die "Steifigkeit" des Raum-Zeit-Gitters
- - ξ/2 ist der geometrische Faktor (Faktor 1/2 aus Quadratwurzel)
+ - ξ/2 ist die Grundmasse in Planck-Massen
  
 WICHTIG:
- Diese Formel gibt G in NATÜRLICHEN EINHEITEN (dimensionslos oder [E⁻²])
+ In NATÜRLICHEN EINHEITEN ist G = 1 (Dimension [E⁻²])
  Für SI-Einheiten brauchen wir einen Umrechnungsfaktor
 """)
 
 m_char = xi / 2
-G_nat = xi / 2
+G_zahl = xi / 2   # Zahlenfaktor der SI-Umrechnung, nicht G in natürlichen Einheiten
 k_umrechnung = 2.88294e-5 # [m³ kg⁻¹ s⁻²] / [E⁻²], aus T0
-umrechnungsfaktor_E2 = 3.47222e-2 # [E⁻²] / [dimensionslos]
+umrechnungsfaktor_E2 = 3.47222e-2 # Zwischenfaktor 1/28,8
 
-G_formula2 = G_nat * umrechnungsfaktor_E2 * k_umrechnung
+G_formula2 = G_zahl * umrechnungsfaktor_E2 * k_umrechnung
 
 print(f"Berechnung:")
 print(f" m_char = ξ/2 = {m_char:.10e}")
-print(f" G_nat = ξ/2 = {G_nat:.10e} (dimensionslos)")
-print(f" G_nat = {G_nat * umrechnungsfaktor_E2:.10e} [E⁻²]")
-print(f" k_SI = {k_umrechnung} [m³ kg⁻¹ s⁻²] / [E⁻²]")
+print(f" G = ξ²/(4m_char²) = {xi**2 / (4 * m_char**2):.6f} (natürliche Einheiten)")
+print(f" Zwischenwert = {G_zahl * umrechnungsfaktor_E2:.10e}")
+print(f" k_SI = {k_umrechnung} [m³ kg⁻¹ s⁻²]")
 print(f" G = {G_formula2:.12e} m³/(kg·s²)")
 print(f" Abweichung: {abs(G_formula2 - G_exp)/G_exp * 100:.4f}%")
 
@@ -226,7 +227,7 @@ print("""
 ┌─────────────────────────────────────────────────────────────────┐
 │ FORMEL 2: GEOMETRIE (fundamental)                │
 ├─────────────────────────────────────────────────────────────────┤
-│ G = ξ/2 × k_umrechnung                      │
+│ G = ξ²/(4m²), G = 1 für m = ξ/2                 │
 │                                 │
 │ Perspektive: Torsionsspannung des Gitters           │
 │ Zeigt: Gravitation = Gitterdeformation             │
@@ -286,7 +287,7 @@ Analogie: Geschwindigkeit v
 Genauso bei G:
 
  G = (t₀×f)²×(c⁵/ℏ)  ← Aus Zeitstruktur
- G = ξ/2 × k_umr    ← Aus Torsion
+ G = ξ²/(4m²)      ← Aus Torsion
  G = k_G/(T×π)     ← Aus Kosmologie
  
 WAS SAGEN UNS DIE FORMELN?
@@ -297,7 +298,7 @@ WAS SAGEN UNS DIE FORMELN?
   - Je fundamentaler die Zeit (kleiner t₀), desto schwächer G
   - G ist NICHT instantan, sondern zeitabhängig
 
-2. FORMEL 2 (Geometrie): G ~ ξ
+2. FORMEL 2 (Geometrie): ξ² = 4G·m²
   "Gravitation ist Torsion"
   - Gravitation = Verformung des Raum-Zeit-Gitters
   - G misst die "Elastizität" der Raumzeit

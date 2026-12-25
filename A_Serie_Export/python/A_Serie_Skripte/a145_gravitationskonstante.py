@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """a145_gravitationskonstante.py -- Pruefskript zu A145.
-Prueft: G = xi^2/(4 m) als Struktur; xi = 2 sqrt(G m) als Rueckrichtung; die
-Dimensionsluecke und ihre Schliessung durch E_char; die strukturelle Zerlegung
+Prueft: G = xi^2/(4 m^2) als Struktur; xi = 2 sqrt(G) m als Rueckrichtung; G = 1
+fuer die Grundmasse xi/2; C_conv K = hbar c f_e^2/m_e; die strukturelle Zerlegung
 von E_char mit AUSWEIS des kalibrierten Anteils; die Skalenhierarchie.
 Standardbibliothek."""
 import math
@@ -17,20 +17,28 @@ KFRAK = 1 - 100*XI
 def main():
     ok = True
 
-    print("PRUEFUNG 1  Grundstruktur G = xi^2/(4 m) und Rueckrichtung")
-    G_grund = XI**2/(4*ME)
-    print("   xi^2/(4 m_e)          = %.6e  (natuerliche Einheiten, [E^-1])" % G_grund)
-    xi_zurueck = 2*math.sqrt(G_grund*ME)
-    print("   xi = 2 sqrt(G m)      = %.10f" % xi_zurueck)
-    g1 = identitaet("xi = 2 sqrt(G m) == xi (Rueckrichtung)", xi_zurueck, XI)
+    print("PRUEFUNG 1  Grundstruktur G = xi^2/(4 m^2) und Rueckrichtung")
+    m0 = XI/2                 # Grundmasse in Planck-Massen
+    G_grund = XI**2/(4*m0**2)
+    print("   xi^2/(4 m_0^2)        = %.6f  (Planck-Einheiten, m_0 = xi/2)" % G_grund)
+    ok = identitaet("G = 1 fuer die Grundmasse", G_grund, 1.0) and ok
+    G_mass = XI**2/(4*ME**2)  # beliebige Masse, nur Rueckrichtung
+    xi_zurueck = 2*math.sqrt(G_mass)*ME
+    print("   xi = 2 sqrt(G) m      = %.10f" % xi_zurueck)
+    g1 = identitaet("xi = 2 sqrt(G) m == xi (Rueckrichtung)", xi_zurueck, XI)
     ok = ok and g1
     print("   -> G verwendet G NICHT, um G zu bestimmen. Keine Zirkularitaet")
     print("      im Kern (Unterschied zu alpha, A130).")
 
-    print("\nPRUEFUNG 2  Dimensionsluecke")
-    print("   [G] in nat. Einh. = [E^-2], rechte Seite xi^2/(4m) = [E^-1].")
-    print("   Es fehlt ein Faktor 1/E_char. Das ist eine ECHTE Luecke, im")
-    print("   Dokument offen ausgewiesen, kein Rundungsfehler.")
+    print("\nPRUEFUNG 2  Dimension und Umrechnungsfaktor")
+    print("   [G] = [E^-2], rechte Seite xi^2/(4m^2) = [E^-2]: geht auf.")
+    print("   SI-Formel xi^2/(4 m_e) C_conv K: zweite Masse und f_e^2 in C_conv.")
+    hq, cl, GM, mekg = 1.054571817e-34, 2.99792458e8, 6.67430e-11, 9.1093837015e-31
+    f_e = 2*mekg/(XI*math.sqrt(hq*cl/GM))       # Teilchenfaktor aus der Messung
+    CK = hq*cl*f_e**2/mekg**2 * ME              # in SI * MeV
+    print("   f_e = %.4e, C_conv K_frak = %.4e" % (f_e, CK))
+    g2 = im_bereich("hbar c f_e^2/m_e gegen 7.783e-3 * 0.986", CK, 7.783e-3*0.986, faktor=1.001)
+    ok = ok and g2
 
     print("\nPRUEFUNG 3  Strukturelle Zerlegung von E_char")
     R_f = (4/3)**2
@@ -40,7 +48,7 @@ def main():
     print("          = %.2f * %.4f * %.4f * %.4f = %.3f"
           % (E0, R_f, g_geo, KFRAK, E_char))
     print("   Einheitlich verwendet: E_char = %.1f (seit 30.9.2026; vorher 28.4)" % E_char)
-    print("   E_char hebt sich in G auf (1/E_char in G_nat, *E_char in der SI-Umrechnung) -> kein Rest in G")
+    print("   E_char hebt sich in G auf (1/E_char im Zwischenwert, *E_char in der SI-Umrechnung) -> kein Rest in G")
     g3 = im_bereich("E_char nahe 28.8 (Struktur %.1f)" % E_char, E_char, 28.8,
                     faktor=1.3)
     ok = ok and g3
@@ -51,7 +59,7 @@ def main():
     print("   %-16s %-12.4f %s" % ("pi/sqrt2", g_geo, "geometrisch [K]"))
     print("   %-16s %-12.4f %s" % ("E0", E0, "kalibriert (A130) [B]"))
     print("   %-16s %-12.4f %s" % ("K_frak", KFRAK, "Setzung (A040)"))
-    print("   -> Grundstruktur xi^2/(4m) ist [K]; der Zahlenwert ueber")
+    print("   -> Grundstruktur xi^2/(4m^2) ist [K]; der Zahlenwert ueber")
     print("      E_char ist [B] mit kalibriertem Anteil. Sauber getrennt.")
 
     print("\nPRUEFUNG 4  Skalenhierarchie E0 << E_char << E_T0")
@@ -99,7 +107,7 @@ def main():
     print("\nEINS-TEST (A135) und Kleidungsvergleich zu alpha")
     print("   G = c = hbar = 1 in Planck-Einheiten -> setzbar -> Konvention")
     print("   alpha_SI = xi*E0^2        : dimensionslos [E^0] -> EINE Skala")
-    print("   G_nat    = xi^2/(4m)*1/Echar: [E^-2] (M_Pl^-2) -> Masse + Echar")
+    print("   G        = xi^2/(4m^2)     : [E^-2] (M_Pl^-2) -> Masse^2 + f_e^2")
     print("   -> gleicher Inhalt (xi), mehr Schichten: reichere Dimension von G")
 
     print("\nERGEBNIS:", "BESTANDEN" if ok else "FEHLGESCHLAGEN")
