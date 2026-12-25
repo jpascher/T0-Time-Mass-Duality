@@ -31,7 +31,7 @@ for f,roots in poly_roots.items():
     print(f"  {f}: {roots} → Frobenius: {cyc[0]}→{cyc[1]}→{cyc[2]} ✓")
 print("  [B]")
 
-print("\nSatz B: Kopplungsmatrix f3×f4 (geladene Leptonen × Quarks)")
+print("\nSatz B: Kopplungsmatrix f3×f4 (Quarks × geladene Leptonen)")
 f3=[5,15,19]; f4=[7,11,21]
 M=[]
 for k1 in f3:
@@ -46,7 +46,7 @@ assert np.all(np.abs(M_arr).sum(axis=1)==1), "Nicht Permutationsmatrix"
 print(f"  Matrix:\n  {M_arr}")
 print("  → Permutationsmatrix: jede Generation koppelt genau einmal [B]")
 
-print("\nSatz C: Kopplungsmatrix f1×f3 (Neutrinos × geladene Leptonen)")
+print("\nSatz C, Rechnung mit f3: Kopplungsmatrix f1×f3")
 f1=[1,3,9]
 M2=[]
 for k1 in f1:
@@ -63,5 +63,17 @@ print(f"  Normiert: |Mij|=1/√2 für alle Nicht-Null-Einträge")
 val=1/np.sqrt(2)
 print(f"  1/√2 = {val:.4f}")
 print("  → Struktur: 2 Kopplungen pro Generation, je 1/√2 normiert [B]")
+
+print("\nSatz C: Kopplungsmatrix f1×f4 (Neutrinos × geladene Leptonen), Frobenius-Reihenfolge")
+f4F=[7,21,11]
+M4_arr=np.array([[{0:0,1:1,2:-1}[bilin(pows[k1],pows[k2])] for k2 in f4F] for k1 in f1],dtype=float)
+print(f"  Matrix:\n  {M4_arr}")
+assert np.array_equal(M4_arr,np.array([[1,0,-1],[-1,1,0],[0,-1,1]],dtype=float)), "M14 weicht ab"
+assert np.array_equal(M4_arr,-M2_arr), "M14 ist nicht -M13"
+assert sorted((-k)%26 for k in f3)==sorted(f4), "f3 und f4 sind nicht Kehrwerte voneinander"
+assert sorted(k%13 for k in f3)==[2,5,6] and sorted(k%13 for k in f4)==[7,8,11], "Klassen modulo 13"
+M34=np.array([[{0:0,1:1,2:-1}[bilin(pows[k1],pows[k2])] for k2 in f4F] for k1 in f3],dtype=float)
+assert np.array_equal(M34,-np.eye(3)) and np.array_equal(M34,M34.T), "M34 ist nicht -I"
+print("  → M14 = -M13 und M34 = -I: Die Beträge hängen nicht davon ab, ob f3 oder f4 die Leptonen trägt [B]")
 
 print("\nAlle Assertions bestanden. [B]")

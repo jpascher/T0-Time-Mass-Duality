@@ -54,6 +54,7 @@
 | 042 | Der Parameter und Teilchendifferenzierung in der T0-Theorie | [PDF](2/pdf/042_xi_parmater_partikel_De.pdf) |
 | 043 | Mathematischer Beweis | [PDF](2/pdf/043_ResolvingTheConstantsAlfa_De.pdf) |
 | 044 | Feinstrukturkonstante: Einheitenkonventionen | [PDF](2/pdf/044_Feinstrukturkonstante_De.pdf) |
+| 045 | G aus ξ in natürlichen Einheiten — Die Grundform, der Umrechnungsfaktor und die Herkunft von π² | [PDF](2/pdf/045_gravitationskonstante_De.pdf) |
 | 046 | Abstract | [PDF](2/pdf/046_Teilchenmassen_De.pdf) |
 | 047 | T0-Modell: Einheitliche Neutrino-Formel-Struktur | [PDF](2/pdf/047_neutrino-Formel_De.pdf) |
 | 049 | Einfacher Lagrangian | [PDF](2/pdf/049_LagrandianVergleich_De.pdf) |
@@ -195,7 +196,7 @@
 | 252 | Dok. 252 — Zahlentheoretische Strukturen: Phillips-Framework und FFGFT | [PDF](2/pdf/252_Phillips_FFGFT_Vergleich_De.pdf) |
 | 253 | Xi-Zahlenraumabhängigkeit | [PDF](2/pdf/253_Xi_Zahlenraum_Analyse_De.pdf) |
 | 254 | Zwei Ordnungsprinzipien und das Flächenschranken-Theorem — Resonanz, Entropie und ihre geometrische Auflösung — Johann Pascher Mai 2026 — https://github.com/jpa | [PDF](2/pdf/254_Zwei_Ordnungsprinzipien_De.pdf) |
-| 255 | Information als topologisch eingefrorene kinetische Energie — Landauers Prinzip und Vopsons Äquivalenz als Folgen der T^4-Geometrie in FFGFT | [PDF](2/pdf/255_Information_Kinetik_De.pdf) |
+| 255 | Information als topologisch eingefrorene kinetische Energie — Landauers Prinzip und Vopsons Äquivalenz in der Lesart der T^4-Geometrie | [PDF](2/pdf/255_Information_Kinetik_De.pdf) |
 | 256 | RP3 T4 Grenzfall | [PDF](2/pdf/256_RP3_T4_Grenzfall_De.pdf) |
 | 257 | Skalenabhängige Informationseinheiten als — Phasenübergänge auf T^4 — Geometrie als primäre Grundlage von Information und Energie | [PDF](2/pdf/257_Informationseinheit_Skala_De.pdf) |
 | 258 | Die Wiederkehr von 2/3: — Koide-Projektoren, Komplement-Schritt, — FFGFT-Leiter und D = 3+-Deformation | [PDF](2/pdf/258_Koide_2-3_De.pdf) |

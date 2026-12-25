@@ -2285,3 +2285,37 @@ Register: R200.
 Neu gesetzt sind Teil 1 bis 9 der Gesamtserie (Paperback, Hardcover, eBook, De/En), das Gesamtbuch der A-Serie, „Dunkle Materie“, „Kein Anfang“ und das Narrativ. Sie enthalten die Änderungen zur Ursache der Rotverschiebung (R199), zur Zyklusladung und zu den Gipfeln (R200). Umschläge sind dort neu erzeugt, wo sich Seitenzahl oder Rückseitentext geändert haben. Die KPF-Dateien der eBooks müssen neu erzeugt werden.
 
 Register: kein Eintrag.
+
+## 24. Dezember 2026 — Zwölf Klärungen aus dem Quellenvergleich zu den Erklärvideos
+
+### Dok. 165, 243, 247, 255, 290, 306, 338, 340, 346, 348, 356, 384, 388, 398, 410, 419 (De/En)
+
+Beim Erstellen der Videos wurden die Quelldokumente nebeneinander gelesen. An einigen Stellen sagten zwei Dokumente Verschiedenes, oder ein Vergleichswert war veraltet. Diese Stellen sind jetzt angeglichen.
+
+**Welche Rate in Dok. 388 gemeint ist.** Mit H₀ = (π/2) ξ¹⁰ mₑ ist die feste Rate c/R* zur Abschlusslänge gemeint, 66,82 km/s/Mpc; die heutige Rate ist nach Dok. 419 67,96. Nachgerechnet sind die drei möglichen Lesarten von T⁴ = 16 H₀ mₑ³: Mit den heutigen Werten geht die Beziehung nicht auf [X], in der Epoche mit H = c/R* auch nicht [X], mit der heutigen Temperatur und der festen Länge R* trifft sie auf 0,12 σ [K]. Weil die Massen wachsen, ist sie kein Gesetz für alle Epochen; ob hinter dem Treffer mehr steckt, ist offen [S]. Dok. 165, 384 und 410 nennen das jetzt ebenso. Prüfskript `2/python/Dok388_Skripte/pruef_388b_epoche.py` 10/10.
+
+**Neutrinosumme und Dunkle Energie.** Dok. 340 nennt die neuen Grenzen aus DESI DR2: 59,2 meV im üblichen Modell, 166 meV mit veränderlicher Dunkler Energie, 128 meV mit Supernovae [Q]. Der Wert der FFGFT, 64,3 meV, liegt damit im üblichen Modell über der Grenze und bleibt mit veränderlicher Dunkler Energie erlaubt. Die Grenze, die sich mit dem Verlauf der Massen aus Dok. 419 selbst ergibt, ist noch nicht gerechnet [S]. Dok. 419 nennt die neue Auswertung mit den Supernovae des Dark Energy Survey.
+
+**Zuordnung der Orbits.** Dok. 348 ordnet Quarks und geladene Leptonen jetzt so zu wie Dok. 346, 347, 356 und 357: f₃ für die Quarks, f₄ für die geladenen Leptonen [SETZUNG]. Die Kopplungsmatrizen hängen davon nicht ab, es dreht sich nur ein Vorzeichen um [B]. Prüfskript `2/python/Dok348_Skripte/pruef_348_ckm.py`, alle Prüfungen bestanden. Bewiesen ist der Dreierzyklus der Orbits [B]; dass seine drei Elemente die drei Generationen sind, ist gesetzt [SETZUNG] (Dok. 346, 348, 356, wie in Dok. 411). Dass es kein neutrales farbiges Teilchen gibt, steht in Dok. 346 jetzt als Zuordnung nach dem Standardmodell.
+
+**Status von ξ und der kleinsten Zeit.** Dok. 338 führt ξ aus den Galois-Gruppenordnungen als Übereinstimmung innerhalb der Struktur; ξ selbst ist gesetzt (Dok. 384). In Dok. 306 sind die Zahlenwerte am dichten Pol gerechnet, die Existenz einer kleinsten Zeit ist eine eigene Voraussetzung (Dok. 403). Dok. 398 nennt die Herleitung aus Dok. 403 (R178) jetzt schon in der Zusammenfassung.
+
+**Information und Träger.** Dok. 255 liest Landauers und Vopsons Gleichung jetzt über den Träger: Ein Bit hat keine eigene Masse, und k_BT ln 2 ist der thermische Sonderfall von ħc/L (Dok. 247, 257, 326). In Dok. 247 und 290 steht dazu, dass die Wärme beim Löschen am Träger entsteht. Dok. 243 nennt ξ/(2π) Auflösungsboden statt Landauer-Kosten, denn es ist eine reine Zahl.
+
+Die Bücher enthalten noch die Fassungen davor.
+
+Register: kein Eintrag. Die Punkte sind in den Dokumenten selbst geklärt.
+
+## 25. Dezember 2026 — Dok. 045: G aus ξ in natürlichen Einheiten
+
+### Dok. 045 — Die Grundform, der Umrechnungsfaktor und die Herkunft von π² (De/En, 7 Seiten)
+
+Die Nummer 045 war frei; unter ihr stand bis 2025 ein früheres Dokument zum selben Thema. In natürlichen Einheiten ist G = 1. Zu berechnen ist, wie schwer ein Teilchen in Planck-Massen ist: ξᵢ = 2√mᵢ und ξᵢ = fᵢ·ξ [B]. Der Faktor fᵢ wurde im August 2025 aus der Messung zurückgerechnet, jetzt liefert ihn die Leptonleiter aus ξ [B].
+
+**Umrechnung nach SI.** Sie steckt im Verhältnis der Elektronmasse zur Planck-Masse. C_conv aus Dok. 012 ist dieselbe Umrechnung und keine eigene Eingabe [B].
+
+**Herkunft von π².** Dok. 149 enthält eine an den Messwert angepasste 10. Zählt man statt der Zellen eines Würfels die Punkte des D₄-Gitters in einer Kugel mit dem Radius von f kürzesten Schritten, wird daraus π² [B]. Die Kugel ist gesetzt, und die Lesart wurde gefunden, als der Zahlenwert schon bekannt war [SETZUNG]. Mit dem Elektron als Anker ist G = 64/(9π⁶)·ξ¹¹·ħc/m_e² = 6,672·10⁻¹¹, das sind −0,03 % gegen den Messwert [K]. Mit Myon und Tau als Anker bleiben +1,0 % und +3,1 %, die Reste der Leiter [S].
+
+Dok. 012, 149, 383 und 387 verweisen darauf, Dok. 013 (En) nennt jetzt den richtigen Dateinamen. Prüfskript: `2/python/Dok045_Skripte/pruef_045_G_natuerlich.py` (37/37).
+
+Register: R201 (Rest der Ein-Anker-Kette aus R141 mit dem Elektron als Anker erklärt; Brückenliste angepasst).

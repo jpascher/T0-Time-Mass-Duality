@@ -54,6 +54,7 @@
 | 042 | The Parameter and Particle Differentiation in T0 Theory | [PDF](2/pdf/042_xi_parmater_partikel_En.pdf) |
 | 043 | The Fine Structure Constant = 1 in Natural Units | [PDF](2/pdf/043_ResolvingTheConstantsAlfa_En.pdf) |
 | 044 | Fine-Structure Constant: Unit Conventions Why = 1 can be set Supplement to Document 011 | [PDF](2/pdf/044_Feinstrukturkonstante_En.pdf) |
+| 045 | G from ξ in Natural Units — The basic form, the conversion factor and the origin of π² | [PDF](2/pdf/045_gravitationskonstante_En.pdf) |
 | 046 | T0 Model: Complete Parameter-Free Particle Mass Calculation | [PDF](2/pdf/046_Teilchenmassen_En.pdf) |
 | 047 | T0 Model: Unified Neutrino Formula Structure | [PDF](2/pdf/047_neutrino-Formel_En.pdf) |
 | 049 | Simple Lagrangian | [PDF](2/pdf/049_LagrandianVergleich_En.pdf) |
@@ -194,7 +195,7 @@
 | 252 | Doc. 252 — Number-Theoretic Structures: Phillips Framework and FFGFT | [PDF](2/pdf/252_Phillips_FFGFT_Vergleich_En.pdf) |
 | 253 | Xi Number-Space Dependence | [PDF](2/pdf/253_Xi_Zahlenraum_Analyse_En.pdf) |
 | 254 | Two Ordering Principles and the Area-Bound Theorem — Resonance, Entropy, and Their Geometric Resolution — Johann Pascher May 2026 — https://github.com/jpascher/ | [PDF](2/pdf/254_Zwei_Ordnungsprinzipien_En.pdf) |
-| 255 | Information as Topologically Frozen Kinetic Energy — Landauer's Principle and Vopson's Equivalence as Consequences — of T^4 Geometry in FFGFT | [PDF](2/pdf/255_Information_Kinetik_En.pdf) |
+| 255 | Information as Topologically Frozen Kinetic Energy — Landauer's Principle and Vopson's Equivalence — in the Reading of T^4 Geometry | [PDF](2/pdf/255_Information_Kinetik_En.pdf) |
 | 256 | RP3 T4 Grenzfall | [PDF](2/pdf/256_RP3_T4_Grenzfall_En.pdf) |
 | 257 | Scale-Dependent Information Units as — Phase Transitions on T^4 — Geometry as the Primary Foundation of Information and Energy | [PDF](2/pdf/257_Informationseinheit_Skala_En.pdf) |
 | 258 | The Recurrence of 2/3: — Koide Projectors, Complement Step, — FFGFT Ladder and D = 3+ Deformation | [PDF](2/pdf/258_Koide_2-3_En.pdf) |
