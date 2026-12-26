@@ -71,3 +71,12 @@ Die Titelseite nennt 42 Kapitel (De/En).
 Eingereicht am 25. Dezember 2026 mit diesem Umschlag: Paperback De/En, eBook De/En. Es folgen
 Hardcover De/En, sobald KDP sie nach der Prüfung freigibt. Der KPF-Inhalt der eBooks
 nennt auf der Titelseite noch 44 Kapitel (neuer Lauf durch Kindle Create nötig).
+
+**26. Dezember 2026:** Alle neun Teile in allen drei Formaten und beiden Sprachen neu gebaut
+(Changelog 001, Eintrag 26. Dez.), Ränder geprüft. Seiten De/En:
+eBook 500/485, 456/444, 460/444, 389/377, 438/420, 370/355, 376/366, 445/427, 235/227;
+Paperback 500/485, 458/446, 460/444, 393/381, 453/435, 375/360, 380/370, 451/433, 240/232;
+Hardcover 506/491, 468/451, 462/451, 396/390, 460/441, 380/368, 385/375, 462/446, 247/237.
+Alle 36 Druckumschläge sind neu erzeugt. Die KPF-Dateien müssen aus den neuen eBook-PDFs
+in Kindle Create neu erzeugt werden; der Upload auf KDP steht aus. Quantengravitation ist
+ebenfalls neu gebaut (160/151 Seiten, Umschläge in `2/kdp/QG_Quantengravitation/`).

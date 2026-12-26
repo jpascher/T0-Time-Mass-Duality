@@ -2469,3 +2469,28 @@ Prüfskripte angepasst: `pruef_340_neutrino_galois.py` (13/13), `pruef_343f_zwei
 README, DOCUMENTS und `2/lean/README.md` sind angepasst. Die Bücher (Narrativ, QMB) und die Webseiten enthalten noch die alte Zuordnung.
 
 Register: R206 (neu); Verweise bei R108, R110, R111, R164 und R183, Brückenliste angepasst.
+
+
+## 26. Dezember 2026 — Dok. 364: Reduktion modulo 5; PDFs und Bücher neu gebaut
+
+### Dok. 364 (De/En) — Warum 5³ in 1/ξ steht
+
+Neuer Abschnitt „Reduktion modulo 5“. Das D₄-Gitter der Hurwitz-Quaternionen modulo 5 ist der Matrixring M₂(F₅) mit 625 Punkten. Die Elemente der Norm 1 bilden SL(2,5), das binäre Ikosaeder mit 120 Elementen; die 24 Einheiten des Gitters haben darin den Index 5. Daraus folgt die Zählung 1/ξ = 12·5⁴ = 60·5³ = 7500 [B]; die Gleichsetzung mit 1/ξ ist gesetzt [SETZUNG]. Nur die Primzahlen 3 und 5 geben dabei Drehgruppen. 60 = 12·5 ist die Zahl der Drehungen des Ikosaeders.
+
+**Zwei Wege mit verschiedener Wurzel.** Der Higgs-Weg geht vom Vakuum und von gemessenen Größen aus und bleibt die ursprüngliche Begründung von ξ. Die Geometrie zählt nur, Messwerte kennt sie nicht. Keiner der beiden Wege benutzt den anderen, darum ist ihr Treffen auf rund 2,3 % eine Aussage und kein Rechenfehler.
+
+**Nur ganze Zahlen.** In der Rechnung kommt keine Gleitkommazahl vor. Nichts wird gerundet, das Ergebnis ist exakt, und die Schritte lassen sich beweisen und nicht nur nachrechnen. Das gilt auch für (m_μ/m_e)² = 43200. Exakt ist die Rechnung innerhalb der FFGFT; der Abstand zu den Messwerten bleibt (0,5 % bei m_μ/m_e).
+
+Verweise darauf in Dok. 009, 149, 340, 384 und 385 (De/En).
+
+Prüfskript: `2/python/Dok364_Skripte/d4_mod5_ikosaeder.py` (27/27).
+
+### Satz (De/En)
+
+Dok. 095: umrahmte Formel zweizeilig, sie lief im Hardcover über den Rand. Dok. 076 und 176: Bilanz- und Aufwandstabellen auf Satzbreite gesetzt (Überlauf in Teil 2 und 4). Dok. 023: zwei Literaturverweise zeigten auf das Verzeichnis von Dok. 023a und blieben im Einzeldokument leer; sie stehen jetzt als Angabe im Text. Dok. 320 En: fehlende Sprungmarke zum Abschnitt über die Eichstruktur. Dok. 242: Tabellen ohne eigenes `\adjustbox`, das im A4-Satz einen Fehler gab. Dok. 252: im A4-Rahmen fehlte `\documentclass`. A160: in der CHSH-Formel waren die Striche bei a′ und b′ als Akzent gesetzt. Narrativ De/En/Ja: Pfad zum Teilchenbild von Dok. 356 berichtigt.
+
+### Neu gebaut
+
+Alle Einzel-PDFs, deren Quellen neuer waren als das PDF (673 der Hauptreihe, 104 der A-Serie, dazu Dok. 423). Gesamtserie Teil 1 bis 9 in allen Formaten, mit neuen Druckumschlägen. A-Serie-Gesamtbuch (Kindle). Quantengravitation (160/151 Seiten, mit Umschlägen). Narrativ De/En/Ja, Dunkle Materie, Kein Anfang, QM/Bell/QC, Hyperbits, Felder in der FFGFT En, Ikosaeder, Das Kosmische Gehirn, Gott würfelt nicht, Sieben Rätsel, Von α=1. Ränder der Druckausgaben geprüft. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`. Die KPF-Dateien der eBooks sind noch aus den alten PDFs.
+
+Register: kein Eintrag.
