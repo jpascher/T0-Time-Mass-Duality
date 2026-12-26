@@ -148,7 +148,7 @@ for N in [1, 100, 1e6, 1e10]:
 print(f"  Vergleich Kap 30 (Gehirn): N=10¹⁰, T=310K")
 G_brain = xi**2 * 1e10 * k_B * 310 / hbar
 print(f"  → Γ = {G_brain:.2e} s⁻¹, τ = {1/G_brain:.2e} s")
-print(f"  Konsistent mit Kap 30 Prüfung (τ ≈ 10⁻¹⁰ s, NICHT 0.1s)")
+print(f"  Mit √N statt N (Kap 30): τ ≈ 1,4e-11 s; 0,01 s erst mit dem Ansatz ξ³")
 print()
 
 # =====================================================================

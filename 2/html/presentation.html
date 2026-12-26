@@ -1280,7 +1280,6 @@ span[data-lang-en] { display: none; }
     </div>
   </div>
 </div>
-<audio id="mp3Player" preload="none"></audio>
 
 <script>
 // ===== SLIDE NAVIGATION =====
@@ -1381,7 +1380,6 @@ let ttsActive = false;
 let ttsAutoplay = false;
 let ttsRate = 1;
 let ttsSpeaking = false;
-const mp3Player = document.getElementById('mp3Player');
 const btnAudioP = document.getElementById('btnAudioP');
 const btnAutoP = document.getElementById('btnAutoP');
 
@@ -1419,18 +1417,7 @@ function slideText(idx) {
 function ttsSpeak(idx) {
   ttsStop();
   if (!ttsActive) return;
-  const lang = getCurLang();
-  const mp3Path = 'audio/pres_' + lang + '_' + String(idx).padStart(2,'0') + '.mp3';
-  mp3Player.src = mp3Path;
-  mp3Player.playbackRate = ttsRate;
-  const tryMp3 = mp3Player.play();
-  if (tryMp3 !== undefined) {
-    tryMp3.then(() => {
-      ttsSpeaking = true; btnAudioP.textContent = '🔊';
-      mp3Player.onended = () => { ttsSpeaking = false; btnAudioP.textContent = '🔈';
-        if (ttsAutoplay) { nextSlide(); setTimeout(() => ttsSpeak(current), 600); } };
-    }).catch(() => { ttsSpeakBrowser(idx); });
-  } else { ttsSpeakBrowser(idx); }
+  ttsSpeakBrowser(idx);
 }
 
 function ttsSpeakBrowser(idx) {
@@ -1465,7 +1452,6 @@ function ttsSpeakBrowser(idx) {
 
 function ttsStop() {
   ttsSpeaking = false; speechSynthesis.cancel();
-  mp3Player.pause(); mp3Player.currentTime = 0;
   if (ttsActive) btnAudioP.textContent = '🔈';
 }
 

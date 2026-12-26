@@ -442,8 +442,6 @@ p.lead{font-size:1.22rem;color:var(--txt);font-weight:300;line-height:1.65}
 </div>
 </div>
 
-<!-- Hidden audio element for MP3 playback -->
-<audio id="mp3Player" preload="none"></audio>
 
 <script>
 const ss=document.querySelectorAll('.slide');let cur=0;
@@ -462,7 +460,6 @@ let ttsActive = false;
 let ttsAutoplay = false;
 let ttsRate = 1;
 let ttsSpeaking = false;
-const mp3Player = document.getElementById('mp3Player');
 const btnAudio = document.getElementById('btnAudio');
 const btnAutoplay = document.getElementById('btnAutoplay');
 
@@ -498,29 +495,11 @@ function slideText(idx) {
   return txt;
 }
 
-// Try MP3 first, fallback to Web Speech API
+// Vorlesen mit der Stimme des Browsers
 function ttsSpeak(idx) {
   ttsStop();
   if (!ttsActive) return;
-  const mp3Path = 'audio/narrativ_' + String(idx).padStart(2,'0') + '.mp3';
-  
-  // Try MP3 first
-  mp3Player.src = mp3Path;
-  mp3Player.playbackRate = ttsRate;
-  const tryMp3 = mp3Player.play();
-  
-  if (tryMp3 !== undefined) {
-    tryMp3.then(() => {
-      ttsSpeaking = true;
-      btnAudio.textContent = '🔊';
-      mp3Player.onended = () => { ttsSpeaking = false; btnAudio.textContent = '🔈'; if (ttsAutoplay) { next(); setTimeout(() => ttsSpeak(cur), 600); } };
-    }).catch(() => {
-      // MP3 not found -> use Web Speech API
-      ttsSpeakBrowser(idx);
-    });
-  } else {
-    ttsSpeakBrowser(idx);
-  }
+  ttsSpeakBrowser(idx);
 }
 
 function ttsSpeakBrowser(idx) {
@@ -563,8 +542,6 @@ function ttsSpeakBrowser(idx) {
 function ttsStop() {
   ttsSpeaking = false;
   speechSynthesis.cancel();
-  mp3Player.pause();
-  mp3Player.currentTime = 0;
   if (ttsActive) btnAudio.textContent = '🔈';
 }
 

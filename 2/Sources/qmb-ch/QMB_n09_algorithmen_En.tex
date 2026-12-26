@@ -75,7 +75,7 @@ $(a,1)\to(a,a^x\bmod N)$ --- the implementation of modular
 exponentiation in superposition is the actual engineering problem and
 does not depend on quantum mechanical properties.
 
-\section{$\phi$-QFT and Equivalence Theorem}
+\section{$\phi$-QFT and the Question of Equivalence}
 
 Doc.~147 develops an alternative Fourier transform that uses phases
 $2\pi/\varphi^k$ instead of $2\pi/2^k$, where $\varphi$ is the
@@ -87,18 +87,21 @@ golden ratio:
 \end{equation}
 with $Q_\varphi = \varphi^n$ instead of $Q = 2^n$.
 
-\textbf{Main theorem:} For Shor's algorithm for factorizing
-$N < 2^{20}$ with error probability $\delta < 10^{-6}$:\status{K}
+\textbf{The conjectured main theorem:} For Shor's algorithm for factorizing
+$N < 2^{20}$ with error probability $\delta < 10^{-6}$ one would
+expect:\status{X}
 \begin{multline}
   P_{\mathrm{success}}(\text{Standard-QFT})
   \;\le\; P_{\mathrm{success}}(\phi\text{-QFT})\\
   \;\le\; P_{\mathrm{success}}(\text{Standard-QFT})+\xi.
 \end{multline}
-The $\phi$-QFT is equivalent to the standard QFT, with a maximum
-deviation of $\xi\approx1{,}3\times10^{-4}$ --- negligible.
-The equivalence theorem shows: $\xi$ has no structural function in $\mathbb{Z}/N\mathbb{Z}$. The period $r$ is determined by $\mathrm{lcm}(p-1,q-1)$,
-an individual arithmetic property of $N$, not a
-universal geometric parameter.
+The proof does not hold: the continued-fraction condition on which it
+rests is met only for $r=2$ (Doc.~147). The $\phi$-QFT thus remains an
+appealing idea whose equivalence is open; an advantage over the standard
+QFT has not been demonstrated. Independently of this, $\xi$ has no
+structural function in $\mathbb{Z}/N\mathbb{Z}$. The period $r$ is a
+divisor of $\mathrm{lcm}(p-1,q-1)$, an individual arithmetic property of
+$N$, not a universal geometric parameter.
 
 \section{The Structural Limits of the Period}
 
@@ -106,10 +109,11 @@ Three limits set precise bounds on what quantum algorithms can achieve.
 
 \textbf{1. Weyl law and counting density.}\status{K} The eigenvalue density
 of every compact state space grows according to a power law
-$N(\lambda)\sim\lambda^{d/2}$. The prime counting function $\pi(T)$ and the
-Riemann zeros grow like $T\ln T$. That is not a
-power. A finite state space cannot fully carry such a spectrum. The Weyl
-obstruction: An $n$-qubit register is a compact state space; arithmetic counting densities grow faster than any compact geometry allows.
+$N(\lambda)\sim\lambda^{d/2}$. The prime counting function $\pi(T)$, by
+contrast, grows like $T/\ln T$, the number of Riemann zeros like
+$T\ln T$. Neither is a power. A finite state space cannot fully carry such a spectrum. The Weyl
+obstruction: An $n$-qubit register is a compact state space; arithmetic
+counting densities carry a logarithm that no compact geometry provides.
 
 \textbf{2. Preparation as bottleneck.}\status{K} The QFT makes
 periodicities visible that are already present in the prepared states. The limiting step is state preparation
@@ -136,7 +140,8 @@ The closed form of the $\mathbb{Z}^4$ spectral zeta is:
   Z_{\mathbb{Z}^4}(s) = 8\,(1-4^{1-s})\,\zeta(s)\,\zeta(s-1).
 \end{equation}
 This is an identity. The zeros of the torus spectral zeta have
-three sources: the Riemann zeros (from $\zeta(s)$), their shifted ones (from $\zeta(s-1)$) and the pole-zero $s = 1$. The
+three sources: the Riemann zeros (from $\zeta(s)$), their shifted ones (from $\zeta(s-1)$) and the lattice factor
+$1-4^{1-s}$. The
 Riemann hypothesis is thus a statement about a geometric object
 of the framework --- but one that the geometry cannot answer:
 The torus can carry the zeros as a factor, but cannot generate them.
@@ -151,15 +156,17 @@ The Euler product of this $L$-function is hierarchically ordered according to th
 $k = \mathrm{ord}_p(3)$; the physically
 visible primes $\{2,3,5,7,11,13\}$ are exactly those with $k\le6$.
 
-\textbf{Galois structure and neutrinos.}\status{B} The four
-Frobenius conjugacy classes of primitive elements in $\mathrm{GF}(27)^*$
-are paired by the FFGFT sector pairing $k\leftrightarrow-k$ into two classes:
-$\{f_3,f_4\}$ (charged leptons) and $\{f_1,f_2\}$
-(neutrinos). Under $k\mapsto k^{-1}$ the orbits $O_1$ and $O_3$ are
-self-inverse, $O_4$ is not. That $\nu_1$ and $\nu_2$ are therefore their own
-antiparticles (Majorana) and $\nu_3$ is not (Dirac) is a
-reading;\status{S} the algebra fixes only the self-inverseness
-(Doc.~344).
+\textbf{Galois structure and neutrinos.} The primitive elements of
+$\mathrm{GF}(27)^*$ form four Frobenius orbits of three elements each.
+Exactly one, $O_1$, has trace zero: its three elements lie on a straight
+line, those of the others form triangles.\status{L} In the FFGFT all three
+neutrinos sit there, the down quarks in $O_2$, the up quarks in $O_3$ and
+the charged leptons in $O_4$ --- four orbits, four species, three
+generations in each.\status{SETZUNG} The antiparticle arises through
+negation $x\mapsto-x$, under which trace zero remains zero. That neutrino
+and antineutrino are distinct (Dirac) is the main reading, Majorana the
+second;\status{S} the algebra alone does not decide this
+(Docs.~340, 423).
 
 \textbf{Weyl limit.}\status{K} No compact geometry can
 carry the zeros of the Riemann zeta as a spectrum. The zero density
@@ -184,19 +191,19 @@ This was implemented and compared with IBM QC results
 \begin{description}[leftmargin=2em,style=sameline,itemsep=0.3em]
 \item[\textbf{Gates}] $H$, $X$, $Z$, CNOT as exact unitary matrices;
   $X_{\mathrm{frak}}$ with rotation angle $\pi K_{\mathrm{frak}}$,
-  deviation $1{.}333\,\%$, infidelity $4{.}4\times10^{-4}$.
+  deviation $1.333\,\%$, infidelity $4.4\times10^{-4}$.
   One matrix product --- no sampling.
 
 \item[\textbf{Deutsch}] Constant and balanced oracle: one single run
   each, exact result.
 
 \item[\textbf{Grover}] $n = 3$ to $n = 10$ qubits deterministically;
-  $P(\text{target}) > 0{.}94$ in one pass without iteration. Scales
+  $P(\text{target}) > 0.94$ in one pass without repetition. Scales
   on a normal PC up to $n \approx 25$ (memory
   $2^{25}\times16$\,bytes $\approx 512$\,MB).
 
-\item[\textbf{Bell state}] $P(00) = P(11) = 0{.}5$ exactly in one
-  run. IBM~Kingston: fidelity $0{.}9876$ over $50\times2048$ shots.
+\item[\textbf{Bell state}] $P(00) = P(11) = 0.5$ exactly in one
+  run. IBM~Kingston: fidelity $0.9876$ over $50\times2048$ shots.
   The QC required 100,000 measurements; the PC: one single pass.
 
 \item[\textbf{Period finding}] $N = 15$ to $N = 323$
@@ -204,9 +211,9 @@ This was implemented and compared with IBM QC results
   no QC.\status{K}
 \end{description}
 
-The deterministic results agree with the IBM QC results within
-measurement accuracy --- not approximately, but exactly. The
-difference lies solely in the method: the QC measures
+The computed values are exact; up to device noise the IBM results lie at
+them, for the Bell state with fidelity $0.9876$ instead of~1. The
+difference lies in the method: the QC measures
 probabilistically and requires many repetitions; the PC computes
 the amplitude directly.
 
@@ -260,7 +267,8 @@ operations --- are fully determined on a PC in a single pass.
 No repetitions, no shot averaging, no statistics. The IBM~Kingston
 comparison required 50~runs of 2048~shots each on the QC side,
 because the QC measures probabilistically; the FFGFT simulation on
-the PC: one single run, identical result.
+the PC: one single run, without device noise. The price is memory: it
+grows with $2^n$, and there is no shortcut (Doc.~401).
 
 \textbf{Preparation: PC faster than QC.}\status{K}
 Modular exponentiation $a^x\bmod N$ on the PC is direct classical
@@ -268,12 +276,12 @@ arithmetic with no overhead. The quantum circuit for the same task
 is demonstrably \emph{more expensive} than the classical
 implementation, due to reversibility, uncomputation, and Toffoli
 gates (Doc.~176). Shor never specified the preparation in
-superposition; it is and remains an arithmetic problem, equally
-costly in every technology.
+superposition; it is and remains an arithmetic problem in every
+technology.
 
 \textbf{Classical methods outperform period search.}\status{K}
 The FFGFT period search runs sequentially at $O(N)$; the measured
-growth exponent of the mean order is $0{.}95$. Pollard~$\rho$
+growth exponent of the mean order is $0.95$. Pollard~$\rho$
 requires 3--7 steps for the same task, trial division 58--180.
 The classical resonance search also fails doubly: $O(N)$ steps
 \emph{and} a frequency resolution of $1/N^2$ that falls below any
@@ -296,8 +304,8 @@ replicate this. This is the \emph{only} point at which the QC
 would be faster.
 
 \textbf{Currently out of reach.}\status{K}
-RSA-2048 would require $4{.}1\times10^6$ physical qubits and
-$8{.}6\times10^9$ gates --- a resource limit, in principle
+RSA-2048 would require $4.1\times10^6$ physical qubits and
+$8.6\times10^9$ gates --- a resource limit, in principle
 surmountable, but in 2026 out of reach by orders of magnitude.
 Google~Willow crosses the error-correction threshold for logical
 qubits but lies far below the scaling required for Shor. The
@@ -306,15 +314,15 @@ QFT exception exists in theory; it is practically irrelevant today.
 \section{Experimental Validation}
 
 IBM Kingston (May 28, 2026), 50 independent runs, 2048 shots per run:
-Bell state fidelity $0{,}9876\pm0{,}0028$. The repeatability variance
+Bell state fidelity $0.9876\pm0.0028$. The repeatability variance
 is statistically compatible with ordinary quantum shot noise (ratio
-observed/expected variance: $1{,}02$). An earlier evaluation of 3
+observed/expected variance: $1.02$). An earlier evaluation of 3
 runs had erroneously reported $40\times$ determinism relative to QM; that was a sampling artifact.\status{K}
 
 The $\xi$ correction to CHSH values is $\Delta\sim10^{-5}$ per
 measurement, far below NISQ noise. The frequently cited cumulative
-values for $N = 73$ qubits (Doc.~022 and Doc.~147) and the elementary
+values for $N = 73$ entangled qubits (Doc.~022 and Doc.~147) and the elementary
 deviation $\xi/(2\pi)$ are not directly comparable and must not be
 equated (Chapter~\ref{ch:chsh_exp}).
 
-\quelle{Doc.~073 (Algorithms in T0, 2025), Doc.~147 §3 ($\phi$-QFT equivalence), §4 (Bell tests), §5 (Shor), §8 (IBM validation, May 2026), Doc.~176 (Preparation vs.\ transformation), Doc.~316 (Riemann, Weyl), Doc.~343 (Zeta Galois)}
+\quelle{Doc.~073 (Algorithms in T0, 2025), Doc.~147 §3 ($\phi$-QFT), §4 (Bell tests), §5 (Shor), §8 (IBM validation, May 2026), Doc.~176 (Preparation vs.\ transformation), Doc.~316 (Riemann, Weyl), Doc.~343 (Zeta Galois), Doc.~340, 423 (Neutrinos), Doc.~401 (Single run)}

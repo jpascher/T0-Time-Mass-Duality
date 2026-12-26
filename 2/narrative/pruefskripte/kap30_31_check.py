@@ -93,7 +93,7 @@ print("\n" + "-"*50)
 print("7. Mikrotubuli-Korrekturfaktor")
 print("-"*50)
 
-l_0 = 1.616e-35 * xi**(-0.5)
+l_0 = 1.616e-35 * xi   # kleinste Länge ξ·l_P
 l_tub = 1e-6  # 1 μm Mikrotubulus
 correction = (l_tub / l_0)**xi
 print(f"\n  l_tub = {l_tub:.2e} m")
@@ -102,6 +102,8 @@ print(f"  (l_tub/l₀)^ξ = ({l_tub/l_0:.2e})^{xi:.4e}")
 print(f"              = {correction:.6f}")
 print(f"  ≈ 1 + ξ·ln(l_tub/l₀) = 1 + {xi*np.log(l_tub/l_0):.4e}")
 print(f"  Korrektur vernachlässigbar klein")
+print(f"  Δθ_frac = √(ξ·ln(l_tub/l₀)) = {np.sqrt(xi*np.log(l_tub/l_0)):.3f} (Kap 31: 0,1)")
+print(f"  Δθ_therm(1 ps) = {np.sqrt(k_B*T_brain*1e-12/hbar):.1f} (Kap 31: rund 6)")
 
 print(f"""
 {'='*70}
@@ -117,5 +119,5 @@ ZUSAMMENFASSUNG Kap 30-31
   ⚠ f_sync = {f_sync:.0f} Hz ist nahe, aber die exakte Übereinstimmung
     könnte auch zufällig sein (Gamma-Bande ist breit)
 
-  Kap 30/31: Numerisch beeindruckend, physikalisch spekulativ.
+  Kap 30/31: Zahlen stimmen; der Exponent 3 ist ein Ansatz, nicht hergeleitet.
 """)
