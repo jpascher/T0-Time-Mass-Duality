@@ -19,7 +19,7 @@ An externally proposed carrier model for emergent physics uses a
 twelve-port icosahedron with symmetry group $A_5$ and a local averaging
 repair rule on its thirty edges. This document compares that carrier
 exactly with the FFGFT geometry $T^4/\mathbb{Z}_3$ on the $D_4$ lattice.
-Five verification scripts establish: (i)~the carrier spectrum lies in
+Six verification scripts establish: (i)~the carrier spectrum lies in
 $\mathbb{Q}(\sqrt5)$, and the Galois conjugation $\sqrt5\mapsto-\sqrt5$
 exchanges the two three-dimensional $A_5$ blocks $3\leftrightarrow3'$ as
 spectral projectors, so that over $\mathbb{Q}$ only the 6D block exists --
@@ -32,7 +32,9 @@ order~26 in Doc.~341; (iv)~$A_5$ is incompatible with the $D_4$ lattice
 ($5\nmid1152$, Doc.~314); the common core is the tetrahedral group $A_4$,
 which acts simply transitively on the twelve ports, and the port
 $\mathbb{Z}_3$ is provably never one of the sixteen orbifold generators of
-$T^4/\mathbb{Z}_3$. The gauge assignment of the external model
+$T^4/\mathbb{Z}_3$; (v)~modulo~5 the $D_4$ lattice does contain the icosahedron,
+and $12\cdot5^4=60\cdot5^3=7500=1/\xi$ gives the number $\xi$ a construction without a
+power of ten. The gauge assignment of the external model
 ($u(1)\oplus su(2)\oplus su(3)$ on $1\oplus3\oplus(3'\oplus5)$) is
 representation-theoretically consistent; its Lie structure is an axiom
 there, not a consequence of the icosahedron.
@@ -70,6 +72,7 @@ $GF(3^k)$ & finite field of characteristic~3 \\
 $\sigma:\sqrt5\mapsto-\sqrt5$ & Galois automorphism of $\mathbb{Q}(\sqrt5)$ \\
 $x\mapsto x^3$ & Frobenius automorphism of $GF(9)$ \\
 $\zeta_n$ & primitive $n$-th root of unity \\
+$\mathbb{F}_5$, $SL(2,5)$ & field with 5 elements; $2\times2$ matrices over it with determinant~1 \\
 \midrule
 \multicolumn{2}{l}{\textit{$D_4$ lattice}} \\
 $D_4$ & root lattice; $\{k\in\mathbb{Z}^4:\sum k_i\equiv0\pmod2\}$; kissing number~24 \\
@@ -129,11 +132,12 @@ $\sqrt5\mapsto-\sqrt5$. There too the Galois structure decides which modes
 exist over the ground field: over $\mathbb{Q}$ only the 6D block, never a
 single triplet. The comparison in this document is therefore a comparison
 of the \emph{algebras that classify the modes} -- and the two algebras
-touch exactly once: in the reduction modulo~3, which maps
+touch at the place~3: in the reduction modulo~3, which maps
 $\mathbb{Q}(\sqrt5)$ onto $GF(9)$ and the Galois conjugation onto the
 Frobenius (Theorem~\ref{thm:frob}). The geometries, by contrast, touch only
 in the tetrahedral group and part at the five-fold symmetry
-(Section~\ref{sec:d4}).
+(Section~\ref{sec:d4}); it returns only at the five-division points of the torus
+(Section~\ref{sec:mod5}).
 
 % ============================================================
 \section{Occasion and scope}
@@ -392,6 +396,94 @@ transitive. They carry no port structure.
 \end{remark}
 
 % ============================================================
+\section[Reduction modulo 5: the icosahedron in the lattice]{Reduction modulo 5: the icosahedron in the $D_4$ lattice}\label{sec:mod5}
+% ============================================================
+
+The icosahedron does not fit into the $D_4$ lattice (Theorem~\ref{thm:aut}). It is nevertheless
+contained in it as soon as one counts only the points that divide the torus into five equal parts in
+every direction. This is arithmetic as on a clock with five hours: modulo~5.
+
+For this the $D_4$ lattice is read as a number system, the Hurwitz quaternions. Its 24 shortest vectors
+are then 24 units that can be multiplied with one another, and they form the binary tetrahedral group.
+Two opposite ones give the same rotation; these are the twelve rotations of $A_4$.
+
+\begin{theorem}[$D_4$ modulo 5, \EM/\BM]\label{thm:mod5}
+\begin{enumerate}[nosep]
+\item $D_4/5D_4$ has $5^4=625$ elements and is, as a ring, the set of all $2\times2$ matrices over the
+      field $\mathbb{F}_5$ with five elements.
+\item The elements of norm~1 form $SL(2,5)$ with 120 elements. This is the binary icosahedral group:
+      the 120 icosahedral units with entries in $\tfrac12\mathbb{Z}[\varphi]$ pass into it one to one
+      under $\varphi\mapsto3$.
+\item The 24 units of the lattice lie in it as distinct elements, with index~$5$. The other 96
+      are added by the five-fold rotations.
+\item The elements of trace zero are $5^3=125$ points, the three-dimensional part. $A_5$ acts on them
+      with its 60 rotations by conjugation, and this space is indivisible.
+\item At this place the two triplets $3$ and $3'$ coincide, because $x^2=x+1$ has the double
+      solution~$3$ modulo~5.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Script \texttt{d4\_mod5\_ikosaeder.py}.
+\end{proof}
+
+This does not contradict Theorem~\ref{thm:aut}. $A_5$ rotates the 625 division points of the torus, not
+the lattice itself. Only the twelve rotations of $A_4$ do both.
+
+\paragraph{Why precisely 5.} For every odd prime $p$, $D_4/pD_4$ gives in the same way the group $SL(2,p)$
+with $p(p^2-1)$ elements. It is a genuine rotation group only for $p=3$ and $p=5$. For $p=3$ there are
+24 elements, and the 24 units of the lattice already fill it completely; nothing is added \BM. For
+$p=5$ the icosahedron is added. From $p=7$ on the group is larger than 120 and perfect, and no such
+finite rotation group exists \EM{} \cite{Berger1987}. So 5 is the only prime at which the lattice
+produces a rotation group that it does not already have itself.
+
+\paragraph{What this means for $\xi$.} From $60=12\cdot5$ it follows that
+\begin{equation}\label{eq:xi5}
+  12\cdot5^4 \;=\; 60\cdot5^3 \;=\; 7500 \;=\; \frac1\xi .
+\end{equation}
+On the left are the twelve directions of the lattice times the 625 division points in four dimensions,
+in the middle the 60 rotations of the icosahedron times the 125 points in the three-dimensional part.
+That $60=12\cdot5$ is familiar from the clock face: twelve hours of five minutes each. For the
+icosahedron it is twelve vertices with five rotations each. This is an image and not a common origin.
+The number 7500 itself is $\tfrac34\cdot10^4$, the form of Doc.~009; the power of ten is only a way of writing
+it. The equality is computed \BM. That $\xi$ is the reciprocal of precisely this count remains a
+motivated \SetzM. It now has a reason in the lattice that does not depend on the decimal system.
+Doc.~340 already uses part of it with $25\,\xi=1/(5\cdot|A_5|)$.
+
+\paragraph{The main advantage: whole numbers only.} No floating-point number occurs anywhere in this
+calculation. One counts points and rotations and multiplies whole numbers. Nothing is rounded, the
+result is always exact, and every computer gives the same one. This is why the steps can be proven and
+not merely recomputed. It also holds for the lepton ladder: $(m_\mu/m_e)^2$ is exactly $43200$. What is
+exact here is the calculation within FFGFT. The distance to the measured values is not affected by it;
+for $m_\mu/m_e$ it is $0.5\,\%$ \KM.
+
+\paragraph{Two routes with different roots.} The original grounding of $\xi$ is the Higgs mechanism
+(Doc.~385). It is rooted in an entirely different place: it starts from the vacuum and computes with
+measured quantities, the mass of the Higgs and the strength of its field. Equation~\eqref{eq:xi5}, by
+contrast, counts points and rotations and knows no measured value. Neither route uses the other. One
+gives $1.30\cdot10^{-4}$, the other $1.33\cdot10^{-4}$ \KM. That they meet to about $2.3\,\%$ is therefore
+a statement and not a calculation error; exact equality would not be expected from two routes this
+different. Where the remainder comes from is open \SM.
+
+\paragraph{Relation to $2/9$.} The angle $\theta=2/9$ (Doc.~293) comes from the same group $A_5$, but by a
+different route: from the rotation by $72^\circ$, not from a count. Of the three weights in Doc.~293,
+$2/9$ is the only one without $\varphi$; the other two coincide modulo~5 \BM. $2/9$ does not follow from
+$\xi$, nor $\xi$ from $2/9$. Both can be read off the icosahedron \SM.
+
+\paragraph{Two observations.} The ratios of the lepton ladder (Doc.~006) contain only the numbers 12
+and~5:
+\begin{equation}
+  \Bigl(\frac{m_\mu}{m_e}\Bigr)^2=12^3\cdot5^2,\qquad
+  \Bigl(\frac{m_\tau}{m_\mu}\Bigr)^3=\frac{5^{13}}{12^5}.
+\end{equation}
+The rewriting is exact \BM. But the prefactors of the ladder are set, so this is a hint and not
+evidence \SM. Moreover, a three-fold rotation of $A_5$ leaves an axis fixed in the 125-point space and
+rotates a plane of 25 points. Plane and rotation give $25\cdot3=75$, and $7500/75=100$. These are the
+numbers in $K_{\text{frak}}=1-100\,\xi=74/75$. Whether this is the reason for the set number~100 is
+open \SM; the three-fold rotation here is that of the icosahedron, not that of the orbifold
+(Theorem~\ref{thm:neg}).
+
+% ============================================================
 \section{The OPH gauge assignment}
 % ============================================================
 
@@ -499,7 +591,9 @@ external model chooses between $T_1$ and $T_2$ at the archimedean place
 (Remark~\ref{rem:arch}); FFGFT computes at the place~3, where $\sqrt5$ has
 no sign and the two triplets are exchanged by the Frobenius. Both
 selections are correct, at different places -- and that is why the two
-frameworks touch exactly once. Theorem~\ref{thm:neg} is the geometric side of the
+frameworks touch at the place~3. At the place~5 it is the other way round: there the
+five-fold rotation is not a phase, and the three-fold rotation is one
+(Section~\ref{sec:mod5}, script \BM). Theorem~\ref{thm:neg} is the geometric side of the
 same statement: the port $\mathbb{Z}_3$ is lattice, the orbifold
 $\mathbb{Z}_3$ is lattice, but they are different lattice operations; the
 five-fold symmetry that distinguishes them is not present in the lattice
@@ -596,7 +690,7 @@ whether mode orders are particles; that requires measurement. Equally
 untouched is the deeper question whether FFGFT's own translations
 (Type~III, Doc.~270/330) are complete: there, internal consistency without
 any statement about observability continues to hold. Whoever reads more
-into this document than the location of the single point of contact
+into this document than the location of the points of contact at 3 and~5
 overreaches.
 
 \section*{Tool and method}
@@ -624,6 +718,7 @@ $L=5I-A$, $\mu\in\{0,\,5\mp\sqrt5,\,6\}$ & $1$ & dimensionless \\
 $E[M]=I-L/60$, $(55\pm\sqrt5)/60$ & $1$ & dimensionless (factor per update) \\
 $\varphi^2=\varphi+1$, $\varphi^3=1-\varphi$ (mod 3) & $1$ & dimensionless \\
 $|{\rm Aut}(D_4)|=1152$, $5\nmid1152$ & $1$ & dimensionless \\
+$12\cdot5^4=60\cdot5^3=1/\xi$ & $1$ & dimensionless \\
 $\theta=2/9$ & $1$ & rad, dimensionless \\
 \bottomrule
 \end{tabular}
@@ -644,6 +739,7 @@ Field & $\mathbb{Q}(\sqrt5)$ & $GF(9)$, $GF(27)\parallel GF(729)$ & $\mathbb{Z}[
 Group & $A_5$ & ${\rm Aut}(D_4)$, $\mathbb{Z}_3$ & $A_5\not\subset{\rm Aut}(D_4)$; core $A_4$ (= 12 ports) \BM \\[2pt]
 $3\oplus3'$ & $T_1$ space, $T_2$ colour & 6D lattice (Doc.~285) & indivisible over $\mathbb{Q}$ \BM \\[2pt]
 $\mathbb{Z}_3$ orbits & 4 free on 12 & 8 free on 24 & ports = half the first shell \BM \\[2pt]
+Place 5 & $A_5$ & $D_4/5D_4$, 625 points & units of norm~1 $=SL(2,5)$; $1/\xi=12\cdot5^4$ \BM/\SetzM \\[2pt]
 Port $\mathbb{Z}_3$ & axis in $\mathbb{R}^3$ & orbifold fixed-point-free & never conjugate \XM \\[2pt]
 $G(3)/G(6)$ & $A_5\not\subset GL_2(GF(9))$, $\subset GL_3$ & order~26 only in $G(6)$ & same threshold \SM \\
 \bottomrule
@@ -653,7 +749,8 @@ $G(3)/G(6)$ & $A_5\not\subset GL_2(GF(9))$, $\subset GL_3$ & order~26 only in $G
 \paragraph{Verification scripts.} \texttt{2/python/Dok364\_Skripte/}:
 \texttt{spectrum\_icosahedral\_carrier.py},
 \texttt{galois\_z3\_icosahedral\_carrier.py},
-\texttt{zphi\_mod3\_a5.py}, \texttt{a5\_vs\_d4.py}, \texttt{phasen\_einheitswurzeln.py}; batch run
+\texttt{zphi\_mod3\_a5.py}, \texttt{a5\_vs\_d4.py}, \texttt{phasen\_einheitswurzeln.py},
+\texttt{d4\_mod5\_ikosaeder.py}; batch run
 \texttt{run\_all\_364.sh}. The seam list of the external bundle is read if
 present; otherwise the canonical icosahedron is used. No register entry:
 no earlier document is corrected.
