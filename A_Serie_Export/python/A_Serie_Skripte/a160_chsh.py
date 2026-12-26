@@ -16,6 +16,50 @@ def chsh(a, ap, b, bp):
     return abs(E(a, b) - E(a, bp) + E(ap, b) + E(ap, bp))
 
 
+def pruefe_einzellauf():
+    """Regel A = sgn(z-lambda); Kopplungsvorschrift fuer das Singulett."""
+    print("\nPRUEFUNG 5  Der einzelne Lauf ist fest")
+    n = 400
+    gitter = [-1 + (2 * k + 1) / n for k in range(n)]
+    sgn = lambda x: 1 if x > 0 else -1
+    ok = all(abs(sum(sgn(z - l) == 1 for l in gitter) / n - (1 + z) / 2) < 1e-12
+             for z in (-1, -0.5, 0.0, 0.5, 1.0))
+    print("   Anteil der Lagen mit Ausgang +1 = (1+z)/2 :", "BESTANDEN" if ok else "FEHLER")
+
+    def paare(a, b):
+        E = plus = 0
+        c = math.cos(a - b)
+        for l in gitter:
+            A = sgn(-l)
+            for m in gitter:
+                B = sgn(-A * c - m)
+                E += A * B
+                plus += B == 1
+        return E / n**2, plus / n**2
+
+    w = [0, math.pi / 2, math.pi / 4, 3 * math.pi / 4]
+    a, a2, b, b2 = w
+    werte = {(x, y): paare(x, y) for x in (a, a2) for y in (b, b2)}
+    S = abs(werte[a, b][0] - werte[a, b2][0] + werte[a2, b][0] + werte[a2, b2][0])
+    g = all(abs(e + math.cos(x - y)) < 2 / n for (x, y), (e, _) in werte.items())
+    print("   E = -cos(a-b), S = %.4f (Gitter %d x %d)   : %s"
+          % (S, n, n, "BESTANDEN" if g and abs(S - 2 * math.sqrt(2)) < 0.01 else "FEHLER"))
+    ok = ok and g and abs(S - 2 * math.sqrt(2)) < 0.01
+    g = all(p == 0.5 for _, p in werte.values())
+    print("   B allein halb und halb, fuer jeden Winkel bei A :", "BESTANDEN" if g else "FEHLER")
+    ok = ok and g
+    # lokal feste Ausgaenge: alle 16 Zuordnungen
+    grenze = max(abs(x * u - x * v + y * u + y * v)
+                 for x in (1, -1) for y in (1, -1) for u in (1, -1) for v in (1, -1))
+    print("   lokal feste Ausgaenge: max |S| = %d           : %s"
+          % (grenze, "BESTANDEN" if grenze == 2 else "FEHLER"))
+    xi = 4 / 30000
+    g = abs(xi / (2 * math.pi) - 2.1e-5) < 5e-7 and abs(xi * math.log(100) / (3 - xi) - 2.0e-4) < 5e-6
+    print("   xi/(2 pi) = %.2e, xi ln(100)/D_f = %.2e : %s"
+          % (xi / (2 * math.pi), xi * math.log(100) / (3 - xi), "BESTANDEN" if g else "FEHLER"))
+    return ok and grenze == 2 and g
+
+
 def main():
     ok = True
     a, ap, b, bp = 0.0, math.pi/2, math.pi/4, 3*math.pi/4
@@ -71,6 +115,8 @@ def main():
     print("\n   FALSIFIKATION bleibt moeglich: ein S ueber der")
     print("   Tsirelson-Schranke, oder ein S deutlich unter 2sqrt2 ohne")
     print("   Hardware-Erklaerung, widerlegt die Theorie an dieser Stelle.")
+    ok = pruefe_einzellauf() and ok
+
     print("\nERGEBNIS:", "BESTANDEN" if ok else "FEHLGESCHLAGEN")
     return 0 if ok else 1
 

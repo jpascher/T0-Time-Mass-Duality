@@ -153,8 +153,8 @@ def main():
     g6 = abs(q_abw(1776.93) - 0.0003) < 0.0001
     ok = ok and g6
     for g, b, acc in [("Q (Koide)", "nur Verhaeltnisse", acc_Q),
-                      ("alpha", "+ Energieskala E0", "0.006 %"),
-                      ("G", "+ Planck-Laenge", "0.5 %")]:
+                      ("alpha", "+ Energieskala E0", "0.0005 % (E0=7,398) bis 0.017 % (m_e m_mu/K_frak)"),
+                      ("G", "+ Planck-Laenge", "0.5 % (Anker v; Anker m_e: 2.6 %)")]:
         print("   %-16s %-22s %s" % (g, b, acc))
     print("   -> je naeher an reinen Verhaeltnissen, desto genauer aus xi.")
     print("      Die Leptonmassen sind die reinste Form -- darum die einzige")

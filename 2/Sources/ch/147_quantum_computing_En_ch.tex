@@ -690,15 +690,15 @@ Alice angles $a=0°$, $a'=45°$; Bob $b=22.5°$, $b'=-22.5°$. Correlator $E = [
 \textbf{Reference values:} Tsirelson bound $2\sqrt{2} = 2.8284$; classical bound $2.0$.
 
 \begin{keyresult}[Bell violation confirmed]
-	The measured CHSH value $S = 2.74$ lies $105\,\sigma$ (Kingston) above the classical bound. Local realism is excluded; the entanglement generated is genuine. At 96.9\% of the Tsirelson bound this is an excellent result for NISQ hardware.
+	The measured CHSH value $S = 2.74$ lies $105\,\sigma$ (Kingston) above the classical bound. The entanglement on the chip is thereby established. This measurement alone does not exclude a local mechanism, because the two qubits lie directly next to each other and readout takes far longer than light needs from one to the other; that is achieved by the experiments with spatially separated measurements (Hensen et al., Nature 526, 682, 2015; Doc.~397). At 96.9\% of the Tsirelson bound this is an excellent result for NISQ hardware.
 \end{keyresult}
 
 \subsubsection{Deviation from the Tsirelson bound}
 
-The measured value lies $3.14\%$ below $2\sqrt{2}$. The mean correlator magnitude is $0.685$ instead of the ideal $0.707$ --- corresponding to $\sim 1.5\%$ gate and readout error (NISQ characteristic). This deviation is \textbf{decoherence, not the $\xi$-effect}: for two qubits the predicted $\xi$-effect is $\sim 3\times10^{-5}$ in relative terms ($0.003\%$ of $S$), about $1000\times$ smaller than the measured gap.
+The measured value lies $3.14\%$ below $2\sqrt{2}$. The mean correlator magnitude is $0.685$ instead of the ideal $0.707$ --- corresponding to an error probability of $\sim 1.5\%$ per pair from gates and readout (NISQ characteristic). The 50 Bell runs confirm this independently: the fidelity $0.9876$ means a contrast of $0.975$, hence $S = 2.758$ for equal contrast in both axes; most of the gap ($2.5\%$ of $3.14\%$) already sits in state preparation and readout, the rest comes with the additional rotations. Both axes are damped equally ($0.968$ and $0.969$). This deviation is \textbf{decoherence, not the $\xi$-effect}: for two qubits the predicted $\xi$-effect is $\sim 3\times10^{-5}$ in relative terms ($0.003\%$ of $S$), about $1000\times$ smaller than the measured gap.
 
 \begin{important}
-	\textbf{Data basis:} The only substantiated CHSH determination is the direct measurement of 28 May 2026 ($S = 2.74$). The 2025 hardware validation run concerned only Bell-state generation, not the CHSH parameter.
+	\textbf{Data basis:} The only substantiated CHSH determination is the direct measurement of 28 May 2026 ($S = 2.74$). The 2025 hardware validation run concerned only Bell-state generation, not the CHSH parameter. The recalculation from the raw data with job IDs is in \path{python/Dok147_Skripte/pruef_147_ibm_rohdaten.py}. In the file \path{chsh_stage2_2026.csv} the column $S$ still holds the sum that was first combined with the wrong sign; the four correlators are what counts.
 \end{important}
 
 \subsubsection{Cross-platform finding on the measurability of $\xi$}
@@ -713,7 +713,8 @@ Two identical-model Heron r2 chips differ in their measured CHSH value by $0.038
 \begin{enumerate}
 	\item Prepare 73-qubit GHZ state: $|\text{GHZ}_{73}\rangle = (|0\rangle^{\otimes 73} + |1\rangle^{\otimes 73})/\sqrt{2}$
 	\item Apply measurement angles: $a \in \{0°, 90°\}$, $b \in \{45°, 135°\}$ (for $E = -\cos(a-b)$; the angles $0°/22.5°/45°/67.5°$ apply only to the polarisation correlator $\cos 2(a-b)$)
-	\item Compute pairwise correlations $E(a_i, b_j)$ for all pairs
+	\item Measure the remaining 71 qubits in the $X$ basis and sort the runs by the parity of these results. Without this sorting every pair of a GHZ state is only classically correlated and reaches at most $S = 2$; with it the pair is a Bell state with $2\sqrt{2}$
+	\item Compute the correlations $E(a_i, b_j)$ for the sorted pair
 	\item Compute $\CHSH = |E(a_1,b_1) - E(a_1,b_2) + E(a_2,b_1) + E(a_2,b_2)|$
 	\item Repeat $10^6$ times, compute mean and standard error
 	\item Compare with predictions (Table~\ref{tab:chsh_predictions})
@@ -743,7 +744,7 @@ Two identical-model Heron r2 chips differ in their measured CHSH value by $0.038
 	\item Compare timestamps: $\Delta t_{\text{AB}} = t_B - t_A - d/c$
 \end{enumerate}
 
-\textbf{Classification:} The protocol tests the ansatz of the spatial correlation delay $\Delta t = \xipar d/c \approx 445$ ns (Section~\ref{sec:spatial_delay}), which does not follow from the framework of this work. It is therefore not a falsification test of FFGFT.
+\textbf{Classification:} The protocol tests the ansatz of the spatial correlation delay $\Delta t = \xipar d/c \approx 445$ ns (Section~\ref{sec:spatial_delay}), which does not follow from the framework of this work. It is therefore not a falsification test of FFGFT. The IBM measurements say nothing about this delay: at a distance of about 1\,mm it would be $4\times10^{-16}$\,s, while readout takes about $10^{-6}$\,s. The question is settled by measurements over large distances (Doc.~131).
 
 \section{Implementation and Results}
 \label{sec:implementation}
@@ -912,7 +913,7 @@ We have presented a theoretical framework and a hardware test of quantum computi
 	The T0 framework successfully reproduces quantum computing phenomena while offering:
 	\begin{enumerate}
 		\item \textbf{Deterministic foundation:} Quantum behavior emerges from energy field dynamics
-		\item \textbf{Bell violation remains:} The fractal damping establishes no local bound; local realism is excluded by the measurement
+		\item \textbf{Bell violation remains:} The fractal damping establishes no local bound; local realism is excluded by the experiments with spatially separated measurements
 		\item \textbf{Stability:} $\xi$-damping suppresses no decoherence \textbf{[X]}
 		\item \textbf{Experimental validation:} IBM tests confirm the Bell violation ($S = 2.74$, 3.1 percent below $2\sqrt{2}$); a confirmation of the $\xi$ prediction to 0.02 percent does not exist
 		\item \textbf{Falsifiability:} Clear experimental criteria for verification/falsification

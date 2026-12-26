@@ -1,6 +1,6 @@
 \section{Purpose}
 
-\textbf{[STIPULATION]} This document develops the quantum-computing framework of
+\textbf{[SETZUNG]} This document develops the quantum-computing framework of
 FFGFT: energy-field qubits, the $\phi$-hierarchical quantum Fourier transform
 ($\phi$-QFT), Bell-test modifications with the CHSH scaling formula
 $\text{CHSH}^{\text{T0}}(n) = 2\sqrt{2}\cdot\exp(-\xi\ln(n)/D_f)$, and the
@@ -8,6 +8,9 @@ hardware validation on IBM quantum computers (May 2026). The document provides
 evidence that T0 circuits are executable on production hardware and show Bell
 violation ($S=2{.}74$, $96{.}9\,\%$ of the Tsirelson bound), while the $\xi$
 effect itself is not resolvable with today's NISQ hardware.
+
+Besides the markers of A010, \textbf{[X]} appears here: the statement has been checked and does not hold.
+It remains in place so that the route can be followed.
 
 \section{Energy-Field Qubits and the T0 Representation}
 
@@ -24,7 +27,8 @@ uses cylindrical coordinates $(z,r,\theta)$:
 
 \textbf{[S]} The decisive conceptual shift: $r^2$ is not a probability but
 represents the \emph{energy density} of the superposition state. This permits
-deterministic evolution while retaining quantum-mechanical interference. The
+deterministic evolution while retaining quantum-mechanical interference. A measurement nevertheless yields $0$ or $1$ in every
+run: the outcome is fixed by the position $z$ together with an apparatus position (A160). The
 connection to standard form is the same bridge as in A070:
 $\alpha=\sqrt{(1+z)/2}\,e^{i\theta/2}$.
 
@@ -128,14 +132,19 @@ $n$ qubits & QM CHSH & T0 CHSH & $\Delta$ \\
 \renewcommand{\arraystretch}{1.0}
 \end{center}
 
-\textbf{[K]} \textbf{Spatial correlation delay.} For Bell tests over distance
-$d$, T0 predicts a measurable delay:
+\textbf{[S]} \textbf{Spatial correlation delay.} For Bell tests over distance
+$d$ it was natural to think that the correlation builds up with a delay:
 \[
   \Delta t = \xi\cdot\frac{d}{c}.
 \]
-The correlation field propagates causally; $\xi$ introduces a phase delay.
+In this picture the correlation field propagates causally; $\xi$ introduces a phase delay.
 For $d=1000\,\text{km}$: $\Delta t\approx445\,\text{ns}$ (measurable with atomic
-clocks, precision $\sim10\,\text{ns}$).
+clocks, precision $\sim10\,\text{ns}$). By the present state of the measurement rule (A160) the
+coupling between the two sides is non-local: the correlation belongs to the joint configuration and does
+not build up over a travel time. No delay is then to be expected. This agrees with measurement: the travel time would correspond to
+an influence speed $c/\xi=7500\,c$, and Bell experiments over large distances already exclude everything below about $10^4\,c$
+(A284). The IBM measurements below say nothing about it: over about 1\,mm it would be only $4\times10^{-16}$\,s. The approach therefore does not hold as a running delay; it remains as the line of reasoning that
+shows why the coupling must be non-local.
 
 \section{Application: T0-Shor Algorithm}
 
@@ -149,7 +158,9 @@ search}: Test $r=\text{round}(\phi^k)$ for $k\in[0,20]$.
 \textbf{[K]} \textbf{Complexity.} The $\xi$ scan has cost
 $O(\min(\sqrt N,100)\cdot\log^2N)$; the $\phi$ search $O(\log N\cdot\log^2N)$.
 Total complexity remains $O(\log^3N)$ -- the additional term
-$O(\xi\log N)$ is negligible for practical $N$.
+$O(\xi\log N)$ is negligible for practical $N$. The $\xi$ scan is a classical order search up to
+$r=100$; it does not find larger periods, and the benchmark successes below come from this classical
+search, not from the $\phi$-QFT (verification script).
 
 \textbf{[K]} \textbf{Benchmark results} (Python implementation, 100\,\% success rate):
 
@@ -175,7 +186,7 @@ $N$ & Factors & Period $r$ & Method & Time (s) \\
 
 \textbf{[K]} Hardware validation was carried out on 28 May 2026 on
 \texttt{ibm\_kingston} (Heron~r2, 156 physical qubits) with 50 independent
-runs and on \texttt{ibm\_marrakesh} with 10 runs; 2048 shots each.
+Bell runs and 15 CHSH measurements, and on \texttt{ibm\_marrakesh} with 10 CHSH measurements; 2048 shots each.
 
 \textbf{[K]} \textbf{Bell-state fidelity.} Circuit: standard Bell state
 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ from Hadamard + CNOT. Result of
@@ -210,19 +221,22 @@ ibm\_marrakesh & 10 & 2.7016 & 0.0138 & 95.5\% & 51\,$\sigma$ \\
 \end{center}
 
 The measured value $S=2{.}74$ lies $105\,\sigma$ above the classical bound ($2{.}0$):
-local realism is excluded; the generated entanglement is genuine.
+the entanglement on the chip is established. This measurement alone does not exclude a local
+mechanism, because the two qubits lie directly next to each other; that is achieved by the experiments with
+spatially separated measurements (A284).
 
 \textbf{[K]} \textbf{Deviation from the Tsirelson bound -- decoherence, not $\xi$.}
 The value lies $3{.}14\,\%$ below $2\sqrt2$. The mean correlator strength is
-$0{.}685$ instead of ideal $0{.}707$ -- corresponding to $\sim1{.}5\,\%$ gate and
-readout error (typical for NISQ). This deviation is \emph{decoherence}. The
-predicted $\xi$ effect lies at $\sim10^{-5}$ ($\approx0{.}001\,\%$ of $S$), roughly
-$3000\times$ smaller than the measured gap.
+$0{.}685$ instead of ideal $0{.}707$ -- corresponding to an error probability of $\sim1{.}5\,\%$ per
+pair from gates and readout. The Bell runs confirm this: fidelity $0{.}9876$ means contrast $0{.}975$, i.e.\ already
+$2{.}5\,\%$ of the gap without any CHSH rotation. This deviation is \emph{decoherence}. The
+predicted $\xi$ effect lies at $3\times10^{-5}$ in relative terms ($0{.}003\,\%$ of $S$), roughly
+$1000\times$ smaller than the measured gap.
 
 \textbf{[K]} \textbf{Cross-platform finding.} Two identically built Heron-r2 chips
 differ in the measured CHSH value by $0{.}038$ ($\approx1{.}4\,\%$; Welch-$t$:
 $t=2{.}46$, $p=0{.}028$), due solely to calibration and noise differences. Since
-the sought $\xi$ effect is $\sim1400\times$ smaller than this device-to-device
+the sought $\xi$ effect is $\sim440\times$ smaller than this device-to-device
 variation, the $\xi$ prediction is \emph{in principle not resolvable} with today's
 NISQ hardware -- a directly measured, not merely estimated, finding. The $\xi$
 test requires error-corrected qubits with sub-ppm stable, device-stable precision.
@@ -239,8 +253,8 @@ deviation $>3\sigma$ from the scaling law.
 % cannot be resolved with present NISQ hardware (device spread $1.4\%$,
 % $\xi$ effect $\sim10^{-4}$).
 
-\textbf{Spatial satellite Bell test:} $\Delta t=445\pm50\,\text{ns}$
-for $d=1000\,\text{km}$. Falsified if $|\Delta t|<50\,\text{ns}$.
+\textbf{Spatial satellite Bell test:} For $d=1000\,\text{km}$ the non-local coupling of A160 expects
+no delay ($\Delta t=0$). It would be falsified if a travel time growing with $d$ appeared.
 
 \section{Proof of \texorpdfstring{$\phi$}{phi}-QFT Equivalence: Complete Derivation}
 
@@ -352,6 +366,35 @@ CHSH $= |E_1 - E_2 + E_3 + E_4|$ plus shot noise $\mathcal N(0,1/\sqrt{\text{sho
 
 The angles $0°/45°$ and $22{.}5°/67{.}5°$ belong to the correlator $\cos2(a-b)$ of the hardware measurement; with $E=-\cos(a-b)$ they give only $2.389\cdot d$ instead of $2\sqrt2\cdot d$ and thus do not match the scaling formula. With the angles $0°/90°$ and $45°/135°$ the loop reproduces the formula; after the Bell damping, $2\sqrt2\,d$ is also the maximum over all angles.
 
+\section{The Deterministic Single Run and Computing}
+
+\textbf{[B]} Every measurement is a single event with a fixed outcome, $A=\operatorname{sgn}(z-\lambda)$
+with the apparatus position $\lambda$; the Born value $(1+z)/2$ is the fraction of apparatus positions
+leading to $+1$ (A160). For computing this implies:
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+  \item The evolution through the gates can be computed without statistics \textbf{[L]}.
+  \item If the final state sits on an answer, one run delivers it. For Bernstein--Vazirani with three and
+    four bits this is proved for every secret word \textbf{[L]}. Because its oracle factorises into
+    single-bit phases, $n$ separate interferometers with classical light suffice photonically, i.e.\
+    60 paths for 30 bits instead of $2^{30}$.
+  \item Oracles that do not factorise, such as the AND of two bits or Shor's algorithm, need coupled
+    carriers or $2^n$ paths \textbf{[B]}.
+  \item The CHSH value needs several runs, because it combines four angle pairs; computing does not
+    need it.
+\end{itemize}
+
+\textbf{[B]} Compared with the probabilistic interpretation no prediction changes, and neither
+repetitions nor error correction can be saved. Reading out the field value $z$ directly in one run would
+transmit a signal; readout via the sign is therefore enforced. The gain is the realistic interpretation of
+the single run.
+
+\textbf{[S]} A natural error suppression requires something else: locking into minima that do not
+distinguish the logical states, with an energy barrier that grows with size. This exists only in four
+dimensions. On $T^4$, $b_2=6$ surface classes carry the logical information; on the carrier $T^4/Z_3$,
+$4$ remain \textbf{[K]}. Whether laboratory qubits, built in three spatial dimensions, inherit this
+property is open.
+
 \section{Position in the A-Series}
 
 \textbf{[B]} The bijection T0-qubit$\leftrightarrow$Hilbert-space-qubit is carried
@@ -361,6 +404,28 @@ a prediction quantity, $\Delta\text{CHSH}$ is listed in A210. This document
 provides the concrete computational framework ($\phi$-QFT, Bell damping, Shor)
 and the hardware status: measured $S=2{.}74$ confirms executability; the $\xi$
 effect itself is not detectable with today's hardware.
+
+\section{Unit Check}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{5.2cm}p{3.6cm}p{5.4cm}@{}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$z^2+r^2=1$, $\alpha=\sqrt{(1+z)/2}\,e^{i\theta/2}$ & $1$ & $1$ \\
+$d=e^{-\xi\ln n/D_f}$, $\mathrm{CHSH}(n)=2\sqrt2\,d$ & $1$ & $1$ \\
+$E^\text{T0}=-\cos(a-b)\,(1-\xi f(n,l,j))$ & $1$ & $1$ \\
+$\Delta t=\xi\,d/c$ & $E^{-1}$ ($d$: $E^{-1}$, $c=1$) & $\mathrm{m}/(\mathrm{m\,s^{-1}})=\mathrm s$ \\
+$\xi_\text{mod}=e^{-\xi r^2/D_f}$ & $1$ & $1$ \\
+run time $N/f_\text{run}$ & $E^{-1}$ & s \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+All formulas check out. The quantities of the quantum computation are pure numbers; only run time and delay carry a unit, in SI via $c$ and the run rate.
 
 \section{Verification Scripts}
 
@@ -373,7 +438,7 @@ effect itself is not detectable with today's hardware.
 \end{itemize}
 
 \textbf{Measurement protocol for hardware runs.} The IBM Heron-r2 measurements
-($S=2{.}74$ on \texttt{ibm\_kingston}, May 2026, 50 independent runs) are the
+($S=2{.}74$ on \texttt{ibm\_kingston}, May 2026, 15 CHSH measurements with four settings each) are the
 author's own measurement campaigns, not literature values. Raw data, job IDs and
 evaluation scripts are in the corpus directory for quantum-computing runs; the
 claim is verifiable from there. A070 and A090 cite the same campaign via this
@@ -403,7 +468,9 @@ IBM Heron r2 & Superconducting quantum processor (reference architecture) \\
 
 \textbf{The $\xi$ effect is not measured.} The predicted deviation
 $\Delta\text{CHSH}\approx5{.}4\times10^{-4}$ (at 73 qubits) requires error-corrected
-qubits with sub-ppm stability -- beyond today's NISQ hardware.
+qubits with sub-ppm stability -- beyond today's NISQ hardware. Statistically the damping would be within
+reach: three standard deviations take about $1{.}3\times10^{11}$ runs, i.e.\ about 36 hours at one
+million runs per second. The limit is set by calibration and gate errors around $10^{-3}$.
 
 \textbf{The CHSH scaling is not fully verified.} The table above contains
 predictions; measurements beyond $n>2$ are missing.
@@ -412,7 +479,11 @@ predictions; measurements beyond $n>2$ are missing.
 requires further analysis.
 
 \textbf{Integration with quantum error correction.} Surface codes and $\phi$-QFT
-are not connected.
+are not connected. Whether laboratory qubits inherit the four-dimensional energetics of the carrier is
+open (above).
+
+\textbf{Correlation delay.} A travel time of $445\,$ns over $1000\,$km is excluded by the measured lower bounds.
+What remains open is whether the $\xi$ term leaves a trace in the timing statistics of the projection (A284).
 
 \section{Supersedes}
 
@@ -423,7 +494,7 @@ the section ``Cosmic corrections for quantum computing'' from Doc.~147 (daily/lu
 annual cycle effects on qubits -- speculative appendix, not core content;
 outside the A-series framework A010). The English appendix duplicates from
 Doc.~147 are also not adopted.
-References: T0 Hadamard map, lemma and main theorem of the $\phi$-QFT and decoherence as in Doc.~147; on error suppression through locking see Doc.~401, Section~10. Clarification of
+References: T0 Hadamard map, lemma and main theorem of the $\phi$-QFT and decoherence as in Doc.~147; single run, Bernstein--Vazirani, coupling rule and error suppression through locking per Doc.~401. Clarification of
 $f$ per Doc.~190, R147.
 
 \section{Use of AI Tools}

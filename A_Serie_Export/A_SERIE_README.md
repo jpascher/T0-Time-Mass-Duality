@@ -10,7 +10,7 @@
 ## Was ist die A-Serie?
 
 Die A-Serie ist die kanonische, sachgeordnete Fassung der FFGFT. Sie fasst mehr
-als 300 Altdokumente in 49 thematisch geordneten Dokumenten zusammen — ein Thema
+als 300 Altdokumente in 52 thematisch geordneten Dokumenten zusammen — ein Thema
 an einem Ort, jede Aussage mit Schichtstatus markiert, alle Korrekturen
 eingearbeitet.
 
@@ -24,19 +24,19 @@ will, was die Theorie heute behauptet.
 
 ```
 Sources/
-  ch/                  98 Quelltexte (49 De + 49 En, *_ch.tex)
+  ch/                  104 Quelltexte (52 De + 52 En, *_ch.tex)
   pri-end/              3 Preamble-Dateien
-  wr_standalone_A4/    98 Wrapper (49 De + 49 En, kompilierfertig)
-pdf/                   98 PDFs (49 De + 49 En)
+  wr_standalone_A4/    Wrapper (52 De + 52 En, kompilierfertig)
+pdf/                   PDFs (Stand vor der Überarbeitung vom 26.12.2026)
 python/
-  A_Serie_Skripte/     49 Prüfskripte (.py)
+  A_Serie_Skripte/     51 Prüfskripte (.py) und zwei Serienprüfungen
 README.md
 CHANGELOG.md
 ```
 
 ---
 
-## Blockstruktur (49 Dokumente)
+## Blockstruktur (52 Dokumente)
 
 ```
 Block 0  A010–A095   Grundlage
@@ -82,7 +82,7 @@ Block 2  A200–A250   Methodik und Bilanz
          A240 Abgrenzung: SM, GR, externe Rahmen
          A250 Verweistabelle: A-Serie und Altbestand
 
-Block 3  A260–A273   Erweiterungen
+Block 3  A260–A284   Erweiterungen
          A260 Casimir-Effekt
          A261 Skalenhierarchie: ξ → Massen → α → E₀
          A262 c-Konvention: E = mc² = E = m
@@ -95,6 +95,9 @@ Block 3  A260–A273   Erweiterungen
          A271 Landauer und die Phasenraum-Buchhaltung
          A272 Träger und Information
          A273 Die Rechenkugel
+         A280 Landauer: Phasenraum-Buchhaltung (erweitert)
+         A283 Thermodynamik in der FFGFT
+         A284 Messung, Projektion und Probabilismus
 ```
 
 ---
@@ -185,7 +188,7 @@ Vollständige Zuordnung: A250.
 ## Prüfskripte
 
 ```
-python/A_Serie_Skripte/a???_*.py   (49 Skripte)
+python/A_Serie_Skripte/a???_*.py   (51 Skripte)
 ```
 
 Ausführung mit Python 3.10+. Alle Kernaussagen liefern `BESTANDEN`.

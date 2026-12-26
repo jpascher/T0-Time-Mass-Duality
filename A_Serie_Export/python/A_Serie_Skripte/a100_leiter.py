@@ -26,12 +26,12 @@ def main():
     faelle = [("m_mu/m_e",   Fraction(12, 5),   -0.5,       MMU / ME),
               ("m_tau/m_mu", Fraction(125, 144), -1.0 / 3,  MTAU / MMU),
               ("m_tau/m_e",  Fraction(25, 12),  -5.0 / 6,   MTAU / ME)]
-    soll = [(207.85, 206.77, 0.52), (16.992, 16.817, 1.04), (3532, 3477, 1.57)]
+    soll = [(207.85, 206.77, 0.52), (16.992, 16.817, 1.04), (3532, 3477, 1.56)]
     print("   %-12s %10s %10s %10s %10s" % ("", "Leiter", "PDG", "Abw. %", "Doku"))
     for (name, r, p, pdg), (dl, dp, da) in zip(faelle, soll):
         wert = float(r) * XI ** p
         abw = 100 * (wert - pdg) / pdg
-        stimmt = abs(abw - da) < 0.02
+        stimmt = abs(abw - da) < 0.006
         ok = ok and stimmt
         print("   %-12s %10.4f %10.4f %+10.2f %10.2f  %s"
               % (name, wert, pdg, abw, da, "ok" if stimmt else "ABWEICHUNG"))
@@ -75,7 +75,7 @@ def main():
     print("      gescheitert. Er wird NICHT durch einen freien Exponenten")
     print("      gerettet.")
 
-    print("\nVERDOPPLUNG IST ARITHMETISCH ERZWUNGEN")
+    print("\nSUMMENREGEL IST ARITHMETISCH ERZWUNGEN, DER FAKTOR 1,98 GEMESSEN")
     a1 = 100 * (float(Fraction(12, 5)) * XI ** -0.5 - MMU / ME) / (MMU / ME)
     a2 = 100 * (float(Fraction(125, 144)) * XI ** (-1.0/3) - MTAU / MMU) / (MTAU / MMU)
     a3 = 100 * (float(Fraction(25, 12)) * XI ** (-5.0/6) - MTAU / ME) / (MTAU / ME)

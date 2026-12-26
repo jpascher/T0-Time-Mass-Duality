@@ -18,14 +18,15 @@ assert abs(np.sqrt(0 + m**2) - m) < 1e-10, "Ruheenergie E=m falsch"
 # Phasenakkumulation: e^(i*2*pi*n) für n Windungen
 import cmath
 n_wind = 1  # eine Windung
-phase_1turn = cmath.exp(1j * 2 * np.pi * n_wind)
-phase_2turn = cmath.exp(1j * 2 * np.pi * 2 * n_wind)
+phase_1turn = cmath.exp(1j * 2 * np.pi * n_wind / 2)      # Spinor: exp(i phi/2)
+phase_2turn = cmath.exp(1j * 2 * np.pi * 2 * n_wind / 2)
+assert abs(phase_1turn + 1) < 1e-12 and abs(phase_2turn - 1) < 1e-12
 print(f"\nSpin aus Wicklung:")
 print(f"  Phase nach 1 Windung: {phase_1turn:.4f} (soll -1 für Spinor)")
 print(f"  Phase nach 2 Windungen: {phase_2turn:.4f} (soll +1 = Ausgangszustand)")
-# Spinor braucht 4pi für Ausgangszustand -> e^(i*4*pi) = 1
-phase_spinor_1 = cmath.exp(1j * 2 * np.pi)   # -1 für Spinor (2pi)
-phase_spinor_2 = cmath.exp(1j * 4 * np.pi)   # +1 nach 4pi
+# Spinor braucht 4pi für Ausgangszustand -> e^(i*4*pi/2) = 1
+phase_spinor_1 = cmath.exp(1j * 2 * np.pi / 2)   # -1 für Spinor (2pi)
+phase_spinor_2 = cmath.exp(1j * 4 * np.pi / 2)   # +1 nach 4pi
 assert abs(phase_spinor_2 - 1) < 1e-10, "720°-Symmetrie falsch"
 print(f"  Nach 4pi (720°): {phase_spinor_2:.4f} = +1 ✓")
 

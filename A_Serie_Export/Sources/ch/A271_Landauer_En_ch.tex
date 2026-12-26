@@ -28,8 +28,9 @@ statistical mechanics (its own level, its own accounting).
 \bigskip
 
 \begingroup\small\noindent
-\textbf{Layer markings.} \textbf{[SETZUNG]} declared starting point (German corpus token:
-[SETZUNG]) --- \textbf{[B]} derived algebraically/mathematically from declared foundations
+\textbf{Layer markings.} \textbf{[SETZUNG]} declared starting point (posit, not derived)
+--- \textbf{[B]} derived algebraically/mathematically from declared foundations, or
+calculated from them
 --- \textbf{[Q]} source --- external primary source or measured value --- \textbf{[S]}
 plausibility sketch --- \textbf{[H]} open research question.
 
@@ -38,12 +39,66 @@ plausibility sketch --- \textbf{[H]} open research question.
 \bigskip
 
 \begingroup\small\noindent
-\textbf{Check script.} \texttt{a271\_landauer.py} (checks 1--10). Every
+\textbf{Check script.} \texttt{a271\_landauer.py} (checks 1--13). Every
 numerical statement in this document is backed there by assertions. Check~7: state
 count in the colloid region; check~8: analogue case with declared $\delta x$.
 \par\endgroup
 
 \bigskip
+
+% ===================== QUESTION =====================
+\section*{Question and answer}
+\addcontentsline{toc}{section}{Question and answer}
+
+\textbf{The widespread misreading.} Landauer's principle is commonly read as follows:
+erasing one bit costs at least $k_B T \ln 2$ --- because information has energy, because a
+bit carries a physical minimum price, because entropy and information are the same
+thing. From this it is then concluded: the more information is processed, the more
+energy it costs; whoever computes frugally pays less; whoever erases a lot pays more.
+This reading is standard in large parts of computer science, cognitive science and
+popular physics.
+
+\textbf{[Q]} \textbf{What Landauer actually wrote.} The decisive sentence stands in §\,1,
+before any entropy calculation begins:
+\begin{quote}
+\itshape “In most instances a computer pushes information around in a manner that is
+independent of the exact data which are being handled, and is only a function of the
+physical circuit connections.” \upshape [B1], §\,1
+\end{quote}
+
+And the naive energy argument --- “a degree of freedom carries $kT$ of thermal energy,
+therefore a bit costs $kT$” --- he dismisses himself immediately afterwards:
+\begin{quote}
+\itshape “This argument does not make it clear that the signal energy must actually be
+dissipated.” \upshape [B1], §\,1
+\end{quote}
+
+The thermodynamic bill depends on the \emph{circuit connections} --- the wiring, the
+construction of the computer --- not on the data, not on the program, not on the content
+of the bits. No energy can be assigned to an information bit; energy dissipates in the
+hardware element that is clocked, because the wiring switches it. That is Landauer's
+actual statement.
+
+\textbf{Why this is so often misread.} Landauer writes for engineers who know computer
+architecture. “Degree of freedom associated with the information” means, in technical
+English, the component that serves to store the information. Anyone reading without that
+background hears: information has a degree of freedom, therefore an energy. That is
+precisely the misunderstanding Landauer wanted to refute.
+
+\textbf{[B]} \textbf{The central conclusion.} The Landauer formula yields no amount of
+energy for information --- not even when it is applied to the physical bit. It gives the
+price of a region reduction of a \emph{concrete component} under \emph{concrete
+conditions} (quasistatic, uniform distribution, two-state system with particular
+switching kinetics). Which component, which kinematics, which conditions --- that is laid
+down in the wiring, not in the bit. The same logical operation on different hardware
+costs different amounts. The qubit shows that even “one bit” is not an unambiguous
+physical unit. The formula describes physics --- but not the physics of information; it
+describes the physics of hardware elements that are clocked.
+
+\textbf{What this document does.} It lays bare the phase-space accounting behind
+Landauer's argument --- region reduction, Liouville, the bath as volume recipient --- and
+shows at every step: the calculation counts regions of physical elements, it reads no
+content.
 
 % ===================== 1 =====================
 \section{The region comes first}
@@ -125,8 +180,24 @@ about this: it measures how many clock cycles are used for computations at the
 descriptive level --- but at idle the clock transitions keep running. The
 thermodynamic difference between high and low utilisation is small as long as no
 physical parts are actually switched off. Clock gating, power gating --- these are
-hardware decisions at level~1, not program decisions. The hardware determines the
-cost --- not the program.
+hardware decisions at level~1, not program decisions. The hardware determines the cost --- not the program.
+
+This is Landauer's sentence about the \emph{circuit connections}. The clocking couples
+the elements to the bath and sets the switching kinetics in motion --- but it does not
+change which elements are connected bijectively or non-bijectively. That is fixed by the
+wiring, before every clock cycle, independently of what is being computed.
+
+\textbf{[B]} It follows directly: no energy can be assigned to an information bit --- only
+to the hardware element that is clocked. The energy dissipates because the element
+switches, not because the bit carries a particular content, has a truth value or is read
+at all. The element switches because the wiring prescribes it --- independently of the
+data. The thermodynamic bill is blind to content; it knows only the element and its
+switching state.
+
+\textbf{[Q]} Landauer also states that his class-1 devices can hold information
+\emph{without} dissipation --- dissipation arises only \emph{when switching} ([B1], §\,2).
+Anyone coming from computer engineering reads this correctly at once: the degree of
+freedom belongs to the physical component, not to the bit as an abstract object.
 
 \textbf{[B]} \textbf{Level 3 --- description.} The program, the computation, an AI
 controller may decide which hardware is used --- switch off parts, choose routes,
@@ -186,7 +257,24 @@ different things with different units.
 \textbf{[Q]} \textbf{What Landauer actually said in 1961} [B1]: he wrote explicitly
 “logically irreversible” --- logically, not physically irreversible. He meant a
 map in which different logical input states lead to the same logical output state.
-That is a statement about descriptions.
+That is a statement about descriptions. At the same time he
+speaks throughout of \emph{devices}, that is of components: for him the many-to-one map
+is always already thought of as a property of hardware. The assumption that permits
+this is stated after the two quotations.
+
+In his abstract he puts it as follows:
+\begin{quote}
+\itshape “It is argued that computing machines inevitably involve devices which perform logical
+functions that do not have a single-valued inverse. This logical irreversibility is
+associated with physical irreversibility and requires a minimal heat generation, per
+machine cycle, typically of the order of $kT$ for each irreversible function.” \upshape [B1], Abstract
+\end{quote}
+
+And in §\,3 he specifies:
+\begin{quote}
+\itshape “We shall call a device logically irreversible if the output of a device does not
+uniquely define the inputs.” \upshape [B1], §\,3
+\end{quote}
 
 \textbf{[B]} \textbf{And therefore, taken by itself, it is not a physical condition.} What
 is sufficient for heat production is solely the \textbf{non-bijectivity of the
@@ -287,9 +375,9 @@ has one hard property, \textbf{Liouville's theorem} [B2]:
 Deforming, displacing, stirring --- yes. Shrinking --- never.
 \end{quote}
 
-A refinement: Liouville holds exactly only for the closed system \emph{without} a
-bath. For the subsystem “bit” alone --- once coupled to the bath --- it no longer
-holds. Only the total system bit${}+{}$bath is closed; for that total the volume
+A refinement: for the bit alone, Liouville holds exactly only as long as the bit is
+closed, that is \emph{without} a bath. For the subsystem “bit” once coupled to the
+bath it no longer holds. Only the total system bit${}+{}$bath is closed; for that total the volume
 is preserved, while the bit subregion may shrink at the expense of the bath
 region.
 
@@ -382,9 +470,17 @@ orthogonal states in a region $\Gamma$ of a system with $f$ degrees of freedom i
 \[
   N_{\max} \;=\; \Gamma / h^f \qquad \text{[B7]}
 \]
-\emph{(check script, check 7: colloid in a 1\,\textmu m trap, roughly $7.9\times10^{9)}$
+\emph{(check script, check 7: colloid in a 1\,\textmu m trap, roughly $7.9\times10^{9}$
 orthogonal states --- the “2” of the experiment is a coarse choice, not something
-fundamental}.
+fundamental)}.
+
+The calculation takes one spatial direction with the thermal momentum width:
+\[
+  N \;=\; \frac{L\,\sqrt{2\pi m k_B T}}{h} .
+\]
+With $L = 1$\,\textmu m, $T = 300$\,K and a silica sphere of 1\,\textmu m diameter
+($\varrho = 2000$\,kg/m$^3$, $m = 1.05\times10^{-15}$\,kg) one obtains
+$N = 7.9\times10^{9}$.
 
 \subsection{Fundamental versus emergent two-valuedness}
 
@@ -424,9 +520,12 @@ region Z is freely choosable. What meaning one assigns to them
 
 \begin{quote}
 \textbf{[B]} \textbf{Region reduction costs the same for every assignment --- regardless of
-how one interprets the regions.} There is no thermodynamic detector of content or
-of truth.
-\end{quote}
+how one interprets the regions.} There is no thermodynamic detector of content or of truth. \end{quote}
+
+Only the statistics of occupation enters: if the regions are unequally occupied, the
+Gibbs form (Section~\ref{sec:counting}) puts the entropy of the source in nat in the
+place of $\ln 2$, and the bound drops to $k_B T\,H$ (A272). What the regions are called
+does not enter even then.
 
 In the same language: a non-terminating computation dissipates energy without
 bound and has no truth value while doing so. Energy turnover and semantic validity
@@ -476,8 +575,37 @@ is many-to-one: many different input states land on the same output. The 63
 discarded bits are logically gone, but physically their trace still sits somewhere
 in the transistor states --- only no longer reconstructible from the result.
 Exactly this non-reconstructibility, the correlation between input and output that
-is no longer contained in the result, goes as heat into the lattice. Not the
-silicon, but the forgetting of the correlation.
+is no longer contained in the result, goes as heat into the lattice. Not the silicon, but the forgetting of the correlation.
+
+\textbf{[Q]} In §\,4 Landauer calls this the physical \emph{many-into-one} mapping:
+\begin{quote}
+\itshape “Hence the physical ‘many into one’ mapping, which is the source of the entropy
+change, need not happen in full detail during the machine cycle which performed the
+logical function. But it must eventually take place, and this is all that is relevant
+for the heat generation argument.” \upshape [B1], §\,4
+\end{quote}
+
+The language of correlations comes from Bennett [B3]: the transistors --- the elements in
+Landauer's sense --- still carry the trace of which input states set them. In his summary
+Landauer calls this “unnecessary details of the computer's past history” --- meaning the
+states of the elements that led to the result, not a sequence in time. It is the elements
+that have forgotten which inputs they had.
+
+\textbf{[Q]} \textbf{Dynamics is the vehicle.} The entropy accounting alone is not enough.
+In his summary Landauer states this explicitly:
+\begin{quote}
+\itshape “The information-bearing degrees of freedom of a computer interact with the thermal
+reservoir represented by the remaining degrees of freedom. This interaction plays two
+roles. First of all, it acts as a sink for the energy dissipation involved in the
+computation. [\ldots] Secondly, the interaction acts as a source of noise causing
+errors.” \upshape [B1], Summary
+\end{quote}
+
+The coupling of the information-bearing degrees of freedom to the heat bath is the
+physical mechanism --- without switching kinetics no heat flows, whatever the region
+accounting says. That is why Landauer devotes §\,5 to a detailed analysis of the switching
+kinetics: relaxation time $\tau_0$, switching time $\tau_s$, Boltzmann error.
+Thermodynamics gives the lower bound; dynamics is the vehicle that enforces it.
 
 \textbf{[B]} \textbf{The act of forgetting is content-neutral.} A processor computing
 $2+2=4$ and one computing $2+2=5$ switch the same number of transistors, discard
@@ -596,7 +724,7 @@ correction operations. All of this runs on, cycle by cycle, for every logical
 qubit, even when no gate operation is taking place.
 
 \textbf{[Q]} \textbf{Decoherence time as the DRAM analogue.} A superconducting qubit
-typically has $T_2 \sim 100\,\text{\textmu s}$ [B16] --- after which the phase
+(for instance in a processor such as [B16]) keeps its phase only briefly, taken here as $T_2 \sim 100\,\text{\textmu s}$ in order of magnitude --- after which the phase
 information is distributed in the bath. That is roughly 640 times shorter than a
 DRAM refresh interval of 64\,ms, but qualitatively different: DRAM loses
 information slowly and steadily, the qubit loses it exponentially fast, and the
@@ -620,8 +748,10 @@ qubit it cannot (no-cloning theorem [B14]). Decoherence and Landauer erasure are
 different processes with the same thermodynamic mechanism.
 
 \textbf{Content-neutral as always.} Decoherence does not distinguish between a
-qubit carrying one quantum state and one carrying another. It destroys both
-equally fast. The thermodynamic price of quantum computing does not attach to the
+qubit carrying one quantum state and one carrying another. It destroys both equally fast. Strictly
+speaking, the rate depends on the orientation of the state relative to the coupling
+axis (relaxation $T_1$, dephasing $T_2$) --- a property of the physics, not of the
+meaning. The thermodynamic price of quantum computing does not attach to the
 content --- it attaches to the physics of the system.
 
 \textbf{[H]} \textbf{Open question.} For the classical computer the continuous entropy
@@ -668,9 +798,15 @@ Thermodynamic lower bound:
 AA ---+\\
 AB ---+---> Z\ \ \ \ \ \ 4 input regions -> 2 output regions\\
 BA ---+\ \ \ \ \ \ \ \ \ \ \ \ \ volume shrinks => the bath pays\\
-BB -------> Z
+BB -------> Z'
 \end{minipage}
 \end{center}
+
+What counts for the cost is how many input regions coincide: three equally large
+regions land on Z, one stays by itself on Z$'$. With equal occupation this gives on
+average $\tfrac34\,k_B T\ln 3 \approx 0.82\,k_B T$ \emph{(check script, check 12)}; the
+bare counting ratio $\ln(4/2) = 0.69$ holds only if two input regions each fall onto
+one output region.
 
 Traditionally such maps are called “irreversible gates” (AND, OR, ERASE) ---
 physically they are \textbf{non-bijective region maps}. Again: whether they are
@@ -716,8 +852,8 @@ across 1.4 billion cubic kilometres. Liouville is satisfied: not a drop is lost.
 But: which glass it was --- A or B --- is distributed so finely in the ocean's
 noise that no real instrument can ever extract it again. Not because the
 information were annihilated (it sits in every current, every temperature
-gradient), but because the resolution limit of every real observer lies ten orders
-of magnitude below the signal.
+gradient), but because the signal lies ten orders of
+magnitude below the resolution limit of every real observer.
 
 And: afterwards, under the same external conditions, the sea cannot offer the same
 representational capacity for the two glasses. It can no longer display them
@@ -730,13 +866,53 @@ because the sea had to absorb the volume, and heat flowed for it.
 \subsection{The orders of magnitude}
 
 \textbf{[Q]} \emph{(check script, checks 2--3)} A real CMOS switching event lies at
-${\sim}10^{-17}$--$10^{-16}$\,J --- four to five orders of magnitude above
-Landauer. All bit erasures in the world taken together would have Landauer costs
+${\sim}10^{-17}$--$10^{-16}$\,J --- $3.5\times10^{3}$ to
+$3.5\times10^{4}$ times the Landauer bound, that is three and a half to four and a
+half orders of magnitude above it. All bit erasures in the world taken together would have Landauer costs
 in the watt to kilowatt range (depending on the assumed global erasure rate,
 declared in the script); in fact data centres consume some tens of gigawatts [B8]
 --- a factor of $10^{7}$--$10^{10}$. In every real machine the bound is invisible;
-it is a lower bound imposed by natural law, the remainder is engineering loss
-($CV^2$ recharging, leakage currents, data transport).
+it is a lower bound imposed by natural law, the remainder is engineering loss ($CV^2$ recharging, leakage currents, data transport).
+
+\textbf{[Q]} \textbf{The distance depends on the realisation.} The lower bound holds
+universally --- but how far the real dissipation lies above it depends on the physical
+realisation of the bit. This is not a weakness of the theory but Landauer's own statement:
+\begin{quote}
+\itshape “Actual devices which are far from minimal in size and operate at high speeds will be
+likely to require a much larger energy dissipation to serve the purpose of erasing the
+unnecessary details of the computer’s past history.” \upshape [B1], Summary
+\end{quote}
+
+Three examples show the range:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Single spin} --- one single degree of freedom, coupling to the phonon bath
+        through spin--lattice relaxation, barrier through Zeeman splitting. This
+        realisation is closest to the bound.
+  \item \textbf{DRAM capacitor} --- roughly $2\times10^{5}$ electrons jointly realise one bit
+        (assumption: 30\,fF at 1\,V). The leakage current is continuous; a single recharge
+        with $\tfrac12 CV^2 = 1.5\times10^{-14}$\,J already lies at $5\times10^{6}$ times the
+        Landauer bound \emph{(check script, check 11)}. The realisation determines the
+        distance to the bound.
+  \item \textbf{Magnetic domain} --- collective state of the order of $10^{6}$ spins, with
+        domain-wall motion as the switching mechanism. The bound $k_B T \ln 2$ holds as a
+        lower limit; the actual costs depend on the domain geometry and the wall mobility.
+\end{itemize}
+The claim “$k_B T \ln 2$ per bit” describes the \emph{lower bound} of a single region
+reduction in the quasistatic limit --- not the real dissipation of any concrete system. How
+much a real bit costs depends on the wiring, the geometry and the switching kinetics of the
+component --- exactly on what Landauer calls the \emph{physical circuit connections}.
+
+\textbf{[H]} \textbf{The actual lower bound is hard to pin down.} $k_B T \ln 2$ holds for the
+classical two-state region reduction --- but whether that is the smallest possible physical
+realisation of a bit remains open. The qubit demonstrates this: it uses the same physical
+degree of freedom as a classical spin ($\mathcal{H} = \mathbb{C}^2$) but carries a continuous
+complex amplitude --- more than 1 classical bit in the same physical structure. Only 1 bit of
+it can be read out, because $\mathbb{C}^2$ has only two orthogonal states
+(Section~\ref{sec:counting}). What counts as the “minimal realisation of a bit” depends on
+how one counts bits --- and that is a descriptive decision, not a physical boundary. With
+unequal occupation the bound, $k_B T\,H$, already lies lower according to the Gibbs form;
+whether for the equally occupied bit there is an absolute thermodynamic lower bound
+\emph{below} $k_B T \ln 2$ is an open question.
 
 \textbf{[S]} \textbf{The world-ocean image.} The bit volume that tips into the bath during
 the region reduction stands in so extreme a disproportion to the bath (1 degree of
@@ -790,7 +966,7 @@ itself. The second law is thereby preserved, but the justification is sharper: n
 In summary: Landauer is grounded \textbf{ontologically} by Liouville. The
 \textbf{irreversibility} is statistical, not ontologically absolute --- for a
 demon with complete knowledge it would be liftable. For every real observer,
-however, the resolution limit lies so far below the signal that the statistical
+however, the signal lies so far below the resolution limit that the statistical
 irreversibility is practically absolute. Both must be said.
 
 \subsection{The single-particle experiments}
@@ -802,7 +978,11 @@ dissipation \emph{(check script, check 9)}. They work in the quasistatic limitin
 smallest possible bath, extremely slow processes --- in order to come anywhere near
 the bound at all. A real computer erases bits in a nanosecond into the world ocean,
 in a storm: the stirring dominates everything, the bound lies ten orders of
-magnitude below the noise.
+magnitude below the noise. The ten orders of magnitude are the time ratio of
+10--40\,s to 1\,ns in the $B/\tau$ form with an unchanged constant $B$
+\emph{(check script, check 13)}; a single CMOS switching event, at
+$3.5\times10^{3}$ to $3.5\times10^{4}$ times the bound, lies closer to it because its
+$B$ is much smaller than that of the colloid.
 
 \textbf{Three declared points of scepticism} (objections to the evidential force
 of the experiments, not to the principle --- the principle rests on
@@ -882,6 +1062,7 @@ Region reduction $\Rightarrow \Delta S = -k_B \ln(W_{A+B}/W_Z)$ & \textbf{[B]} \
 Liouville's theorem & \textbf{[B]} \\
 Non-bijectivity of the region map is sufficient, not logical irreversibility & \textbf{[B]} \\
 A closed system cannot erase & \textbf{[B]} \\
+Energy belongs to the clocked hardware element, not to the information bit & \textbf{[B]} \\
 Landauer bound $Q \ge k_B T \ln 2$ & \textbf{[B]} \\
 Numerical value $2.87\times10^{-21}$\,J at 300\,K & \textbf{[B]} \\
 Counting base $=$ orthogonality, not energy & \textbf{[B]} \\
@@ -896,6 +1077,7 @@ DRAM ${\sim}1.12\times10^{5}$ refresh cycles per hour (32\,ms) & \textbf{[B]} \\
 No-cloning theorem & \textbf{[B]} \\
 $T_2 \sim 100\,\text{\textmu s}$ for superconducting qubits & \textbf{[Q]} \\
 Minimum price for maintaining coherence & \textbf{[H]} \\
+Lower bound below $k_B T \ln 2$ (minimal realisation of a bit) & \textbf{[H]} \\
 Volume-preserving maps: no lower bound & \textbf{[B]} \\
 Volume-reducing maps: the bath pays & \textbf{[B]} \\
 Epistemic vs.\ ontological: correlations remain & \textbf{[B]} \\
@@ -904,18 +1086,47 @@ Sagawa--Ueda term $k_B T\,I$ & \textbf{[Q]} \\
 \end{longtable}
 \end{center}
 
-\textbf{Balance of the table:} 19$\times$ \textbf{[B]} (algebraic/mathematical from
+\textbf{Balance of the table:} 20$\times$ \textbf{[B]} (algebraic/mathematical from
 declared foundations) $\cdot$ 2$\times$ \textbf{[Q]} (external primary source or measured
-value) $\cdot$ 3$\times$ \textbf{[SETZUNG]} (declared starting points) $\cdot$ 1$\times$ \textbf{[H]}
-(open research question) $=$ 25 entries.
+value) $\cdot$ 3$\times$ \textbf{[SETZUNG]} (declared starting points) $\cdot$ 2$\times$ \textbf{[H]}
+(open research question) $=$ 27 entries.
 
 % ===================== APPENDIX =====================
 % ===================== SOURCES =====================
 % ===================== CONVENTION =====================
+\section{Unit check}
+
+In natural units ($\hbar=c=\varepsilon_0=1$, together with $k_B=1$) temperature has the
+dimension of an energy, and entropy is a pure number. In SI, $k_B$ (J/K) alone carries
+the conversion between counting and heat.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+\midrule
+$S=k_B\ln W$ & $1$ & J/K \\
+$Q\ge k_BT\ln(W_{\text{b}}/W_{\text{a}})$ & $E$ & (J/K)$\cdot$K $=$ J \\
+$dS=\delta Q/T$ & $E/E=1$ & J/K \\
+$N_{\max}=\Gamma/h^f$ & $(E^{-1}\!\cdot E)^f=1$ & (J\,s)$^f$/(J\,s)$^f$ $=1$ \\
+$N=L\sqrt{2\pi mk_BT}/h$ & $E^{-1}\sqrt{E\cdot E}=1$ & m$\cdot$(kg\,m/s)/(J\,s) $=1$ \\
+$W\approx k_BT\ln2+B/\tau$ & $E+1/E^{-1}=E$ & J $+$ (J\,s)/s $=$ J \\
+$U_{\text{rms}}=\sqrt{4k_BTRB}$ & $\sqrt{E\cdot1\cdot E}=E$ & $\sqrt{\text{J}\,\Omega/\text{s}}=$ V \\
+$W_{\text{ext}}\le-\Delta F+k_BT\,I$ & $E$ & J ($I$ in nat, dimensionless) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All formulae balance. The letter $B$ stands for two different quantities: in $B/\tau$
+for the dissipation constant of the process (J\,s), in Johnson--Nyquist noise for the
+bandwidth (1/s). $W$ denotes a number of states in $\ln W$, but work in
+$W\approx k_BT\ln2+B/\tau$ and in $W_{\text{ext}}$.
+
 \section{Use of AI tools}
 
 This document was produced with the aid of AI-assisted tools. The questions, the
-stipulations and all decisions of content are the author's; the tools draft the
+posits and all decisions of content are the author's; the tools draft the
 prose, check the arithmetic and produce the verification scripts. Responsibility
 for content and for errors rests entirely with the author. The full wording is
 given in A010.
@@ -923,7 +1134,7 @@ given in A010.
 \section{Check script}
 
 \begin{itemize}
-  \item \texttt{python/A\_Serie\_Skripte/a271\_landauer.py} (checks 1--10)
+  \item \texttt{python/A\_Serie\_Skripte/a271\_landauer.py} (checks 1--13)
 \end{itemize}
 
 \section{What remains open}
@@ -933,8 +1144,11 @@ maintaining quantum coherence --- independently of the quality of error correcti
 --- is an open question of quantum thermodynamics [B17].
 
 \textbf{Second.} The continuous entropy current of a physical computer as a
-function of clock frequency, bit width and logical irreversibility is not settled
-in the literature.
+function of clock frequency, bit width and logical irreversibility is not settled in the literature.
+
+\textbf{Third.} Whether for the equally occupied bit there is a thermodynamic lower bound
+below $k_B T \ln 2$ depends on what counts as the minimal physical realisation of a bit, and
+is open.
 
 \section{Supersedes}
 

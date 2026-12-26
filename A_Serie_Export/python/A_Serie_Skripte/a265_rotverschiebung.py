@@ -21,6 +21,8 @@ check("E_H = 1,425e-33 eV, c/R* = 66,82 km/s/Mpc", abs(E_H/eV-1.425e-33)<1e-36 a
 T=(8*math.pi)**.25*xi**2.5*m_e*c**2/k_B
 check("T_CMB aus derselben Potenz von xi: 2,7255 K", abs(T-2.72548)<.00057, f"{T:.5f} K")
 check("m_e c^2/(k_B T_CMB) = 2,176e9", abs(m_e*c**2/(k_B*2.72548)/2.176e9-1)<5e-4 and abs(xi**-2.5/(8*math.pi)**.25/2.176e9-1)<5e-4)
+E_P=math.sqrt(hbar*c**5/6.6743e-11)
+check("Planck-Anker: E_H = (2/15) xi^(31/2) E_P, 1,3 % kleiner", abs(2/15*xi**15.5*E_P/E_H-0.987)<.001, f"{2/15*xi**15.5*E_P/eV:.3e} eV")
 hier=os.path.dirname(os.path.abspath(__file__)); t=os.path.join(hier,"..","..","..","2","python","Dok280_Skripte","verlauf_419_tafel.json")
 if os.path.exists(t):
     d=json.load(open(t)); halb=math.pi*c/1000/H*Mpc/(c*365.25*86400)/1e9

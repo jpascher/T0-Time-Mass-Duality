@@ -31,4 +31,19 @@ alpha = xi*E0**2
 print(f"alpha = xi*(E0/MeV)^2 = {alpha:.6f}, 1/alpha = {1/alpha:.4f} (exp 137.036)")
 assert abs(1/alpha - 137.036)/137.036 < 0.001
 
+# Merksatz: X_SI = X_nat * hbar^(n_kg-n) * c^(n_m-2 n_kg), n = n_kg - n_m - n_s
+def rueck(kg, m, s):
+    n = kg - m - s
+    a, b = kg - n, m - 2*kg
+    assert (a+n, 2*a+b+2*n, -a-b-2*n) == (kg, m, s)
+    return n, a, b
+for name, dim, soll in [("Masse", (1, 0, 0), (1, 0, -2)), ("Laenge", (0, 1, 0), (-1, 1, 1)), ("Zeit", (0, 0, 1), (-1, 1, 0)),
+                        ("Kraft", (1, 1, -2), (2, -1, -1)), ("Energiedichte", (1, -1, -2), (4, -3, -3)), ("G", (-1, 3, -2), (-2, 1, 5))]:
+    assert rueck(*dim) == soll, name
+    print(f"{name}: n, a, b = {rueck(*dim)}")
+# xi = 2 m sqrt(G/(hbar c)), G = xi^2 hbar c/(4 m^2)
+m_P = np.sqrt(hbar*c/G); m = xi/2*m_P
+print(f"m = xi/2 m_P = {m:.4e} kg, G = xi^2 hbar c/(4 m^2) = {xi**2*hbar*c/(4*m**2):.4e}")
+assert abs(2*m*np.sqrt(G/(hbar*c))/xi - 1) < 1e-12 and abs(m - 1.451e-12) < 1e-15
+
 print("\nAlle Checks bestanden.")

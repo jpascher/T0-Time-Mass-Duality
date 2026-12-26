@@ -37,6 +37,13 @@ print(f"\nm_mu/m_e (gemessen) = {ratio_exp:.4f}")
 print(f"Korrekturfaktor K_frak kürzt sich heraus: ✓")
 
 # 4. K_frak-Korrektur für Absolutwerte
+al = 1/137.036
+c_e, c_mu, c_tau = 3*math.sqrt(3)/(2*math.pi*al**.5), 9/(4*math.pi*al), 27*math.sqrt(3)/(8*math.pi*al**1.5)
+print(f"\nKoeffizienten: c_e = {c_e:.3f}, c_mu = {c_mu:.2f}, c_tau = {c_tau:.0f}; mu/e = {c_mu/c_e/math.sqrt(xi):.0f}, tau/mu = {c_tau/c_mu/math.sqrt(xi):.0f}")
+assert abs(c_mu/c_e/math.sqrt(xi) - 878) < 1 and abs(c_tau/c_mu/math.sqrt(xi) - 2634) < 1
+geschl = (27*math.sqrt(3)/(8*math.pi**2))**0.4 * xi**2.2 / K_frak
+print(f"Geschlossene Form: alpha = {geschl:.2e} (1/alpha = {1/geschl:.1e}), nicht 1/137")
+assert abs(geschl - 2.45e-9) < 0.02e-9
 E0_korr = E0_geom * (1 + (E0_xi - E0_geom)/E0_geom)
 print(f"\nK_frak = {K_frak:.6f}")
 

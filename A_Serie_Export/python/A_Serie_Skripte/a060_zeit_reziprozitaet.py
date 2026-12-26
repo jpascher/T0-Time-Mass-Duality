@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """a060_zeit_reziprozitaet.py -- Pruefskript zu A060.
-Behauptungen: T*E=1 folgt aus T~*m=1; d_1=100*xi=1/75; Modenperioden sind
-kommensurabel. Standardbibliothek."""
+Behauptungen: T*E=1 folgt aus T~*m=1; d_1=100*xi=1/75 ist das groesste
+Inkrement; untere Zeitschranke tau_0=xi*t_P; Modenperioden sind kommensurabel. Standardbibliothek."""
 from fractions import Fraction
 
 XI = Fraction(4, 30000)
@@ -24,12 +24,30 @@ def main():
     print("   ausdruecklich NICHT die Heisenberg-Relation, die eine Schranke")
     print("   ueber Streuungen ist und keine Gleichung ueber Einzelwerte.")
 
-    print("\nPRUEFUNG 2  kleinstes Inkrement d_1 = 100*xi")
+    print("\nPRUEFUNG 2  erstes Inkrement d_1 = 100*xi, danach fallend")
     d1 = 100 * XI
     print("   100*xi = %s = %.10f" % (d1, float(d1)))
     g2 = (d1 == Fraction(1, 75))
     ok = ok and g2
     print("   d_1 == 1/75 :", "BESTANDEN" if g2 else "FEHLGESCHLAGEN")
+
+    x, ds = XI, []
+    for _ in range(12):
+        ds.append(100 * x)
+        x = x * (1 - 100 * x)
+    fallend = all(ds[i] > ds[i + 1] > 0 for i in range(len(ds) - 1))
+    ok = ok and fallend
+    print("   d_1..d_3 = " + ", ".join("%.6f" % float(d) for d in ds[:3]))
+    print("   Inkremente fallen monoton, d_1 ist das groesste :",
+          "BESTANDEN" if fallend else "FEHLGESCHLAGEN")
+    t_P, E_P = 5.391247e-44, 1.220890e19          # s, GeV
+    tau0, Emax = float(XI) * t_P, E_P / float(XI)
+    hbar_GeVs = 6.582119569e-25
+    schluss = abs(tau0 * Emax / hbar_GeVs - 1) < 1e-5
+    ok = ok and schluss
+    print("   tau_0 = xi*t_P = %.3e s, E_max = E_P/xi = %.3e GeV" % (tau0, Emax))
+    print("   tau_0*E_max = hbar (xi kuerzt sich) :",
+          "BESTANDEN" if schluss else "FEHLGESCHLAGEN")
 
     print("\nPRUEFUNG 3  Kommensurabilitaet der Modenperioden")
     print("   Moden mit Massen m_k = k * m_0 haben Perioden T_k = 1/(k*m_0).")

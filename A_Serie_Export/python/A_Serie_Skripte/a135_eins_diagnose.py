@@ -62,14 +62,14 @@ def main():
     print("\nKREUZKONTROLLE  zwei Wege, ein Wert -- kein neuer Freiheitsgrad")
     print("-" * 62)
     E1 = math.sqrt(me * mmu)                       # Weg 1 (Massen)
-    p = -0.2679
-    E2 = math.sqrt(4 * math.sqrt(2) * mmu * xi ** (-p))  # Weg 2 (Geometrie)
+    E2 = math.sqrt(1 / 137.035999 / xi)            # Weg 2 (alpha = xi E0^2)
     Kfrak = 1 - 100 * xi
     print("Weg 1 E0 = %.4f, Weg 2 E0 = %.4f  -> Verhaeltnis %.5f = K_frak^-1/2"
           % (E1, E2, E2 / E1))
     g4 = im_bereich("zwei Wege == K_frak^(-1/2) (Kontrolle, kein Freiheitsgrad)",
                     E2 / E1, Kfrak ** -0.5, faktor=1.001)
-    ok = ok and g4
+    print("   Abstand zu K_frak^-1/2: %.4f %%" % (100 * abs(E2 / E1 * Kfrak ** 0.5 - 1)))
+    ok = ok and g4 and abs(E2 / E1 * Kfrak ** 0.5 - 1) < 2e-4
     print("   -> die Redundanz PRUEFT den Kern; sie fuegt ihm nichts hinzu.")
 
     print("\nFAZIT: grundlegend bleibt allein  xi  plus eine Skala.")

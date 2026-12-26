@@ -7,6 +7,7 @@ Windung und symmetrische Funktionale trennen 2/9 nicht von 1/9 und 4/9,
 Standardbibliothek."""
 import cmath
 import math
+import random
 
 R = math.sqrt(2)
 ORBIT = [1 / 9, 2 / 9, 4 / 9]
@@ -162,10 +163,46 @@ def main():
     print("   -> Winkel UND Amplitude aus einer Fuenffach-Umverteilung.")
 
     print("\nSPEZIFITAET  2/9 ist ikosaeder-spezifisch:")
-    print("   - 200 zufaellige Achsen bei 72 Grad: Leak in [0.036, 0.452],")
-    print("     KEINE trifft 2/9; nur ikosaedrische 5-fach-Achsen liefern ihn.")
-    print("   - 2/9 nur bei n=5 und 72 Grad (n=3 -> 2/5, 144 Grad -> 4/9).")
-    print("   - R_5 setzt Phase pi/2 = chi (Anschluss an den dynamischen Kanal).")
+    def matrixelement(achse, winkel, j=0):
+        """<v_j | R(achse, winkel) v_1> mit den Z_3-Fouriermoden v_j."""
+        n = math.sqrt(sum(c * c for c in achse))
+        x, y, z = (c / n for c in achse)
+        c, s = math.cos(winkel), math.sin(winkel)
+        R = [[c + x*x*(1-c), x*y*(1-c) - z*s, x*z*(1-c) + y*s],
+             [y*x*(1-c) + z*s, c + y*y*(1-c), y*z*(1-c) - x*s],
+             [z*x*(1-c) - y*s, z*y*(1-c) + x*s, c + z*z*(1-c)]]
+        w = cmath.exp(2j * math.pi / 3)
+        return sum(w ** (-j*a) * R[a][b] * w ** b
+                   for a in range(3) for b in range(3)) / 3
+
+    achsen = [(0, 1, phi), (0, 1, -phi), (1, phi, 0), (1, -phi, 0),
+              (phi, 0, 1), (phi, 0, -1)]
+    t72 = 2 * math.pi / 5
+    g = []
+    for ac in achsen:
+        p = [abs(matrixelement(ac, t72, j)) ** 2 for j in range(3)]
+        arg = math.degrees(cmath.phase(matrixelement(ac, t72)))
+        g.append(p[0])
+        print("   Achse (%5.2f,%5.2f,%5.2f): p0=%.6f p1=%.6f p2=%.6f  arg=%7.1f Grad"
+              % (*ac, *p, arg))
+        if abs(p[0] - 2/9) < 1e-9:
+            ok = ok and abs(p[1] - p1) < 1e-12 and abs(p[2] - p2) < 1e-12
+            ok = ok and abs((arg - 90 + 60) % 120 - 60) > 1
+    drei = sum(abs(q - 2/9) < 1e-12 for q in g) == 3 \
+        and sum(abs(q - 4/9) < 1e-12 for q in g) == 3
+    ok = ok and drei
+    print("   -> drei Achsen 2/9, drei 4/9 :", "BESTANDEN" if drei else "FEHLGESCHLAGEN")
+    print("      Das Argument ist nie 90 Grad (auch nicht modulo 120): chi = pi/2")
+    print("      folgt nicht aus R_5, die Verbindung ist eine Lesart.")
+    ac = achsen[0]
+    print("   n-zaehlige Reihe:", ", ".join("n=%d: %.4f" % (
+        n, abs(matrixelement(ac, 2*math.pi/n)) ** 2) for n in (2, 3, 4, 5, 6, 7)),
+        "; 144 Grad: %.4f" % abs(matrixelement(ac, 2 * t72)) ** 2)
+    rnd = random.Random(1)
+    leak = [abs(matrixelement([rnd.gauss(0, 1) for _ in range(3)], t72)) ** 2
+            for _ in range(200)]
+    print("   200 zufaellige Achsen: Leak in [%.3f, %.3f], kleinster Abstand zu 2/9: %.1e"
+          % (min(leak), max(leak), min(abs(q - 2/9) for q in leak)))
 
     print("\nZWEI ZEUGEN, EIN WERT: Koide (aus Massen, keine Geometrie) und")
     print("C_3-in-A_5 (aus Geometrie, keine Massen, kein 2/9-Input) nennen beide")

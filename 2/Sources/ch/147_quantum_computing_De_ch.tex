@@ -715,15 +715,15 @@ Winkel Alice $a=0°$, $a'=45°$; Bob $b=22{,}5°$, $b'=-22{,}5°$. Korrelator $E
 \textbf{Vergleichswerte:} Tsirelson-Schranke $2\sqrt{2} = 2.8284$; klassische Schranke $2.0$.
 
 \begin{keyresult}[Bell-Verletzung bestätigt]
-	Der gemessene CHSH-Wert $S = 2.74$ liegt $105\,\sigma$ (Kingston) über der klassischen Schranke. Lokaler Realismus ist ausgeschlossen; die erzeugte Verschränkung ist genuin. Mit 96.9\% der Tsirelson-Schranke ist dies ein für NISQ-Hardware ausgezeichnetes Resultat.
+	Der gemessene CHSH-Wert $S = 2.74$ liegt $105\,\sigma$ (Kingston) über der klassischen Schranke. Die Verschränkung auf dem Chip ist damit nachgewiesen. Einen lokalen Mechanismus schließt diese Messung allein nicht aus, weil die beiden Qubits unmittelbar nebeneinander liegen und die Auslesung viel länger dauert als das Licht von einem zum anderen braucht; das leisten die Experimente mit räumlich getrennten Messungen (Hensen et al., Nature 526, 682, 2015; Dok.~397). Mit 96.9\% der Tsirelson-Schranke ist dies ein für NISQ-Hardware ausgezeichnetes Resultat.
 \end{keyresult}
 
 \subsubsection{Abweichung von der Tsirelson-Schranke}
 
-Der gemessene Wert liegt $3{,}14\%$ unter $2\sqrt{2}$. Die mittlere Korrelator-Stärke ist $0{,}685$ statt ideal $0{,}707$ --- dies entspricht $\sim 1{,}5\%$ Gatter- und Auslesefehler (NISQ-Charakteristik). Diese Abweichung ist \textbf{Dekohärenz, nicht der $\xi$-Effekt}: Der vorhergesagte $\xi$-Effekt liegt bei zwei Qubits bei $\sim 3\times10^{-5}$ relativ ($0{,}003\%$ von $S$), rund $1000\times$ kleiner als die gemessene Lücke.
+Der gemessene Wert liegt $3{,}14\%$ unter $2\sqrt{2}$. Die mittlere Korrelator-Stärke ist $0{,}685$ statt ideal $0{,}707$ --- dies entspricht einer Fehlerwahrscheinlichkeit von $\sim 1{,}5\%$ je Paar aus Gattern und Auslesung (NISQ-Charakteristik). Die 50 Bell-Läufe bestätigen das unabhängig: Die Treue $0{,}9876$ bedeutet einen Kontrast von $0{,}975$, bei gleichem Kontrast in beiden Achsen also $S = 2{,}758$; der größte Teil der Lücke ($2{,}5\%$ von $3{,}14\%$) steckt schon in Zustandserzeugung und Auslesung, der Rest kommt mit den zusätzlichen Drehungen. Beide Achsen sind gleich stark gedämpft ($0{,}968$ und $0{,}969$). Diese Abweichung ist \textbf{Dekohärenz, nicht der $\xi$-Effekt}: Der vorhergesagte $\xi$-Effekt liegt bei zwei Qubits bei $\sim 3\times10^{-5}$ relativ ($0{,}003\%$ von $S$), rund $1000\times$ kleiner als die gemessene Lücke.
 
 \begin{important}
-	\textbf{Datenlage:} Die einzige belegte CHSH-Bestimmung ist die direkte Messung vom 28.~Mai 2026 ($S = 2.74$). Der Hardware-Validierungslauf von 2025 betraf ausschließlich die Bell-Zustands-Generierung, nicht den CHSH-Parameter.
+	\textbf{Datenlage:} Die einzige belegte CHSH-Bestimmung ist die direkte Messung vom 28.~Mai 2026 ($S = 2.74$). Der Hardware-Validierungslauf von 2025 betraf ausschließlich die Bell-Zustands-Generierung, nicht den CHSH-Parameter. Die Nachrechnung aus den Rohdaten mit Job-IDs steht in \path{python/Dok147_Skripte/pruef_147_ibm_rohdaten.py}. In der Datei \path{chsh_stage2_2026.csv} enthält die Spalte $S$ noch die zuerst falsch kombinierte Summe; maßgeblich sind die vier Korrelatoren.
 \end{important}
 
 \subsubsection{Cross-Platform-Befund zur Messbarkeit von $\xi$}
@@ -738,7 +738,8 @@ Zwei baugleiche Heron-r2-Chips unterscheiden sich im gemessenen CHSH-Wert um $0{
 \begin{enumerate}
 	\item Präpariere 73-Qubit-GHZ-Zustand: $|\text{GHZ}_{73}\rangle = (|0\rangle^{\otimes 73} + |1\rangle^{\otimes 73})/\sqrt{2}$
 	\item Wende Messwinkel an: $a \in \{0°, 90°\}$, $b \in \{45°, 135°\}$ (für $E = -\cos(a-b)$; die Winkel $0°/22.5°/45°/67.5°$ gelten nur für den Polarisationskorrelator $\cos 2(a-b)$)
-	\item Berechne paarweise Korrelationen $E(a_i, b_j)$ für alle Paare
+	\item Miss die übrigen 71 Qubits in der $X$-Basis und sortiere die Läufe nach der Parität dieser Ergebnisse. Ohne diese Sortierung ist jedes Paar eines GHZ-Zustands nur klassisch korreliert und erreicht höchstens $S = 2$; mit ihr ist das Paar ein Bell-Zustand mit $2\sqrt{2}$
+	\item Berechne für das sortierte Paar die Korrelationen $E(a_i, b_j)$
 	\item Berechne $\CHSH = |E(a_1,b_1) - E(a_1,b_2) + E(a_2,b_1) + E(a_2,b_2)|$
 	\item Wiederhole $10^6$ Mal, berechne Mittelwert und Standardfehler
 	\item Vergleiche mit Vorhersagen (Tabelle~\ref{tab:chsh_predictions})
@@ -768,7 +769,7 @@ Zwei baugleiche Heron-r2-Chips unterscheiden sich im gemessenen CHSH-Wert um $0{
 	\item Vergleiche Zeitstempel: $\Delta t_{\text{AB}} = t_B - t_A - d/c$
 \end{enumerate}
 
-\textbf{Einordnung:} Das Protokoll prüft den Ansatz der räumlichen Korrelationsverzögerung $\Delta t = \xipar d/c \approx 445$ ns (Abschnitt~\ref{sec:spatial_delay}), der nicht aus dem Rahmen dieser Arbeit folgt. Es ist daher kein Falsifikationstest der FFGFT.
+\textbf{Einordnung:} Das Protokoll prüft den Ansatz der räumlichen Korrelationsverzögerung $\Delta t = \xipar d/c \approx 445$ ns (Abschnitt~\ref{sec:spatial_delay}), der nicht aus dem Rahmen dieser Arbeit folgt. Es ist daher kein Falsifikationstest der FFGFT. Die IBM-Messungen sagen über diese Verzögerung nichts: Bei rund 1\,mm Abstand wären es $4\times10^{-16}$\,s, die Auslesung dauert rund $10^{-6}$\,s. Entschieden ist die Frage durch Messungen über große Strecken (Dok.~131).
 
 \section{Implementierung und Ergebnisse}
 \label{sec:implementation}
@@ -937,7 +938,7 @@ Wir haben einen theoretischen Rahmen und eine Hardware-Prüfung des Quantencompu
 	Das T0-Rahmenwerk reproduziert erfolgreich Quantencomputing-Phänomene während es bietet:
 	\begin{enumerate}
 		\item \textbf{Deterministische Grundlage:} Quantenverhalten entsteht aus Energie-Feld-Dynamik
-		\item \textbf{Bell-Verletzung bleibt:} Die fraktale Dämpfung stellt keine lokale Schranke her; lokaler Realismus ist durch die Messung ausgeschlossen
+		\item \textbf{Bell-Verletzung bleibt:} Die fraktale Dämpfung stellt keine lokale Schranke her; lokaler Realismus ist durch die Experimente mit räumlich getrennten Messungen ausgeschlossen
 		\item \textbf{Stabilität:} $\xi$-Dämpfung unterdrückt keine Dekohärenz \textbf{[X]}
 		\item \textbf{Experimentelle Validierung:} IBM-Tests bestätigen die Bell-Verletzung ($S = 2.74$, 3.1 Prozent unter $2\sqrt{2}$); eine Bestätigung der $\xi$-Vorhersage auf 0.02 Prozent besteht nicht
 		\item \textbf{Falsifizierbarkeit:} Klare experimentelle Kriterien für Verifikation/Falsifikation

@@ -25,6 +25,19 @@ def main():
     print("\nTOLERANZ  N_0 = %.2f +- %.2f  (rel. %.1f%%, aus m_tau +-0.12 MeV)"
           % (N0, sig, 100 * sig / N0))
 
+    xi, me, mmu = 4 / 30000, 0.51099895, 105.6583755
+    n1 = (1 - (mmu / me) / (12 / 5 * xi ** -0.5)) / xi
+    for mt, dm, soll in ((1776.86, 0.12, (38.52, 0.21)), (1776.93, 0.09, (38.40, 0.16))):
+        n2 = (1 - (mt / mmu) / (125 / 144 * xi ** (-1 / 3))) / xi
+        n3 = (1 - (mt / me) / (25 / 12 * xi ** (-5 / 6))) / xi
+        mittel = (n2 / 2 + n3 / 3) / 2
+        s = dm / mt / xi * (1 / 2 + 1 / 3) / 2
+        gut = abs(mittel - soll[0]) < 0.01 and abs(s - soll[1]) < 0.01
+        ok = ok and gut
+        print("   m_tau=%.2f+-%.2f: N1=%.2f N2/2=%.2f N3/3=%.2f, N2/N1=%.3f, N3/N1=%.3f"
+              " -> N_0=%.2f+-%.2f  %s" % (mt, dm, n1, n2 / 2, n3 / 3, n2 / n1, n3 / n1,
+                                          mittel, s, "ok" if gut else "ABWEICHUNG"))
+
     print("\nKANDIDATEN (unabhaengig gerechnet, dann mit dem Band verglichen)")
     c = {
         "100/phi^2":            100 / phi ** 2,

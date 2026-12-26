@@ -53,7 +53,8 @@ def main():
     print("\n   WAS DAS ZEIGT: G ist eine Umrechnung, keine unabhaengige")
     print("   Naturkonstante -- operativ unverzichtbar, ontologisch sekundaer.")
     print("   WAS ES NICHT ZEIGT: dass die Gravitationsdynamik reproduziert")
-    print("   wird. Diese fehlt in der A-Serie vollstaendig (A140, offen).")
+    print("   wird. Die Feldgleichung steht in A142; das Abstandsgesetz aus der")
+    print("   kompakten Geometrie selbst ist nicht hergeleitet (A140, offen).")
     print("\nERGEBNIS:", "BESTANDEN" if ok else "FEHLGESCHLAGEN")
     return 0 if ok else 1
 

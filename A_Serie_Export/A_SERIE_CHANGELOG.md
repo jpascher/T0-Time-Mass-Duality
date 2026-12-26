@@ -4,6 +4,27 @@ Alle wesentlichen Änderungen dieser Serie. Format: Datum · Dokument · Inhalt.
 
 ---
 
+## 2026-12-26
+
+Alle 52 Dokumente (De + En) sind ganz gelesen, nachgerechnet und an den heutigen Stand des
+Korpus angeglichen. PDFs und Gesamtbuch sind noch nicht neu gebaut.
+
+- **Durchgehend:** Einheitenprüfung in jedem Dokument außer den Übersichten; Status `[SETZUNG]`
+  heißt auch im Englischen so; De und En inhaltsgleich (A070 und A090 waren im Englischen gekürzt).
+- **A015, A020:** Der Higgs-Mechanismus steht als ursprüngliche Begründung von ξ (1,30·10⁻⁴, Rest
+  2,3 %); gesetzt ist nur der genaue Wert 4/30000.
+- **A030, A150, A190:** Orbits nach Dok. 423: Neutrinos O₁, Down-Quarks O₂, Up-Quarks O₃, geladene
+  Leptonen O₄; Quarkregel und Proton nach Dok. 422.
+- **A075, A263:** Kopplung `g_T = √π·ξ·m/m_char`; die Lagrange-Dichte geht in den Einheiten auf.
+- **A138:** neues Prüfskript `a138_g2.py`; Verhältnisse ohne Bezug auf eine Myon-Diskrepanz.
+- **A145, A220:** K_frak = 74/75, C_conv = 7,778·10⁻³.
+- **A160, A165, A284:** Stand von Dok. 401 (Einzellauf fest, Kopplung nichtlokal, kein Signal). Die
+  Verzögerung ξd/c ist keine Vorhersage. Die IBM-Messungen vom 28. Mai 2026 sind aus den Rohdaten
+  nachgerechnet; sie zeigen Verschränkung auf dem Chip, schließen aber allein keinen lokalen
+  Mechanismus aus.
+- **A192:** Vorzeichen im Feldstärketensor berichtigt. **A230, A250:** offene Punkte und
+  Verweistabelle auf heutigem Stand.
+
 ## 2026-12-24
 
 - **A265** (De + En) Rotverschiebung: neu gefasst. Ursache ist das Wachstum der

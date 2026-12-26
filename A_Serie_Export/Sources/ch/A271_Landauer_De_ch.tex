@@ -30,7 +30,8 @@ Ebene der statistischen Mechanik (eigene Ebene, eigene Buchhaltung).
 
 \begingroup\small\noindent
 \textbf{Schichtmarkierungen.} \textbf{[SETZUNG]} deklarierter Ausgangspunkt ---
-\textbf{[B]} algebraisch/mathematisch aus deklarierten Grundlagen abgeleitet ---
+\textbf{[B]} algebraisch/mathematisch aus deklarierten Grundlagen abgeleitet
+oder daraus ausgerechnet ---
 \textbf{[Q]} Quelle --- korpusexterne Primärquelle oder Messwert ---
 \textbf{[S]} Plausibilitätsskizze ---
 \textbf{[H]} offene Forschungsfrage.
@@ -40,13 +41,67 @@ Ebene der statistischen Mechanik (eigene Ebene, eigene Buchhaltung).
 \bigskip
 
 \begingroup\small\noindent
-\textbf{Prüfskript.} \texttt{a271\_landauer.py} (Checks 1--10). Alle
+\textbf{Prüfskript.} \texttt{a271\_landauer.py} (Checks 1--13). Alle
 numerischen Aussagen dieses Dokuments sind dort mit Assertions hinterlegt.
 Check~7: Zustandszahl im Kolloid-Gebiet; Check~8: Analogfall mit deklariertem
 $\delta x$.
 \par\endgroup
 
 \bigskip
+
+% ===================== FRAGESTELLUNG =====================
+\section*{Fragestellung und Antwort}
+\addcontentsline{toc}{section}{Fragestellung und Antwort}
+
+\textbf{Die verbreitete Fehlinterpretation.} Landauers Prinzip wird gewöhnlich so
+gelesen: Das Löschen eines Bits kostet mindestens $k_B T \ln 2$ --- weil Information
+Energie hat, weil ein Bit einen physikalischen Mindestpreis trägt, weil Entropie und
+Information dasselbe sind. Daraus folgt dann: Je mehr Information verarbeitet wird,
+desto mehr Energie kostet es; wer sparsam rechnet, zahlt weniger; wer viel löscht,
+zahlt mehr. Diese Lesart ist in weiten Teilen der Informatik, der
+Kognitionswissenschaft und der Physik-Popularisierung Standard.
+
+\textbf{[Q]} \textbf{Was Landauer wirklich schrieb.} Der entscheidende Satz steht in §\,1,
+bevor jede Entropierechnung beginnt:
+\begin{quote}
+\itshape “In most instances a computer pushes information around in a manner that is
+independent of the exact data which are being handled, and is only a function of the
+physical circuit connections.” \upshape [B1], §\,1
+\end{quote}
+
+Und den naiven Energieansatz --- „ein Freiheitsgrad trägt $kT$ thermische Energie, also
+kostet ein Bit $kT$“ --- verwirft er unmittelbar danach selbst:
+\begin{quote}
+\itshape “This argument does not make it clear that the signal energy must actually be
+dissipated.” \upshape [B1], §\,1
+\end{quote}
+
+Die thermodynamische Rechnung hängt an den \emph{circuit connections} --- der
+Verdrahtung, der Konstruktion des Rechners ---, nicht an den Daten, nicht am Programm,
+nicht am Inhalt der Bits. Einem Informationsbit kann keine Energie zugewiesen werden;
+Energie dissipiert im Hardware-Element, das getaktet wird, weil die Verdrahtung es
+schaltet. Das ist Landauers eigentliche Aussage.
+
+\textbf{Warum das so oft falsch gelesen wird.} Landauer schreibt für Ingenieure, die
+Rechnerarchitektur kennen. „Degree of freedom associated with the information“ meint im
+technischen Englisch das Bauelement, das zur Informationsspeicherung dient. Wer ohne
+diese Basis liest, hört: Information hat einen Freiheitsgrad, also eine Energie. Das ist
+genau das Missverständnis, das Landauer widerlegen wollte.
+
+\textbf{[B]} \textbf{Die zentrale Folgerung.} Die Landauer-Formel liefert keine
+Energiemenge für Information --- auch nicht, wenn man sie auf das physische Bit bezieht.
+Sie gibt den Preis einer Gebietsreduktion eines \emph{konkreten Bauelements} unter
+\emph{konkreten Bedingungen} (quasistatisch, Gleichverteilung, Zwei-Zustands-System mit
+bestimmter Schaltkinetik). Welches Bauelement, welche Kinematik, welche Bedingungen ---
+das steht in der Verdrahtung, nicht im Bit. Dieselbe logische Operation auf
+verschiedener Hardware kostet verschieden viel. Das Qubit zeigt: Selbst „ein Bit“ ist
+keine eindeutige physikalische Einheit. Die Formel beschreibt Physik --- aber nicht die
+Physik von Information, sondern die Physik von Hardware-Elementen, die getaktet werden.
+
+\textbf{Was dieses Dokument macht.} Es legt die Phasenraum-Buchhaltung hinter Landauers
+Argument frei --- Gebietsreduktion, Liouville, Bad als Volumen-Empfänger --- und zeigt an
+jedem Schritt: Die Rechnung zählt Gebiete physikalischer Elemente, sie liest keinen
+Inhalt.
 
 % ===================== 1 =====================
 \section{Das Gebiet kommt zuerst}
@@ -133,8 +188,24 @@ Berechnungen auf der Beschreibungsebene genutzt werden --- aber im Leerlauf lauf
 die Taktübergänge weiterhin durch. Der thermodynamische Unterschied zwischen hoher
 und niedriger Auslastung ist gering, solange keine physikalischen Teile
 tatsächlich abgeschaltet werden. Clock Gating, Power Gating --- das sind
-Hardware-Entscheidungen auf Ebene~1, keine Programm-Entscheidungen. Die Hardware
-bestimmt --- nicht das Programm.
+Hardware-Entscheidungen auf Ebene~1, keine Programm-Entscheidungen. Die Hardware bestimmt --- nicht das Programm.
+
+Das ist Landauers Satz von den \emph{circuit connections}. Das Takten koppelt die
+Elemente ans Bad und setzt die Schaltkinetik in Gang --- aber es ändert nicht, welche
+Elemente bijektiv oder nicht-bijektiv verknüpft sind. Das ist durch die Verdrahtung
+festgelegt, vor jedem Takt, unabhängig davon, was berechnet wird.
+
+\textbf{[B]} Daraus folgt unmittelbar: Einem Informationsbit kann keine Energie zugewiesen
+werden --- nur dem Hardware-Element, das getaktet wird. Die Energie dissipiert, weil das
+Element schaltet, nicht weil das Bit einen bestimmten Inhalt trägt, einen Wahrheitswert
+hat oder überhaupt gelesen wird. Das Element schaltet, weil die Verdrahtung es so
+vorschreibt --- unabhängig von den Daten. Die thermodynamische Rechnung ist dem Inhalt
+gegenüber blind; sie kennt nur das Element und seinen Schaltzustand.
+
+\textbf{[Q]} Landauer stellt zudem fest, dass seine Klasse-1-Geräte Information \emph{ohne}
+Dissipation halten können --- Dissipation fällt nur \emph{beim Schalten} an ([B1], §\,2).
+Wer von der Computertechnik kommt, liest das sofort richtig: Der Freiheitsgrad gehört
+dem physikalischen Bauelement, nicht dem Bit als abstraktem Objekt.
 
 \textbf{[B]} \textbf{Ebene 3 --- Beschreibung.} Das Programm, die Rechnung, eine
 KI-Steuerung können entscheiden, welche Hardware genutzt wird --- Teile
@@ -196,8 +267,24 @@ verschiedenen Einheiten.
 \textbf{[Q]} \textbf{Was Landauer 1961 wirklich sagte} [B1]: Er schrieb ausdrücklich
 „logically irreversible“ --- logisch irreversibel, nicht physikalisch
 irreversibel. Er meinte: eine Abbildung, bei der verschiedene logische
-Eingangszustände auf denselben logischen Ausgangszustand führen. Das ist eine
-Aussage über Beschreibungen.
+Eingangszustände auf denselben logischen Ausgangszustand führen. Das ist eine Aussage über Beschreibungen. Zugleich
+spricht er durchgehend von \emph{devices}, also von Bauelementen: Bei ihm ist die
+Viele-zu-eins-Abbildung stets schon als Eigenschaft einer Hardware gedacht. Die
+Annahme, die das erlaubt, steht nach den beiden Zitaten.
+
+Im Abstract heißt es bei ihm:
+\begin{quote}
+\itshape “It is argued that computing machines inevitably involve devices which perform logical
+functions that do not have a single-valued inverse. This logical irreversibility is
+associated with physical irreversibility and requires a minimal heat generation, per
+machine cycle, typically of the order of $kT$ for each irreversible function.” \upshape [B1], Abstract
+\end{quote}
+
+Und in §\,3 legt er fest:
+\begin{quote}
+\itshape “We shall call a device logically irreversible if the output of a device does not
+uniquely define the inputs.” \upshape [B1], §\,3
+\end{quote}
 
 \textbf{[B]} \textbf{Und deshalb ist sie für sich genommen keine physikalische Bedingung.}
 Hinreichend für die Wärmeproduktion ist allein die \textbf{Nicht-Bijektivität der
@@ -301,9 +388,9 @@ eine harte Eigenschaft, den \textbf{Satz von Liouville} [B2]:
 Phasenraumvolumen}. Verformen, verschieben, verwirbeln --- ja. Schrumpfen --- nie.
 \end{quote}
 
-Präzisierung: Liouville gilt exakt nur für das abgeschlossene System \emph{ohne}
-Bad. Für das Teilsystem „Bit“ allein --- nach Kopplung ans Bad --- gilt es nicht
-mehr. Abgeschlossen ist nur das Gesamtsystem Bit${}+{}$Bad; für dieses bleibt das
+Präzisierung: Für das Bit allein gilt Liouville exakt nur, solange es abgeschlossen
+ist, also \emph{ohne} Bad. Für das Teilsystem „Bit“ nach Kopplung ans Bad gilt es
+nicht mehr. Abgeschlossen ist nur das Gesamtsystem Bit${}+{}$Bad; für dieses bleibt das
 Gesamtvolumen erhalten, während das Bit-Teilgebiet sich auf Kosten des Bad-Gebiets
 verkleinern darf.
 
@@ -400,8 +487,16 @@ Freiheitsgraden ist
 \[
   N_{\max} \;=\; \Gamma / h^f \qquad \text{[B7]}
 \]
-\emph{(Prüfskript, Check 7: Kolloid in 1-\textmu m-Falle, rund $7{,)}9\cdot10^{9}$ orthogonale
-Zustände --- die „2“ des Experiments ist grob gewählt, nicht fundamental}.
+\emph{(Prüfskript, Check 7: Kolloid in 1-\textmu m-Falle, rund $7{,}9\cdot10^{9}$ orthogonale
+Zustände --- die „2“ des Experiments ist grob gewählt, nicht fundamental)}.
+
+Gerechnet ist eine Raumrichtung mit der thermischen Impulsbreite:
+\[
+  N \;=\; \frac{L\,\sqrt{2\pi m k_B T}}{h} .
+\]
+Mit $L = 1$\,\textmu m, $T = 300$\,K und einer Silicakugel von 1\,\textmu m
+Durchmesser ($\varrho = 2000$\,kg/m$^3$, $m = 1{,}05\cdot10^{-15}$\,kg) folgt
+$N = 7{,}9\cdot10^{9}$.
 
 \subsection{Fundamentale vs.\ emergente Zweiwertigkeit}
 
@@ -441,9 +536,12 @@ Zielgebiet Z ist frei wählbar. Welche Bedeutung man ihnen gibt („wahr“/„f
 
 \begin{quote}
 \textbf{[B]} \textbf{Gebietsreduktion kostet für jede Belegung identisch --- unabhängig
-davon, wie man die Gebiete interpretiert.} Es gibt keinen thermodynamischen
-Inhalts- oder Wahrheitsdetektor.
-\end{quote}
+davon, wie man die Gebiete interpretiert.} Es gibt keinen thermodynamischen Inhalts- oder Wahrheitsdetektor. \end{quote}
+
+Eingang findet allein die Statistik der Besetzung: Sind die Gebiete ungleich besetzt,
+tritt nach der Gibbs-Form (Abschnitt~\ref{sec:zaehlbasis}) die Entropie der Quelle in
+nat an die Stelle von $\ln 2$, und die Grenze sinkt auf $k_B T\,H$ (A272). Wie die
+Gebiete heißen, geht auch dann nicht ein.
 
 In derselben Sprache: Eine nicht-terminierende Berechnung dissipiert unbegrenzt
 Energie und hat dabei keinen Wahrheitswert. Energieumsatz und semantische
@@ -497,6 +595,37 @@ steckt ihre Spur noch irgendwo in den Transistorzuständen --- nur nicht mehr au
 dem Ergebnis rekonstruierbar. Genau diese Nicht-Rekonstruierbarkeit, die
 Korrelation zwischen Eingang und Ausgang, die im Ergebnis nicht mehr steckt, geht
 als Wärme ans Gitter. Nicht das Silizium, sondern das Vergessen der Korrelation.
+
+\textbf{[Q]} Landauer nennt das in §\,4 die physikalische \emph{many-into-one}-Abbildung:
+\begin{quote}
+\itshape “Hence the physical ‘many into one’ mapping, which is the source of the entropy
+change, need not happen in full detail during the machine cycle which performed the
+logical function. But it must eventually take place, and this is all that is relevant
+for the heat generation argument.” \upshape [B1], §\,4
+\end{quote}
+
+Die Sprache der Korrelationen stammt von Bennett [B3]: Die Transistoren --- die Elemente
+im Sinne Landauers --- tragen noch die Spur, welche Eingangszustände sie gesetzt haben.
+Landauer nennt das in seiner Zusammenfassung „unnecessary details of the computer's past
+history“ --- gemeint sind die Zustände der Elemente, die zum Ergebnis geführt haben,
+nicht ein zeitlicher Ablauf. Es sind die Elemente, die vergessen haben, welche Eingänge
+sie hatten.
+
+\textbf{[Q]} \textbf{Die Dynamik ist das Vehikel.} Die Entropiebuchhaltung allein genügt
+nicht. In der Zusammenfassung formuliert Landauer das ausdrücklich:
+\begin{quote}
+\itshape “The information-bearing degrees of freedom of a computer interact with the thermal
+reservoir represented by the remaining degrees of freedom. This interaction plays two
+roles. First of all, it acts as a sink for the energy dissipation involved in the
+computation. [\ldots] Secondly, the interaction acts as a source of noise causing
+errors.” \upshape [B1], Summary
+\end{quote}
+
+Die Kopplung der informationstragenden Freiheitsgrade ans Wärmebad ist der physikalische
+Mechanismus --- ohne Schaltkinetik kein Wärmefluss, egal was die Gebietsbuchhaltung sagt.
+Deshalb widmet Landauer §\,5 einer ausführlichen Analyse der Schaltkinetik:
+Relaxationszeit $\tau_0$, Schaltzeit $\tau_s$, Boltzmann-Fehler. Die Thermodynamik gibt
+die Untergrenze; die Dynamik ist das Vehikel, das sie durchsetzt.
 
 \textbf{[B]} \textbf{Der Vergessensvorgang ist inhaltsneutral.} Ein Prozessor, der
 $2+2=4$ berechnet, und einer, der $2+2=5$ berechnet, schalten dieselbe Anzahl
@@ -621,8 +750,8 @@ physikalische Qubits pro logischem Qubit, kontinuierliche Syndrom-Messungen und
 klassische Korrekturoperationen. Das alles läuft durch, taktweise, für jedes
 logische Qubit, auch wenn gerade keine Gate-Operation stattfindet.
 
-\textbf{[Q]} \textbf{Dekohärenzzeit als DRAM-Analogon.} Ein supraleitendes Qubit hat
-typisch $T_2 \sim 100\,\text{\textmu s}$ [B16] --- danach ist die
+\textbf{[Q]} \textbf{Dekohärenzzeit als DRAM-Analogon.} Ein supraleitendes Qubit
+(etwa in einem Prozessor wie [B16]) hält seine Phase nur kurz, hier mit $T_2 \sim 100\,\text{\textmu s}$ als Größenordnung angesetzt --- danach ist die
 Phaseninformation im Bad verteilt. Das ist rund 640-mal kürzer als ein
 DRAM-Refresh-Intervall von 64\,ms, aber qualitativ anders: Der DRAM verliert
 Information langsam und stetig, das Qubit verliert sie exponentiell schnell, und
@@ -649,7 +778,9 @@ Mechanismus.
 
 \textbf{Inhaltsneutral wie immer.} Dekohärenz unterscheidet nicht zwischen einem
 Qubit, das einen bestimmten Quantenzustand trägt, und einem, das einen anderen
-trägt. Sie zerstört beide gleich schnell. Der thermodynamische Preis des
+trägt. Sie zerstört beide gleich schnell. Genau genommen hängt die
+Rate von der Lage des Zustands zur Kopplungsachse ab (Relaxation $T_1$, Dephasierung
+$T_2$) --- eine Eigenschaft der Physik, nicht der Bedeutung. Der thermodynamische Preis des
 Quanten-Rechnens hängt nicht am Inhalt --- er hängt an der Physik des Systems.
 
 \textbf{[H]} \textbf{Offene Frage.} Beim klassischen Rechner ist der kontinuierliche
@@ -696,9 +827,15 @@ aufnehmen. Thermodynamische Untergrenze:
 AA ---+\\
 AB ---+---> Z\ \ \ \ \ \ 4 Eingangsgebiete -> 2 Ausgangsgebiete\\
 BA ---+\ \ \ \ \ \ \ \ \ \ \ \ \ Volumen schrumpft => das Bad zahlt\\
-BB -------> Z
+BB -------> Z'
 \end{minipage}
 \end{center}
+
+Für die Kosten zählt, wie viele Eingangsgebiete zusammenfallen: Drei gleich große
+Gebiete landen auf Z, eines bleibt für sich auf Z$'$. Bei gleicher Besetzung sind das
+im Mittel $\tfrac34\,k_B T\ln 3 \approx 0{,}82\,k_B T$ \emph{(Prüfskript, Check 12)};
+das bloße Zählverhältnis $\ln(4/2) = 0{,}69$ gilt nur, wenn je zwei Eingangsgebiete
+auf ein Ausgangsgebiet fallen.
 
 Traditionell heißen solche Abbildungen „irreversible Gatter“ (AND, OR, ERASE) ---
 physikalisch sind es \textbf{nicht-bijektive Gebietsabbildungen}. Wieder: ob sie
@@ -744,8 +881,8 @@ Milliarden Kubikkilometer. Liouville ist erfüllt: Kein Tropfen geht verloren.
 Aber: Welches Glas es war --- A oder B --- ist im Rauschen des Ozeans so fein
 verteilt, dass kein reales Instrument es je wieder herauslösen kann. Nicht weil
 die Information vernichtet wäre (sie steckt in jeder Strömung, jedem
-Temperaturgradienten), sondern weil die Auflösungsgrenze jedes realen Beobachters
-zehn Größenordnungen unter dem Signal liegt.
+Temperaturgradienten), sondern weil das Signal zehn
+Größenordnungen unter der Auflösungsgrenze jedes realen Beobachters liegt.
 
 Und: Das Meer kann danach unter denselben äußeren Bedingungen nicht dieselbe
 Darstellungskapazität für die zwei Gläser bieten. Es kann sie nicht mehr separat
@@ -758,13 +895,58 @@ weil das Meer das Volumen aufnehmen musste und dafür Wärme floss.
 \subsection{Die Größenordnungen}
 
 \textbf{[Q]} \emph{(Prüfskript, Checks 2--3)} Ein realer CMOS-Schaltvorgang liegt bei
-${\sim}10^{-17}$--$10^{-16}$\,J --- vier bis fünf Größenordnungen über Landauer.
+${\sim}10^{-17}$--$10^{-16}$\,J --- das $3{,}5\cdot10^{3}$- bis
+$3{,}5\cdot10^{4}$-Fache der Landauer-Grenze, also dreieinhalb bis viereinhalb
+Größenordnungen darüber.
 Alle Bit-Löschungen der Welt zusammen hätten Landauer-Kosten im Watt- bis
 Kilowatt-Bereich (je nach Ansatz der globalen Löschrate, im Skript deklariert);
 tatsächlich verbrauchen Rechenzentren einige zehn Gigawatt [B8] --- Faktor
 $10^{7}$--$10^{10}$. In jeder realen Maschine ist die Grenze unsichtbar; sie ist
-Naturgesetz-Untergrenze, der Rest ist Ingenieursverlust
-($CV^2$-Umladung, Leckströme, Datentransport).
+Naturgesetz-Untergrenze, der Rest ist Ingenieursverlust ($CV^2$-Umladung, Leckströme, Datentransport).
+
+\textbf{[Q]} \textbf{Der Abstand hängt an der Realisierung.} Die Untergrenze gilt universal ---
+aber wie weit die reale Dissipation darüber liegt, hängt an der physikalischen
+Realisierung des Bits. Das ist keine Schwäche der Theorie, sondern Landauers eigene
+Aussage:
+\begin{quote}
+\itshape “Actual devices which are far from minimal in size and operate at high speeds will be
+likely to require a much larger energy dissipation to serve the purpose of erasing the
+unnecessary details of the computer’s past history.” \upshape [B1], Summary
+\end{quote}
+
+Drei Beispiele zeigen die Spannweite:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Einzelner Spin} --- ein einziger Freiheitsgrad, Kopplung ans Phononenbad
+        durch Spin-Gitter-Relaxation, Barriere durch Zeeman-Aufspaltung. Die Realisierung
+        ist der Grenze am nächsten.
+  \item \textbf{DRAM-Kondensator} --- rund $2\cdot10^{5}$ Elektronen realisieren gemeinsam
+        ein Bit (Ansatz: 30\,fF bei 1\,V). Der Leckstrom ist kontinuierlich; schon eine
+        Umladung mit $\tfrac12 CV^2 = 1{,}5\cdot10^{-14}$\,J liegt beim $5\cdot10^{6}$-Fachen
+        der Landauer-Grenze \emph{(Prüfskript, Check 11)}. Die Realisierung bestimmt den
+        Abstand zur Grenze.
+  \item \textbf{Magnetdomäne} --- kollektiver Zustand von größenordnungsmäßig $10^{6}$
+        Spins, Domänenwandbewegung als Schaltmechanismus. Die Grenze $k_B T \ln 2$ gilt als
+        Untergrenze; die tatsächlichen Kosten hängen an der Domänengeometrie und der
+        Wandmobilität.
+\end{itemize}
+Die Behauptung „$k_B T \ln 2$ pro Bit“ beschreibt die \emph{Untergrenze} einer einzelnen
+Gebietsreduktion im quasistatischen Grenzfall --- nicht die reale Dissipation irgendeines
+konkreten Systems. Wie viel ein reales Bit kostet, hängt an der Verdrahtung, der Geometrie
+und der Schaltkinetik des Bauelements --- also genau an dem, was Landauer \emph{physical
+circuit connections} nennt.
+
+\textbf{[H]} \textbf{Die eigentliche Untergrenze ist schwer festlegbar.} $k_B T \ln 2$ gilt für
+die klassische Zwei-Zustands-Gebietsreduktion --- aber ob das die kleinste mögliche
+physikalische Realisierung eines Bits ist, bleibt offen. Das Qubit belegt das: Es nutzt
+denselben physikalischen Freiheitsgrad wie ein klassischer Spin
+($\mathcal{H} = \mathbb{C}^2$), trägt aber eine kontinuierliche komplexe Amplitude --- mehr
+als 1 klassisches Bit in derselben physikalischen Struktur. Auslesbar ist davon nur 1 Bit,
+weil $\mathbb{C}^2$ nur zwei orthogonale Zustände hat (Abschnitt~\ref{sec:zaehlbasis}). Was
+als „minimale Realisierung eines Bits“ zählt, hängt davon ab, wie man Bits zählt --- und das
+ist eine Beschreibungsentscheidung, keine physikalische Grenze. Bei ungleicher Besetzung
+liegt die Grenze mit $k_B T\,H$ schon nach der Gibbs-Form tiefer; ob es für das gleich
+besetzte Bit eine absolute thermodynamische Untergrenze \emph{unterhalb} von $k_B T \ln 2$
+gibt, ist eine offene Frage.
 
 \textbf{[S]} \textbf{Das Weltmeer-Bild.} Das Bit-Volumen, das bei der Gebietsreduktion ins
 Bad kippt, steht in einem so extremen Missverhältnis zum Bad (1 Freiheitsgrad
@@ -820,8 +1002,8 @@ erzeugt Entropie“.
 
 Zusammengefasst: Landauer ist \textbf{ontologisch} durch Liouville begründet. Die
 \textbf{Irreversibilität} ist statistisch, nicht ontologisch absolut --- für einen
-Dämon mit vollständigem Wissen wäre sie aufhebbar. Für jeden realen Beobachter ist
-die Auflösungsgrenze jedoch so tief unter dem Signal, dass die statistische
+Dämon mit vollständigem Wissen wäre sie aufhebbar. Für jeden realen Beobachter liegt
+das Signal jedoch so tief unter der Auflösungsgrenze, dass die statistische
 Irreversibilität praktisch absolut ist. Beides muss gesagt werden.
 
 \subsection{Die Einzelteilchen-Experimente}
@@ -833,7 +1015,11 @@ Zusatzdissipation \emph{(Prüfskript, Check 9)}. Sie arbeiten im quasistatischen
 kleinstes mögliches Bad, extrem langsame Prozesse ---, um überhaupt in die Nähe
 der Grenze zu kommen. Ein realer Rechner löscht Bits in einer Nanosekunde ins
 Weltmeer, im Sturm: Die Verwirbelung dominiert alles, die Grenze liegt zehn
-Größenordnungen tiefer als der Lärm.
+Größenordnungen tiefer als der Lärm. Die zehn Größenordnungen sind das
+Zeitverhältnis 10--40\,s zu 1\,ns in der $B/\tau$-Form bei unveränderter Konstante
+$B$ \emph{(Prüfskript, Check 13)}; ein einzelner CMOS-Schaltvorgang liegt mit dem
+$3{,}5\cdot10^{3}$- bis $3{,}5\cdot10^{4}$-Fachen näher an der Grenze, weil sein $B$
+viel kleiner ist als das des Kolloids.
 
 \textbf{Drei deklarierte Skepsis-Punkte} (Einwände gegen die Beweiskraft der
 Experimente, nicht gegen das Prinzip --- das Prinzip hängt an
@@ -917,6 +1103,7 @@ Gebietsreduktion $\Rightarrow \Delta S = -k_B \ln(W_{A+B}/W_Z)$ & \textbf{[B]} \
 Liouville-Theorem & \textbf{[B]} \\
 Hinreichend ist die Nicht-Bijektivität der Gebietsabbildung, nicht die logische Irreversibilität & \textbf{[B]} \\
 Abgeschlossenes System kann nicht löschen & \textbf{[B]} \\
+Energie gehört dem getakteten Hardware-Element, nicht dem Informationsbit & \textbf{[B]} \\
 Landauer-Grenze $Q \ge k_B T \ln 2$ & \textbf{[B]} \\
 Numerischer Wert $2{,}87\cdot10^{-21}$\,J bei 300\,K & \textbf{[B]} \\
 Zählbasis $=$ Orthogonalität, nicht Energie & \textbf{[B]} \\
@@ -931,6 +1118,7 @@ DRAM ${\sim}1{,}12\cdot10^{5}$ Refresh-Zyklen pro Stunde (32\,ms) & \textbf{[B]}
 No-Cloning-Theorem & \textbf{[B]} \\
 $T_2 \sim 100\,\text{\textmu s}$ supraleitende Qubits & \textbf{[Q]} \\
 Minimalpreis Kohärenzerhaltung & \textbf{[H]} \\
+Untergrenze unterhalb von $k_B T \ln 2$ (minimale Realisierung eines Bits) & \textbf{[H]} \\
 Volumenerhaltende Abbildungen: keine Untergrenze & \textbf{[B]} \\
 Volumenverkleinernde Abbildungen: das Bad zahlt & \textbf{[B]} \\
 Epistemisch vs.\ ontologisch: Korrelationen bleiben & \textbf{[B]} \\
@@ -939,14 +1127,43 @@ Sagawa-Ueda-Term $k_B T\,I$ & \textbf{[Q]} \\
 \end{longtable}
 \end{center}
 
-\textbf{Bilanz der Tabelle:} 19$\times$ \textbf{[B]} (algebraisch/mathematisch aus
+\textbf{Bilanz der Tabelle:} 20$\times$ \textbf{[B]} (algebraisch/mathematisch aus
 deklarierten Grundlagen) $\cdot$ 2$\times$ \textbf{[Q]} (korpusexterne Primärquelle oder
 Messwert) $\cdot$ 3$\times$ \textbf{[SETZUNG]} (deklarierte Ausgangspunkte) $\cdot$
-1$\times$ \textbf{[H]} (offene Forschungsfrage) $=$ 25 Einträge.
+2$\times$ \textbf{[H]} (offene Forschungsfrage) $=$ 27 Einträge.
 
 % ===================== ANHANG KORREKTUREN =====================
 % ===================== BELEGE =====================
 % ===================== KONVENTION =====================
+\section{Einheitenprüfung}
+
+In natürlichen Einheiten ($\hbar=c=\varepsilon_0=1$, dazu $k_B=1$) hat die
+Temperatur die Dimension einer Energie, und die Entropie ist eine reine Zahl. In SI
+trägt allein $k_B$ (J/K) die Umrechnung zwischen Zählung und Wärme.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Formel} & \textbf{natürliche Einheiten} & \textbf{SI} \\
+\midrule
+$S=k_B\ln W$ & $1$ & J/K \\
+$Q\ge k_BT\ln(W_{\text{v}}/W_{\text{n}})$ & $E$ & (J/K)$\cdot$K $=$ J \\
+$dS=\delta Q/T$ & $E/E=1$ & J/K \\
+$N_{\max}=\Gamma/h^f$ & $(E^{-1}\!\cdot E)^f=1$ & (J\,s)$^f$/(J\,s)$^f$ $=1$ \\
+$N=L\sqrt{2\pi mk_BT}/h$ & $E^{-1}\sqrt{E\cdot E}=1$ & m$\cdot$(kg\,m/s)/(J\,s) $=1$ \\
+$W\approx k_BT\ln2+B/\tau$ & $E+1/E^{-1}=E$ & J $+$ (J\,s)/s $=$ J \\
+$U_{\text{rms}}=\sqrt{4k_BTRB}$ & $\sqrt{E\cdot1\cdot E}=E$ & $\sqrt{\text{J}\,\Omega/\text{s}}=$ V \\
+$W_{\text{ext}}\le-\Delta F+k_BT\,I$ & $E$ & J ($I$ in nat, dimensionslos) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Alle Formeln gehen auf. Der Buchstabe $B$ steht für zwei verschiedene Größen: in
+$B/\tau$ für die Dissipationskonstante des Prozesses (J\,s), im Johnson-Nyquist-Rauschen
+für die Bandbreite (1/s). $W$ bezeichnet in $\ln W$ eine Zustandszahl, in
+$W\approx k_BT\ln2+B/\tau$ und $W_{\text{ext}}$ eine Arbeit.
+
 \section{Verwendung von KI-Werkzeugen}
 
 Dieses Dokument ist unter Verwendung KI-gestützter Werkzeuge entstanden. Die
@@ -958,7 +1175,7 @@ ausführliche Wortlaut steht in A010.
 \section{Prüfskript}
 
 \begin{itemize}
-  \item \texttt{python/A\_Serie\_Skripte/a271\_landauer.py} (Checks 1--10)
+  \item \texttt{python/A\_Serie\_Skripte/a271\_landauer.py} (Checks 1--13)
 \end{itemize}
 
 \section{Was offen bleibt}
@@ -968,8 +1185,11 @@ von Quantenkohärenz gibt --- unabhängig von der Güte der Fehlerkorrektur --- 
 eine offene Frage der Quantenthermodynamik [B17].
 
 \textbf{Zweitens.} Der kontinuierliche Entropiestrom eines physikalischen Rechners
-als Funktion von Taktfrequenz, Bitbreite und logischer Irreversibilität ist in der
-Literatur nicht abschließend behandelt.
+als Funktion von Taktfrequenz, Bitbreite und logischer Irreversibilität ist in der Literatur nicht abschließend behandelt.
+
+\textbf{Drittens.} Ob es für das gleich besetzte Bit eine thermodynamische Untergrenze
+unterhalb von $k_B T \ln 2$ gibt, hängt daran, was als minimale physikalische Realisierung
+eines Bits zählt, und ist offen.
 
 \section{Ersetzt}
 

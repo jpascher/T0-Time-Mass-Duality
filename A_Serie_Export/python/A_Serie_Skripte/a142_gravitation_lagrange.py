@@ -87,5 +87,24 @@ check("Maxwell-Term in 4D konform invariant: Faktor Omega^4 Omega^-4 = 1", sp.si
 # rein konforme Metrik Omega^2 eta: n = 1 (Lichtkegel unverändert) -> gamma = -1, Ablenkung (1+gamma)/2 = 0
 check("rein konforme Metrik: Lichtkegel unverändert, gamma = -1, Ablenkung 0", (1 + (-1)) / 2 == 0)
 
+print("8. Feldgleichung: lineare und logarithmische Form, u = Gm/r")
+r, u, GG, M0 = sp.symbols('r u G m_0', positive=True)
+lap = lambda f: sp.simplify(sp.diff(r**2 * sp.diff(f, r), r) / r**2)
+prof = M0 * (1 - GG * M0 / r)
+check("lineares Profil m0(1 - Gm/r) ist aussen harmonisch", lap(prof) == 0)
+check("Fluss 4 pi r^2 dm/dr = 4 pi G m m0 (Quellterm mit m -> m0)",
+      sp.simplify(4*sp.pi*r**2*sp.diff(prof, r) - 4*sp.pi*GG*M0*M0) == 0)
+def beta_ppn(N):
+    """g00 = N^2 = 1 - 2u + 2 beta u^2"""
+    g = sp.series(N**2, u, 0, 3).removeO()
+    return sp.nsimplify(g.coeff(u, 1)), sp.nsimplify(g.coeff(u, 2) / 2)
+check("linear: N = 1-u gibt beta_PPN = 1/2", beta_ppn(1 - u) == (-2, sp.Rational(1, 2)))
+check("logarithmisch: N = exp(-u) gibt beta_PPN = 1", beta_ppn(sp.exp(-u)) == (-2, 1))
+check("Hilfsprofil (1+2u)^(-1/2) gibt beta_PPN = 2", beta_ppn((1 + 2*u)**sp.Rational(-1, 2)) == (-2, 2))
+O = 1 + 2*u
+check("Zuordnung (5-Omega)/(3+Omega) gibt beta_PPN = 1", beta_ppn((5 - O)/(3 + O)) == (-2, 1))
+check("Raumfaktor ((3+Omega)/4)^2 = 1 + u + ..., also gamma = 1",
+      sp.series(((3 + O)/4)**4, u, 0, 2).removeO().coeff(u, 1) == 2)
+
 print(f"\nERGEBNIS: {n_ok}/{n_all} BESTANDEN")
 raise SystemExit(0 if n_ok == n_all else 1)

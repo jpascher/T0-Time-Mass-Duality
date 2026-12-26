@@ -221,7 +221,7 @@
           </div>
           <div class="compare-list">
             <div style="border-left:2px solid #22c55e33"><strong style="color:#22c55e">ξ = 4/30,000</strong></div>
-            <div style="border-left:2px solid #22c55e33;margin-top:4px">A motivated setting [S] with several consistent readings (D₄ lattice directions, Galois numbers, spectral); not derived without input (Doc. 365).</div>
+            <div style="border-left:2px solid #22c55e33;margin-top:4px">Grounded in the Higgs mechanism (1.30·10⁻⁴, Doc. 385); the exact value is fixed by the geometry (Docs. 009, 180). Further readings (D₄ lattice directions, Galois numbers, spectral) agree (Doc. 365).</div>
           </div>
           <div class="compare-note">Lepton mass ratios, the electroweak/Planck ratio and charge quantisation follow from ξ and set integers (T⁴, ℤ₃, D₄, winding numbers). SI values need one measured anchor.</div>
         </div>
@@ -283,8 +283,8 @@
         <div style="background:#22c55e08;border:1px solid #22c55e33;border-radius:8px;padding:16px">
           <div class="mono" style="font-size:11px;opacity:0.4;letter-spacing:1px;margin-bottom:8px" id="g2-belle-label">BELLE II PREDICTION</div>
           <div style="font-size:14px;line-height:1.8" id="g2-belle-content">
-            <span class="mono" style="color:#22c55e">a<sub>τ</sub> = <span id="g2-belle-geo">1.269</span></span> <span id="g2-belle-geo-lbl">(absolute formula, not carrying)</span><br>
-            <span class="mono" style="color:#22c55e">a<sub>τ</sub> = <span id="g2-belle-ratio">1.277</span></span> <span id="g2-belle-ratio-lbl">(ratio line, carrying)</span><br>
+            <span class="mono" style="color:#22c55e">a<sub>τ</sub> = <span id="g2-belle-geo">1.246</span></span> <span id="g2-belle-geo-lbl">(absolute formula, not carrying)</span><br>
+            <span class="mono" style="color:#22c55e">a<sub>τ</sub> = <span id="g2-belle-ratio">1.282</span></span> <span id="g2-belle-ratio-lbl">(ratio line, carrying)</span><br>
             <span style="opacity:0.6" id="g2-belle-note">Decision pending — current bounds (CMS 2024) are about 85× wider than the difference to the SM (1.177 × 10⁻³); a roughly hundredfold more precise measurement is needed, e.g. at Belle II. The ratio line (≈ 1.28 × 10⁻³) is the carrying value.</span>
           </div>
         </div>
@@ -343,18 +343,16 @@ function computeT0(xi) {
     { name: "Top",      sym: "t", t0: m_t_GeV*1000,    pdg: PDG.top },
   ];
 
-  // Alpha (SI translation): α = ξ · (E₀/MeV)² with E₀ = √(m_e·m_μ/K_frak) ≈ 7.398 MeV (Doc 384 §4.4)
+  // Alpha (SI translation): α = ξ · (E₀/MeV)² with E₀ = √(m_e·m_μ/K_frak) ≈ 7.397 MeV (Doc 384 §4.4)
   // E₀ is an anchor, not an independent derivation; the agreement of 1/α is a property of the anchor (R135)
-  const E0 = 7.398; // MeV, anchor-based (m_e, m_μ, K_frak)
+  const M_E = 0.51099895, M_MU = 105.6583755; // MeV, measured
+  const E0 = Math.sqrt(M_E * M_MU / K); // MeV, anchor-based (m_e, m_μ, K_frak)
   const alpha = xi * E0 * E0;
   const alpha_inv = 1 / alpha;
 
-  // G: T0-Fundamentalformel ξ = 2√G·m, G = ξ²/(4m²) = 1 für m = ξ/2
-  // SI-Zahlenwert nach calc_De.py: (ξ/2) · Faktor 1 · Faktor 2 (dimensionless)
-  // G_nat = G_t0 × 3.521e-2, G_SI = G_nat × 2.843e-5
-  const G_t0_dimless = xi / 2;
-  const G_nat = G_t0_dimless * 3.521e-2;
-  const G = G_nat * 2.843e-5;
+  // G: ξ = 2√G·m, G = ξ²/(4m²); SI form with one anchor (Doc 012): G = ξ²/(4m_e) · C_conv · K_frak
+  const C_conv = 7.7777e-3; // m³ kg⁻¹ s⁻² MeV
+  const G = xi * xi / (4 * M_E) * C_conv * K;
 
   // Planck length
   const hbar = 1.0546e-34, c = 2.998e8;
@@ -453,9 +451,9 @@ function update() {
 
   // Chain
   const steps = [
-    { label:"ξ = 4/30000", val:xi.toExponential(4), desc:"Motivated setting [S] with several readings (Doc. 365)", col:"#f59e0b" },
+    { label:"ξ = 4/30000", val:xi.toExponential(4), desc:"Grounded in the Higgs mechanism (Doc. 385); exact value from the geometry (Docs. 009, 180)", col:"#f59e0b" },
     { label:"K_frak = 1 − 100ξ", val:data.K.toFixed(6), desc:"Value 74/75 = rotation number of the recursion [K]; the number 100 is set [S]; appears only in the SI translation", col:"#8b5cf6" },
-    { label:"1/α = 137.036", val:data.alpha_inv.toFixed(3), desc:"α = ξ · (E₀/MeV)² with E₀ = √(m_e·m_μ/K_frak) — a property of the anchor (R135)", col:"#3b82f6" },
+    { label:"1/α = 137.06 (SI)", val:data.alpha_inv.toFixed(3), desc:"α = ξ · (E₀/MeV)² with E₀ = √(m_e·m_μ/K_frak) — a property of the anchor (R135)", col:"#3b82f6" },
     { label:"m_e (Yukawa)", val:(data.particles[0].t0).toFixed(4) + " MeV", desc:"m = (4/3)·ξ^(3/2)·v with v = 246 GeV", col:"#10b981" },
     { label:"m_μ (Yukawa)", val:(data.particles[1].t0).toFixed(2) + " MeV", desc:"m = (16/5)·ξ¹·v — same formula, different r,p", col:"#10b981" },
     { label:"G (one anchor)", val:data.constants[1].t0.toExponential(3), desc:"G = ξ²/(4m_e) · C_conv · K_frak", col:"#ef4444" },
@@ -477,8 +475,8 @@ function update() {
 
 // Falsify (static)
 const predictions = [
-  { title:"Tau Anomaly a_τ (ratio line)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18.57; anchored to measured a_e, a_μ: a_τ = 1.2811×10⁻³, 1.04×10⁻⁴ above the SM value [K]", test:"Current bounds (CMS 2024) are about 85× wider than the difference; a decision needs a roughly hundredfold more precise measurement (e.g. Belle II)", status:"future", col:"#8b5cf6" },
-  { title:"Neutrino Mass Hierarchy", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normal hierarchy); with base mass ξ²m_e/2 [S]: 4.54, 9.81, 49.96 meV, Σm = 64.3 meV (Doc. 340)", test:"Δm²_atm/Δm²_sol = 32.7 (−1.4 %); 0νββ: m_ee ≈ 6.0 meV (nEXO); cosmological Σm_ν", status:"testable", col:"#3b82f6" },
+  { title:"Tau Anomaly a_τ (ratio line)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18.57; anchored to measured a_e, a_μ: a_τ = 1.282×10⁻³, with the measured m_τ/m_μ 1.2811×10⁻³, 1.04×10⁻⁴ above the SM value [K]", test:"Current bounds (CMS 2024) are about 85× wider than the difference; a decision needs a roughly hundredfold more precise measurement (e.g. Belle II)", status:"future", col:"#8b5cf6" },
+  { title:"Neutrino Mass Hierarchy", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normal hierarchy); with base mass ξ²m_e/2 [S]: 4.54, 9.81, 49.96 meV, Σm = 64.3 meV (Doc. 340)", test:"Δm²_atm/Δm²_sol = 32.7 (−1.4 %); 0νββ: m_ee = 0 for Dirac (main reading), ≈ 6.0 meV for Majorana (nEXO); cosmological Σm_ν", status:"testable", col:"#3b82f6" },
   { title:"Cosmic Sector: Course of the Masses", pred:"The masses grow and space does not expand; the course has as many free parameters as the Λ model. H₀ is not derived (P39), the exponent of R* is set (P20)", test:"Background radiation, DESI and supernovae: fits better than the Λ model [K], weak lensing reduces the margin; an equivalent reading with expansion remains (Doc. 267, 419)", status:"future", col:"#8b5cf6" },
   { title:"Gravitational Constant Not Independent", pred:"G = ξ²/(4m_e)·C_conv·K_frak — form and magnitude from ξ and one anchor [K]", test:"With m_e as the only anchor: G = 6.50×10⁻¹¹ (−2.6 %); the 0.003 % match is not independent evidence (R141)", status:"testable", col:"#3b82f6" },
   { title:"Arrow of Time Is Geometric [S]", pred:"Reading: time direction from the torus winding; D_f = 3 − ξ is a setting [S]", test:"No experimental test identified at present", status:"future", col:"#8b5cf6" },
@@ -592,14 +590,14 @@ const LANG = {
     t0Param: "T0 Theory Parameter",
     smNote: 'Each measured experimentally, none derived. No explanation for their values. "God\'s fingerprint" — unexplained.',
     t0Note: "Lepton mass ratios, the electroweak/Planck ratio and charge quantisation follow from ξ and set integers (T⁴, ℤ₃, D₄, winding numbers). SI values need one measured anchor.",
-    t0Desc: "A motivated setting [S] with several consistent readings (D₄ lattice directions, Galois numbers, spectral); not derived without input (Doc. 365).",
+    t0Desc: "Grounded in the Higgs mechanism (1.30·10⁻⁴, Doc. 385); the exact value is fixed by the geometry (Docs. 009, 180). Further readings (D₄ lattice directions, Galois numbers, spectral) agree (Doc. 365).",
     compareFooter: "Explanations, not higher precision.",
     occam: "Ratios agree at the percent to per-mille level; the Standard Model remains the precision tool.",
     falsifyTitle: "T0 IS FALSIFIABLE — HERE'S HOW",
     footer1: "T0 Theory / FFGFT — Johann Pascher, 2025–2026",
     predictions: [
-      { title:"Tau Anomaly a_τ (ratio line)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18.57; anchored to measured a_e, a_μ: a_τ = 1.2811×10⁻³, 1.04×10⁻⁴ above the SM value [K]", test:"Current bounds (CMS 2024) are about 85× wider than the difference; a decision needs a roughly hundredfold more precise measurement (e.g. Belle II)" },
-      { title:"Neutrino Mass Hierarchy", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normal hierarchy); with base mass ξ²m_e/2 [S]: 4.54, 9.81, 49.96 meV, Σm = 64.3 meV (Doc. 340)", test:"Δm²_atm/Δm²_sol = 32.7 (−1.4 %); 0νββ: m_ee ≈ 6.0 meV (nEXO); cosmological Σm_ν" },
+      { title:"Tau Anomaly a_τ (ratio line)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18.57; anchored to measured a_e, a_μ: a_τ = 1.282×10⁻³, with the measured m_τ/m_μ 1.2811×10⁻³, 1.04×10⁻⁴ above the SM value [K]", test:"Current bounds (CMS 2024) are about 85× wider than the difference; a decision needs a roughly hundredfold more precise measurement (e.g. Belle II)" },
+      { title:"Neutrino Mass Hierarchy", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normal hierarchy); with base mass ξ²m_e/2 [S]: 4.54, 9.81, 49.96 meV, Σm = 64.3 meV (Doc. 340)", test:"Δm²_atm/Δm²_sol = 32.7 (−1.4 %); 0νββ: m_ee = 0 for Dirac (main reading), ≈ 6.0 meV for Majorana (nEXO); cosmological Σm_ν" },
       { title:"Cosmic Sector: Course of the Masses", pred:"The masses grow and space does not expand; the course has as many free parameters as the Λ model. H₀ is not derived (P39), the exponent of R* is set (P20)", test:"Background radiation, DESI and supernovae: fits better than the Λ model [K], weak lensing reduces the margin; an equivalent reading with expansion remains (Doc. 267, 419)" },
       { title:"Gravitational Constant Not Independent", pred:"G = ξ²/(4m_e)·C_conv·K_frak — form and magnitude from ξ and one anchor [K]", test:"With m_e as the only anchor: G = 6.50×10⁻¹¹ (−2.6 %); the 0.003 % match is not independent evidence (R141)" },
       { title:"Arrow of Time Is Geometric [S]", pred:"Reading: time direction from the torus winding; D_f = 3 − ξ is a setting [S]", test:"No experimental test identified at present" },
@@ -607,7 +605,7 @@ const LANG = {
     statusLabels: { testable:"TESTABLE NOW", emerging:"EMERGING EVIDENCE", future:"FUTURE TEST" },
     predLabel: "Prediction:", testLabel: "Test:",
     chainSteps: [
-      "Motivated setting [S] with several readings (Doc. 365)",
+      "Grounded in the Higgs mechanism (Doc. 385); exact value from the geometry (Docs. 009, 180)",
       "Value 74/75 = rotation number of the recursion [K]; the number 100 is set [S]; appears only in the SI translation",
       "α = ξ · (E₀/MeV)² with E₀ = √(m_e·m_μ/K_frak) — a property of the anchor (R135)",
       "m = (4/3)·ξ^(3/2)·v with v = 246 GeV",
@@ -615,7 +613,7 @@ const LANG = {
       "G = ξ²/(4m_e) · C_conv · K_frak — form and magnitude from ξ + one anchor [K]; the 0.003 % match is not independent evidence (R141)",
       "Planck length via the same anchor chain (not an independent check)",
     ],
-    chainLabels: ["ξ = 4/30000","K_frak = 1 − 100ξ","1/α = 137.036","m_e (Yukawa)","m_μ (Yukawa)","G (one anchor)","ℓ_P (same chain)"],
+    chainLabels: ["ξ = 4/30000","K_frak = 1 − 100ξ","1/α = 137.06 (SI)","m_e (Yukawa)","m_μ (Yukawa)","G (one anchor)","ℓ_P (same chain)"],
     legend: "[K] numerically confirmed · [S] choice or open",
     smList: ["6 quark masses","3 lepton masses","3 neutrino masses","3 CKM angles + 1 phase","3 gauge couplings (g₁, g₂, g₃)","Higgs vev (v)","Higgs quartic (λ)","θ_QCD","3 PMNS angles + 1 phase"],
   },
@@ -633,14 +631,14 @@ const LANG = {
     t0Param: "T0-Theorie-Parameter",
     smNote: 'Jeweils experimentell gemessen, keiner abgeleitet. Keine Erklärung für ihre Werte. „Gottes Fingerabdruck" — unerklärt.',
     t0Note: "Leptonmassenverhältnisse, das Verhältnis elektroschwache Skala/Planck-Energie und die Ladungsquantisierung folgen aus ξ und gesetzten ganzen Zahlen (T⁴, ℤ₃, D₄, Wicklungszahlen). SI-Werte brauchen einen gemessenen Anker.",
-    t0Desc: "Motivierte Setzung [S] mit mehreren konsistenten Lesarten (D₄-Gitterrichtungen, Galois-Zahlen, spektral); ohne Eingang nicht hergeleitet (Dok. 365).",
+    t0Desc: "Aus dem Higgs-Mechanismus begründet (1,30·10⁻⁴, Dok. 385); den genauen Wert legt die Geometrie fest (Dok. 009, 180). Weitere Lesarten (D₄-Gitterrichtungen, Galois-Zahlen, spektral) stimmen überein (Dok. 365).",
     compareFooter: "Erklärungen, nicht höhere Genauigkeit.",
     occam: "Die Verhältnisse treffen auf Prozent bis Promille; das Präzisionswerkzeug bleibt das Standardmodell.",
     falsifyTitle: "T0 IST FALSIFIZIERBAR — SO GEHT'S",
     footer1: "T0-Theorie / FFGFT — Johann Pascher, 2025–2026",
     predictions: [
-      { title:"Tau-Anomalie a_τ (Verhältnislinie)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18,57; verankert an gemessenem a_e, a_μ: a_τ = 1,2811×10⁻³, 1,04×10⁻⁴ über dem SM-Wert [K]", test:"Heutige Schranken (CMS 2024) sind rund 85-mal weiter als der Unterschied; entscheiden kann erst eine etwa hundertfach genauere Messung (z. B. Belle II)" },
-      { title:"Neutrino-Massenhierarchie", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normale Hierarchie); mit Basismasse ξ²m_e/2 [S]: 4,54, 9,81, 49,96 meV, Σm = 64,3 meV (Dok. 340)", test:"Δm²_atm/Δm²_sol = 32,7 (−1,4 %); 0νββ: m_ee ≈ 6,0 meV (nEXO); kosmologische Σm_ν" },
+      { title:"Tau-Anomalie a_τ (Verhältnislinie)", pred:"Δa(τ−μ)/Δa(μ−e) = f^(1/3) − 1 = 18,57; verankert an gemessenem a_e, a_μ: a_τ = 1,282×10⁻³, mit dem gemessenen m_τ/m_μ 1,2811×10⁻³, 1,04×10⁻⁴ über dem SM-Wert [K]", test:"Heutige Schranken (CMS 2024) sind rund 85-mal weiter als der Unterschied; entscheiden kann erst eine etwa hundertfach genauere Messung (z. B. Belle II)" },
+      { title:"Neutrino-Massenhierarchie", pred:"m₁ : m₂ : m₃ = 1 : √(14/3) : 11 (normale Hierarchie); mit Basismasse ξ²m_e/2 [S]: 4,54, 9,81, 49,96 meV, Σm = 64,3 meV (Dok. 340)", test:"Δm²_atm/Δm²_sol = 32,7 (−1,4 %); 0νββ: m_ee = 0 bei Dirac (Hauptlesart), ≈ 6,0 meV bei Majorana (nEXO); kosmologische Σm_ν" },
       { title:"Kosmischer Sektor: Verlauf der Massen", pred:"Die Massen wachsen, der Raum dehnt sich nicht aus; der Verlauf hat gleich viele freie Zahlen wie das Λ-Modell. H₀ ist nicht hergeleitet (P39), der Exponent von R* ist gesetzt (P20)", test:"Hintergrundstrahlung, DESI und Supernovae: passt besser als das Λ-Modell [K], schwache Linsen verkleinern den Vorsprung; eine gleichwertige Lesart mit Expansion bleibt (Dok. 267, 419)" },
       { title:"Gravitationskonstante nicht unabhängig", pred:"G = ξ²/(4m_e)·C_conv·K_frak — Form und Größenordnung aus ξ und einem Anker [K]", test:"Mit m_e als einzigem Anker: G = 6,50×10⁻¹¹ (−2,6 %); die 0,003-%-Übereinstimmung ist kein eigener Beleg (R141)" },
       { title:"Zeitpfeil ist geometrisch [S]", pred:"Lesart: Zeitrichtung aus der Torus-Windung; D_f = 3 − ξ ist eine Setzung [S]", test:"Derzeit ist kein experimenteller Test angegeben" },
@@ -648,7 +646,7 @@ const LANG = {
     statusLabels: { testable:"JETZT TESTBAR", emerging:"AUFKOMMENDE EVIDENZ", future:"ZUKÜNFTIGER TEST" },
     predLabel: "Vorhersage:", testLabel: "Test:",
     chainSteps: [
-      "Motivierte Setzung [S] mit mehreren Lesarten (Dok. 365)",
+      "Aus dem Higgs-Mechanismus begründet (Dok. 385); genauer Wert aus der Geometrie (Dok. 009, 180)",
       "Wert 74/75 = Rotationszahl der Rekursion [K]; Zahl 100 gesetzt [S]; nur in der SI-Übersetzung",
       "α = ξ · (E₀/MeV)² mit E₀ = √(m_e·m_μ/K_frak) — Eigenschaft des Ankers (R135)",
       "m = (4/3)·ξ^(3/2)·v mit v = 246 GeV",
@@ -656,7 +654,7 @@ const LANG = {
       "G = ξ²/(4m_e) · C_conv · K_frak — Form und Größenordnung aus ξ + einem Anker [K]; die 0,003-%-Übereinstimmung ist kein eigener Beleg (R141)",
       "Planck-Länge über dieselbe Ankerkette (keine unabhängige Prüfung)",
     ],
-    chainLabels: ["ξ = 4/30000","K_frak = 1 − 100ξ","1/α = 137,036","m_e (Yukawa)","m_μ (Yukawa)","G (ein Anker)","ℓ_P (gleiche Kette)"],
+    chainLabels: ["ξ = 4/30000","K_frak = 1 − 100ξ","1/α = 137,06 (SI)","m_e (Yukawa)","m_μ (Yukawa)","G (ein Anker)","ℓ_P (gleiche Kette)"],
     legend: "[K] numerisch bestätigt · [S] Setzung oder offen",
     smList: ["6 Quarkmassen","3 Leptonmassen","3 Neutrinomassen","3 CKM-Winkel + 1 Phase","3 Eichkopplungen (g₁, g₂, g₃)","Higgs-VEV (v)","Higgs-Quartik (λ)","θ_QCD","3 PMNS-Winkel + 1 Phase"],
   }

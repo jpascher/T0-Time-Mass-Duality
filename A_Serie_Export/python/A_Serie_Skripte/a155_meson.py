@@ -80,4 +80,18 @@ X = m_p_exp/(anchor*1.00007*D_bar*1.00002)
 print(f"Fixiertes Produkt X = {X:.5f}; pi/6 = {eta_sc:.5f} (Delta {(eta_sc-X)/X*100:+.3f}%)")
 assert abs(eta_sc-X)/X < 0.003
 
+# Abhaengigkeit des Exponenten von Lambda: drei Sorten, 0,349 GeV
+n_piC_3 = math.log((m_piC-m_u-m_d)/0.349)/math.log(K_frak)
+print(f"\nn_eff(pi+-) mit Lambda = 0.349 GeV (drei Sorten): {n_piC_3:.2f}")
+assert abs(n_piC_3 - 72.0) < 0.05
+
+# Zweiter Weg zur Protonmasse (A150): M_p = 3M = (m_e+m_mu+m_tau)/2
+M_p2 = (0.51099895 + 105.6583755 + 1776.93)/2     # MeV
+print(f"Zweiter Weg: M_p = {M_p2:.2f} MeV ({(M_p2/1000/m_p_exp-1)*100:+.2f}%), "
+      f"Abstand der Wege {(M_p2/1000/m_p_cand-1)*100:.2f}%, M_p/Lambda = {M_p2/349:.2f}, "
+      f"R = {4*197.32698/(m_p_exp*1000):.3f} fm")
+assert abs(M_p2 - 941.55) < 0.005 and abs((M_p2/1000/m_p_exp-1)*100 - 0.35) < 0.005
+assert abs((M_p2/1000/m_p_cand-1)*100 - 0.14) < 0.01
+assert abs(M_p2/349 - 2.70) < 0.005 and abs(4*197.32698/(m_p_exp*1000) - 0.84) < 0.002
+
 print("\nAlle Checks bestanden.")

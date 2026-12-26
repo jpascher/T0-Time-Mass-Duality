@@ -9,8 +9,8 @@ import math
 from _bereich import identitaet, im_bereich
 
 XI = 4.0/30000.0
-ME = 0.511                # MeV, charakteristische Masse
-E0 = 7.40                 # MeV, aus A130 (kalibriert)
+ME = 0.511                # MeV, Anker
+E0 = 7.40                 # MeV, aus A130
 KFRAK = 1 - 100*XI
 
 
@@ -37,7 +37,7 @@ def main():
     f_e = 2*mekg/(XI*math.sqrt(hq*cl/GM))       # Teilchenfaktor aus der Messung
     CK = hq*cl*f_e**2/mekg**2 * ME              # in SI * MeV
     print("   f_e = %.4e, C_conv K_frak = %.4e" % (f_e, CK))
-    g2 = im_bereich("hbar c f_e^2/m_e gegen 7.783e-3 * 0.986", CK, 7.783e-3*0.986, faktor=1.001)
+    g2 = im_bereich("hbar c f_e^2/m_e gegen 7.7777e-3 * 74/75", CK, 7.7777e-3*KFRAK, faktor=1.001)
     ok = ok and g2
 
     print("\nPRUEFUNG 3  Strukturelle Zerlegung von E_char")
@@ -47,20 +47,18 @@ def main():
     print("   E_char = E0 * (4/3)^2 * pi/sqrt2 * K_frak")
     print("          = %.2f * %.4f * %.4f * %.4f = %.3f"
           % (E0, R_f, g_geo, KFRAK, E_char))
-    print("   Einheitlich verwendet: E_char = %.1f (seit 30.9.2026; vorher 28.4)" % E_char)
     print("   E_char hebt sich in G auf (1/E_char im Zwischenwert, *E_char in der SI-Umrechnung) -> kein Rest in G")
     g3 = im_bereich("E_char nahe 28.8 (Struktur %.1f)" % E_char, E_char, 28.8,
                     faktor=1.3)
     ok = ok and g3
 
-    print("\n   AUSWEIS DES KALIBRIERTEN ANTEILS (ehrliche Trennung):")
+    print("\n   WOHER DIE FAKTOREN KOMMEN:")
     print("   %-16s %-12s %s" % ("Faktor", "Wert", "Status"))
     print("   %-16s %-12.4f %s" % ("(4/3)^2", R_f, "geometrisch [K]"))
     print("   %-16s %-12.4f %s" % ("pi/sqrt2", g_geo, "geometrisch [K]"))
-    print("   %-16s %-12.4f %s" % ("E0", E0, "kalibriert (A130) [B]"))
-    print("   %-16s %-12.4f %s" % ("K_frak", KFRAK, "Setzung (A040)"))
-    print("   -> Grundstruktur xi^2/(4m^2) ist [K]; der Zahlenwert ueber")
-    print("      E_char ist [B] mit kalibriertem Anteil. Sauber getrennt.")
+    print("   %-16s %-12.4f %s" % ("E0", E0, "aus den Leptonmassen (A130) [K]"))
+    print("   %-16s %-12.4f %s" % ("K_frak", KFRAK, "Zahl 100 [SETZUNG] (A040)"))
+    print("   -> Grundstruktur xi^2/(4m^2) ist [K]; E_char hebt sich in G auf.")
 
     print("\nPRUEFUNG 4  Skalenhierarchie E0 << E_char << E_T0")
     E_T0 = 1/XI
@@ -91,8 +89,8 @@ def main():
     ok = ok and g_exakt
     print("   -> exakt, kein freier Parameter.")
 
-    print("\nHEBT SICH E_char IN G AUF?  (Stand 30.9.2026: kein Rest in G)")
-    xi = XI; C_conv = 7.783e-3; K = 0.986
+    print("\nHEBT SICH E_char IN G AUF?  (kein Rest in G)")
+    xi = XI; C_conv = 7.7777e-3; K = KFRAK
     werte = []
     for Ec in (28.4, E_char, 50.0):
         G_kette = xi**2/(4*ME) * (1/Ec) * C_conv * K * Ec   # Dok. 012, Schritt 1-3
@@ -101,8 +99,24 @@ def main():
     g_kuerz = max(werte)/min(werte) - 1 < 1e-12
     print("   -> E_char kuerzt sich; G_SI = %.4e (%+.4f %% zu CODATA)"
           % (werte[1], 100*(werte[1]/6.67430e-11 - 1)))
-    print("   -> die fruehere Abweichung E_char-Zerlegung gegen 28.4 (1.5 %) ist KEIN Rest in G")
     ok = ok and g_kuerz
+
+    print("\nEIN-ANKER-KETTE  m_i/E_P = r_i/(5 pi) xi^(p_i+4), G = hbar c^5/E_P^2")
+    MeV = 1.602176634e-13
+    anker = [("m_e", 0.51099895, 4/3, 1.5, -2.62), ("m_mu", 105.6583755, 16/5, 1.0, -1.60),
+             ("m_tau", 1776.86, 25/9, 2/3, 0.45), ("v", 246219.65, 1.0, 0.0, -0.46)]
+    for name, m, r, p, soll in anker:
+        E_P = m * MeV / (r/(5*math.pi) * XI**(p + 4))
+        G_k = hbar * c**5 / E_P**2
+        abw = 100*(G_k/G_codata - 1)
+        gut = abs(abw - soll) < 0.03
+        ok = ok and gut
+        print("   Anker %-6s G = %.4e  (%+.2f %%)  %s" % (name, G_k, abw, "ok" if gut else "FEHLER"))
+        if name == "m_e":
+            C_kette = G_k / (XI**2/(4*ME)) / KFRAK
+            gut = abs(C_kette - 7.57e-3) < 5e-6
+            ok = ok and gut
+            print("   -> C_conv ohne Rest = %.3e  %s" % (C_kette, "ok" if gut else "FEHLER"))
 
     print("\nEINS-TEST (A135) und Kleidungsvergleich zu alpha")
     print("   G = c = hbar = 1 in Planck-Einheiten -> setzbar -> Konvention")

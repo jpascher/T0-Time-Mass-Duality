@@ -19,13 +19,27 @@ $\mathbb{R}^3$ gilt: die Gaußsche Krümmung ist außen positiv ($K>0$) und
 innen negativ ($K<0$). Für den flachen Identifikations-Torus $T^4$ gilt
 $K=0$ überall -- aber die poloidale/toroidale Zirkulationsstruktur definiert
 trotzdem eine topologische Innen/Außen-Unterscheidung durch die Orientierung
-der Wicklung.
+der Wicklung. Auf dem flachen Torus heißt \enquote{außen} und \enquote{innen} also das
+Vorzeichen des Wicklungsindex $m$, nicht das Vorzeichen einer Krümmung; der
+eingebettete Torus ist das Bild dazu.
 
 \textbf{[B]} Die Feldrichtung ist durch die Wicklungsgeometrie topologisch
 festgelegt: der elektrische Feldvektor zeigt auf der Außenseite nach innen
 (für negative Ladung) bzw. nach außen (für positive Ladung). Diese Richtung
 ist nicht frei wählbar -- sie folgt aus der quantisierten Wicklungszahl
 $\Phi=n\cdot h/e$.
+
+\section{Händigkeit aus der Dreizähligkeit}
+
+\textbf{[B]}\,\textbf{[L]} Dass der Träger überhaupt eine Händigkeit hat, lässt sich ohne
+Bild zeigen (in Lean geprüft). Eine Drehung im Vierdimensionalen zerfällt in einen
+linken und einen rechten Faktor, und diese beiden Faktoren tragen die beiden
+Händigkeiten des Spinors. Die $Z_3$-Wirkung, die alle Richtungen des Torus um
+$120^\circ$ dreht, hat nur einen davon: Sie wirkt auf eine Seite und lässt die andere
+frei. Spiegelt man die Orientierung des Torus, wechselt sie die Seite. Händigkeit ist
+damit eine Eigenschaft der Orientierung der Windung, und sie bleibt beim verlustfreien
+Ausrollen erhalten, weil die Überlagerung lokal die Identität ist. Der zugehörige Index
+ist~2: Zwei Nullmoden der freien Seite bleiben übrig.
 
 \section{Chirale Projektion}
 
@@ -49,7 +63,9 @@ $T^4$ koppeln beide Seiten mit gleicher Stärke -- es gibt keine bevorzugte
 Richtung. Nach der Dekompaktifizierung existiert nur noch die Außenperspektive
 als beobachtbarer Zustand. Der Innenzustand ist durch die Typ-I-Projektion
 nicht direkt zugänglich -- er ist der ``andere Zweig'', der bei der
-Dimensionsreduktion verloren geht (A090, Typ-II-Verlust).
+Dimensionsreduktion verloren geht (A090, Typ-II-Verlust). Das Ausrollen selbst
+verliert keine Moden (Typ~I); die Auswahl einer Seite ist ein zusätzlicher Schritt, den
+im Folgenden der Projektor $P_+$ beschreibt.
 
 \section{Verbindung zur schwachen Wechselwirkung}
 
@@ -64,8 +80,8 @@ Wirkung auf die beiden chiralen Zustände:
   P_+|1,{+}1\rangle &= |1,{+}1\rangle && \text{(Außenzustand überlebt)}, \notag\\
   P_+|1,{-}1\rangle &= 0             && \text{(Innenzustand liegt im Kern)}. \notag
 \end{align}
-Nach der Projektion ist der Innenzustand $|0\rangle$ -- ein Nullvektor.
-Die schwache Kopplung:
+Nach der Projektion ist der Innenzustand $|0\rangle$ -- hier der Nullvektor, nicht der
+Grundzustand $|0,0\rangle$. Die schwache Kopplung:
 \[
   g_L = \langle 1,{+}1|H_\text{weak}|1,{+}1\rangle \neq 0,
   \qquad
@@ -80,7 +96,9 @@ Der Projektor $P_+$ entspricht der Außenseite ($K>0$, positive Orientierung,
 elektrischer Fluss nach innen). $P_-$ wäre der Innenzustand-Projektor.
 Dass $P_+$ der physikalische Projektor ist, folgt aus Orientierungsargumenten
 (Gaußsche Krümmung, Feldrotation $\nabla\times\mathbf{E}_\text{field}$) --
-aber nicht aus einer ableitbaren Symmetriebrechung. Das ist die eine
+aber nicht aus einer ableitbaren Symmetriebrechung. Welche Seite die Dreizähligkeit
+frei lässt, legt die Orientierung des Torus fest; dass diese Seite die schwach
+koppelnde ist, ist eine Zuordnung. Das ist die eine
 verbleibende offene Kante.
 
 \section{Zeichenerklärung}
@@ -105,17 +123,42 @@ Typ-II-Verlust & Nicht-umkehrbare räumliche Projektion, Informationsverlust \\
 \renewcommand{\arraystretch}{1.0}
 \end{center}
 
+\section{Einheitenprüfung}
+
+Geprüft in natürlichen Einheiten ($\hbar=c=1$, nur $[E]$ zählt) und in SI:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{0.36\textwidth}p{0.24\textwidth}p{0.30\textwidth}}
+\toprule
+Formel & natürliche Einheiten & SI \\
+\midrule
+$(n_\theta,n_\phi)$, Phase $\pm\xi/2$, $P_+$ & $1$ & unverändert \\
+$K=\cos\theta/(r(R+r\cos\theta))$ & $E^2$ & $\mathrm{m^{-2}}$ \\
+$\Phi=n\,h/e$ & $2\pi n/e$: $1$ & $\mathrm{Wb}=\mathrm{V\,s}$ \\
+$g_{L,R}=\langle\,\cdot\,|H_\text{weak}|\,\cdot\,\rangle$ & $E$ & $\mathrm J$ \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{center}
+
+In der letzten Zeile hat das Matrixelement die Dimension einer Energie. Eine
+dimensionslose Kopplung entsteht erst nach Division durch die Energieskala von
+$H_\text{weak}$; für $g_R=0$ spielt das keine Rolle.
+
 \section{Prüfskript}
 
 \begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item Topologische Konsistenz: Wicklung $(1,1)$, 720°-Symmetrie,
-    Gaußsche Krümmung innen/außen, Phasendifferenz $\pm\xi/2$:
-    \texttt{python/A\_Serie\_Skripte/a268\_torus\_chiralitaet.py}
+  \item Wirkung von $P_+$ auf Außen- und Innenzustand, $g_R=0$ aus dem Kern;
+    Gaußsche Krümmung innen/außen; die $Z_3$-Wirkung als einseitige
+    Quaternionmultiplikation, neun Fixpunkte, Index~2:
+    \texttt{python/A\_Serie\_Skripte/a095\_torus\_chiralitaet.py}
 \end{itemize}
 
 \section{Was offen bleibt}
 
-\textbf{$g_R=0$ ist jetzt auf [B]-Niveau:} gegeben $P_+$ als physikalischen
+\textbf{$g_R=0$ ist auf [B]-Niveau:} gegeben $P_+$ als physikalischen
 Projektor folgt $g_R=0$ algebraisch aus $P_+|1,{-}1\rangle=0$.
 
 \textbf{Was auf [S] bleibt: warum $P_+$ der physikalische Projektor ist.}
@@ -123,15 +166,16 @@ Das Orientierungsargument (Gaußsche Krümmung, Feldrotation) ist geometrisch
 plausibel, aber nicht aus einer tieferen Symmetriebrechung abgeleitet.
 Das ist die verbleibende offene Kante -- und sie ist präzise benannt.
 
-\textbf{Verbindung zum Eichsektor (A190) fehlt.} Die chirale Projektion
-erklärt die $SU(2)_L$-Kopplung qualitativ; ob sie die volle
-elektroschwache Eichstruktur reproduziert, ist nicht gezeigt.
+\textbf{Die Verbindung zum Eichsektor ist skizziert, nicht gezeigt.} Die chirale
+Projektion erklärt die $SU(2)_L$-Kopplung qualitativ; A192 führt $SU(2)_L$ als eigenen Faktor. Ob
+sie die volle elektroschwache Eichstruktur reproduziert, ist nicht gezeigt (A190).
 
 \section{Ersetzt}
 
 Dieses Dokument systematisiert den Innen/Außen-Chiralitätsmechanismus
 aus dem Altkorpus (Teilchenmassen-Torus-Modell, Dirac-Wicklungsstruktur,
-Projektionsketten-Framework). Es ergänzt A263 (Dirac, Halbzähligkeit),
+Projektionsketten-Framework; Innen- und Außenseite des Torus in Dok.~145). Die
+Händigkeit aus der $Z_3$-Wirkung folgt Dok.~349 (Satz~F) und Dok.~407. Es ergänzt A263 (Dirac, Halbzähligkeit),
 A090 (Projektionskette, Typ-I/II) und A264 (Asymmetrie, CP) um das
 fehlende Bindeglied.
 

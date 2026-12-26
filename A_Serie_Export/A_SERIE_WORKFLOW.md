@@ -64,7 +64,7 @@ ch/AXXX_Titel_En_ch.tex
 ```
 
 Entspricht De-Datei mit:
-- `[SETZUNG]` → `[STIPULATION]`
+- `[SETZUNG]` bleibt auch im Englischen `[SETZUNG]` (Erklärung in der Legende: posit, not derived)
 - `{,}` → `{.}` (Dezimalkomma)
 - KI-Disclaimer: `This document was created with the assistance of AI tools. ...`
 - `\section{Worum es geht}` → `\section{Purpose}`

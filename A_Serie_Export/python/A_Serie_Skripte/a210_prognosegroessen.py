@@ -20,8 +20,8 @@ def main():
     print("   Die Leptonmassen sagen wir sehr wohl voraus: die Struktur")
     print("   (sqrt2, 2/9) legt m_tau aus m_e, m_mu fest. Das ist KEINE blosse")
     print("   Bereichskontrolle, sondern eine scharfe, messbare Vorhersage.")
-    g_tau = vorhersage("m_tau = 1776.968 MeV vs PDG 1776.86+/-0.12",
-                       m_tau, 1776.86, 0.12)
+    g_tau = vorhersage("m_tau = 1776.968 MeV vs PDG 1776.93+/-0.09",
+                       m_tau, 1776.93, 0.09)
     ok = ok and g_tau
     print("   Entscheidung: eine Messung auf 0.05 MeV bestaetigt oder widerlegt")
     print("   die Struktur. Geprueft wird das VERHAELTNIS der drei Leptonmassen;")
@@ -52,6 +52,16 @@ def main():
     print("   Theorie nicht. Falsifizierbar ist allein die xi-Skalierung:")
     g4 = identitaet("L_0 / l_P == xi (Definition, keine Rechnung)", L0/ELL_P, XI)
     ok = ok and g4
+
+    print("\n5) Weitere pruefbare Folgerungen (Neutrinos, A150)")
+    m_nu = XI**2/2*0.51099895e9   # meV
+    m = [m_nu, m_nu*math.sqrt(14/3), 11*m_nu]
+    d21, d31 = (m[1]**2-m[0]**2)*1e-6, (m[2]**2-m[0]**2)*1e-6
+    s13 = (25*XI)**(2/3); s12 = 1-2/(3*(1-s13))
+    print("   m = %.2f / %.2f / %.2f meV, Summe %.1f meV" % (m[0], m[1], m[2], sum(m)))
+    print("   dm21^2 = %.2e eV^2, dm31^2 = %.3e eV^2" % (d21, d31))
+    print("   sin^2 theta_12 = %.4f (gemessen 0.3092 +/- 0.0087)" % s12)
+    ok = ok and abs(sum(m)-64.3) < 0.1 and abs(s12-0.3181) < 1e-4
 
     print("\n" + "="*60)
     print("KONTROLLE: keine der vier ist ein reiner Absolutwert.")

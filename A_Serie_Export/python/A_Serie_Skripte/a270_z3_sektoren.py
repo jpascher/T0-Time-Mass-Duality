@@ -95,4 +95,17 @@ for c in consts:
 print(f"\n9. Spezifitaet: {len(tight)} von {len(consts)} Konstanten mit <=0.010%: {tight}")
 assert tight == [16/math.pi**2]
 
+# 10. Skala im Pion-Anker, Koide bei Quarks, Quarks und Proton aus den Leptonmassen
+n349 = math.log((m_pi0-2*m_u)/0.349)/math.log(K_frak)
+print(f"\n10. n_eff(pi0) mit Lambda = 349 MeV: {n349:.1f}")
+assert abs(n349 - 73.2) < 0.1
+def Q(ms, sg=(1, 1, 1)): return sum(ms)/sum(s*math.sqrt(m) for s, m in zip(sg, ms))**2
+uct, dsb, scb = Q((2.16, 1273, 172570)), Q((4.7, 93.5, 4183)), Q((93.5, 1273, 4183), (-1, 1, 1))
+print(f"    Q(uct) = {uct:.3f}, Q(dsb) = {dsb:.3f}, Q(scb, -sqrt m_s) = {scb:.4f}")
+assert abs(uct-.849) < .001 and abs(dsb-.731) < .001 and abs(scb-.6748) < 1e-4
+M3 = (0.51099895+105.6583755+1776.93)/2
+q = sorted(M3*(1+math.sqrt(2)*math.cos(2/3+k*2*math.pi/3))**2 for k in range(3))
+print(f"    3M = {M3:.2f} MeV ({(M3/938.272-1)*100:+.2f} %); s, c, b = {q[0]:.1f}, {q[1]:.0f}, {q[2]:.0f} MeV")
+assert abs(M3-941.55) < .01 and abs(q[0]-92.3) < .1 and abs(q[1]-1360) < 1 and abs(q[2]-4197) < 1
+
 print("\nAlle Checks bestanden.")

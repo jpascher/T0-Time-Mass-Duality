@@ -25,8 +25,10 @@ def main():
         ("alpha SI Anker E0=7.398", "+0.0005 %", "1e-10", "Buchh.", 3),
         ("G ueber C_conv (R141)", "+0.003 %", "1e-5",  "Buchh.",  3),
         ("E_char-Zerlegung (A145)", "1.5 %", "--",    "Buchh.",  3),
-        ("Neutrinomassen (A150)", "--",     "offen",  "offen",   4),
-        ("Quarkmassen (A150)",    "--",     "schema", "schema",  4),
+        ("Neutrinos dm^2 (A150)", "~1 %",   "1-2 %",  "~1 %",    2),
+        ("s, b, t aus Leptonen",  "0.3-1.3 %", "0.2-1 %", "~1 %", 2),
+        ("charm aus Leptonen",    "6.8 %",  "0.4 %",  "~1 %",    2),
+        ("up, down (A150)",       "--",     "schema", "schema",  4),
     ]
     for name, abw, mess, best, klasse in faelle:
         print("%-26s %-10s %-12s %-12s [Klasse %d]"

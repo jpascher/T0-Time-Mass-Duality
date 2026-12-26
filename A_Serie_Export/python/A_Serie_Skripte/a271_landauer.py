@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""a271_landauer.py -- Pruefskript zu A271.
+"""a271_landauer.py -- Pruefskript zu A271 und A280.
 
 Prueft alle numerischen Aussagen des Dokuments
 'Landauer und die Phasenraum-Buchhaltung' (A271).
 
-Checks 1-10:
+Checks 1-13:
   1  Landauer-Grenze bei 300 K: k_B*T*ln2 ~ 2.87e-21 J
-  2  Realer CMOS-Schaltvorgang: ~1e-17 bis 1e-16 J (4-5 Groessenordnungen ueber Landauer)
+  2  Realer CMOS-Schaltvorgang: ~1e-17 bis 1e-16 J (3,5e3- bis 3,5e4-fach ueber Landauer)
   3  Globale Bit-Loeschrate vs. Rechenzentrumsverbrauch: Faktor 1e7-1e10
   4  N Stufen auf eine geloescht: Kosten = k_B*T*ln(N)
   5  Gibbs-Entropie Gleichverteilung: S = k_B*ln(N)
   6  Gibbs-Entropie ungleiche Verteilung: S < k_B*ln(N)
-  7  Kolloid in 1-um-Falle: N_1D = sqrt(2pi*m*k_B*T/h^2) * L ~ 7.7e9
+  7  Kolloid in 1-um-Falle: N_1D = sqrt(2pi*m*k_B*T/h^2) * L ~ 7.9e9 (Silicakugel, 1 um)
   8  Quasi-analoger Fall: L/delta_x Stufen, Entropie ln(L/delta_x) in k_B,
      Kosten k_B*T*ln(L/delta_x)
   9  Zusatzdissipation 1/tau-Form: W = k_B*T*ln2 + B/tau
  10  Sagawa-Ueda: Information als Ressource, Wechselkurs k_B*T pro nat
+ 11  DRAM-Kondensator (30 fF, 1 V): ~2e5 Elektronen, CV^2/2 ~ 5e6 * Landauer;
+     Refresh-Zahlen 1,12e5 / 5,6e4 pro Stunde, 1,3e5 Befehle/s; 64 ms / 100 us = 640
+ 12  UND-Abbildung bei Gleichbesetzung: mittlere Kosten 3/4 * ln3 = 0,82 k_B*T
+ 13  Zeitverhaeltnis 10-40 s zu 1 ns: 1e10-4e10 (B/tau-Form)
 
 Alle Konstanten deklariert, keine freien Parameter.
-
-Aktualisiert am 1.10.2026: Punkt 8 korrigiert -- Zahl der Stufen ist L/delta_x,
-ihr Logarithmus ist die Entropie in k_B; Rechnung unveraendert (vgl. Dok. A271).
 """
 
 import math
@@ -61,16 +62,16 @@ def check1():
 # Check 2: CMOS-Schaltvorgang vs. Landauer
 # =============================================================================
 def check2():
-    """Realer CMOS: ~1e-17 bis 1e-16 J  =>  4-5 Groessenordnungen ueber Landauer"""
+    """Realer CMOS: ~1e-17 bis 1e-16 J  =>  3,5e3- bis 3,5e4-fach ueber Landauer"""
     Q = K_B * T_ROOM * math.log(2)
     cmos_lo, cmos_hi = 1e-17, 1e-16
     f_lo = cmos_lo / Q
     f_hi = cmos_hi / Q
-    ok = (1e3 < f_lo < 1e5) and (1e4 < f_hi < 1e6)
+    ok = abs(f_lo/3.5e3 - 1) < 0.01 and abs(f_hi/3.5e4 - 1) < 0.01
     return report(2, "CMOS-Schaltvorgang vs. Landauer-Grenze",
         ok,
         f"CMOS: {cmos_lo:.0e}--{cmos_hi:.0e} J,  Landauer: {Q:.3e} J\n"
-        f"Faktor: {f_lo:.2e}--{f_hi:.2e}  (erwartet: ~1e4--1e5)")
+        f"Faktor: {f_lo:.2e}--{f_hi:.2e}  (Dok: 3,5e3--3,5e4)")
 
 
 # =============================================================================
@@ -154,24 +155,24 @@ def check6():
 
 
 # =============================================================================
-# Check 7: Kolloid in 1-µm-Falle: N_1D ~ 7.7e9
+# Check 7: Kolloid in 1-µm-Falle: N_1D ~ 7.9e9
 # =============================================================================
 def check7():
     """N_1D = sqrt(2*pi*m*k_B*T / h^2) * L (semiklassisch, 1 Raumrichtung)
-    Fuer m=1e-15 kg (1-µm-Kolloid), L=1e-6 m, T=300 K: N_1D ~ 7.7e9.
-    Dokumentwert: ~7.9e9 (Abweichung durch unterschiedliche Massenansaetze).
+    Silicakugel, Durchmesser 1 µm, Dichte 2000 kg/m^3: m = 1.05e-15 kg.
+    L=1e-6 m, T=300 K: N_1D ~ 7.9e9.
     """
-    m = 1e-15   # kg  (deklariert: 1-µm Polystyrol-Kolloid)
+    m = 2000.0 * math.pi / 6 * (1e-6)**3   # kg  (deklariert: 1-µm-Silicakugel)
     L = 1e-6    # m   (Fallengroesse)
 
     N_1D = math.sqrt(2 * math.pi * m * K_B * T_ROOM / H_PLANCK**2) * L
     dok  = 7.9e9
     rel  = abs(N_1D - dok) / dok
-    ok   = rel < 0.05   # 5% Toleranz (Massenunschaerfe)
+    ok   = rel < 0.01 and abs(m/1.05e-15 - 1) < 0.01
 
     return report(7, "Kolloid in 1-µm-Falle: N_1D = sqrt(2pi*m*kT/h^2) * L",
         ok,
-        f"m = {m:.0e} kg,  L = {L:.0e} m,  T = {T_ROOM} K\n"
+        f"m = {m:.3e} kg,  L = {L:.0e} m,  T = {T_ROOM} K\n"
         f"N_1D = {N_1D:.4e}  (Dok: {dok:.1e},  Abw. {rel*100:.1f}%)")
 
 
@@ -254,16 +255,60 @@ def check10():
 
 
 # =============================================================================
+# Check 11: DRAM-Kondensator und Refresh-Zahlen
+# =============================================================================
+def check11():
+    """Deklarierter Ansatz: Speicherkapazitaet 30 fF, Pegel 1 V."""
+    e = 1.602176634e-19   # C (exakte SI-Definition)
+    C, U = 30e-15, 1.0
+    n = C * U / e
+    E = 0.5 * C * U**2
+    f = E / (K_B * T_ROOM * math.log(2))
+    z32, z64, befehle, t2 = 3600/0.032, 3600/0.064, 8192/0.064, 0.064/100e-6
+    ok = (abs(n/2e5 - 1) < 0.1 and abs(E/1.5e-14 - 1) < 1e-9 and abs(f/5e6 - 1) < 0.1
+          and abs(z32 - 112500) < 1e-6 and abs(z64 - 56250) < 1e-6
+          and abs(befehle/1.3e5 - 1) < 0.02 and abs(t2 - 640) < 1e-9)
+    return report(11, "DRAM: Elektronenzahl, Umladung, Refresh-Zahlen", ok,
+        f"n = {n:.2e} Elektronen, CV^2/2 = {E:.2e} J = {f:.2e} * Q_Landauer\n"
+        f"Zyklen/h: {z32:.0f} (32 ms), {z64:.0f} (64 ms); Befehle/s: {befehle:.3e}\n"
+        f"64 ms / 100 us = {t2:.0f}")
+
+
+# =============================================================================
+# Check 12: UND-Abbildung, drei Gebiete auf eines, eines fuer sich
+# =============================================================================
+def check12():
+    """H(Eingang) - H(Ausgang) = 2 ln2 - H(3/4, 1/4) = 3/4 ln3."""
+    H_ein = math.log(4)
+    H_aus = -(0.75*math.log(0.75) + 0.25*math.log(0.25))
+    d = H_ein - H_aus
+    ok = abs(d - 0.75*math.log(3)) < 1e-12 and abs(d - 0.82) < 0.005 and d > math.log(2)
+    return report(12, "UND-Abbildung bei Gleichbesetzung", ok,
+        f"H_ein - H_aus = {d:.4f} = 3/4 ln3;  ln(4/2) = {math.log(2):.4f}")
+
+
+# =============================================================================
+# Check 13: Zeitverhaeltnis Experiment / Schaltvorgang
+# =============================================================================
+def check13():
+    """B/tau-Form: bei gleichem B waechst der Zusatzterm wie das Zeitverhaeltnis."""
+    lo, hi = 10.0/1e-9, 40.0/1e-9
+    ok = 0.99e10 < lo < 1.01e10 and 3.9e10 < hi < 4.1e10
+    return report(13, "Zeitverhaeltnis 10-40 s zu 1 ns", ok, f"{lo:.1e} -- {hi:.1e}")
+
+
+# =============================================================================
 # Main
 # =============================================================================
 def main():
     print("=" * 70)
-    print("Pruefskript A271 -- Landauer und die Phasenraum-Buchhaltung")
+    print("Pruefskript A271/A280 -- Landauer und die Phasenraum-Buchhaltung")
     print(f"k_B = {K_B:.6e} J/K   h = {H_PLANCK:.6e} J*s   T = {T_ROOM} K")
     print("=" * 70)
 
     checks = [check1, check2, check3, check4, check5,
-              check6, check7, check8, check9, check10]
+              check6, check7, check8, check9, check10,
+              check11, check12, check13]
     results = [c() for c in checks]
 
     print("\n" + "=" * 70)
