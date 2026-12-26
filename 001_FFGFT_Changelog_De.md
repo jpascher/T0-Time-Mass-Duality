@@ -2341,3 +2341,105 @@ Dok. 346 En: Einleitungssatz im Theorem B wie in der deutschen Fassung. Das Häk
 Kein Anfang, Narrativ, QM/Bell/QC, Quantengravitation (155/143 Seiten, unverändert), Sieben Rätsel,
 Gott würfelt nicht, Buch 157, Das Kosmische Gehirn, Von α=1. Seitenzahlen und Umschläge der
 Gesamtserie: `2/kdp/Gesamtserie/README_KDP.md`. Ränder und Satzprotokolle geprüft.
+
+**Buch 157 entfernt.** Die zehn Kapitel von „Die T0-Theorie“ stehen auch in „Gott würfelt nicht“
+und in Teil 3 der Gesamtserie. Dok. 157 (Zeitpfeil) ist davon nicht betroffen.
+
+**Das Kosmische Gehirn (De/En).** Die Titelseite nennt 42 Kapitel. Neuer Umschlag für Paperback,
+Hardcover und Kindle: `2/kdp/KG_Kosmisches_Gehirn/`.
+
+---
+
+## 25. Dezember 2026 — Dok. 421: Die Massenlücke der starken Kraft
+
+### Dok. 421 — Was die Sicht der FFGFT an der Frage ändert (De/En)
+
+Gluonen haben keine Masse, und trotzdem ist jeder Zustand aus reinem Gluonfeld schwer. Ein Beweis dafür fehlt (Millennium-Problem). Das Dokument prüft, was die FFGFT an der Frage ändert.
+
+**Von außen gesehen.** Gluonen sind nicht im Proton eingesperrt. Jedes System trägt seinen eigenen Torus mit dem Halbmesser ħ/(mc) (Dok. 182), und dem des Protons stehen wir von außen gegenüber (Dok. 319). Zu fragen ist dann nicht, warum die Lücke stehen bleibt, wenn unser Raum wächst, sondern warum reines Gluonfeld einen größten eigenen Torus hat. Beides ist gleichwertig [B]. Dass die Lücke 42 Größenordnungen über der kleinsten Energie des Lichts liegt, ist der Abstand zweier Tori [K].
+
+**Was Rechnungen zeigen.** In jedem geschlossenen Raum mit kleinster Länge gibt es eine Lücke [B]; das Gluonfeld ist dafür als Gitterfeld angesetzt [SETZUNG]. Der Raum bestimmt die Masse nur, solange er kleiner ist als der eigene Torus des Gluonsystems [Q].
+
+**Photon und Gluon.** Von Fixpunkt zu Fixpunkt bekommt jedes der acht Gluonen eine eigene Phase, das Photon keine. Trägt das ganze Feld diese Phase [SETZUNG], gibt es auf dem geschlossenen Torus kein überall gleiches Gluonfeld [B]. Nach dem Ausrollen der Zeit behalten sechs der acht Gluonen ihre Phase [B].
+
+**Die Größe.** Aus α_s(m_τ) = 3 ξ^(1/4) (Dok. 160) folgt Λ_QCD = 349 MeV gegen 338 ± 10 MeV aus Gitterrechnungen, und damit eine Lücke von 1,70 ± 0,05 GeV gegen 1,65 ± 0,02 GeV [K]. Der größte eigene Torus hat 0,12 fm Halbmesser. Λ_QCD hängt exponentiell von ξ^(−1/4) ab und steht deshalb nicht auf der ξ-Leiter [B].
+
+**Was offen bleibt.** Der Beweis, dass es diese Grenze gibt. ξ kann ihn nicht liefern, denn in der reinen Zahl kommt es nicht vor [S].
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (41/41).
+
+### Dok. 319 und 372 (De/En) — Innen im Ganzen, außen gegenüber dem einzelnen Torus
+
+Dok. 319 trennt beides ausdrücklich: Auf das Ganze gibt es keine Außenperspektive, dem Torus des Protons stehen wir von außen gegenüber. Im Abschnitt zu Λ_QCD steht dazu, dass 1 fm die Ausdehnung des Protons ist und 0,21 fm sein Zyklus. Dok. 372 beschreibt die Gluonen als Wellen auf dem Torus des Protons, die uns gebunden erscheinen, und Confinement als Auswahlregel.
+
+### Dok. 318, 322 und 372 — Λ_QCD und der Lauf der Kopplung
+
+Die drei Dokumente führen beides wie Dok. 421 als hergeleitet [K]: Aus α_s(m_τ) = 3 ξ^(1/4) folgen α_s(M_Z) = 0,119 und Λ_QCD = 349 MeV für drei, 222 MeV für fünf Quarksorten. Offen bleibt das Verhältnis der Hadronmassen zu Λ_QCD [S]. Dok. 318 beschreibt Gluonen wie Dok. 319 und 421 als stehende Wellen auf dem Torus ihres Systems. Dok. 318 und 372 sind in beiden Sprachen angeglichen, Dok. 322 in der deutschen Fassung; die englische hat die Tabelle der offenen Punkte nicht.
+
+### Dok. 319, 321, 324 (De/En) — Reichweite der Confinement-Aussage
+
+Confinement als T_R = 0 ist dort jetzt als Auswahlregel für farblose Zustände geführt. Flächengesetz und Massenlücke gehören zur Dynamik und folgen daraus noch nicht [S]. Dok. 321 nennt auch, dass T_R = 0 allein nicht genügt: Ein einzelnes Gluon erfüllt es und trägt doch Farbe. In Dok. 319 sind die offenen Fragen zu Photon und Gluon, zu Λ_QCD und zum Lauf von α_s auf den Stand von Dok. 409 und 421 gebracht. Die Tabelle in Dok. 321 En entspricht jetzt der deutschen.
+
+Register: R203 (neu); R122 und R163 ergänzt, Brückenliste angepasst.
+
+## 26. Dezember 2026 — Dok. 320, 322, 373 und 384 nachgeführt
+
+### Dok. 373 und 384 (De/En) — Starke Kopplung und Λ_QCD
+
+Beide Dokumente führen den Lauf der starken Kopplung und Λ_QCD wie Dok. 421 als hergeleitet [K]. Offen bleiben das Verhältnis der Hadronmassen zu Λ_QCD, das Flächengesetz und die Massenlücke [S]. In der Bestandsaufnahme von Dok. 373 steht Confinement als Auswahlregel. Dok. 384 nennt α_s(M_Z) = 0,1191 und Λ_QCD = 349 MeV im Abschnitt zu den Quarks und in der Tabelle der prüfbaren Aussagen. Das Prüfskript `2/python/Dok384_Skripte/pruef_384_zusammenfassung.py` rechnet beide nach und fragt m²G = ξ²/4 in der Form von R202 ab (125/125). Die HTML-Fassung ist neu erzeugt.
+
+### Dok. 320 und 322 (De/En) — Neutrinomassen und Selbstadjungiertheit
+
+Dok. 320 stellt im Kasten zur atmosphärischen Massendifferenz die gültige Ableitung aus Dok. 340 voran (1,0 % und 0,5 %) und zeigt daneben, wie weit die Fixpunkte allein führen (+16,0 %). Dok. 322 und 384 führen die Selbstadjungiertheit von F̂ auf dem Stand von Dok. 408: Auf dem ganzen Raum gilt sie genau bei reellen Sektorwerten, und für reelle Felder ist der Realteil erzwungen [B].
+
+### Dok. 318 bis 324, 372, 373 und 384 (De/En) — Wo die Rechnungen stehen
+
+Direkt unter den Statusmarkern steht jetzt ein Absatz „Wo die Rechnungen stehen“. Er nennt für jedes Ergebnis das Skript mit vollem Pfad und, wo nötig, den Teil darin; die Pfade sind Links auf das Repository. Die Skripte liegen zum Teil in Ordnern mit anderer Nummer, zum Beispiel `pruef_319_proton_torus.py` in `2/python/Dok332_Skripte/` und `323_verify.py` in `2/python/Dok320_321_322_Skripte/`.
+
+**Skripte.** `320_verify.py` und `320_322_verify.py` rechnen m_ν3 = 54,11 meV und Δm²₃₂ = 2,845·10⁻³ eV² wie in Dok. 320 (R87). `320_dm32_neutrino_verify.py` vergleicht zusätzlich mit der gültigen Ableitung aus Dok. 340 (Teil 5). Die Ausgabe von `327_selbstadjungiertheit_F_verify.py` gibt zum ganzen Raum den Stand von Dok. 408 wieder.
+
+Teil 7 und Teil 8 der Gesamtserie enthalten noch die Fassungen vor Dok. 421 (Dok. 318 bis 324, 372, 373, 384).
+
+Register: R203 ergänzt.
+
+## 26. Dezember 2026 — Dok. 422: Vom Quark zum Proton
+
+### Dok. 422 — Was aus der Dreiheit folgt und was offen bleibt (De/En)
+
+Ein Quark ist ein Drittel eines Umlaufs. Erst drei schließen sich, und erst das Geschlossene hat einen eigenen Torus und eine eigene Masse. Das Dokument rechnet aus, was daraus für Masse und Größe folgt.
+
+**Die Regel.** Für Quarks zählt von den Leptonen nur, was beim Wechsel der Farbe gleich bleibt: das Gewicht 3M = (m_e + m_μ + m_τ)/2 = 941,55 MeV und die dreifache Phase 3·2/9 = 2/3 [SETZUNG]. Dass die beiden Faktoren drei zu strange, charm und bottom passen, hat Rivero 2011 bemerkt [Q]. Die Farbe liefert einen Grund dafür, eine Herleitung aus dem Torus steht noch aus [S].
+
+**Massen.** Ohne Anpassung kommen heraus: strange −1,3 %, charm +6,8 %, bottom +0,3 %, Top +0,4 % und das Proton +0,35 % [K]. Strange und Top sind die beiden Lösungen einer Gleichung zu charm und bottom [B]; das beantwortet, warum in Dok. 189 gerade diese beiden aus der Reihe fallen. Die Protonmasse ist das 2,70-Fache von Λ_QCD, Gitterrechnungen geben 2,78 ± 0,08 [K].
+
+**Größe und Flächengesetz.** Drei Stränge [SETZUNG] und ein Viertel für das Feld [B] geben für das Proton das Vierfache seines Torus, 0,841 fm; das ist eine Abschätzung auf 10 bis 20 % [K]. Das Flächengesetz folgt aus der Massenlücke, wenn sie für jeden Rand besteht (Chatterjee 2021) [E].
+
+**Was offen bleibt.** Eine Herleitung der Regel, der Abstand bei charm, welche Quarkmasse gemeint ist, up und down, die übrigen Hadronen und der Beweis der Massenlücke [S].
+
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_quark_proton.py` (39/39).
+
+### Dok. 319 (De/En) — Wie die Quarks zusammenpassen
+
+Ein eigener Abschnitt mit Bild stellt den Zusammenhang im Ganzen dar: Ein Quark allein bleibt offen, drei Quarks schließen sich, ein Quark und ein Antiquark auch. Er sagt dazu, woher das Gewicht des Protons kommt und was die Gluonen tun.
+
+### Lean — Quarks.lean
+
+Das Modul `2/lean/FfgftMathlib/FfgftMathlib/Quarks.lean` enthält 47 Sätze ohne `sorry` und ohne eigene Axiome [L]. Bewiesen sind: wann sich Quarks und Antiquarks schließen, was beim Farbwechsel gleich bleibt und dass es nicht mehr ist, die Massen aus der Regel als Schranken, die beiden Lösungen zu charm und bottom, das Viertel für das Feld und dass Λ_QCD keine Potenz von ξ ist. Festgehalten ist auch, was nicht geht: Der Ansatz n²/(3m) aus Dok. 189 legt keinen Wert fest, und Quarks gleicher Ladung erfüllen die Koide-Beziehung nicht. Die Regel selbst kann Lean nicht beweisen. Beide READMEs im Lean-Ordner sind angepasst.
+
+### Dok. 006, 189, 289, 318, 321, 324, 372, 373, 384, 402 und 421 (De/En) — auf den Stand von Dok. 422 gebracht
+
+Die Stellen zu den Quark-Vorfaktoren, zur Protonmasse, zur Größe des Protons und zum Flächengesetz verweisen auf Dok. 422. Dok. 189 nennt die Genauigkeit der Quarkmassen nach PDG 2024.
+
+### 70 weitere Dokumente (De/En) — Wo die Rechnungen stehen
+
+Der Absatz „Wo die Rechnungen stehen“ steht jetzt auch in Dok. 005, 016, 020, 022, 023, 023a, 023b, 025, 076, 091, 127, 176, 180, 186 (nur De), 189, 230, 253, 263, 267, 271, 274, 275, 282 bis 286, 288 bis 291, 293 bis 295, 304, 305, 308, 310, 312 bis 317, 326 bis 330, 332, 335, 336, 338 bis 341, 344, 346 bis 348, 350 bis 352, 356, 361 bis 363, 366, 369 und 403. In Dok. 016 und 336 nennt auch der Text die gültigen Skriptnamen. Anhang A zu Dok. 312 verweist auf den Abschnitt statt auf Zeilennummern.
+
+**Dok. 330** steht auf dem Stand von Dok. 408 und 409: F̂ ist auf dem ganzen Raum genau bei reellen Sektorwerten selbstadjungiert [B], und die neun Fixpunkte bleiben bei der Verdampfung eines Schwarzen Lochs erhalten [B]. Prüfskript `2/python/Dok330_Skripte/pruef_330_2_fixpunkte_rn.py` 9/9.
+
+### Webseiten
+
+`2/html/narrativ.html` nennt Λ_QCD und den Hadronsektor auf dem Stand von Dok. 421 und 422. Dort und in `2/html/ffgft_lagrangian_mehrwert.html` steht m²G = ξ²/4 in der Form von R202.
+
+Die Gesamtserie enthält noch die Fassungen davor. Inhaltlich betrifft das Teil 7 (Dok. 318, 319, 321, 322, 324, 330) und Teil 8 (Dok. 372, 373, 384), mit einzelnen Sätzen auch Teil 1, 5, 6 und 9 (Dok. 006, 189, 289, 402).
+
+Register: R204 (neu); R203 ergänzt, Brückenliste angepasst.

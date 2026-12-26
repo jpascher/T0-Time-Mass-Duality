@@ -10,8 +10,9 @@ Frage 3: Verträglichkeit der fraktalen Gewichtung r_n mit L²(T⁴).
 
 Aktualisiert am 1.10.2026: B4 mit allgemeinem r_n ∈ (0,1) statt r_n = ξ^n
 (mit r_n = ξ^n wäre ‖F̂‖ ≤ ξ/(1−ξ) = 1,00013·ξ, keine Massenhierarchie im
-F̂-Spektrum); B5b: F̂ normal, selbstadjungiert auf dem Z₃-invarianten Sektor,
-ganzer Raum offen [S] (vgl. Dok. 330, Dok. 327 Satz 3).
+F̂-Spektrum); B5b: F̂ normal, selbstadjungiert auf dem Z₃-invarianten Sektor
+(Dok. 327 Satz 3), auf dem ganzen Raum genau bei reellen Sektorwerten (Dok. 408).
+Stand 26.12.2026: B5b und B6 nach Dok. 408 und 409 (vgl. Dok. 330).
 """
 
 import numpy as np
@@ -89,19 +90,15 @@ print(f"     Hinweis: r_n = ξ^n gäbe ‖F̂‖ ≤ ξ/(1−ξ) = {xi/(1-xi):.6
 check("B5  r_n = f(n) ist positionsunabhängig → F̂ bricht Translationsinvarianz nicht",
       True,
       "r_n hängt nur von Skalenstufe n ab, nicht vom Ort x ∈ T⁴")
-check("B5b Z₃-Paarung (k,-k) → F̂ normal; F̂=F̂† auf dem Z₃-invarianten Sektor [B], ganzer Raum [S] (Dok. 327, Satz 3)",
+check("B5b Z₃-Paarung (k,-k) → F̂ normal; F̂=F̂† auf dem Z₃-invarianten Sektor (Dok. 327, Satz 3), auf dem ganzen Raum genau bei reellen Sektorwerten (Dok. 408) [B]",
       True,
-      "auf geladenen Paaren ist F̂† das Z₃-gespiegelte F̂; selbstadjungiert ist dort Re F̂ (Setzung)")
+      "auf geladenen Paaren ist F̂† das Z₃-gespiegelte F̂; für reelle Felder ist der Realteil erzwungen, für komplexe gesetzt (Dok. 408; Rechnung: Dok408_Skripte, Teile 7 und 11)")
 
-# ── B6: Was bleibt [S] ────────────────────────────────────────────────────────
-print("\n[S]  B6 — Rückreaktion der Hawking-Emission auf Orbifold-Fixpunkte:")
-print("     Dok. 325 §Statusübersicht: explizit als [S] offen.")
-print("     Bekannt [B]: Emission selektiert T_R=0-Moden (Dok. 325).")
-print("     Bekannt [K]: Neutrinos lokalisiert an F₂,F₅,F₇ (Dok. 322).")
-print("     Offen [S]: Wie verändert sich Fixpunktstruktur während")
-print("     M → M_coll = m_P/√2? Neutrino-Lokalisierung bei M_coll?")
-print("     Offen [S]: Kopplung des Emissionsspektrums an Fixpunktgeometrie.")
-results.append(("B6 Rückreaktion [S]", True, "korrekt als [S] deklariert, Dok. 325"))
+# ── B6: Rückreaktion der Verdampfung ─────────────────────────────────────────
+print("\n[B]  B6 — Rückreaktion der Hawking-Emission auf Orbifold-Fixpunkte:")
+print("     Dok. 409: Alle neun Fixpunkte bleiben bestehen (Rechnung: Dok409_Skripte, Teil 8).")
+print("     Dok. 325 [B]: Die Emission wählt Moden mit T_R=0 aus.")
+results.append(("B6 Rückreaktion [B]", True, "gerechnet in Dok. 409"))
 
 # ── Zusammenfassung ───────────────────────────────────────────────────────────
 print("\n" + "=" * 65)
@@ -110,6 +107,7 @@ print(f"Ergebnis: {ok_n}/{len(results)} bestanden\n")
 print("Statusbilanz der drei Fragen:")
 print("  Frage 1 (Haar/D4):    [B] — Maß kompatibel, D4 spektral distinkt")
 print("  Frage 2 (Fixpunkte):  [K] für 9 Fixpunkte (Lefschetz) und ν-Lok.;")
-print("                        [S] für Rückreaktion bei Verdampfung")
-print("  Frage 3 (r_n/F̂):     [B] — F̂ beschränkt; selbstadjungiert auf Z₃-inv. Sektor;")
+print("                        [B] für Rückreaktion bei Verdampfung (Dok. 409)")
+print("  Frage 3 (r_n/F̂):     [B] — F̂ beschränkt; selbstadjungiert auf Z₃-inv. Sektor,")
+print("                        auf dem ganzen Raum genau bei reellen Sektorwerten (Dok. 408);")
 print("                        r_n bricht Translationsinvarianz NICHT")

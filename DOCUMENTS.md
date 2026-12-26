@@ -358,3 +358,5 @@
 | 418 | How the Cycle Charge Moves — Streams, the passage in the Bullet Cluster, dwarf galaxies and the size of a_0 | [PDF](2/pdf/418_Ladung_Bewegung_En.pdf) |
 | 419 | The Mass Drift in Equilibrium — The conditions on the course in their epoch, weak lenses and the closed space in the sky | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_En.pdf) |
 | 420 | Gas and Galaxies — The passage in the Bullet Cluster with gas, and one rule for all disc galaxies | [PDF](2/pdf/420_Gas_Galaxien_En.pdf) |
+| 421 | The Mass Gap of the Strong Force — What the view of FFGFT changes about the question | [PDF](2/pdf/421_Massenluecke_En.pdf) |
+| 422 | From Quark to Proton — What follows from the threefoldness and what remains open | [PDF](2/pdf/422_Quark_Proton_En.pdf) |

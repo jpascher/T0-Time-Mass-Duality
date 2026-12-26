@@ -336,8 +336,25 @@ _U = sp.symbols('U')
 _b = sp.Rational(1, 2)*sp.series(sp.exp(-2*_U), _U, 0, 3).removeO().coeff(_U, 2)
 check("ln(m/m0) = Phi/c^2 gibt beta = 1; mit gamma = 1 Periheldrehung = ART, Faktor (2+2gamma-beta)/3 = 1", _b == 1 and (2 + 2 - _b)/3 == 1)
 _tex = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../Sources/ch/384_FFGFT_Kurzfassung_De_ch.tex"), encoding="utf-8").read()
-check("384 nennt m_char in m G = xi^2/4 und verweist für die Lichtablenkung auf Dok. 308 und 389",
-      "m_{\\text{char}}\\cdot G=\\xi^2/4" in _tex and "Dok.~308, 389" in _tex)
+check("384 nennt m_char in m^2 G = xi^2/4 (R202) und verweist für die Lichtablenkung auf Dok. 308 und 389",
+      "m_{\\text{char}}^2\\cdot G=\\xi^2/4" in _tex and "Dok.~308, 389" in _tex)
+
+print("\n18. Starke Kopplung und Lambda_QCD (Dok. 160, 421; Ergänzung 26. Dez. 2026)")
+# Der Lauf der Kopplung (fünf Schleifen, Schwellen bei c und b) steht im Prüfskript zu Dok. 421 und wird von dort übernommen.
+import contextlib, io
+_p421 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../Dok421_Skripte/pruef_421_massenluecke.py")
+_g = {"__name__": "pruef_421", "__file__": _p421}
+with contextlib.redirect_stdout(io.StringIO()):
+    try:
+        exec(compile(open(_p421, encoding="utf-8").read(), _p421, "exec"), _g)
+    except SystemExit:
+        pass
+_as = 3 * xi**0.25
+_L3, _aZ = _g["hinauf"](_as)
+check("alpha_s(m_tau) = 3 xi^(1/4) = 0,322 (Dok. 160)", abs(_as - 0.322) < 5e-4, f"{_as:.4f}")
+check("Lambda_QCD = 349 MeV für drei Quarksorten, 1,1 sigma über 338(10)", round(1000*_L3) == 349 and abs((1000*_L3 - 338)/10 - 1.1) < 0.05, f"{1000*_L3:.1f}")
+check("alpha_s(M_Z) = 0,1191, 1,1 sigma über 0,1183(7)", round(_aZ, 4) == 0.1191 and abs((_aZ - 0.1183)/0.0007 - 1.1) < 0.05, f"{_aZ:.5f}")
+check("v xi^(1/3) = 12,6 GeV, also nicht Lambda_QCD (R122)", abs(v_sm/1000 * xi**(1/3) - 12.6) < 0.05, f"{v_sm/1000 * xi**(1/3):.2f}")
 
 print(f"\nErgebnis: {ok}/{n} OK")
 raise SystemExit(0 if ok == n else 1)

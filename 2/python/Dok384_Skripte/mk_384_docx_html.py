@@ -19,11 +19,11 @@ SRC = os.path.join(ROOT, '2', 'Sources', 'ch')
 META = {
     'De': dict(title='FFGFT in Kurzfassung',
                subtitle='Grundlagen, Ergebnisse und Status nach der Rechenprüfung',
-               date='24. Dezember 2026',
+               date='26. Dezember 2026',
                lang='de-DE', abstract='Zusammenfassung', toc='Inhalt'),
     'En': dict(title='FFGFT in Brief',
                subtitle='Foundations, results and status after the calculation review',
-               date='24 December 2026',
+               date='26 December 2026',
                lang='en-GB', abstract='Abstract', toc='Contents'),
 }
 AUTHOR = 'Johann Pascher, ORCID 0009-0000-6518-4064'

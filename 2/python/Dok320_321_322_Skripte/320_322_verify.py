@@ -11,6 +11,7 @@ LaTeX-Herleitungen in den ch-Dateien.
 Referenz:
   320_Spektraltheorie_De_ch.tex / 320_Spektraltheorie_En_ch.tex
   322_Spektraltheorie_Hilbert_De_ch.tex / ...En_ch.tex
+Stand 26. Dez. 2026: m_nu3 = 54,11 meV und Delta_m32^2 = 2,845e-3 eV^2 wie im Dokument (R87).
 
 Ausführen:
     python3 320_322_verify.py
@@ -138,7 +139,7 @@ m_e_eV = m_e_ref * 1e6   # eV
 
 m_nu1 = m_e_eV * xi_9_4
 m_nu2 = m_e_eV * xi_2
-m_nu3_tex = 44.51e-3     # eV — massgeblicher Tabellenwert
+m_nu3 = m_e_eV * xi_9_5
 
 print(f"\n  nu1: m_e*xi^(9/4) = {m_e_eV:.0f}*{xi_9_4:.6e}")
 print(f"     = {m_nu1*1000:.4f} meV  (tex: 0.976 meV)")
@@ -148,9 +149,9 @@ print(f"\n  nu2: m_e*xi^2 = {m_e_eV:.0f}*{xi_2:.6e}")
 print(f"     = {m_nu2*1000:.4f} meV  (tex: 9.084 meV)")
 chk(abs(m_nu2*1000 - 9.084) < 0.005, f"m_nu2 = {m_nu2*1000:.4f} meV")
 
-m_nu3_calc = m_e_eV * xi_9_5
-print(f"\n  nu3: m_e*xi^(9/5) berechnet = {m_nu3_calc*1000:.4f} meV")
-print(f"       Tex-Tabellenwert        = {m_nu3_tex*1000:.2f} meV  [massgeblich]")
+print(f"\n  nu3: m_e*xi^(9/5) = {m_e_eV:.0f}*{xi_9_5:.6e}")
+print(f"     = {m_nu3*1000:.4f} meV  (tex: 54.11 meV)")
+chk(abs(m_nu3*1000 - 54.11) < 0.01, f"m_nu3 = {m_nu3*1000:.4f} meV")
 
 # ----------------------------------------------------------
 print("\n[320 §4: Massendifferenzen]")
@@ -166,20 +167,21 @@ ok_warn("Delta_m21^2", dm21*1e-6, 7.53e-5, " eV^2", tol_pct=15.0)
 chk(abs(dm21*1e-6 - 8.16e-5) < 0.1e-5,
     f"Delta_m21^2 Tex-Probe: {dm21*1e-6:.4e} =~ 8.16e-5")
 
-print("\n  Delta_m32^2 = m_nu3^2 - m_nu2^2  (tex-Wert fuer m_nu3)")
-m3_sq = (m_nu3_tex*1000)**2
+print("\n  Delta_m32^2 = m_nu3^2 - m_nu2^2")
+m3_sq = (m_nu3*1000)**2
 dm32  = m3_sq - m2_sq
-print(f"    ({m_nu3_tex*1000:.2f})^2 - ({m_nu2*1000:.4f})^2")
+print(f"    ({m_nu3*1000:.2f})^2 - ({m_nu2*1000:.4f})^2")
 print(f"    = {m3_sq:.2f} - {m2_sq:.4f} = {dm32:.2f} meV^2")
-print(f"    = {dm32*1e-6:.4e} eV^2  (tex: 1.90e-3, PDG: 2.44e-3 [S])")
-chk(abs(dm32*1e-6 - 1.90e-3) < 0.05e-3,
-    f"Delta_m32^2 Tex-Probe: {dm32*1e-6:.4e} =~ 1.90e-3")
-print(f"    PDG-Abweichung: {(dm32*1e-6 - 2.44e-3)/2.44e-3*100:+.1f}%  [S] offen")
+print(f"    = {dm32*1e-6:.4e} eV^2  (tex: 2.845e-3, NuFIT 5.3: 2.453e-3)")
+chk(abs(dm32*1e-6 - 2.845e-3) < 0.003e-3,
+    f"Delta_m32^2 Tex-Probe: {dm32*1e-6:.4e} =~ 2.845e-3")
+abw32 = (dm32*1e-6 - 2.453e-3)/2.453e-3*100
+chk(abs(abw32 - 16.0) < 0.1, f"Abweichung {abw32:+.1f}% [S] in der Fixpunkt-Ableitung; gueltig: Dok. 340 [K]")
 
 # ----------------------------------------------------------
 print("\n[320 §4: Kosmologische Massensumme]")
-sum_nu = m_nu1 + m_nu2 + m_nu3_tex
-print(f"  Sum = {m_nu1*1000:.4f}+{m_nu2*1000:.4f}+{m_nu3_tex*1000:.2f} meV")
+sum_nu = m_nu1 + m_nu2 + m_nu3
+print(f"  Sum = {m_nu1*1000:.4f}+{m_nu2*1000:.4f}+{m_nu3*1000:.2f} meV")
 print(f"      = {sum_nu*1000:.2f} meV = {sum_nu:.5f} eV")
 chk(sum_nu < 0.12, f"Sum m_nu = {sum_nu:.4f} eV < 0.12 eV (Planck 2018)")
 

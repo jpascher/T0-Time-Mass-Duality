@@ -8,10 +8,10 @@ kosmologische Massensumme.
 
 Geprueft wird:
   [1] xi-Potenzen und die drei Neutrinomassen
-  [2] Dm21_sq (+8.3%) und Dm32_sq (+16.0%) gegen NuFIT 5.3
-  [3] Massensumme innerhalb des Planck-2018-Limits
-  [4] K_frak-Korrektur am Fixpunkt F7 (Kandidat, +12.9%)
-  [5] Exponentenvergleich: p3 = 9/5 ist der beste rationale Kandidat
+  [2] Dm21_sq (+8.3%) und Dm32_sq (+16.0%) gegen NuFIT 5.3, Massensumme gegen Planck 2018
+  [3] K_frak-Korrektur am Fixpunkt F7 (+12.8%)
+  [4] Exponentenvergleich: p3 = 9/5 ist der beste rationale Kandidat
+  [5] gueltige Ableitung nach Dok. 340 zum Vergleich (1,0 % und 0,5 %)
 
 Ausfuehren: python3 320_dm32_neutrino_verify.py
 Benoetigt:  numpy
@@ -116,6 +116,17 @@ chk(abs(dp) < 0.02, f"delta_p = {dp:+.6f} << 1 (nahe an 9/5, kein ganz anderer E
 chk(dp > 0, f"p3_target > 9/5: m3 muss groesser werden — passt zu Mischungsterm")
 
 # ============================================================
+# [5] Gueltige Ableitung zum Vergleich (Dok. 340)
+# ============================================================
+print("\n[5] Gueltige Ableitung: Dok. 340 (Frobenius-Orbits von GF(27)*)")
+m_nu = xi**2/2 * me_eV                      # Basismasse, eV
+m3_340, datm, dsol = 11*m_nu, 120*m_nu**2, 11/3*m_nu**2
+print(f"  m_nu = xi^2/2 * m_e = {m_nu*1e3:.3f} meV;  m3 = 11 m_nu = {m3_340*1e3:.2f} meV")
+chk(abs(m3_340*1e3 - 49.96) < 0.01, f"m3 (Dok. 340) = {m3_340*1e3:.2f} meV gegen {m_meV['nu3']:.2f} meV aus dem Fixpunkt F7")
+chk(abs((datm/2.500e-3 - 1)*100 + 1.0) < 0.1, f"atmosphaerisch 120 m_nu^2 = {datm:.3e} eV^2, Abw. {(datm/2.500e-3 - 1)*100:+.1f}%")
+chk(abs((dsol/7.53e-5 - 1)*100 - 0.46) < 0.05, f"solar 11/3 m_nu^2 = {dsol:.3e} eV^2, Abw. {(dsol/7.53e-5 - 1)*100:+.2f}%")
+
+# ============================================================
 # Zusammenfassung
 # ============================================================
 print(f"\n{banner}")
@@ -129,7 +140,7 @@ else:
     print(f"  Dm21_sq: {dm21:.3e} eV²  Abw: {abw21:+.1f}%  [K]")
     print(f"  Dm32_sq: {dm32:.3e} eV²  Abw: {abw32:+.1f}%  [S]")
     print(f"  Σm_ν:  {sum_m*1e3:.1f} meV  < {PDG_sum*1e3:.0f} meV  [K]")
-    print(f"  Offener Punkt: +16.0% bei Dm32; aussichtsreichster Kandidat")
-    print(f"  ist ein Mischungsterm F5-F7 (vollst. Massenmatrix steht aus).")
+    print(f"  Innerhalb der Fixpunkt-Ableitung bleiben die +16.0% bei Dm32 [S];")
+    print(f"  die gueltige Ableitung ist Dok. 340 (1,0 % und 0,5 %) [K].")
 print(banner)
 sys.exit(1 if FAIL else 0)

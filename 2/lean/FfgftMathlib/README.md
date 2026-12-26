@@ -64,6 +64,23 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
     der Farbe ([T₁, T₆] = (i/2)T₅); für ein direktes Produkt SU(3) × SU(2) braucht es einen
     weiteren Faktor
   - Trine-Satz (1 + (ω − 1)P)³ = 1 in jeder ℂ-Algebra; sin²θ_W = 3/8, für N Farben N/(2(N + 1))
+- `Quarks.lean` – Dok. 006, 189, 289, 319, 321, 372, 402, 421, 422
+  - q Quarks und p Antiquarks schließen sich genau für 3 ∣ q − p; das ist dasselbe wie eine
+    ganzzahlige Ladung. Ein Quark bleibt offen, auch mit beliebig vielen Paaren
+  - beim Farbwechsel θ → θ + 2π/3 bleibt cos nθ genau für 3 ∣ n gleich, ebenso das Gewicht 3c² des
+    neutralen Anteils; für N Farben steht N an der Stelle der 3
+  - mehr ist nicht farblos: Jede Größe aus den drei Amplituden, die beim Farbwechsel gleich bleibt, ist
+    bei festem c und d durch die dreifache Phase festgelegt
+  - Grundwert 3M und Phase 2/3 mit den Leptonmassen der PDG: 92,2 < m_s < 92,3, 1359 < m_c < 1360,
+    4197 < m_b < 4198 MeV, Wurzel zu strange negativ; 3M liegt 0,34 bis 0,35 % über der Protonmasse
+  - zu charm und bottom hat die Koide-Bedingung genau zwei Lösungen, strange und das Top
+    (173,2 < m_t < 173,3 GeV); mit den Vorfaktoren 2 und 3/2 der Leiter 171,2 bis 171,3 GeV
+  - was nicht geht: charm liegt über zehn Standardabweichungen neben dem Messwert, das up-Quark kommt
+    nicht heraus, Q > 0,71 für (d, s, b) und Q > 0,83 für (u, c, t), jede positive rationale Zahl hat
+    die Form n²/(3m)
+  - Gleichgewicht von A/r und B·r³: ein Viertel für das Feld, mit drei Strängen das Vierfache von ħ/(mc)
+  - exp(−k·x^{−1/4}) ist keine Potenz von x, Λ_QCD steht also nicht auf der Leiter
+  - nicht bewiesen: die Regel selbst, die Zuordnung des Protons zum neutralen Anteil und ħc/R je Strang
 - `Schliessung.lean` – Dok. 315, 316, 333, 339, 358, 399, A040
   - 1 − 100ξ = 74/75; (1 − ξ)¹⁰⁰ liegt 8,76·10⁻⁵ darüber; 4950ξ² = 8,8·10⁻⁵
   - Dichotomie: dichte Bahn genau bei irrationalem Schritt; 74/75 hat Ordnung 75
@@ -153,10 +170,12 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
 
 ## Prüfung der Prüfung
 
-Kein `sorry`, keine eigenen Axiome. `#print axioms` zeigt für alle 412 Sätze der Module nur die
+Kein `sorry`, keine eigenen Axiome. `#print axioms` zeigt für alle 463 Sätze der Module nur die
 Standardaxiome von Mathlib (`propext`, `Classical.choice`, `Quot.sound`). Sechs absichtlich
 falsche Varianten (etwa sin²θ_W = 3/8 für vier Farben oder m_μ/m_e = 206 aus der Leiter) hat
 der Prüfkern mit denselben Taktiken abgelehnt. Für die vier Module zu Dok. 408–419 (127 Sätze) waren
-es zehn weitere, etwa der Faktor 4/3 statt 3/2 für Licht oder 63 statt 64 in der Horizontbedingung.
+es zehn weitere, etwa der Faktor 4/3 statt 3/2 für Licht oder 63 statt 64 in der Horizontbedingung. Für
+`Quarks.lean` (47 Sätze) waren es noch einmal zehn, etwa ein Drittel statt eines Viertels für das Feld
+oder das Gewicht c² statt 3c².
 
 Numerische Integrale (χ² gegen DESI, η∞) bleiben in `2/python/DunkleEnergie_Skripte/`.

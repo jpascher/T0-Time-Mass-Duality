@@ -61,7 +61,13 @@ bei den englischen Bänden „Gesamtes Werk, mit umfangreicher Bearbeitung“, b
 deterministisch, Jenseits der Matrix, Kein Anfang kein Ende, Dunkle Materie, Das Kosmische Gehirn,
 Eine Zahl erklärt alles, Gott würfelt nicht, Sieben Rätsel, Von α = 1 (jeweils De/En, alle
 vorhandenen Formate). Der Umschlag von Das Kosmische Gehirn Hardcover De ist im Cover Creator korrigiert
-(Formeln, Randabstand, Buchrücken). Offen sind zwei Ausgaben: Seven Mysteries Hardcover En (ältere
-unveröffentlichte Änderungen) und One Number Explains Everything eBook En (auf KDP noch gesperrt).
-Buch 157 hat keinen eigenen KDP-Titel: Alle zehn Kapitel stehen auch in Gott würfelt nicht (Anhang)
-und in Teil 3 der Gesamtserie.
+(Formeln, Randabstand, Buchrücken), ebenso der von The Cosmic Brain Paperback En (Formeln, Link).
+Offen ist One Number Explains Everything eBook En (auf KDP noch gesperrt).
+
+**Das Kosmische Gehirn / The Cosmic Brain, neuer Umschlag:** Druckumschläge (300 dpi) für Paperback
+und Hardcover sowie Kindle-Cover, je De/En, liegen in `2/kdp/KG_Kosmisches_Gehirn/`; die Skripte dazu
+in `tools/`. Paperback: Holzschliffpapier, 0,00235 in/Seite. Hardcover: 0,002252 in/Seite + 0,189 in.
+Die Titelseite nennt 42 Kapitel (De/En).
+Eingereicht am 25. Dezember 2026 mit diesem Umschlag: Paperback De/En, eBook De/En. Es folgen
+Hardcover De/En, sobald KDP sie nach der Prüfung freigibt. Der KPF-Inhalt der eBooks
+nennt auf der Titelseite noch 44 Kapitel (neuer Lauf durch Kindle Create nötig).

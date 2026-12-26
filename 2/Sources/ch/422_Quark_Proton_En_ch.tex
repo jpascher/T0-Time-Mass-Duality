@@ -1,0 +1,293 @@
+% 422_Quark_Proton_En_ch.tex
+% Johann Pascher, 26 Dec. 2026
+% From quark to proton: what follows from the threefoldness
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\LeanM}{\textbf{[L]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+\providecommand{\leandatei}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/lean/#1}{\nolinkurl{2/lean/#1}}}
+
+\chapter*{From Quark to Proton}
+\addcontentsline{toc}{chapter}{From Quark to Proton}
+
+\begin{abstract}
+A quark never occurs on its own, and a proton weighs about a hundred times as much as its three quarks. In FFGFT both have the same reason: a quark is not a piece lying inside the proton but a third of a circuit. Only three together close, and only what is closed is a system with its own torus and its own mass. This document works out what follows from that. One rule is set: for quarks, only that part of the leptons counts which stays the same when the colour changes, namely the threefold base value and the threefold phase. From the masses of electron, muon and tau this gives strange to $1.3\,\%$, bottom to $0.3\,\%$, the top to $0.4\,\%$ and the proton to $0.35\,\%$, charm to $6.8\,\%$. The ratio of the proton mass to the scale of the strong force, open until now, is then $2.70$, against $2.78\pm0.08$ from lattice calculations. Three strands and the field that holds them together explain why the proton is four times as large as its torus. And the area law follows from the mass gap; two open points become one. What remains open are the gap itself, up and down, the distance for charm and a derivation of the rule from the torus.
+\end{abstract}
+
+\section*{Status markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+
+\medskip\noindent\textbf{Where the calculations are.} One script recomputes the numbers, a Lean module checks the mathematical statements:
+\begin{itemize}\raggedright
+  \item all numbers of this document (39/39):\\
+    \skript{Dok422_Skripte/pruef_422_quark_proton.py}
+  \item $\Lambda_{\text{QCD}}$ from $\xi$ and $m_\tau$ (Doc.~421):\\
+    \skript{Dok421_Skripte/pruef_421_massenluecke.py}, part~4
+  \item proofs of all statements marked \LeanM{} (47 theorems and lemmas):\\
+    \leandatei{FfgftMathlib/FfgftMathlib/Quarks.lean}
+\end{itemize}
+
+\section*{Terms and symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+colour & each of the three colours stands for a third of a circuit, $120^\circ$ (Docs.~319, 321) \\
+colourless & what stays the same when the colour changes \\
+strand & the contribution of one quark to the circuit of the proton \\
+own torus & the closed space a system carries; radius $\hbar/(mc)$ (Doc.~182) \\
+quarks & six kinds: up ($u$), down ($d$), strange ($s$), charm ($c$), bottom ($b$), top ($t$) \\
+$M$ & base value of the leptons, $(m_e+m_\mu+m_\tau)/6=313.85\,$MeV (Doc.~369) \\
+$\theta$ & phase of the leptons, $\frac29$ in radians, that is $12.7^\circ$ (Docs.~293, 367) \\
+$\Lambda$ & energy at which the strong force becomes large; $349\,$MeV for three light quark kinds (Doc.~421) \\
+$r_i$, $p_i$ & prefactor and exponent in the mass ladder $m_i=r_i\,\xi^{p_i}\,v$ (Doc.~006) \\
+$M_p$, $R_p$ & mass and measured charge radius of the proton \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What this is about}
+
+Doc.~319 shows how the quarks fit together in the proton. Each of the three colours stands for a third of a circuit. A single quark gets as far as $120^\circ$ and stays open. Three quarks of different colour get to $360^\circ$ and close; a quark and an antiquark cancel and close as well \BM, \LeanM. What stays open has no torus of its own and does not occur alone. What closes is a system: a proton, a neutron, a pion.
+
+This says what there is. It does not yet say how heavy and how large the closed thing is. On this the corpus lists four points as open:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item where the prefactors of the quark masses come from (Docs.~189, 372),
+\item in what ratio the mass of the proton stands to the scale $\Lambda$ of the strong force (Docs.~318, 421),
+\item why the proton is four times as large as its torus (Doc.~421),
+\item whether the energy between two quarks keeps growing with their distance, the area law (Docs.~319, 421).
+\end{itemize}
+The following sections take them in turn. They calculate with what is already there: the masses of the three charged leptons, $\xi$ and the threefoldness.
+
+\section{What is colourless about the leptons}
+
+Electron, muon and tau follow one formula (Docs.~292, 367, 369):
+\begin{equation}
+\sqrt{m_k}=\sqrt{M}\,\Bigl(1+\sqrt2\,\cos\bigl(\theta+k\cdot120^\circ\bigr)\Bigr),\qquad k=0,1,2 . \label{eq:422lepton}
+\end{equation}
+It can be read as a picture. Three points divide a circle into three equal parts. The phase $\theta$ says how far it is turned. The horizontal distance of a point from the zero line is the square root of its mass, and the centre of the circle is the base value $\sqrt M$.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\definecolor{umlauf}{RGB}{200,80,42}
+\def\kreisbild#1#2#3#4#5{%
+\begin{scope}[shift={(#1,0)}]
+  \draw[gray,dashed] (0,1.75)--(0,-2.0) node[below,black] {$0$};
+  \draw[gray!70] (1,0) circle[radius=1.41421];
+  \draw[gray] (1,0)--(2.62,0);
+  \foreach \k in {0,1,2} {
+    \draw[umlauf,line width=1.4pt] (1,0)--++(#2+120*\k:1.41421);
+    \draw[gray,densely dotted] ({1+1.41421*cos(#2+120*\k)},{1.41421*sin(#2+120*\k)})--({1+1.41421*cos(#2+120*\k)},-2.0);
+    \fill[umlauf] (1,0)++(#2+120*\k:1.41421) circle[radius=2.2pt];
+    \draw ({1+1.41421*cos(#2+120*\k)},-1.94)--({1+1.41421*cos(#2+120*\k)},-2.06);
+  }
+  \draw[->,semithick] (1.75,0) arc[start angle=0,end angle=#2,radius=0.75];
+  \fill (1,0) circle[radius=1.6pt];
+  #3
+  \draw[->] (-0.75,-2.0)--(2.75,-2.0) node[right] {$\sqrt m$};
+  \node at (1,-2.72) {\textbf{#4}};
+  \node at (1,-3.08) {#5};
+\end{scope}}
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,line cap=round,font=\small,>=Stealth]
+\kreisbild{0}{12.732}{\path (1,0)++(12.7:1.6) node {$\tau$} (1,0)++(132.7:1.6) node {$e$} (1,0)++(243:1.6) node {$\mu$};}{Leptons}{centre $\sqrt{M}$, turned by $\frac29$}
+\kreisbild{4.4}{38.197}{\path (1,0)++(38.2:1.6) node {$b$} (1,0)++(158.2:1.6) node {$s$} (1,0)++(287.5:1.6) node {$c$};}{Quarks}{centre $\sqrt{3M}$, turned by $\frac23$}
+\end{tikzpicture}
+
+\small Dividing the circle in three. On the left are the points of electron, muon and tau, on the right those of strange, charm and bottom according to the rule in this section. Both pictures are brought to the same circle size.
+\end{minipage}
+\end{center}
+
+For the leptons the step of $120^\circ$ counts the generations. For the quarks the same step is also the change of colour (Docs.~321, 372). Which colour a quark carries cannot be observed; only what stays the same can be measured. A change of colour turns the circle on by a third. What then stays the same?
+
+\textbf{The threefold phase.} The phase itself gains $120^\circ$ and so it changes. The threefold phase gains $3\cdot120^\circ$, which is a full circuit; it stays the same. In general, $\cos n\theta$ stays the same for every phase exactly when $n$ is divisible by $3$ \BM, \LeanM. This is the same condition under which $n$ quarks close.
+
+\textbf{The threefold base value.} The three roots $\sqrt{m_k}$ can be split into a part that is equal for all three and a remainder that turns along when the colour changes. The equal part is colourless. Its weight is
+\begin{equation}
+\frac{\bigl(\sqrt{m_e}+\sqrt{m_\mu}+\sqrt{m_\tau}\,\bigr)^2}{3}=3M=\frac{m_e+m_\mu+m_\tau}{2}=941.55\,\text{MeV}\qquad\BM,\ \LeanM, \label{eq:422neutral}
+\end{equation}
+exactly half of the three lepton masses together (Doc.~402).
+
+Both times the factor of three is the number of colours. With $N$ colours it would be $N$ \BM, \LeanM.
+
+\textbf{There is nothing more.} Other quantities can be formed from the three roots as well. If one of them stays the same when the colour changes, it is already fixed by the base value and the threefold phase \BM, \LeanM. So this is exactly what is colourless about the leptons, and nothing else is.
+
+\begin{quote}
+\textbf{Rule} \SetzM. For quarks, only that part of the leptons counts which stays the same when the colour changes: the base value $3M$ instead of $M$ and the phase $3\cdot\frac29=\frac23$ instead of $\frac29$. The ratio $\sqrt2$ between radius and centre of the circle stays.
+\end{quote}
+
+That only the base value and the threefold phase can enter is settled by the above. What is postulated is that the leptons set the scale for the quarks, that the formula stays the same and that the base value enters with its full weight $3M$.
+
+That the two factors of three fit the masses of strange, charm and bottom was noticed by Rivero in 2011 \cite{Rivero} \QM. He could not give a reason. Colour supplies one. It is not yet a derivation from the torus \SM.
+
+\section{Strange, charm and bottom}
+
+Inserting $3M$ and $\frac23$ into equation~\eqref{eq:422lepton} gives three quark masses without adjusting any number:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+quark & from the lepton masses \KM & measured \cite{PDG} \QM & distance \\
+\midrule
+strange & $92.3\,$MeV & $93.5\pm0.8\,$MeV & $-1.3\,\%$ \\
+charm & $1360\,$MeV & $1273\pm5\,$MeV & $+6.8\,\%$ \\
+bottom & $4197\,$MeV & $4183\pm7\,$MeV & $+0.3\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For strange the root comes out negative. In the picture the point lies just to the left of the zero line. Until now this minus sign had to be put into the formula by hand; here it results from the phase \LeanM. For bottom the result can be written in one line:
+\begin{equation}
+\sqrt{m_b}=2\sqrt{3M}\,\Bigl(1+\sqrt{\frac{m_e\,m_\mu\,m_\tau}{M^3}}\,\Bigr)\qquad\BM,\ \LeanM .
+\end{equation}
+This follows because the product of the three lepton roots contains the phase only in its threefold form.
+
+For charm the rule is off by almost twenty times the measurement uncertainty. So it meets the quark masses broadly but not precisely. Section~\ref{sec:422pruefung} comes back to this.
+
+\section{The top, and why strange and top of all quarks stand out}
+
+From equation~\eqref{eq:422lepton} follows a relation in which the phase no longer appears, the Koide relation. For the three roots $x$, $y$, $z$ it reads $3(x^2+y^2+z^2)=2(x+y+z)^2$. If two of them are known, this is a quadratic equation for the third. It has exactly two solutions, $z$ and $4(x+y)-z$ \BM, \LeanM. For charm and bottom one of them is strange, with its minus sign. The other is
+\begin{equation}
+\sqrt{m_t}=4\,\bigl(\sqrt{m_c}+\sqrt{m_b}\,\bigr)+\sqrt{m_s}\qquad\Rightarrow\qquad m_t=173.3\,\text{GeV}\quad\KM .
+\end{equation}
+The measured value is $172.57\pm0.29\,$GeV \cite{PDG} \QM, a distance of $0.4\,\%$. Inserting the measured masses of charm and bottom instead of the calculated ones gives $168.6\,$GeV ($-2.3\,\%$) \KM. That charm, bottom and top satisfy the relation was found by Rodejohann and Zhang \cite{RZ} \QM. By another route, $m_t=(\frac{11}{8})^2M_Z$, Doc.~373 arrives at $172.4\,$GeV.
+
+This answers a question from Doc.~189. There, strange and top stand out: only their prefactors, $\frac{26}{9}$ and $\frac1{28}$, contain the primes $13$ and $7$; all others make do with $2$, $3$ and $5$. Doc.~189 therefore suspects that these two are not basic resonances in their own right. Exactly these two are the two solutions belonging to charm and bottom. This works without the rule as well: with the simple prefactors $2$ and $\frac32$ of the ladder for charm and bottom, the same equation gives $171.3\,$GeV for the top ($-0.8\,\%$) and $85\,$MeV for strange ($-9\,\%$) \KM, \LeanM.
+
+\textbf{The prefactors.} In Doc.~006 every quark has a prefactor $r_i$ of its own, calculated back from the measured mass (Doc.~372). Under the rule four of the six are no longer numbers in their own right; they follow from the lepton masses:
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & strange & charm & bottom & top \\
+\midrule
+$r_i$ in Doc.~006 & $26/9=2.89$ & $2$ & $3/2$ & $1/28$ \\
+$r_i$ from the rule \KM & $2.81$ & $2.12$ & $1.48$ & $1/27.8$ \\
+distance & $-2.7\,\%$ & $+5.8\,\%$ & $-1.6\,\%$ & $+0.7\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ansatz $r_i=n_\phi^2/(3\,n_\theta)$ from Doc.~189 cannot do this. Every positive fraction can be written in this way, so it selects none \BM, \LeanM.
+
+\section{The mass of the proton}
+
+The proton is colourless. Of the leptons only the colourless part then counts, and that is already in equation~\eqref{eq:422neutral}. No phase is involved: all three are equally represented and cancel \BM, \LeanM. Hence
+\begin{equation}
+M_p=3M=\frac{m_e+m_\mu+m_\tau}{2}=941.55\,\text{MeV}\qquad\SetzM,\ \KM .
+\end{equation}
+The measured value is $938.27\,$MeV. The distance of $0.35\,\%$ is a little over $3\,$MeV. A calculation that contains neither the rest masses of up and down ($9\,$MeV) nor the electric charge nor the spin cannot be more precise than that. Each of the three strands accounts for $314\,$MeV. Quark models have long worked with such an effective mass per quark without deriving it \EM.
+
+\textbf{The ratio to the strong force.} Doc.~421 derives the scale $\Lambda=349\,$MeV from $\xi$ and $m_\tau$. What was open is how much the proton weighs in this measure. The rule gives
+\begin{equation}
+\frac{M_p}{\Lambda}=\frac{3M}{\Lambda}=2.70\qquad\KM .
+\end{equation}
+The measured proton mass divided by the lattice value $\Lambda=338\pm10\,$MeV \cite{FLAG} is $2.78\pm0.08$ \QM.
+
+This is more than one further number. The strong force alone fixes this ratio; $\xi$ and the leptons do not occur in it (Docs.~318, 421) \BM. From the other side it comes from $\xi$ and the lepton masses. Both routes have to give the same number, and that is a condition on $\xi$. Read backwards, the lattice value demands $\xi=(1.25\pm0.09)\cdot10^{-4}$, compatible with $\frac{4}{30000}=1.33\cdot10^{-4}$ \KM. More precise lattice calculations will test this more sharply: the rule needs $\Lambda=349\,$MeV.
+
+\textbf{Why leptons and proton know the same number.} Usually the two masses have nothing to do with each other, and Doc.~318 too treats them as two different mechanisms. The rule does not change that: the proton gets its weight from the energy of the circuit and not from the Higgs field. The rule says that it is the same division into three, once laid out in three generations, once gathered up without colour \SM.
+
+\section{The size of the proton}
+
+The mass of the proton comes with a torus of radius $\hbar/(M_pc)=0.21\,$fm (Doc.~182) \SetzM. The measured charge radius is $0.84\,$fm, four times as much. The reason is that the mass does not sit in one single wave.
+
+\textbf{One wave and three strands.} In a particle like the electron one single wave carries the whole mass. On a circle of radius $R$ the fundamental wave has the energy $\hbar c/R$; setting this equal to $mc^2$ gives the radius of the own torus. In the proton three strands go round. Each carries one fundamental wave, together $3\,\hbar c/R$ \SetzM. To this comes the field that holds them together.
+
+\textbf{How much the field carries.} The strands push outwards, because their energy falls with growing $R$ like $1/R$. The field holds against it, because its energy grows with the volume, that is, like $R^3$. In equilibrium the field carries exactly one quarter of the whole and the strands carry three quarters \BM, \LeanM. The theory of the strong force arrives at the same split: without quark masses, one quarter of the proton mass comes from what is called the trace anomaly \cite{Ji} \EM, and lattice calculations find $23\,\%$ \cite{Yang} \QM.
+
+Three quarters of the mass are therefore $3\,\hbar c/R$, and thus
+\begin{equation}
+M_pc^2=\frac{4\,\hbar c}{R}\qquad\Rightarrow\qquad R=4\,\frac{\hbar}{M_pc}=0.841\,\text{fm}\qquad\KM .
+\end{equation}
+The measured charge radius is $R_p=0.8409\pm0.0004\,$fm \cite{PDG} \QM. The four is made up of three strands and one part for the field.
+
+\textbf{How precise this is.} The agreement to four digits is chance. The ansatz leaves out the quark masses, which account for $9\,\%$ of the proton mass \cite{Yang}; taking them out gives $0.92\,$fm. The comparison with other particles also shows how far it reaches:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $4\hbar/(mc)$ \KM & for comparison \QM & distance \\
+\midrule
+proton and neutron, average over all quarks & $0.84\,$fm & $0.77\,$fm, measured \cite{PDG} & $+9\,\%$ \\
+$\Sigma^-$ (two down, one strange) & $0.66\,$fm & $0.67\pm0.02\,$fm, lattice \cite{Shanahan} & $-2\,\%$ \\
+$\Xi^-$ (one down, two strange) & $0.60\,$fm & $0.61\pm0.02\,$fm, lattice \cite{Shanahan} & $-2\,\%$ \\
+$\Omega^-$ (three strange) & $0.47\,$fm & $0.60\pm0.01\,$fm, lattice \cite{Alex} & $-21\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the $\Omega^-$ a larger part of the mass sits in the three strange quarks themselves and in their parallel spins, and the ansatz underestimates the size. It is an estimate good to ten to twenty per cent. It explains the factor of four, not the decimal places.
+
+\section{The area law}
+
+When two quarks are pulled apart, the energy between them keeps growing with the distance. This is called the area law. Doc.~421 lists it beside the mass gap as a second open point. But it is not a second one.
+
+In 2021 Chatterjee proved \cite{Chatterjee} \EM: if the field lives on a lattice and the influence of one place on distant others dies off exponentially, whatever happens at the boundary, then the area law holds for all charges on which the centre of the group acts. All the premises have their place in FFGFT:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The gluon field is set up as a lattice field with a smallest length (Doc.~421) \SetzM.
+\item The centre of $SU(3)$ is the threefoldness itself, the turn by $120^\circ$. It acts on quarks and leaves gluons unchanged \BM, \LeanM. This is why the law holds for quarks and not for gluons.
+\item The exponential decay is the mass gap, and in its strong form: independent of what is around. This is exactly how Doc.~421 asks for it, namely in the system itself and not in the size of space.
+\end{itemize}
+So whoever shows that pure gluon field has a largest torus of its own, whatever happens at its boundary, also has the area law \BM. Of two open points one remains.
+
+\section{How far the rule can be trusted}\label{sec:422pruefung}
+
+\textbf{The numbers were there first.} The factor of three was seen in the measured masses, the reason came afterwards. How easily does one find such a thing by chance? This can be counted. If only the factors $1$, $2$ and $3$ are allowed for base value and phase, a random set of six quark masses fits equally well in $0.1\,\%$ of cases. With $49$ rules made of simple fractions it is $0.6\,\%$, with $529$ rules $6\,\%$. Among all $529$ the pair $(3,3)$ with strange, charm and bottom is the only hit \KM. For the proton chance is less unlikely: an arbitrary value lies equally close to a whole multiple of $M$ with a probability of a little over $2\,\%$ \KM.
+
+\textbf{Charm does not fit precisely.} The distance of $6.8\,\%$ is much larger than the measurement error. The three measured masses give $2.91$ times the base value and $2.92$ times the phase \KM. That is three per cent away from a clean three.
+
+\textbf{Quarks have no unique mass.} Its value depends on the energy at which it is quoted. The usual values are inserted here: strange at $2\,$GeV, charm and bottom at their own mass, the top measured directly. If all are converted to the same energy, the relation fits less well (Doc.~402). For the top the good value depends on this as well: against its running mass of $162.5\,$GeV \cite{PDG} it would be $6.6\,\%$. Why the usual values should be the right ones is open \SM.
+
+\textbf{Quarks of equal charge do not obey the formula.} For down, strange, bottom and for up, charm, top the relation is violated, whichever values within the measurement errors are inserted \BM, \LeanM; this is the finding of Docs.~289 and 372. The rule holds for the mixed triple. Why strange, charm and bottom of all quarks belong together it does not say \SM.
+
+\textbf{Up and down stay outside.} Continuing the series with charm and strange gives $0.04\,$MeV for up instead of $2.16$ \XM, \LeanM.
+
+\section{Result}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Question & Answer & Status \\
+\midrule
+Where does the factor of three come from? & from the number of colours; when the colour changes, only the threefold phase and the weight $3M$ stay the same & \BM, \LeanM; application to quarks \SetzM \\
+What are the quark prefactors? & for strange, charm, bottom and top no numbers in their own right; they follow from the lepton masses, to $7\,\%$ for charm, otherwise to a little over $1\,\%$ & \KM, rule \SetzM \\
+Why do strange and top stand out? & they are the two solutions of one equation belonging to charm and bottom & \BM, \LeanM; numbers \KM \\
+How heavy is the proton? & half the sum of the lepton masses, $941.55\,$MeV ($+0.35\,\%$) & \KM, rule \SetzM \\
+How heavy, measured by $\Lambda$? & $2.70$; lattice calculations $2.78\pm0.08$ & \KM, \QM \\
+Why is it four times as large as its torus? & three strands and one quarter for the field & quarter \BM, \LeanM; strands \SetzM \\
+Is the area law an open point of its own? & no, it follows from the mass gap in its strong form & \EM/\BM, lattice field \SetzM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What remains open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item A derivation of the rule from the torus. Colour explains why something counts threefold, but not yet why the leptons set the measure for it \SM.
+\item The distance for charm, and the question which quark mass is meant \SM.
+\item Why strange, charm and bottom form a triple although they have different charges \SM.
+\item Up and down. Their prefactors $6$ and $\frac{25}{2}$ are still set by hand (Docs.~006, 189) \SM.
+\item The other hadrons. The ansatz is not made for the pion; it is much lighter than three or two strands would suggest \SM.
+\item The proof of the mass gap (Doc.~421) \SM.
+\end{itemize}
+
+\section*{Tool and method}
+\addcontentsline{toc}{section}{Tool and method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus, literature search, calculations, writing and running the check script, the proofs in Lean, the figure and preparing the \LaTeX\ sources. The picture of the division into three, the demand to present how the quarks fit together as a whole and to close the open points, and the commission to take the quarks up in Lean come from the author.
+
+\begin{thebibliography}{99}
+\bibitem{Rivero} A.~Rivero, \textit{A new Koide tuple: strange-charm-bottom}, arXiv:1111.7232 (2011).
+\bibitem{RZ} W.~Rodejohann, H.~Zhang, \textit{Extension of an empirical charged lepton mass relation to the neutrino sector}, Phys.\ Lett.\ B \textbf{698} (2011) 152.
+\bibitem{PDG} S.~Navas et al.\ (Particle Data Group), \textit{Review of Particle Physics}, Phys.\ Rev.\ D \textbf{110} (2024) 030001.
+\bibitem{FLAG} Y.~Aoki et al.\ (FLAG), \textit{FLAG review 2024}, Phys.\ Rev.\ D \textbf{113} (2026) 014508.
+\bibitem{Ji} X.~Ji, \textit{A QCD analysis of the mass structure of the nucleon}, Phys.\ Rev.\ Lett.\ \textbf{74} (1995) 1071.
+\bibitem{Yang} Y.-B.~Yang et al., \textit{Proton mass decomposition from the QCD energy momentum tensor}, Phys.\ Rev.\ Lett.\ \textbf{121} (2018) 212001.
+\bibitem{Shanahan} P.~E.~Shanahan et al., \textit{Electric form factors of the octet baryons from lattice QCD and chiral extrapolation}, Phys.\ Rev.\ D \textbf{90} (2014) 034502.
+\bibitem{Alex} C.~Alexandrou et al., \textit{Electromagnetic form factors of the $\Omega^-$ in lattice QCD}, Phys.\ Rev.\ D \textbf{82} (2010) 034504.
+\bibitem{Chatterjee} S.~Chatterjee, \textit{A probabilistic mechanism for quark confinement}, Commun.\ Math.\ Phys.\ \textbf{385} (2021) 1007.
+\end{thebibliography}

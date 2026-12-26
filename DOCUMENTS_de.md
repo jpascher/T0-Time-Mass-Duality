@@ -359,3 +359,5 @@
 | 418 | Wie sich die Zyklusladung bewegt — Ströme, der Durchflug im Bullet Cluster, Zwerggalaxien und die Größe von a_0 | [PDF](2/pdf/418_Ladung_Bewegung_De.pdf) |
 | 419 | Der Massenlauf im Gleichgewicht — Die Bedingungen des Verlaufs in ihrer Epoche, schwache Linsen und der geschlossene Raum am Himmel | [PDF](2/pdf/419_Massenlauf_Gleichgewicht_De.pdf) |
 | 420 | Gas und Galaxien — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien | [PDF](2/pdf/420_Gas_Galaxien_De.pdf) |
+| 421 | Die Massenlücke der starken Kraft — Was die Sicht der FFGFT an der Frage ändert | [PDF](2/pdf/421_Massenluecke_De.pdf) |
+| 422 | Vom Quark zum Proton — Was aus der Dreiheit folgt und was offen bleibt | [PDF](2/pdf/422_Quark_Proton_De.pdf) |

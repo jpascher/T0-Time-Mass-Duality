@@ -14,17 +14,33 @@ es im Korpus und markiert alle Aussagen nach dem epistemischen Standard
 [K]/[S]/[SETZUNG].
 
 \begin{tcolorbox}[colback=blue!5!white,colframe=blue!60!black,
-  title=Zur Lesart: Innen-Perspektive]
-\textbf{[K]} Wir beschreiben den Proton-Torus \emph{von innen} --
-als Teil desselben $T^4$-Systems (Dok.~248). Es gibt keine
-Außenperspektive. Was ``Einschluss'' oder ``Freiheit'' bedeutet,
-ist relational: es beschreibt die Relation zwischen dem Beobachter
+  title=Zur Lesart: innen und außen]
+\textbf{[K]} Wir beschreiben immer \emph{von innen}, als Teil des
+Ganzen (Dok.~248). Eine Außenperspektive auf das Ganze gibt es nicht.
+Anders ist es beim einzelnen System: Jedes trägt seinen eigenen Torus
+(Dok.~182), und dem des Protons stehen wir \emph{von außen} gegenüber.
+Was ``Einschluss'' oder ``Freiheit'' bedeutet,
+ist deshalb relational: es beschreibt die Relation zwischen dem Beobachter
 und dem jeweiligen topologischen System, nicht eine intrinsische
 Eigenschaft des beobachteten Felds.
 \end{tcolorbox}
 
 \medskip\noindent\textbf{Statusmarker.}
 \input{../ch/000_Statusmarker_Legende_De_ch}
+
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+\providecommand{\leandatei}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/lean/#1}{\nolinkurl{2/lean/#1}}}
+\medskip\noindent\textbf{Wo die Rechnungen stehen.} Die Zahlen dieses Dokuments rechnen drei Skripte nach, die Aussagen zum Umlauf prüft ein Lean-Modul:
+\begin{itemize}\raggedright
+  \item Wicklungszahlen, $N_c=3$, Spin-Statistik und $\hbar c/1~\text{fm}$:\\
+    \skript{Dok332_Skripte/pruef_319_proton_torus.py}
+  \item eigener Torus des Protons ($0{,}21$~fm), $\Lambda_{\text{QCD}}$ und $\alpha_s(M_Z)$ (Dok.~421):\\
+    \skript{Dok421_Skripte/pruef_421_massenluecke.py}, Teile~4 und~6
+  \item wie sich Quarks schließen, Gewicht und Größe des Protons (Dok.~422):\\
+    \skript{Dok422_Skripte/pruef_422_quark_proton.py}, Teile~1, 7 und~8
+  \item Beweise zu Umlauf, Ladung und Farbe [L]:\\
+    \leandatei{FfgftMathlib/FfgftMathlib/Quarks.lean}
+\end{itemize}
 
 \section{Das geometrische Grundbild}
 
@@ -46,6 +62,89 @@ D4-Geometrie. \textbf{[S]} Diese halbzahligen Elemente als geometrischen
 Ursprung der fermionischen Statistik der Quark-Moden zu lesen, ist eine
 Deutung: Keine Rechnung verbindet halbzahlige Matrixeinträge mit
 Spin~$\tfrac12$ oder Antisymmetrie.
+
+\section{Wie die Quarks zusammenpassen}
+\label{sec:319quarks}
+
+Bevor es um die einzelnen Moden geht, hier der Zusammenhang im Ganzen. Er lässt
+sich an einem Bild ablesen.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\definecolor{umlauf}{RGB}{200,80,42}\definecolor{gegenlauf}{RGB}{15,110,86}
+\begin{tikzpicture}[line cap=round,font=\small,pfeil/.style={-{Stealth[length=8pt,width=8pt]},line width=2.6pt}]
+\begin{scope}
+  \draw[gray!60,densely dotted,thick] (0,0) circle[radius=1.25];
+  \draw[umlauf,pfeil] (90:1.25) arc[start angle=90,end angle=-30,radius=1.25];
+  \fill (90:1.25) circle[radius=2.6pt];
+  \node at (0,0) {$120^\circ$};
+  \node[anchor=base] at (0,-1.95) {\textbf{Ein Quark}};
+  \node[anchor=base] at (0,-2.4) {bleibt offen};
+\end{scope}
+\begin{scope}[shift={(4.6,0)}]
+  \foreach \k in {0,1,2} \draw[umlauf,pfeil] ({88-120*\k}:1.25) arc[start angle={88-120*\k},end angle={-26-120*\k},radius=1.25];
+  \fill (90:1.25) circle[radius=2.6pt];
+  \node at (0,0) {$3\cdot120^\circ=360^\circ$};
+  \node[anchor=base] at (0,-1.95) {\textbf{Drei Quarks}};
+  \node[anchor=base] at (0,-2.4) {schließen sich: Proton};
+\end{scope}
+\begin{scope}[shift={(9.2,0)}]
+  \draw[gray!60,densely dotted,thick] (0,0) circle[radius=1.25];
+  \draw[umlauf,pfeil] (90:1.25) arc[start angle=90,end angle=-30,radius=1.25];
+  \draw[gegenlauf,pfeil,densely dashed] (-30:1.0) arc[start angle=-30,end angle=84,radius=1.0];
+  \fill (90:1.25) circle[radius=2.6pt];
+  \node[align=center] at (-0.1,0) {$120^\circ-120^\circ$\\$=0^\circ$};
+  \node[anchor=base] at (0,-1.95) {\textbf{Quark und Antiquark}};
+  \node[anchor=base] at (0,-2.4) {schließen sich: Pion};
+\end{scope}
+\end{tikzpicture}
+
+\small Jede Farbe ist ein Drittel eines Umlaufs. Der Punkt oben ist Anfang und Ende. Links fehlt der Rest des Wegs. In der Mitte ist er mit der dritten Farbe vollendet. Rechts läuft das Antiquark den Weg des Quarks zurück.
+\end{minipage}
+\end{center}
+
+\textbf{Ein Quark ist ein Drittel eines Umlaufs.} Eine Welle kann auf einem
+geschlossenen Raum nur bestehen, wenn sie nach einem ganzen Umlauf wieder zu
+sich selbst passt. Jede der drei Farben bringt davon ein Drittel mit, eine Phase
+von $120^\circ$ (Dok.~321). Ein einzelnes Quark passt deshalb nie zu sich selbst.
+Es ist kein Teilchen, das eingesperrt wurde, sondern der offene Teil von etwas,
+das erst als Ganzes besteht.
+
+\textbf{Drei Quarks schließen sich.} Drei verschiedene Farben ergeben
+$360^\circ$. Heraus kommt ein Proton, wenn es zwei up und ein down sind, und ein
+Neutron bei einem up und zwei down; für das Schließen ist die Sorte gleichgültig.
+Auch ein Quark und ein Antiquark schließen sich, denn das Antiquark läuft
+denselben Weg zurück. So entsteht zum Beispiel ein Pion. Jede Zusammensetzung,
+die sich schließt, enthält drei Quarks, drei Antiquarks oder ein solches Paar
+\textbf{[B]}, \textbf{[L]}.
+
+\textbf{Drittel-Ladungen sieht man aus demselben Grund nie.} Quarks tragen
+$\frac23$ oder $-\frac13$ der Elementarladung. Eine Zusammensetzung schließt sich
+genau dann, wenn ihre Ladung ganzzahlig ist \textbf{[B]}, \textbf{[L]}.
+
+\textbf{Erst das Geschlossene ist ein System.} Eigenen Torus, eigene Zeit und
+eigene Masse hat das Proton, nicht das einzelne Quark. Der Torus des Protons hat
+den Halbmesser $\hbar/(m_pc)=0{,}21$~fm (Dok.~182) \textbf{[SETZUNG]}. Rechnet man
+dieselbe Länge für ein up-Quark aus, so kommen $87$~fm heraus, rund das
+Vierhundertfache \textbf{[K]}. Ein Quark ist also kein kleiner Torus, der im großen
+steckt.
+
+\textbf{Woher das Gewicht kommt.} Die Ruhemassen der drei Quarks ergeben zusammen
+$9{,}3$~MeV, ein Prozent der Protonmasse. Alles Übrige ist die Energie des
+Umlaufs selbst. Auf jeden der drei Stränge entfallen rund $313$~MeV
+\textbf{[K]}.
+
+\textbf{Was die Gluonen tun.} Sie sind die acht Übergänge zwischen den drei
+Farben (Dok.~321) \textbf{[B]}. Sie geben die Farbe von Strang zu Strang weiter,
+und ihr Feld hält die drei Stränge zusammen. Zum Schließen selbst tragen sie
+nichts bei, denn die Drehung um $120^\circ$ lässt sie unverändert \textbf{[B]},
+\textbf{[L]}.
+
+\textbf{Was sich daraus ausrechnen lässt,} steht in Dok.~422: die Masse des
+Protons aus den Massen der drei Leptonen auf $0{,}35\,\%$, seine Größe von
+$0{,}84$~fm als das Vierfache seines Torus und die Massen von strange, charm und
+bottom. Dafür wird eine Regel gesetzt \textbf{[SETZUNG]}; die Zahlen folgen dann
+ohne Anpassung \textbf{[K]}.
 
 \section{Zwei Modentypen: Quarks und Gluonen}
 
@@ -72,6 +171,10 @@ Gluon-Moden & kontinuierlich, lokal flach
 \end{tabular}
 \end{table}
 
+Die endliche Eigenzeit in der ersten Zeile ist ein Rechenwert aus
+$\tilde T\cdot m=1$. Einen eigenen Zyklus hat erst das geschlossene System
+(Abschnitt~\ref{sec:319quarks}).
+
 \textbf{[K]} Die Gluonen sind masselos ($m = 0$). Damit gilt
 $\tilde{T} = \infty$ -- sie vollziehen keinen Messvorgang (Dok.~270).
 Lokal gilt Flachheit: „im räumlichen Limes die lokale Flachheit"
@@ -87,7 +190,9 @@ Grenzübergang."
 
 \textbf{[K]} Wir (Beobachter) sind Teil des $T^4$-Systems -- nicht
 außerhalb (Dok.~248): „Wir sind Teil des Systems. Wir beschreiben
-immer von innen, nie von außen."
+immer von innen, nie von außen." Gemeint ist das Ganze. Der Torus des
+Protons gehört dem Proton (Dok.~182), und ihm stehen wir von außen
+gegenüber.
 
 Daraus folgt eine fundamentale Einsicht für das Photon-Gluon-Verhältnis:
 
@@ -108,8 +213,12 @@ Der Unterschied ist nicht intrinsisch, sondern \emph{relational}:
 \end{itemize}
 ``Einschluss'' ist keine Eigenschaft des Gluons allein -- es ist
 eine Eigenschaft der Relation Beobachter $\leftrightarrow$ System
-(Dok.~248, [K]). \textbf{[S]} Die vollständige topologische Herleitung
-warum Photon und Gluon verschiedene Sektoren bewohnen, ist noch offen.
+(Dok.~248, [K]). Auf dem geschlossenen Torus lässt sich der Unterschied
+auch topologisch angeben: Von Fixpunkt zu Fixpunkt bekommt jedes der acht
+Gluonen eine eigene Phase, das Photon keine (Dok.~410, 421) \textbf{[B]},
+Rahmen \textbf{[SETZUNG]}. Nach dem Ausrollen der Zeit behalten sechs der acht
+Gluonen ihre Phase; für die beiden anderen ist die Herleitung noch offen
+\textbf{[S]}.
 \end{keyresult}
 
 \section{Masselose Feldmoden: lokal pure Energie}
@@ -173,8 +282,16 @@ $-120^\circ$ -- strukturell exakt die Zirkulant-Diagonalisierung
 der $\mathbb{C}^3$-Faser (Dok.~314). Das erzwingt diskrete Moden
 ohne Wände.
 
-\textbf{[S]} Der Schritt von dieser Modenstruktur zur vollen
-QCD-Confinement-Dynamik ist noch nicht formal ausgeführt.
+\textbf{Wie weit das reicht.} Die Randbedingung legt fest, welche Zustände
+allein vorkommen können, nämlich nur farblose. Das ist eine Auswahlregel
+\textbf{[B]} (Dok.~321). Zwei Aussagen gehören zur Dynamik und folgen aus ihr
+noch nicht \textbf{[S]}: das Flächengesetz, nach dem die Energie zwischen zwei
+Quarks mit ihrem Abstand immer weiter wächst, und die Massenlücke, nach der ein
+Zustand aus reinem Gluonfeld nicht beliebig leicht sein kann. Von außen gesehen
+heißt die Massenlücke: Der eigene Torus von reinem Gluonfeld kann nicht beliebig
+groß sein. Was daraus folgt, steht in Dok.~421. Die beiden Aussagen hängen
+zusammen: Besteht die Massenlücke, gleich was am Rand geschieht, so folgt das
+Flächengesetz (Dok.~422) \textbf{[E]}.
 
 \section{Die Dualität $\tilde{T} \cdot m = 1$ im Proton}
 
@@ -248,7 +365,8 @@ Die $SU(3)_c$-Emergenz aus $\mathbb{Z}_3$-Trialit\"{a}t ist
 algebraisch bewiesen (Dok.~321). Farbladung ist geometrisch fundamental:
 die drei $\mathbb{Z}_3$-Eigensektoren sind die drei Farbfreiheitsgrade.
 Confinement als $T_R=0$-Selektion ist die algebraische Form
-von Dok.~049.
+von Dok.~049. Gemeint ist die Auswahl der Zustände, die allein vorkommen;
+Flächengesetz und Massenlücke gehören nicht dazu (Dok.~421).
 \end{tcolorbox}
 
 \section{$\Lambda_{\text{QCD}}$ und minimale Frequenz}
@@ -260,9 +378,20 @@ $R \approx 1$~fm:
   \approx \Lambda_{\text{QCD}}
 \end{equation}
 ($1~\text{fm}^{-1} = 197{,}3$~MeV in natürlichen Einheiten).
+Eingesetzt ist die Ausdehnung des Protons. Der Halbmesser $\hbar/(mc)$ aus
+Dok.~182 misst dagegen seinen Zyklus; er ist mit $0{,}21$~fm kleiner, und zu
+ihm gehört die ganze Protonmasse. Dass die gemessene Ausdehnung das Vierfache
+davon ist, führt Dok.~422 auf die drei Stränge und das Feld zurück, das sie
+zusammenhält.
 Keine vollständige Herleitung; Dok.~041 liefert mit
 $v\cdot\xi^{1/3} = 246{,}22~\text{GeV}\cdot 0{,}05109 = 12{,}58$~GeV, dem
 64-Fachen von $\omega_{\min}$, keinen Wert für $\Lambda_{\text{QCD}}$.
+
+\textbf{[K]} Einen Wert gibt die laufende Kopplung. Aus
+$\alpha_s(m_\tau)=3\xi^{1/4}$ (Dok.~160) folgt $\Lambda_{\text{QCD}}=349$~MeV für
+drei leichte Quarksorten, gegen $338\pm10$~MeV aus Gitterrechnungen (Dok.~421).
+Die zugehörige Länge $\hbar c/\Lambda_{\text{QCD}}=0{,}57$~fm hat die
+Größenordnung, die oben für den Torus eingesetzt ist.
 
 \section{Das Proton als Ganzes}
 
@@ -272,15 +401,18 @@ massebehaftet) definieren die Randbedingung. Die Gluon-Moden (lokal
 kontinuierlich, masselos) füllen das System mit Feldenergie. Die
 Protonmasse ist die Gesamtenergie dieses gekoppelten Systems.
 
-\textbf{[S]} Das geometrische Bild „Quarks am Rand, Gluonen im
-Volumen" ist konzeptuell belastbar, aber noch keine formale Ableitung
-aus der Torus-Geometrie.
+\textbf{[S]} Mit Rand ist kein Ort gemeint. Die Quark-Moden legen fest, wie sich
+der Umlauf schließt (Abschnitt~\ref{sec:319quarks}); die Gluon-Moden sind das Feld,
+das ihn trägt. Eine formale Ableitung aus der Torus-Geometrie ist dieses Bild
+noch nicht.
 
 \section{Bezug zum Korpus}
 
 \begin{itemize}
   \item \textbf{Dok.~003}: $\tilde{T}\cdot m=1$, $D_\text{frak}=2{,}94$,
     $K_\text{frak}$ [K]
+  \item \textbf{Dok.~182}: Jedes System trägt seinen eigenen Torus,
+    Halbmesser $\hbar/(mc)$ [SETZUNG]
   \item \textbf{Dok.~248}: Eingebetteter Beobachter, Innen-Perspektive [K]
   \item \textbf{Dok.~270}: Messvorgang als Ausrollen, lokale Flachheit [K]
   \item \textbf{Dok.~285}: Diskretes Spektrum auf $\mathbb{Z}_3$-Faser [K]
@@ -297,6 +429,10 @@ aus der Torus-Geometrie.
     [B]
   \item \textbf{Dok.~322}: Hilbertraum-Einbettung; Fixpunkt-Randbedingungen
     auf $T^4/\mathbb{Z}_3$ [K]
+  \item \textbf{Dok.~421}: Massenlücke; Phasen von Photon und Gluon;
+    $\Lambda_\text{QCD}$ aus $\alpha_s(m_\tau)$ [B]/[K]/[S]
+  \item \textbf{Dok.~422}: Masse und Größe des Protons, Massen von strange,
+    charm, bottom und top aus den Leptonmassen [SETZUNG]/[K]/[L]
 \end{itemize}
 
 \section{Offene Fragen [S]}
@@ -307,14 +443,25 @@ aus der Torus-Geometrie.
     sind algebraisch aus den $\mathbb{Z}_3$-Eigensektoren hergeleitet;
     $N_c=3$ folgt aus der Wahl von $\mathbb{Z}_3$.
   \item \textbf{Warum Photon und Gluon verschiedene Sektoren.}
-    Die relationale Erklärung (Dok.~248) ist [K]. Die formale
-    topologische Herleitung bleibt [S].
+    Die relationale Erklärung (Dok.~248) ist [K]. Für den geschlossenen
+    Torus gibt Dok.~421 den Unterschied topologisch an [\textbf{B}, Rahmen
+    SETZUNG]. Nach dem Ausrollen gilt er für sechs der acht Gluonen; für die
+    beiden anderen bleibt die Herleitung [S].
   \item \textbf{$\Lambda_\text{QCD}$ aus Torus-Geometrie.}
-    Dok.~041 liefert keinen passenden Wert (s.\ Abschnitt zu $\Lambda_\text{QCD}$). Vollständige Herleitung offen.
+    Dok.~041 liefert keinen passenden Wert (s.\ Abschnitt zu $\Lambda_\text{QCD}$).
+    Über die laufende Kopplung folgt er aus $\alpha_s(m_\tau)$ [\textbf{K}] (Dok.~421).
+    Eine Herleitung allein aus der Geometrie des Torus bleibt offen [S].
   \item \textbf{RGE-Brücke $\alpha_s(m_\tau)\to\alpha_s(M_Z)$.}
-    Dok.~160: $\alpha_s(m_\tau)=3\xi^{1/4}$ [K]. Brücke offen [S].
+    [\textbf{K} -- ausgeführt in Dok.~409 und 421] Aus
+    $\alpha_s(m_\tau)=3\xi^{1/4}$ (Dok.~160) folgt $\alpha_s(M_Z)=0{,}119$;
+    gemessen sind $0{,}118$.
   \item \textbf{Formale Randbedingungen auf $T^4/\mathbb{Z}_3$.}
     [\textbf{K} -- ausgearbeitet in Dok.~322] Fixpunkt-Randbedingungen
     $\psi_\chi(x_0+y) = \chi\cdot\psi_\chi(x_0+g_*(y))$ und
     Hilbertraum-Einbettung vollständig.
+  \item \textbf{Flächengesetz und Massenlücke.}
+    Beide gehören zur Dynamik und folgen aus der Randbedingung allein noch
+    nicht [S]. Für die Massenlücke ist zu zeigen, dass reines Gluonfeld einen
+    größten eigenen Torus hat (Dok.~421). Gelingt das für jeden Rand, so folgt
+    das Flächengesetz (Dok.~422).
 \end{enumerate}

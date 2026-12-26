@@ -6,7 +6,8 @@ Numerische Verifikation aller Zahlenwerte in Dok. 320.
 Jeder Rechenschritt wird explizit ausgeführt und dokumentiert,
 analog zur Schritt-für-Schritt-Herleitung im LaTeX-Dokument.
 
-Referenz: 320_Spektraltheorie_De_ch.tex (Dok. 320, August 2026).
+Referenz: 320_Spektraltheorie_De_ch.tex (Dok. 320).
+Stand 26. Dez. 2026: m_nu3 = 54,11 meV und Delta_m32^2 = 2,845e-3 eV^2 wie im Dokument (R87).
 
 Ausführen:
     python3 320_verify.py
@@ -153,14 +154,14 @@ print(f"    m_nu2 = {m_e_eV:.0f} * {xi_2:.6e} = {m_nu2_eV:.6e} eV")
 print(f"          = {m_nu2_eV*1000:.4f} meV  (tex: 9.084 meV)")
 
 print(f"\n  nu3 (Fixpunkt F7): m_nu3 = m_e * xi^(9/5)")
-m_nu3_tex = 44.51e-3   # eV — massgeblicher Tabellenwert aus tex
-m_nu3_calc = m_e_eV * xi_9_5
+m_nu3_eV = m_e_eV * xi_9_5
 print(f"    xi^(9/5) = {xi_9_5:.6e}")
-print(f"    m_nu3 (berechnet) = {m_nu3_calc*1000:.4f} meV")
-print(f"    m_nu3 (tex-Wert)  = {m_nu3_tex*1000:.2f} meV  [massgeblich]")
+print(f"    m_nu3 = {m_e_eV:.0f} * {xi_9_5:.6e} = {m_nu3_eV:.6e} eV")
+print(f"          = {m_nu3_eV*1000:.4f} meV  (tex: 54.11 meV)")
 
 assert abs(m_nu1_eV*1000 - 0.976) < 0.002, f"nu1 {m_nu1_eV*1000}"
 assert abs(m_nu2_eV*1000 - 9.084) < 0.005, f"nu2 {m_nu2_eV*1000}"
+assert abs(m_nu3_eV*1000 - 54.11) < 0.01, f"nu3 {m_nu3_eV*1000}"
 
 # =============================================================
 # Schritt 7: Massendifferenzen  (Gl. 19–20)
@@ -179,29 +180,31 @@ print(f"    tex: 8.16e-5 eV^2   PDG: 7.53e-5 eV^2")
 row("Delta_m21^2", dm21_eV2, 7.53e-5, " eV^2", tol_pct=12.0)
 
 print("\n  Delta_m32^2 = m_nu3^2 - m_nu2^2")
-m3_sq_tex = (m_nu3_tex * 1000)**2   # meV^2 aus tex-Wert
-dm32_meV2 = m3_sq_tex - m2_sq
+m3_sq = (m_nu3_eV * 1000)**2   # meV^2
+dm32_meV2 = m3_sq - m2_sq
 dm32_eV2  = dm32_meV2 * 1e-6
-print(f"    m_nu3^2 = ({m_nu3_tex*1000:.2f} meV)^2 = {m3_sq_tex:.2f} meV^2")
+print(f"    m_nu3^2 = ({m_nu3_eV*1000:.2f} meV)^2 = {m3_sq:.2f} meV^2")
 print(f"    m_nu2^2 = ({m_nu2_eV*1000:.4f} meV)^2 = {m2_sq:.4f} meV^2")
 print(f"    Diff    = {dm32_meV2:.2f} meV^2 = {dm32_eV2:.4e} eV^2")
-print(f"    tex: 1.90e-3 eV^2   PDG: 2.44e-3 eV^2")
-print(f"    Abw. vom tex-Wert: {pct(dm32_eV2, 1.90e-3):+.2f}%")
-print(f"    Abw. von PDG:      {pct(dm32_eV2, 2.44e-3):+.2f}%  [S] offen")
+print(f"    tex: 2.845e-3 eV^2   NuFIT 5.3: 2.453e-3 eV^2")
+print(f"    Abw. von NuFIT:    {pct(dm32_eV2, 2.453e-3):+.1f}%  [S] in der Fixpunkt-Ableitung;")
+print(f"    gueltige Ableitung: Dok. 340 [K], siehe 320_dm32_neutrino_verify.py, Teil 5")
 
 assert abs(dm21_eV2 - 8.16e-5) < 0.1e-5, f"dm21 {dm21_eV2}"
-assert abs(dm32_eV2 - 1.90e-3) < 0.05e-3, f"dm32 {dm32_eV2}"
+assert abs(dm32_eV2 - 2.845e-3) < 0.003e-3, f"dm32 {dm32_eV2}"
+assert abs(pct(dm32_eV2, 2.453e-3) - 16.0) < 0.1
 
 # =============================================================
 # Schritt 8: Kosmologische Summe  (Gl. 21)
 # =============================================================
 print("\n[Schritt 8: Kosmologische Massensumme]")
-sum_nu = m_nu1_eV + m_nu2_eV + m_nu3_tex
+sum_nu = m_nu1_eV + m_nu2_eV + m_nu3_eV
 print(f"  Sum = {m_nu1_eV*1000:.4f} + {m_nu2_eV*1000:.4f} + "
-      f"{m_nu3_tex*1000:.2f} meV")
+      f"{m_nu3_eV*1000:.2f} meV")
 print(f"      = {sum_nu*1000:.2f} meV = {sum_nu:.5f} eV")
 print(f"  Limit Planck 2018: < 0.12 eV  =>  "
       + ("OK  " if sum_nu < 0.12 else "WARN"))
+assert abs(sum_nu - 0.0642) < 1e-4, f"Summe {sum_nu}"
 assert sum_nu < 0.12, "Kosmolog. Limit verletzt!"
 
 # =============================================================
