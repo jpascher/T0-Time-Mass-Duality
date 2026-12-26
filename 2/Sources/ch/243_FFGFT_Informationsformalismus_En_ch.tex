@@ -432,7 +432,7 @@ design decision (architecture) before any information is processed.
 
 
 % ==============================================================================
-\section{Numerical Verification: RNN Weight Matrix}
+\section{Numerical Verification: RNN Weight Matrix and Particle Masses}
 % ==============================================================================
 
 \subsection{The log-space network: geometry as a single weight}
@@ -717,6 +717,36 @@ should treat photonic torus chips (TPUv4/v5p) and electrical mesh chips
 
 
 % ==============================================================================
+\section{Unit check}
+% ==============================================================================
+
+In natural units only the energy dimension $[E]$ counts; $\xi$ and ratios have dimension $1$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+{\small
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{p{5.2cm}p{5.0cm}p{6.0cm}}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+\midrule
+$\tilde{T}\cdot m=1$ & $[E^{-1}]\cdot[E]=1$ & $\tau\cdot(\mu c^2)=\hbar$: s$\cdot$J $=$ J\,s \\
+$I=\log_2 N$, $S=k_B\,I\ln2$ & $1$ & $I$: bit (number); $S$: J/K \\
+$E_\text{L}=k_BT\ln2$ (Landauer) & $[E]$ & J/K$\cdot$K $=$ J \\
+$\xi_\text{UIFT}=k_BT_\text{CMB}\ln2/(m_ec^2)$ & $[E]/[E]=1$ & J/J $=1$ \\
+$\ln m=\ln r+p\ln\xi+\ln v$ & $\ln(m/E_0)=\ln r+p\ln\xi+\ln(v/E_0)$ & $mc^2$, $v$ divided by $E_0=1$\,eV \\
+$\Delta\text{CHSH}_\text{elem}=\xi/(2\pi)$ & $1$ & $1$ \\
+$E=-\beta^{-1}\log\sum_\mu e^{\beta\,\text{sim}}$ & $\text{sim}$ dimensionless: $[E]$, $[\beta]=E^{-1}$ & $\beta=1/(k_BT)$; $E$ in J \\
+$k_BT_\text{CMB}/\text{eV}=\tfrac{16}{9}\xi\bigl(1-\tfrac{275}{4}\xi\bigr)$ & $1$ (referred to $1$\,eV) & $k_B$ in eV/K $\cdot$ K / eV $=1$ \\
+\bottomrule
+\end{tabular}%
+}
+}
+\end{center}
+
+All formulas are consistent. In the mass formula and in the $T_\text{CMB}$ formula the reference quantity $1$\,eV has to be written along.
+
+% ==============================================================================
 \section{Open Points and Next Steps}
 % ==============================================================================
 
@@ -732,9 +762,10 @@ should treat photonic torus chips (TPUv4/v5p) and electrical mesh chips
   \item \textbf{Constraint $T^+ + T^- = 0$ (partially answered):}
         An antisymmetric weight matrix $W = -W^\top$ can encode this condition
         structurally. For state $h = (h^+, h^-)$ with $h^+ + h^- = 0$,
-        the condition is preserved as a conservation law when $W$ is antisymmetric
+        $W \cdot h \neq 0$ in general, but the condition is preserved as a conservation law when $W$ is antisymmetric
         and $h$ is antisymmetrically initialised. However, this requires a special
         architecture (antisymmetric weights) and is not present in a standard RNN.
+        For $2\times2$, however, $W=\bigl(\begin{smallmatrix}0&a\\-a&0\end{smallmatrix}\bigr)$ maps $(x,-x)$ to $(-ax,-ax)$; the sum stays zero only if $W_{11}+W_{21}=W_{12}+W_{22}$.
 \end{itemize}
 
 \subsection*{Still Open}
@@ -803,7 +834,7 @@ in the GitHub repository:
 190 & Corrections Register & R10--R12: $K=245$, $T_\text{CMB}$, CHSH \\
 193 & Non-closure $\varepsilon$ & $\varepsilon \approx 0.001$ as arrow of time \\
 206 & Triangle-Matrix Reduction & Geometry generates matrix, not vice versa \\
-230 & Hilbert Space Translation & Bijective FFGFT $\leftrightarrow$ QM mapping \\
+230 & Hilbert Space Translation & Bijective state bridge $(z,r,\theta)\leftrightarrow(\alpha,\beta)$ \\
 231 & Hilbert Space Extension & Bell states, CHSH from FFGFT \\
 \bottomrule
 \end{tabular}%
