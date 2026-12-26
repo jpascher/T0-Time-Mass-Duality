@@ -14,10 +14,12 @@
 \input{../ch/000_Statusmarker_Legende_En_ch}
 
 \providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
-\medskip\noindent\textbf{Where the calculations are.} Two scripts check the division of the orbits into residues and non-residues and the charge values:
+\medskip\noindent\textbf{Where the calculations are.} Three scripts check the division of the orbits and the charge values:
 \begin{itemize}\raggedright
-  \item quadratic residues mod~13 and Legendre symbol of the orbits $O_1$ to $O_4$ (Theorems~A, C):\\
+  \item quadratic residues mod~13, Legendre symbol, step and trace of the orbits $O_1$ to $O_4$ (Theorems~A to~C, E):\\
     \skript{Dok346_Skripte/pruef_346_ladungsquantisierung.py}
+  \item neutrinos at the fixed points, charge as trace times step, the $24$ possible assignments (Doc.~423):\\
+    \skript{Dok423_Skripte/pruef_423_neutrino_orbit.py}
   \item charge values from anomaly freedom and neutral neutrinos (Doc.~400):\\
     \skript{Dok400_Skripte/pruef_400_hyperladung_anomalie.py}
 \end{itemize}
@@ -25,13 +27,13 @@
 \section*{Abstract}
 
 Electric charge quantisation and the colour singlet/triplet structure of the
-Standard Model follow from two algebraic properties of GF$(27)^*$ orbits:
-(1) quadratic residue mod~13 $\leftrightarrow$ electrically neutral;
-(2) $N\bmod3$ encodes colour charge. Their combination orders all Standard
-Model fermions completely without free parameters; which orbit belongs to which particles is postulated \SetzM. Theorem~E proposes Gell-Mann--Nishijima
-$Q=I_3+Y/2$ as a consequence of the Witt-pair operator decomposition --- a precise
-open question for a future document. This complements Doc.~339 (gluons from orbits of three) and
-Doc.~336 (charge quantisation as a $\mathbb{Q}$-injection) by the complete fermion classification.
+Standard Model follow from two algebraic properties of the GF$(27)^*$ orbits. The first is the step $N=0,1,2,3$ of an orbit, the logarithm of the exponent
+to base~2 modulo~4: $N/3$ is the size of the charge, $N\bmod3$ the colour class. The second is the trace. It gives the sign, and
+neutral is what has trace zero. Together they order all
+fermions of the Standard Model without free parameters; which orbit belongs to which particles is set \SetzM\ (Doc.~423). Whether an exponent is a
+quadratic residue modulo~13 distinguishes the two partners of the weak doublets. This complements Doc.~339 (gluons from orbits of three) and
+Doc.~336 (charge quantisation as a $\mathbb{Q}$-injection) by the complete fermion classification. Gell-Mann--Nishijima $Q=I_3+Y/2$ follows from the
+step as well (Theorem~E).
 
 \section{Background}
 
@@ -50,17 +52,18 @@ three elements per orbit correspond to three colours.
 \textbf{Doc.~341 \BM.} $N\bmod3\in GF(3)$ classifies colour singlet ($N\equiv0$)
 and colour triplet ($N\equiv1,2$).
 
-\textbf{New (Doc.~346).} The property ``quadratic residue mod~13'' of the
-GF$(27)^*$ orbits classifies electric neutrality.
+\textbf{New (Doc.~346).} The orbits of GF$(27)^*$ themselves carry this division: each has a fixed step $N$, and
+the residue character modulo~13 is its parity.
 
-\section{Theorem A --- Quadratic residues and electric neutrality}
+\section{Theorem A --- Quadratic residues and weak isospin}
 
-\begin{theorem}[Electric neutrality $\leftrightarrow$ QR mod 13 \BM]
+\begin{theorem}[QR mod 13 separates the partners of the doublets; arithmetic \BM, assignment \SetzM]
+The primitive GF$(27)^*$ orbits fall into two classes:
 \begin{itemize}
 \item $O_1=\{1,3,9\}$ and $O_3=\{4,10,12\}$: all elements are quadratic residues
-  mod~13. These orbits carry $Q_\mathrm{el}=0$.
+  mod~13. These orbits carry the upper partners, neutrinos and up quarks, $I_3=+\tfrac12$.
 \item $O_2=\{2,5,6\}$ and $O_4=\{7,8,11\}$: all elements are quadratic
-  non-residues mod~13. These orbits carry $Q_\mathrm{el}\neq0$.
+  non-residues mod~13. These orbits carry the lower partners, down quarks and charged leptons, $I_3=-\tfrac12$.
 \end{itemize}
 \end{theorem}
 
@@ -74,69 +77,73 @@ $O_1,O_3\subset\mathrm{QR}_{13}$; $O_2,O_4\subset\mathrm{NQR}_{13}$.
 that the quadratic residues mod~13 are exactly $\{1,3,4,9,10,12\}$, that by Euler's criterion
 $k^6\equiv\pm1 \pmod{13}$ the Legendre symbol is a computation rather than a table, and that
 $O_1,O_3$ lie entirely in the residues and $O_2,O_4$ entirely in the non-residues. The
-statement of the note on the external review (Theorem~E) is proved as well: $N=k\bmod3$ is
-constant on none of the four orbits. The assignment of the orbits to particles (Theorems~B, D)
-and the charge values themselves (Theorem~C) are not part of the proof.
+statement of the note on the external check (Theorem~E) is proved as well: $k\bmod3$ is
+constant on none of the four orbits. The module \texttt{Dok423.lean} proves the steps, the traces and
+the product of the two (Theorems~B, C, E). The assignment of the orbits to particles is not part of the proofs.
 
-The algebraic Majorana layer $\{O_1,O_3\}$ (Doc.~343) is exactly the QR layer.
-The Dirac layer $\{O_2,O_4\}$ is exactly the NQR layer. The two algebraic
-criteria --- Majorana/Dirac and QR/NQR --- coincide and mean the same thing:
-QR $=$ electrically neutral \BM. Physically the main reading of the neutrinos is Dirac, the Majorana
-reading the second one \SM.
+\textbf{Neutral is something else.} A residue is not neutral by itself: $O_3$ consists of residues and carries the charged
+up quarks. Neutral is what has trace zero, and among the four orbits that is only $O_1$ \BM\,\LM\ (Theorem~C, Doc.~423).
+
+\textbf{The two layers of Doc.~343.} The layer $\{O_1,O_3\}$, whose orbits go into themselves under $k\mapsto k^{-1}$,
+is exactly the QR layer, $\{O_2,O_4\}$ exactly the NQR layer \BM. This does not indicate Majorana particles, because the up quarks
+are charged. The main reading of the neutrinos is Dirac, Majorana the second one \SM.
 
 \noindent\textit{Clarification on the generator:} The orbits $O_1,\dots,O_4$ are
 sets of exponents with respect to a chosen generator~$g$ of GF$(27)^*$. That
 $O_1,O_3$ are exactly the quadratic residues and $O_2,O_4$ exactly the
 non-residues mod~13 is pure arithmetic in $\mathbb{Z}_{13}$ \BM\,\LM. Which
 classes $f_i$ these orbits correspond to, however, depends on the choice of
-generator: only the split into the layers $\{f_1,f_2\}$ and $\{f_3,f_4\}$ is
-independent of it; with a generator from $f_3$ or $f_4$ the QR and NQR layers
+generator; with a generator from $f_3$ or $f_4$ the QR and NQR layers
 swap \BM\,\LM. The assignment here follows the convention of Doc.~342 to choose
-the generator as a root of $f_1$ \SetzM\ (Doc.~343, Theorem~D$'''$).
+the generator as a root of $f_1$ \SetzM\ (Doc.~343, Theorem~D$'''$). Doc.~423 gives the reason: for every generator, $f_1$ is the
+only one of the four classes with trace zero.
 
 \section{Theorem B --- Complete fermion classification}
 
-\begin{theorem}[Two Galois properties order all fermions; assignment to the particles \SetzM]
-The combination of (1) the QR/NQR property mod~13 and (2) the $N\bmod3$ colour charge
-orders all fermions of the Standard Model:
+The number~2 is a primitive root modulo~13: starting from $1$, doubling reaches all exponents. After four steps one is in the
+same orbit, because $2^4\equiv3$, and that is the Frobenius. Each orbit therefore has a fixed step $N=\log_2 k\bmod4$ \BM\,\LM.
+
+\begin{theorem}[The step orders all fermions; assignment to the particles \SetzM]
+The step $N$ determines the colour class $N\bmod3$ and the residue character ($N$ even: QR):
 \begin{center}
-\begin{tabular}{llll}
+\begin{tabular}{lllll}
 \toprule
-QR mod 13 & $N\bmod3$ & Fermion type & Example \\
+Orbit & $N$ & $N\bmod3$ & QR mod 13 & Particles \\
 \midrule
-QR (neutral) & $\equiv0$ (singlet) & Neutrino & $\nu_e,\nu_\mu,\nu_\tau$ \\
-QR (neutral) & $\equiv1,2$ (triplet) & --- & (does not occur) \\
-NQR (charged) & $\equiv0$ (singlet) & Ch.\ lepton & $e,\mu,\tau$ \\
-NQR (charged) & $\equiv1,2$ (triplet) & Quark & up, down, \ldots \\
+$O_1$ & $0$ & $0$ (singlet) & QR & neutrinos $\nu_e,\nu_\mu,\nu_\tau$ \\
+$O_2$ & $1$ & $1$ (triplet) & NQR & down quarks $d,s,b$ \\
+$O_3$ & $2$ & $2$ (triplet) & QR & up quarks $u,c,t$ \\
+$O_4$ & $3$ & $0$ (singlet) & NQR & ch.\ leptons $e,\mu,\tau$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{theorem}
 
-That the row ``QR + triplet'' stays empty does not follow from the orbits alone. It is the assignment according to the
-Standard Model \SetzM: no electrically neutral coloured fermion exists there. The colour class $k\bmod3$ is not constant in
-any of the four orbits (note in Theorem~E); in $O_1=\{1,3,9\}$ the values are $1,0,0$. In the table, ``singlet'' and
-``triplet'' therefore characterise the particle, not the whole orbit.
+Of the $24$ possible assignments of the four kinds of particle to the four orbits, exactly two are compatible with the
+charge steps adding when exponents are multiplied \BM\,\LM\ (Doc.~423, Theorem~C). In both, the neutrinos sit in $O_1$ and the
+up quarks in $O_3$; that the charged lepton is in $O_4$ and not in $O_2$ is set \SetzM.
+A neutral coloured fermion does not occur: colourless are $N=0$ and $N=3$, and only $N=0$ is neutral \BM.
 
-\section{Theorem C --- Charge quantisation from the Legendre symbol}
+\section{Theorem C --- Charge quantisation from trace and step}
 
-The classification QR/NQR is equivalent to the Legendre symbol
-$\left(\frac{k}{13}\right)\in\{+1,-1\}$. The electric charge is therefore:
+The trace $\mathrm{Tr}(y)=y+y^3+y^9$ is the same for all three elements of an orbit and takes only the values $0$, $+1$, $-1$. Together with
+the step it gives the charge:
 \[
-  Q_\mathrm{el}=0 \;\Longleftrightarrow\; \left(\tfrac{k}{13}\right)=+1
-  \;\text{ for all } k\in O_i.
+  Q_\mathrm{el}(y)=\frac{\mathrm{Tr}(y)\cdot N(y)}{3},\qquad
+  Q_\mathrm{el}=0 \;\Longleftrightarrow\; \mathrm{Tr}(y)=0 .
 \]
-Algebraic derivation of $Q\in\{0,\pm\tfrac{1}{3},\pm\tfrac{2}{3},\pm1\}$
-from Galois structure alone \BM.
+On the $24$ moving elements exactly the values $Q\in\{0,\pm\tfrac{1}{3},\pm\tfrac{2}{3},\pm1\}$ occur, zero six times, each of the others
+three times \BM\,\LM: twelve fermions and twelve antiparticles. That this product is the electric charge is set \SetzM\ (Doc.~423).
+With the Legendre symbol $\left(\tfrac{k}{13}\right)=(-1)^N$, for the particles without antiparticles one likewise has
+$Q=\left(\tfrac{k}{13}\right)N/3$, that is $0$, $-\tfrac13$, $+\tfrac23$, $-1$ for $N=0,1,2,3$ \BM\,\LM.
 
 \textbf{Connection to Doc.~336 \BM.} The injection $\iota(Q)=(3Q\bmod3,\lfloor Q\rfloor)$ used there
-and the Legendre symbol are complementary descriptions:
-$\iota$ gives the numerical value, the Legendre symbol gives the group theory.
+reads the colour class off the charge; the step is $N=3|Q|$. The two descriptions fit together.
 
 \section{Theorem D --- Three generations from orbit elements}
 
 Each primitive orbit has exactly three elements, and the Frobenius map $k\mapsto3k\bmod13$ takes them into one
-another in a cycle of three \BM. That these three elements are the three generations is postulated \SetzM\ (Doc.~411). For an orbit $O_k=\{k,\,3k\bmod13,\,9k\bmod13\}$:
+another in a cycle of three \BM. That these three elements stand for the three generations is set \SetzM\ (Doc.~411). For an orbit $O_k=\{k,\,3k\bmod13,\,9k\bmod13\}$:
 \[
   \{k\} \to \text{1st generation},\quad
   \{3k\bmod13\} \to \text{2nd generation},\quad
@@ -148,64 +155,51 @@ another in a cycle of three \BM. That these three elements are the three generat
 \toprule
 Orbit & Gen.~1 & Gen.~2 & Gen.~3 \\
 \midrule
-$O_1=\{1,3,9\}$ & \multicolumn{3}{l}{$\nu_1$ (Doc.~340)} \\
-$O_3=\{4,10,12\}$ & \multicolumn{3}{l}{$\nu_2$ (Doc.~340)} \\
-$O_4=\{7,8,11\}$ & $e^-$ & $\mu^-$ & $\tau^-$ (also $\nu_3$, Doc.~340) \\
-$O_2=\{2,5,6\}$ & $u$ (up-type) & $c$ & $t$ \\
+$O_1=\{1,3,9\}$ & $\nu_e$ & $\nu_\mu$ & $\nu_\tau$ \\
+$O_2=\{2,5,6\}$ & $d$ & $s$ & $b$ \\
+$O_3=\{4,10,12\}$ & $u$ & $c$ & $t$ \\
+$O_4=\{7,8,11\}$ & $e^-$ & $\mu^-$ & $\tau^-$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent The assignment in this table is posited \SetzM. The antiparticles arise by the
+\noindent The assignment in this table is set \SetzM. The antiparticles arise by the
 negation $x\mapsto-x$ \SetzM, on the exponents $k\mapsto k+13\pmod{26}$: they keep the residue
-mod~13 and switch the $\mathbb{Z}_2$ parity, like $-\delta m$ in Doc.~049. The reciprocal
+mod~13 and switch the $\mathbb{Z}_2$ parity, like $-\delta m$ in Doc.~049. The trace changes its sign and with it the
+charge \BM\,\LM. The reciprocal
 $k\mapsto-k$ ($O_1\leftrightarrow O_3$, $O_2\leftrightarrow O_4$) belongs to the duality
-$\tilde{T}\cdot m=1$, not to the antiparticle.
+$\tilde{T}\cdot m=1$, not to the antiparticle; it exchanges lepton and quark of the same isospin.
 
-\noindent Doc.~340 counts the neutrino masses per orbit ($\nu_1$ in $O_1$, $\nu_2$ in $O_3$, $\nu_3$ in
-$O_4$), this theorem the generations per orbit element. For the neutrinos the two countings do not
-coincide, and $\nu_3$ lies as a neutral particle in a non-residue orbit, which Theorem~A lists as
-charged; how the two are connected is open \SM.
+\noindent Each orbit is one kind of particle with three generations. Doc.~340 reads the masses of the neutrinos off $O_1$, $O_3$ and $O_4$;
+that concerns the numbers. As particles all three sit in $O_1$, the only orbit on the fixed points of the carrier (Doc.~423).
+For the charged particles the states of definite mass are waves over the three elements, for the neutrinos they belong to the places (Doc.~411).
 
 \textbf{Note \SM.} The assignment of generations 1/2/3 within an orbit via the Frobenius power
 $k\mapsto3k$ is plausible (Frobenius = generation automorphism), but the explicit mass hierarchy
 within a generation requires the Yukawa formula of Doc.~338. The table shows the assignment, not a derivation.
 
-\section{Theorem E --- Gell-Mann--Nishijima from Witt-pair operators (open) \SM}
+\section{Theorem E --- Gell-Mann--Nishijima from the step}
 
-\textbf{Motivation.} The three Witt-pair number operators $N_1,N_2,N_3$ from
-Doc.~344 satisfy $N=N_1+N_2+N_3$ (the total number operator). In the Standard
-Model, the Gell-Mann--Nishijima relation is:
+For the particles, without antiparticles, isospin, hypercharge and charge follow from $N$:
 \[
-  Q = I_3 + \frac{Y}{2}, \qquad
-  I_3 = \frac{1}{2}(N_1-N_2), \qquad
-  Y = \frac{1}{3}(N_1+N_2-2N_3).
+  I_3=\frac{(-1)^N}{2},\qquad Y=(-1)^N\,\frac{2N-3}{3},\qquad Q=(-1)^N\,\frac N3=I_3+\frac{Y}{2}.
 \]
+This gives $Y=-1,\tfrac13,\tfrac13,-1$ for $N=0,1,2,3$, the values of Doc.~400 \BM\,\LM. For the antiparticles all three numbers change sign.
 
-\textbf{Check for leptons:} Neutrino: $N_1=N_2=N_3=0$ $\Rightarrow$ $I_3=0$,
-$Y=0$, $Q=0$ $\checkmark$. Positron: $N_1=N_2=N_3=1$ $\Rightarrow$ $I_3=0$,
-$Y=0$, $Q=0$ -- the proposed decomposition does not reproduce the positron ($\times$).
-
-\textbf{Why it is \SM.} For quarks, the decomposition of $N$ into $N_1,N_2,N_3$
-is not unique without an additional assignment rule. The formula gives the correct
-$Q$ for the neutrino (not for the positron, see above) and requires an explicit $N_1,N_2,N_3$ assignment for
-each quark state to be verified. This is a precise open question: can the
-Witt-pair decomposition of GF$(27)^*$ orbits force $I_3$ and $Y$ algebraically?
+\textbf{What is open for the single colours \SM.} The three Witt-pair number operators $N_1,N_2,N_3$ from
+Doc.~344 satisfy $N=N_1+N_2+N_3$. The obvious ansatz $I_3=\frac{1}{2}(N_1-N_2)$, $Y=\frac{1}{3}(N_1+N_2-2N_3)$ correctly gives $Q=0$ for the neutrino
+($N_1=N_2=N_3=0$), but for the positron ($N_1=N_2=N_3=1$) it gives $I_3=Y=Q=0$ and not $1$ ($\times$). Isospin and hypercharge thus depend on the
+sum $N$ and not on this decomposition. How the three colours of a quark are distributed over the orbits is not told by the Galois structure.
 
 \textbf{Note on an external check.} An external check (4~September 2026)
-proposed $Q(g^k)=(k\bmod3)/3$ element-wise. This is correct for the total
-number operator $N(g^k)=k\bmod3$ from Doc.~341, combined with $Q=N/3$ from
-Doc.~336. However, $N$ is not constant within an orbit (e.g.\ $O_1=\{1,3,9\}$
-has $k\bmod3\in\{1,0,0\}$), so $Q$ is not a single value per orbit element
---- it is an orbit-averaged or ground-state property. The orbit-level property
-(Theorem~A, QR$\leftrightarrow Q=0$) is the correct statement at orbit level.
-Gell-Mann--Nishijima requires the individual $N_1,N_2,N_3$ decomposition and
-remains \SM.
+proposed $Q(g^k)=(k\bmod3)/3$ element-wise. The remainder $k\bmod3$, however, is not constant within an orbit (e.g.\ $O_1=\{1,3,9\}$
+has $k\bmod3\in\{1,0,0\}$) \BM\,\LM. What is constant is the step $N=\log_2k\bmod4$ (Theorem~B); with it, $Q=\pm N/3$ is the same value for every
+element of an orbit.
 
 \section*{Verification script}
 
-\texttt{pruef\_346\_ladungsquantisierung.py} --- Theorems A--C verified \BM.
-Theorem~E: not yet scriptable (requires explicit $N_1,N_2,N_3$ assignment).
+\texttt{pruef\_346\_ladungsquantisierung.py} --- verifies the QR/NQR division, the Legendre symbol, step, trace, the
+classification table and Theorem~E. All assertions passed \BM.
 
 \section{Unit check}
 
@@ -218,7 +212,7 @@ Formula & natural units & SI \\
 $\iota(Q)=(3Q\bmod3,\;\lfloor Q\rfloor)$ & $1$ & $Q=q/e$ (charge in units of $e$) \\
 $\left(\frac{k}{13}\right)\equiv k^{6} \pmod{13}$ & $1$ & $1$ (number) \\
 $Q=I_3+Y/2$ & $1$ & $q = e\,(I_3+Y/2)$ [C] \\
-$Q=N/3$, $N=k\bmod3$ & $1$ & $q=eN/3$ [C] \\
+$Q=\mathrm{Tr}\cdot N/3$, $N=\log_2k\bmod4$ & $1$ & $q=e\,\mathrm{Tr}\cdot N/3$ [C] \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -231,21 +225,20 @@ $Q$, $I_3$, $Y$, $N$ and $k$ are pure numbers. Only $q=Qe$ carries a dimension; 
 \caption{Results Doc.~346}
 \begin{tabular}{lll}\toprule
 Theorem & Content & Status \\\midrule
-A & QR mod 13 $\leftrightarrow$ electric neutrality & \BM \\
-B & QR + $N\bmod3$ orders all fermions; assignment to the particles & \SetzM \\
-C & Charge quantisation from Legendre symbol & \BM \\
+A & QR mod 13: partners of the weak doublets & \BM\,\LM, assignment \SetzM \\
+B & Step $N$ orders all fermions & \BM\,\LM, assignment \SetzM \\
+C & Charge $=$ trace times step over three; neutral $=$ trace zero & \BM\,\LM, as charge \SetzM \\
 D & Cycle of three of the orbits & \BM \\
   & its three elements are the three generations & \SetzM \\
-E & Gell-Mann--Nishijima from Witt-pair operators & \SM \\\bottomrule
+E & Gell-Mann--Nishijima from the step & \BM\,\LM \\\bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{What is thereby complete:} The question why exactly the observed charge sectors exist
-(0, $\pm1/3$, $\pm2/3$, $\pm1$) now has an algebraic answer: the QR property mod~13 and the
-$N\bmod3$ colour charge from GF$(27)^*$.
+(0, $\pm1/3$, $\pm2/3$, $\pm1$) has an algebraic answer: four orbits with the steps $0$ to $3$ and a trace with the values $0$ and $\pm1$.
 
-\textbf{What is still open \SM:} The explicit SU$(2)_L$ doublet structure
-(left-handed pairs) from the Galois algebra.
+\textbf{What is still open \SM:} Why the charge follows the step (Doc.~423) and why only left-handed particles form
+SU$(2)_L$ doublets; handedness does not occur in the Galois algebra (Doc.~347).
 
 \section*{Note on AI assistance}
 
@@ -258,5 +251,6 @@ The Python check script, physical interpretations and conclusions by Johann Pasc
 \bibitem{P341} J.~Pascher, \textit{Doc.~341: GF(27) in GALG and FFGFT}, FFGFT corpus (Sept.\ 2026).
 \bibitem{P343} J.~Pascher, \textit{Doc.~343: Zeta function of T$^4$/Z$_3$}, FFGFT corpus (Sept.\ 2026).
 \bibitem{P344} J.~Pascher, \textit{Doc.~344: Furey fermions in GALG and FFGFT}, FFGFT corpus (Sept.\ 2026).
+\bibitem{P423} J.~Pascher, \textit{Doc.~423: Where the neutrinos sit}, FFGFT corpus (Dec.\ 2026).
 \bibitem{Furey2015} C.~Furey, \textit{Standard model physics from an algebra?}, Ph.D.\ Thesis, Waterloo 2015, arXiv:1611.09182.
 \end{thebibliography}

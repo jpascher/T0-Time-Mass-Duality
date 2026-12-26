@@ -1,6 +1,7 @@
 # Updated 1 Oct 2026: charged leptons labelled NQR (O4), Y = -1 open; gray = nu_R in the Dirac case (per Doc. 340/R108 needed at least for nu3) instead of "absent; Dirac" (cf. Doc. 356, 346).
 # Updated 1 Oct 2026: outer ring per orbit table of Doc. 346 (O1 = nu_1, O3 = nu_2 [QR]; O4 = e, mu, tau, O2 = quarks [NQR]); title/footer: charge quantisation [B] (Doc. 346), hypercharge of the charged leptons open [S] (Doc. 190, R146) instead of "all quantum numbers algebraically forced" (cf. Doc. 356, 346).
 # Updated 1 Oct 2026: down quarks d, s, b no longer coloured as O2 (orbit table of Doc. 346 assigns O2 only to u, c, t), own neutral colour: NQR (Doc. 346 Thm. B), orbit not assigned [S] (cf. Doc. 356, 346).
+# Updated 26 Dec 2026: outer ring per Doc. 423 (O1 = all three neutrinos, O2 = d, s, b, O3 = u, c, t, O4 = e, mu, tau); QR/NQR = partners of the doublets, not neutrality.
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -114,10 +115,10 @@ ROW1 = H-118; ROW2 = H-248; ROW3 = H-398; ROW4 = H-508
 # Title
 c.setFont("Helvetica-Bold", 11); c.setFillColorRGB(0,0,0)
 c.drawCentredString(LBL_W+FW/2, H-12,
-    "Standard Model Particles from GF(27)* — charge quantisation [B], Y=-1 from anomaly freedom [B]")
+    "Standard Model Particles from GF(27)* — charge = trace times step / 3 (Doc. 423), Y from anomaly freedom [B]")
 c.setFont("Helvetica", 9)
 c.drawCentredString(LBL_W+FW/2, H-24,
-    "FFGFT · J. Pascher 2026 · Doc. 346/347/348/349")
+    "FFGFT · J. Pascher 2026 · Doc. 346/347/348/349/423")
 
 for i,lbl in enumerate(["Generation 1","Generation 2","Generation 3"]):
     c.setFont("Helvetica-Bold", 10); c.setFillColorRGB(0.15,0.15,0.15)
@@ -127,10 +128,10 @@ def rlabel(y, lines):
     c.setFont("Helvetica", 9); c.setFillColorRGB(0.25,0.25,0.25)
     for i,l in enumerate(lines): c.drawString(4, y-i*11, l)
 
-rlabel(ROW1+8,  ["Neutrinos","(QR)"])
+rlabel(ROW1+8,  ["Neutrinos","(QR, O1)"])
 rlabel(ROW2+8,  ["Charged","leptons","(NQR, O4)","Y=-1 (Doc.400)"])
-rlabel(ROW3+8,  ["Up quarks","(NQR)"])
-rlabel(ROW4+8,  ["Down","quarks","(NQR)"])
+rlabel(ROW3+8,  ["Up quarks","(QR, O3)"])
+rlabel(ROW4+8,  ["Down","quarks","(NQR, O2)"])
 
 # Doublet boxes (red dashed), drawn before the particles
 for col in range(3):
@@ -226,17 +227,16 @@ c.setFillColorRGB(0,0,0); c.setFont("Helvetica-Bold",12)
 c.drawCentredString(HX+HW/2,HY+HH/2+1,"H0")
 c.setFont("Helvetica",7); c.setFillColorRGB(0.2,0.2,0.2)
 c.drawString(RX,HY-9,"Q=0")
-c.drawString(RX,HY-19,"Higgs = projection of T~.m=1  Exp. established [X]")
+c.drawString(RX,HY-19,"Higgs = projection of T~.m=1  Exp. established [E]")
 
 # Legend
 entries = [
     ("hdr",None,      "Outer ring = Galois orbit:"),
     ("dot",BLUE_DARK, "O1: neutrinos (blue) [QR]"),
-    ("txt",None,      "O3: ν2 [QR], not shown"),
     ("dot",BLUE_MID,  "O4: charged leptons (light blue) [NQR]"),
-    ("dot",GREEN_DARK,"O2: up quarks u, c, t [NQR]"),
-    ("dot",DOWN_NQR,  "d, s, b: NQR (Doc. 346 Thm. B),"),
-    ("txt",None,      "    orbit not assigned [S]"),
+    ("dot",GREEN_DARK,"O3: up quarks u, c, t [QR]"),
+    ("dot",DOWN_NQR,  "O2: down quarks d, s, b [NQR]"),
+    ("txt",None,      "    assignment set (Doc. 423)"),
     ("hdr",None,      "Middle ring = chirality:"),
     ("dot",PURPLE,    "Left violet = Sd = left-h. [S]"),
     ("dot",ORANGE,    "Right orange = Su = right-h. [S]"),
@@ -246,7 +246,7 @@ entries = [
     ("rdash",None,    "Red dashed = SU(2)L doublet"),
     ("gdash",None,    "Black dashed = Gen.3"),
     ("txt",None,      "[B] algebraically proved  [S] open"),
-    ("txt",None,      "[K] numerically  [X] experimentally"),
+    ("txt",None,      "[K] numerically  [E] established"),
 ]
 lh=15.5; leg_h=20+len(entries)*lh+6; LEG_TOP=H-310
 c.setFillColorRGB(0.96,0.96,0.94); srgb((0.72,0.72,0.72)); c.setLineWidth(0.5)
@@ -286,5 +286,5 @@ for i,(typ,col,txt) in enumerate(entries):
 
 c.setFont("Helvetica",6.5); c.setFillColorRGB(0.4,0.4,0.4)
 c.drawCentredString(W/2,10,
-    "Charge quantisation from GF(27)* [B] (Doc. 346); Y=-1 from anomaly freedom [B] (Doc. 400) · FFGFT J. Pascher 2026")
+    "Charge from GF(27)* [B] (Docs. 346, 423), assignment set; Y from anomaly freedom [B] (Doc. 400) · FFGFT J. Pascher 2026")
 c.save(); print(f"OK: {OUT}")

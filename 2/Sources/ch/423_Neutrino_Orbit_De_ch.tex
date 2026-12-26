@@ -1,0 +1,305 @@
+% 423_Neutrino_Orbit_De_ch.tex
+% Johann Pascher, 26. Dez. 2026
+% Wo die Neutrinos sitzen: vier Orbits, vier Teilchensorten
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\LeanM}{\textbf{[L]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\Tr}{\mathrm{Tr}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+\providecommand{\leandatei}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/lean/#1}{\nolinkurl{2/lean/#1}}}
+
+\chapter*{Wo die Neutrinos sitzen}
+\addcontentsline{toc}{chapter}{Wo die Neutrinos sitzen}
+
+\begin{abstract}
+Dok.~340 verteilt die drei Neutrinos auf drei Orbits von GF$(27)^*$. Einen davon führt Dok.~346 als den Orbit von Elektron, Myon und Tau. Beides zusammen geht nicht. Dieses Dokument löst den Widerspruch auf: Von den vier Orbits liegt nur einer auf den neun Fixpunkten des Trägers, nämlich $O_1$, und an Fixpunkten sitzen nach Dok.~411 die Neutrinos. Also gehören alle drei zu $O_1$, wie es Dok.~354 schon sagt. Die Massen aus Dok.~340 bleiben. Dadurch wird ein Orbit frei, und zugleich fehlte bisher einer für die Down-Quarks. Die vier Orbits stehen dann für die vier Sorten Neutrino, Down-Quark, Up-Quark und geladenes Lepton, der Reihe nach mit den Ladungen $0$, $\frac13$, $\frac23$ und $1$. Die Ladung eines Elements ist das Produkt aus zwei Zahlen, die man an ihm ablesen kann. Die Rechnungen sind bewiesen, die Zuordnung zu den Teilchen ist gesetzt.
+\end{abstract}
+
+\section*{Statusmarkierungen}
+\input{../ch/000_Statusmarker_Legende_De_ch}
+
+\medskip\noindent\textbf{Wo die Rechnungen stehen.} Ein Skript rechnet alles nach, ein Lean-Modul beweist die algebraischen Aussagen:
+\begin{itemize}\raggedright
+  \item alle Zahlen und Zuordnungen dieses Dokuments (45/45):\\
+    \skript{Dok423_Skripte/pruef_423_neutrino_orbit.py}
+  \item Beweise zu allen mit \LeanM{} bezeichneten Aussagen (22 Sätze):\\
+    \leandatei{Dok339_Pilot/FfgftPilot/Dok423.lean}
+\end{itemize}
+
+\section*{Begriffe und Formelzeichen}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+GF$(27)$ & Zahlbereich mit $27$ Elementen, gerechnet wird modulo~3 (Dok.~339) \\
+$g$ & Erzeuger; jedes Element außer $0$ ist eine Potenz $g^k$, $k=0,\dots,25$ \\
+$\varphi$ & Frobenius, $y\mapsto y^3$, also $k\mapsto3k$; der Schritt von einer Generation zur nächsten (Dok.~346, 348) \SetzM \\
+Orbit & drei Elemente, die $\varphi$ reihum vertauscht \\
+$O_1,\dots,O_4$ & die vier Orbits, bezeichnet nach $k$ modulo~13 (Dok.~339) \\
+$f_1,\dots,f_4$ & dieselben Orbits als Klassen in GF$(27)^*$: $f_1$ gehört zu $O_1$, $f_2$ zu $O_3$, $f_3$ zu $O_2$, $f_4$ zu $O_4$ (Dok.~342, 343) \\
+$-y$ & Negation; sie führt vom Teilchen zum Antiteilchen (Dok.~343, 344) \SetzM \\
+$\Tr(y)$ & Spur, die Summe $y+\varphi(y)+\varphi^2(y)$; sie ist $0$, $+1$ oder $-1$ \\
+$N$ & Stufe eines Orbits, $0$ bis $3$ (Abschnitt~\ref{sec:423stufe}) \\
+$A$, $B$ & die Dreiheit des Trägers und ihr Partner (Dok.~407, 409); $A$ hat neun Fixpunkte \\
+$m_\nu$ & Basismasse der Neutrinos, $\frac{\xi^2}{2}m_e=4{,}54\,$meV (Dok.~007, 340) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Worum es geht}
+
+Dok.~340 liest die Massen der Neutrinos an den Orbits von GF$(27)^*$ ab. Es schreibt $\nu_1$ zu $O_1$, $\nu_2$ zu $O_3$ und $\nu_3$ zu $O_4$. Zweierlei passt daran nicht zu den anderen Dokumenten.
+
+$O_4$ ist der Orbit von Elektron, Myon und Tau (Dok.~346). Ein neutrales Teilchen hat dort nichts zu suchen. Und Dok.~340 zählt ein Neutrino je Orbit, während Dok.~346, 348 und 411 eine Teilchensorte je Orbit zählen, mit den drei Generationen darin.
+
+Die Frage ist also, zu welchem Orbit die Neutrinos gehören.
+
+\section{Gerade oder Dreieck}
+
+Die $27$ Elemente kann man sich als Punkte vorstellen, drei Bretter mit je drei mal drei Punkten. Ein Orbit besteht aus drei Punkten: $y$, $\varphi(y)$ und $\varphi^2(y)$. Entweder ist der Schritt vom ersten zum zweiten derselbe wie vom zweiten zum dritten. Dann liegen die drei auf einer Geraden. Oder der Schritt ändert sich, und sie bilden ein Dreieck.
+
+Um wie viel sich der Schritt ändert, lässt sich ausrechnen. In GF$(27)$ ist es genau die Summe der drei Elemente, die Spur:
+\begin{equation}
+(\varphi-1)^2=\varphi^2-2\varphi+1=\varphi^2+\varphi+1=\Tr\qquad\BM,\ \LeanM ,
+\end{equation}
+denn modulo~3 ist $-2$ dasselbe wie $1$. Die Spur hat nur drei mögliche Werte, $0$, $+1$ und $-1$. Sie teilt die $27$ Elemente in drei Bretter zu je neun.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\definecolor{farbnu}{RGB}{31,66,120}
+\definecolor{farbup}{RGB}{0,128,112}
+\definecolor{farbdn}{RGB}{190,130,20}
+\definecolor{farbel}{RGB}{178,48,60}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,line cap=round,line join=round,font=\small]
+\foreach \s/\t in {0/{Spur $0$: neutral},4.7/{Spur $+1$: positiv},9.4/{Spur $-1$: negativ}} {
+  \begin{scope}[shift={(\s,0)}]
+    \draw[gray!45,rounded corners=3pt] (-1.55,-1.55) rectangle (1.55,1.55);
+    \node at (0,1.95) {\t};
+  \end{scope}}
+% Spur 0
+\begin{scope}
+  \draw[farbnu,line width=2pt] (-1,1)--(1,1);
+  \draw[farbnu,line width=2pt,densely dashed] (-1,-1)--(1,-1);
+  \foreach \i in {-1,0,1} {\fill[farbnu] (\i,1) circle[radius=2.6pt]; \draw[farbnu,fill=white,line width=1pt] (\i,-1) circle[radius=2.6pt];}
+  \foreach \i/\l in {-1/{-1},0/{0},1/{+1}} {\fill[gray] (\i,0) circle[radius=2.2pt]; \node[gray!60!black,above=0.5pt] at (\i,0) {$\l$};}
+  \node[farbnu,above=1.5pt] at (0.5,1) {$\nu$}; \node[farbnu,below=1.5pt] at (0.5,-1) {$\bar\nu$};
+\end{scope}
+% Spur +1
+\begin{scope}[shift={(4.7,0)}]
+  \draw[farbel,line width=1.6pt,densely dashed] (1,1)--(-1,0)--(1,-1)--cycle;
+  \draw[farbdn,line width=1.6pt,densely dashed] (-1,1)--(0,0)--(-1,-1)--cycle;
+  \draw[farbup,line width=2pt] (0,1)--(1,0)--(0,-1)--cycle;
+  \foreach \p in {(0,1),(1,0),(0,-1)} \fill[farbup] \p circle[radius=2.8pt];
+  \foreach \p in {(-1,1),(0,0),(-1,-1)} \draw[farbdn,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \foreach \p in {(1,1),(-1,0),(1,-1)} \draw[farbel,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \node[farbdn,above=1.5pt] at (-1,1) {$\bar d$}; \node[farbup,above=1.5pt] at (0,1) {$u$}; \node[farbel,above=1.5pt] at (1,1) {$e^+$};
+\end{scope}
+% Spur -1
+\begin{scope}[shift={(9.4,0)}]
+  \draw[farbel,line width=2pt] (-1,-1)--(1,0)--(-1,1)--cycle;
+  \draw[farbdn,line width=2pt] (1,-1)--(0,0)--(1,1)--cycle;
+  \draw[farbup,line width=1.6pt,densely dashed] (0,-1)--(-1,0)--(0,1)--cycle;
+  \foreach \p in {(0,1),(-1,0),(0,-1)} \draw[farbup,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \foreach \p in {(1,1),(0,0),(1,-1)} \fill[farbdn] \p circle[radius=2.8pt];
+  \foreach \p in {(-1,1),(1,0),(-1,-1)} \fill[farbel] \p circle[radius=2.8pt];
+  \node[farbel,above=1.5pt] at (-1,1) {$e^-$}; \node[farbup,above=1.5pt] at (0,1) {$\bar u$}; \node[farbdn,above=1.5pt] at (1,1) {$d$};
+\end{scope}
+\end{tikzpicture}
+
+\small Die $27$ Elemente auf drei Brettern. Ein Orbit sind drei Punkte derselben Farbe, die drei Generationen einer Sorte. Bei den Neutrinos liegen sie auf einer Geraden, bei allen geladenen Teilchen bilden sie ein Dreieck. Gestrichelt sind die Antiteilchen. Welche Sorte auf welchem Dreieck sitzt, zeigt Abschnitt~\ref{sec:423stufe}.
+\end{minipage}
+\end{center}
+
+Die Spur ist für alle drei Elemente eines Orbits gleich:
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Orbit & $O_1$ ($f_1$) & $O_2$ ($f_3$) & $O_3$ ($f_2$) & $O_4$ ($f_4$) \\
+\midrule
+Spur & $0$ & $+1$ & $+1$ & $-1$ \\
+Lage & Gerade & Dreieck & Dreieck & Dreieck \\
+\bottomrule
+\end{tabular}
+\end{center}
+Für die negativen Elemente dreht sich das Vorzeichen um, die Null bleibt.
+
+\begin{quote}
+\textbf{Satz A} \BM, \LeanM. Unter den vier Orbits hat genau einer die Spur null, nämlich $O_1$. Das gilt für jeden der zwölf möglichen Erzeuger.
+\end{quote}
+
+Der Zusatz ist wichtig. Ob ein Exponent quadratischer Rest modulo~13 ist, hängt davon ab, mit welchem Erzeuger man zählt; bei der Hälfte der Erzeuger vertauschen sich die beiden Schichten (Dok.~343). Dass man den Erzeuger aus $f_1$ nimmt, war deshalb eine Konvention. Jetzt gibt es einen Grund dafür: $f_1$ ist die einzige Klasse, die sich von den anderen unterscheidet.
+
+\section{Dieselben neun Punkte}
+
+Auf dem Brett mit Spur null liegen neun Elemente: $0$, $+1$, $-1$, die drei aus $f_1$ und die drei aus $-f_1$. Auch der Träger hat neun ausgezeichnete Punkte, die Fixpunkte der Dreiheit $A$. Ihr Partner $B$ hält drei davon fest und vertauscht die übrigen sechs in zwei Dreierzyklen (Dok.~411). Der Frobenius macht auf dem Brett dasselbe. Er hält $0$, $+1$ und $-1$ fest und führt $f_1$ und $-f_1$ je reihum. Das ist mehr als eine Ähnlichkeit.
+
+\begin{quote}
+\textbf{Satz B} \BM, \LeanM. Die neun Fixpunkte und die neun Elemente mit Spur null haben dieselbe Struktur. Es gibt eine umkehrbare Abbildung zwischen ihnen, bei der Addition zu Addition gehört, $B$ zu $\varphi$ und die Punktspiegelung zur Negation. Die drei gemeinsamen Fixpunkte von $A$ und $B$ gehen dabei auf $0$, $+1$ und $-1$.
+\end{quote}
+
+Die Elemente der anderen drei Orbits liegen auf keinem Fixpunkt.
+
+Nach Dok.~320 und 411 sitzen die Neutrinos an Fixpunkten \SetzM. Dann bleibt für sie nur $O_1$, und zwar für alle drei. Die Antineutrinos sitzen auf $-O_1$, an den drei gegenüberliegenden Fixpunkten.
+
+Neu ist das nicht. Dok.~354 führt die drei Generationen der Neutrinos auf $f_1$ und gibt ihnen dort das Galois-Gewicht null; liest man das Gewicht als Spur, stimmt das genau. Auch die erste Fassung von Dok.~346 hatte $\nu_e$, $\nu_\mu$ und $\nu_\tau$ in $O_1$. Auf drei Orbits kamen sie nur, weil Dok.~340 dort die Zahlen der Massen abliest.
+
+Damit ist auch eine Frage aus Dok.~411 beantwortet. Dort fiel auf, dass die drei Elemente von $f_1$ die Summe null haben und keine Basis bilden, anders als bei $f_2$, $f_3$ und $f_4$. Offen blieb, ob das mit der Sonderrolle der Neutrinos zusammenhängt. Das tut es: Summe null heißt, dass die drei auf einer Geraden liegen, und die beiden Geraden $f_1$ und $-f_1$ bestehen aus Fixpunkten.
+
+\section{Was aus den Massen wird}
+
+An den Massen aus Dok.~340 ändert sich nichts:
+\begin{equation}
+m_1:m_2:m_3=1:\sqrt{\tfrac{14}{3}}:11,\qquad 4{,}54\,/\,9{,}81\,/\,49{,}96\,\text{meV}\qquad\KM .
+\end{equation}
+$O_3$ und $O_4$ waren dort nur die Stellen, an denen die Zahlen abgelesen sind. Für die $11$ braucht man $O_4$ nicht; Dok.~340 gibt selbst die Rechnung $11=13-2$ an.
+
+An den drei Plätzen von $O_1$ sehen die Massen so aus. Ein Platz steht für sich, die beiden anderen tauschen miteinander aus (Dok.~411) \SetzM. In Einheiten von $m_\nu$ ist
+\begin{equation}
+M=\begin{pmatrix}\sqrt{14/3}&0&0\\0&6&-5\\0&-5&6\end{pmatrix},\qquad m_1=6-5=1,\qquad m_3=6+5=11\qquad\BM .
+\end{equation}
+Das leichteste und das schwerste Neutrino gehören also zum selben Paar von Plätzen. Die Summe $m_1+m_3=12\,m_\nu$ ist die Größe $\kappa$ aus Dok.~340, und die $5$ steht dort im Anteil $\frac{5}{24}$. Warum es gerade diese Zahlen sind, ist offen \SM.
+
+Ein Orbit ist damit eine Teilchensorte mit drei Generationen. Bei den geladenen Teilchen sind die Zustände mit fester Masse Wellen über die drei Elemente, bei den Neutrinos gehören sie zu den Plätzen (Dok.~411). Welcher der drei Plätze für sich steht, ist gesetzt; in $O_1$ sind alle drei gleichwertig.
+
+\section{Vier Orbits, vier Sorten}\label{sec:423stufe}
+
+Wenn alle Neutrinos in $O_1$ sitzen, ist $O_3$ frei. Zugleich fehlte bisher ein Orbit: Für die Down-Quarks gab es keinen (Dok.~356, 384). Zählt man die Farbe nicht mit, so hat eine Generation vier Sorten von Teilchen: Neutrino, Down-Quark, Up-Quark und geladenes Lepton. Es gibt vier Orbits. Welcher gehört wozu?
+
+Die Exponenten modulo~13 erreicht man alle, wenn man bei $1$ anfängt und immer verdoppelt:
+\begin{equation}
+1,\ 2,\ 4,\ 8,\ 3,\ 6,\ 12,\ 11,\ 9,\ 5,\ 10,\ 7\ \text{ und wieder }1\qquad\BM,\ \LeanM .
+\end{equation}
+Nach vier Schritten ist man im selben Orbit, eine Generation weiter, denn $2^4=16$ ist modulo~13 gleich $3$, und das ist der Frobenius. Jeder Orbit bekommt so eine Nummer von $0$ bis $3$, die Stufe $N$: $O_1$ hat $0$, $O_2$ hat $1$, $O_3$ hat $2$, $O_4$ hat $3$. Multipliziert man zwei Exponenten, so addieren sich ihre Stufen, nach der $3$ kommt wieder die $0$.
+
+Auch die Ladungen steigen in vier gleichen Schritten: $0$, $\frac13$, $\frac23$, $1$. Nach Dok.~336 und 344 ist die Ladung eine Anzahl von $0$ bis $3$, geteilt durch drei.
+
+\begin{quote}
+\textbf{Satz C} \BM, \LeanM. Die vier Sorten lassen sich auf $24$ Arten auf die vier Orbits verteilen. Verlangt man, dass sich beim Multiplizieren der Exponenten auch die Ladungsschritte addieren, so bleiben genau zwei. In beiden sitzen die Neutrinos in $O_1$ und die Up-Quarks in $O_3$. Sie unterscheiden sich nur darin, ob das geladene Lepton in $O_4$ und das Down-Quark in $O_2$ sitzt oder umgekehrt.
+\end{quote}
+
+Das geladene Lepton steht im Korpus in $O_4$ (Dok.~346, 348). Dabei bleibt es \SetzM, und $O_2$ gehört den Down-Quarks. Bisher stand $O_2$ für die Up-Quarks.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Orbit & Exponenten & Stufe $N$ & Sorte \SetzM & Ladung & Farbklasse & Restbit \\
+\midrule
+$O_1$ & $1$, $3$, $9$ & $0$ & Neutrinos & $0$ & $0$, farblos & Rest \\
+$O_2$ & $2$, $6$, $5$ & $1$ & $d$, $s$, $b$ & $-\frac13$ & $1$, farbig & Nichtrest \\
+$O_3$ & $4$, $12$, $10$ & $2$ & $u$, $c$, $t$ & $+\frac23$ & $2$, farbig & Rest \\
+$O_4$ & $8$, $11$, $7$ & $3$ & $e$, $\mu$, $\tau$ & $-1$ & $0$, farblos & Nichtrest \\
+\bottomrule
+\end{tabular}
+\end{center}
+Die Farbklasse ist die Stufe modulo~3. Dok.~346 hatte dafür $k$ modulo~3 genommen, und das ist in keinem Orbit fest. Die Stufe ist es.
+
+\section{Die Ladung als Produkt zweier Zahlen}
+
+Die Stufe gibt die Größe der Ladung, die Spur ihr Vorzeichen:
+\begin{equation}
+\boxed{\ Q(y)=\frac{\Tr(y)\cdot N(y)}{3}\ }\qquad\SetzM .
+\end{equation}
+Auf den $24$ Elementen außer $0$, $+1$ und $-1$ kommt $0$ sechsmal vor, und $\pm\frac13$, $\pm\frac23$ und $\pm1$ kommen je dreimal vor \BM, \LeanM. Das sind die zwölf Fermionen und ihre zwölf Antiteilchen, jedes genau einmal.
+
+\textbf{Neutral heißt Spur null.} Neun Elemente sind neutral: die Neutrinos, die Antineutrinos und $0$, $+1$, $-1$. Auch das Einselement gehört dazu. Es steht in Dok.~355 für das Vakuum, und dort war gerade der Schritt offen, dass es neutral ist. Neun weitere Elemente sind positiv, neun negativ.
+
+\textbf{Die Negation kehrt die Ladung um.} Sie ändert das Vorzeichen der Spur und lässt die Stufe, wie sie ist \BM, \LeanM. Das muss ein Übergang zum Antiteilchen leisten. Der Kehrwert leistet es nicht. Das stützt die Setzung aus Dok.~343 und 344.
+
+\textbf{Dieselbe Liste steht in Dok.~344.} In der Konstruktion von Furey haben die acht Zustände einer Generation die Zahlen $0,1,1,1,2,2,2,3$ und ihre Antiteilchen dieselben mit Minuszeichen. Mit drei Farben für die Quarks ist das genau $\Tr\cdot N$ \BM.
+
+Eine eigene Probe ist das Vorzeichen nicht. Welche der beiden Hälften man Teilchen nennt, ist frei. Beim Down-Quark ist es $-f_3$, und $f_3$ ist sein Antiteilchen.
+
+\section{Was das Restbit bedeutet}
+
+Dok.~346 teilt die Orbits danach ein, ob ihre Exponenten quadratische Reste modulo~13 sind. $O_1$ und $O_3$ sind Reste, $O_2$ und $O_4$ sind Nichtreste \BM, \LeanM. Gelesen wurde das als neutral und geladen. Mit den Up-Quarks in $O_3$ geht das nicht mehr.
+
+Reste sind genau die Orbits mit gerader Stufe \BM, \LeanM, also Neutrino und Up-Quark. Das sind die oberen Partner der schwachen Dubletts. Nichtreste sind Down-Quark und geladenes Lepton, die unteren. Das Restbit ist der schwache Isospin. Für die Teilchen, also ohne Antiteilchen, folgen alle drei Zahlen aus der Stufe:
+\begin{equation}
+I_3=\frac{(-1)^N}{2},\qquad Q=(-1)^N\,\frac{N}{3},\qquad Y=(-1)^N\,\frac{2N-3}{3},\qquad Q=I_3+\frac Y2\qquad\BM,\ \LeanM .
+\end{equation}
+Für $Y$ ergibt das $-1$, $\frac13$, $\frac13$ und $-1$. Dieselben Werte hat Dok.~400 auf einem ganz anderen Weg.
+
+Zwei Abbildungen, die der Korpus schon kennt, bekommen damit einen klaren Sinn.
+
+\textbf{Die schwache Kraft} macht aus dem Neutrino ein Elektron und aus dem Up-Quark ein Down-Quark. Beides ist derselbe Schritt, eine Stufe hinunter: von $2$ auf $1$ und von $0$ auf $3$.
+
+\textbf{Der Kehrwert} $k\mapsto-k$ gehört zur Dualität $\tilde T\cdot m=1$. Er verschiebt um zwei Stufen \BM, \LeanM. Damit verbindet er das Neutrino mit dem Up-Quark und das geladene Lepton mit dem Down-Quark, also immer ein Lepton mit dem Quark, das denselben Isospin hat. Dass Leptonen und Quarks so zusammengehören, ist aus der Theorie von Pati und Salam bekannt, in der das Lepton die vierte Farbe ist \cite{PatiSalam} \EM.
+
+Unter allen $24$ Verteilungen haben nur die beiden aus Satz~C zugleich die Neutrinos auf Spur null, das Restbit als Isospin und den Kehrwert als Tausch von Lepton und Quark \BM. Mit den Up-Quarks in $O_2$ und den Down-Quarks in $O_3$ ginge davon nur das Erste.
+
+\section{Was sich sonst noch ändert}
+
+\textbf{Dirac oder Majorana.} Hauptlesart bleibt Dirac \SM; neutrinoloser Doppelbetazerfall kommt dann nicht vor. Die zweite Lesart, Majorana, stützte sich darauf, dass $O_1$ und $O_3$ unter $k\mapsto1/k$ in sich übergehen (Dok.~340, 343). Nun sitzen in $O_3$ die Up-Quarks. Sie sind geladen und können nicht ihre eigenen Antiteilchen sein. Als Zeichen für Majorana reicht dieses Kriterium also nicht aus. Möglich bleibt die zweite Lesart für die Neutrinos trotzdem. Dann tragen alle drei zum Doppelbetazerfall bei, und aus den $6{,}0\,$meV von Dok.~340, die ohne $\nu_3$ gerechnet sind, werden $7{,}1\,$meV, wenn alle Phasen null sind; bei passenden Phasen können sich die drei Beiträge auch aufheben \SM.
+
+\textbf{Sterile Neutrinos.} Alle $24$ Elemente sind vergeben. Für weitere Neutrinos ist kein Platz \SM. Die Händigkeit kommt in GF$(27)^*$ nicht vor (Dok.~347); jedes Element steht für beide.
+
+\textbf{Mischung der Quarks.} Up- und Down-Quarks sind $f_2$ und $f_3$. Was Dok.~348 zwischen $f_3$ und $f_4$ ausrechnet, verbindet jetzt Down-Quarks und geladene Leptonen: Jede Generation koppelt nur an ihre eigene. Zwischen Up- und Down-Quarks ist dieselbe Matrix zyklisch \BM, \LeanM, und für Zustände fester Masse heißt das wie in Dok.~411: In der Grundform gibt es keine Mischung.
+
+\section{Wie weit das trägt}
+
+Bewiesen ist die Algebra: welche Orbits auf Geraden liegen, dass die Gerade zu den Fixpunkten gehört, die Stufen und die Zahl der Verteilungen. Gesetzt ist die Bedeutung: dass Neutrinos an Fixpunkten sitzen, dass die Ladung der Stufe folgt, dass das geladene Lepton in $O_4$ steht und dass der Frobenius die Generationen zählt.
+
+Die Ladungen der Teilchen waren bekannt, vorhergesagt ist hier nichts. Für die Zuordnung spricht, dass eine einzige Forderung $22$ von $24$ Möglichkeiten ausschließt und die beiden übrigen ohne weiteres Zutun Isospin, Hyperladung und Farbklasse richtig wiedergeben. Eine Herleitung aus dem Träger ist das noch nicht.
+
+\section{Einheitenprüfung}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+Formel & natürliche Einheiten & SI \\
+\midrule
+$(\varphi-1)^2=\Tr$, Stufe $N$ & $1$ & Zahlen, keine Einheit \\
+$Q=\Tr\cdot N/3$, $\;Q=I_3+Y/2$ & $1$ & elektrische Ladung $Q\,e$ in C \\
+$m_\nu=\frac{\xi^2}{2}m_e$ & $E$ & $m_\nu c^2=\frac{\xi^2}{2}m_ec^2$ \\
+$M$ in Einheiten von $m_\nu$ & $1$ & $1$; Massen in $\mathrm{eV}/c^2$ \\
+$m_1+m_3=12\,m_\nu$ & $E$ & $\mathrm{kg}$ auf beiden Seiten \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Alle Formeln gehen auf.
+
+\section{Ergebnis}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Frage & Antwort & Status \\
+\midrule
+Wo sitzen die Neutrinos? & alle drei in $O_1$, dem einzigen Orbit auf den neun Fixpunkten & \BM, \LeanM; Neutrinos an Fixpunkten \SetzM \\
+Gehört $\nu_3$ zu $O_4$? & nein; $O_4$ gehört den geladenen Leptonen & folgt aus dem Vorigen \\
+Zählen die Orbits Massen oder Sorten? & Sorten; die Massen stehen an den drei Plätzen eines Orbits & \SetzM \\
+Was bleibt von Dok.~340? & alle Massen und Differenzen & \KM \\
+Was ist neutral? & was Spur null hat, für jeden Erzeuger & \BM, \LeanM; Lesart \SetzM \\
+Wie verteilen sich die Sorten? & $\nu$, $d$, $u$, $e$ auf $O_1$ bis $O_4$; zwei von $24$ Möglichkeiten & \BM, \LeanM; Wahl von $e$ \SetzM \\
+Was bedeutet das Restbit? & schwacher Isospin & \BM, \LeanM; Lesart \SetzM \\
+Doppelbetazerfall, zweite Lesart & $7{,}1\,$meV mit allen drei, $6{,}0\,$meV ohne $\nu_3$ & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Was offen bleibt}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Warum die Ladung der Stufe folgt. In Dok.~344 zählt $N$ besetzte Zustände, hier zählt es Verdopplungen des Exponenten. Eine Herleitung, die beides verbindet, fehlt \SM.
+\item Ob das geladene Lepton in $O_4$ und das Down-Quark in $O_2$ sitzt oder umgekehrt. Die Algebra unterscheidet beide Fälle nicht \SetzM.
+\item Woher die Zahlen $\frac{14}{3}$, $6$ und $-5$ an den drei Plätzen kommen \SM.
+\item Die Händigkeit. GF$(27)^*$ kennt sie nicht (Dok.~347, 349) \SM.
+\end{itemize}
+
+\section*{Werkzeug und Methode}
+\addcontentsline{toc}{section}{Werkzeug und Methode}
+
+Claude (Anthropic) wurde als Werkzeug eingesetzt für: Durchsuchen des Korpus und seiner früheren Fassungen, Rechnungen, Schreiben und Ausführen des Prüfskripts, die Beweise in Lean, die Abbildung und Ausarbeiten der \LaTeX-Quellen. Vom Autor stammen die Zuordnung der Neutrinos zu $f_1$ in Dok.~346 und 354 und der Auftrag, den Widerspruch aufzulösen.
+
+\begin{thebibliography}{9}
+\bibitem{PatiSalam} J.~C.~Pati, A.~Salam, \textit{Lepton number as the fourth ``color''}, Phys.\ Rev.\ D \textbf{10} (1974) 275--289.
+\end{thebibliography}

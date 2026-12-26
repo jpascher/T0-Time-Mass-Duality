@@ -4,6 +4,7 @@ Dok. 340 -- Prüfskript: Neutrino-Massenhierarchie aus GF(27)*
 Ausfuehren: python3 pruef_340_neutrino_galois.py
 
 Aktualisiert am 1.10.2026: m_ee ohne nu_3-Term (nu_3 Dirac), m_ee ≈ 6,0 meV, destruktiv 0,13 meV, Obergrenze 14,4 meV; KamLAND-Zen-Grenze 28-122 meV (vgl. Dok. 340, D94; Dok. 343/344/345).
+Aktualisiert am 26.12.2026: alle drei Neutrinos in O_1 (Dok. 423); m_ee der zweiten Lesart ohne nu_3 6,0 meV, mit allen drei 7,1 meV.
 """
 import numpy as np
 
@@ -94,10 +95,10 @@ print(f"  3*(11^2-1)/11 = {ratio_pred:.4f}")
 print(f"  Gemessen:       {ratio_exp:.4f}")
 print(f"  Abweichung:     {err_ratio*100:.2f}%  [OK]")
 
-print("\nASSERTION 10: m_ee ohne nu_3-Beitrag, unter KamLAND-Zen Grenze [K]")
+print("\nASSERTION 10: m_ee der zweiten Lesart (Majorana), ohne und mit nu_3 [K]")
 # Zuordnung (Variablennamen oben): m_nu1 = m1 = m_nu, m_nu2 = m3 = sqrt(14/3) m_nu,
-# m_nu3 = m2 = 11 m_nu. Korrigiert: nu_3 ist Dirac (Dok. 343, Satz D''') ->
-# kein s13^2*m_nu3-Term in m_ee.
+# m_nu3 = m2 = 11 m_nu. Hauptlesart Dirac: m_ee = 0. Zweite Lesart Majorana: Alle drei
+# Neutrinos sitzen in O_1 (Dok. 423), der Term s13^2*m_nu3 zaehlt dann mit.
 m_nu1, m_nu2, m_nu3 = m1, m3, m2
 c12sq = 1-s12sq_exp; c13sq = 1-s13sq_exp
 t1 = c12sq*c13sq*m_nu1
@@ -105,18 +106,21 @@ t2 = s12sq_exp*c13sq*m_nu2
 m_ee     = abs(t1 + t2)          # Majorana-Phasen null
 m_ee_min = abs(t1 - t2)          # destruktive Interferenz
 m_ee_max = m_nu1 + m_nu2         # Obergrenze ohne nu_3
-t3_alt   = s13sq_exp*m_nu3       # ausgeschlossener Term (alter Stand)
+t3       = s13sq_exp*m_nu3       # Beitrag von nu_3
+m_ee_3   = t1 + t2 + t3          # alle drei, Phasen null
 print(f"  c12^2 c13^2 m_1 = {t1*1e3:.3f} meV,  s12^2 c13^2 m_2 = {t2*1e3:.3f} meV")
 assert abs(m_nu1*1e3 - 4.54) < 0.01 and abs(m_nu2*1e3 - 9.81) < 0.01, "m_1/m_2 != 4.54/9.81 meV"
 assert abs(m_ee*1e3 - 6.02) < 0.02, f"m_ee = {m_ee*1e3:.3f} meV != 6.02 meV"
 assert abs(m_ee_min*1e3 - 0.13) < 0.01, f"m_ee,min = {m_ee_min*1e3:.3f} meV != 0.13 meV"
 assert abs(m_ee_max*1e3 - 14.4) < 0.1, f"Obergrenze {m_ee_max*1e3:.2f} meV != 14.4 meV"
-assert abs(t3_alt*1e3 - 1.10) < 0.01, "ausgeschlossener nu_3-Term != 1.10 meV"
+assert abs(t3*1e3 - 1.10) < 0.01, "nu_3-Term != 1.10 meV"
+assert abs(m_ee_3*1e3 - 7.12) < 0.02, f"m_ee mit allen drei = {m_ee_3*1e3:.3f} meV != 7.12 meV"
+assert abs(t1-t2) < t3 < t1+t2, "die drei Terme koennten sich nicht aufheben"
 assert m_ee*1e3 < 28, f"m_ee = {m_ee*1e3:.1f} meV > 28 meV"
 print(f"  m_ee (ohne nu_3)     = {m_ee*1e3:.3f} meV  (Dok. 340: ≈ 6.0 meV)  [OK]")
 print(f"  m_ee,min (destruktiv) = {m_ee_min*1e3:.3f} meV  (Dok. 340: ≈ 0.13 meV)  [OK]")
 print(f"  Obergrenze m_1+m_2   = {m_ee_max*1e3:.2f} meV  (Dok. 340: 14.4 meV)  [OK]")
-print(f"  (ausgeschlossen: s13^2 m_3 = {t3_alt*1e3:.2f} meV, nu_3 Dirac)")
+print(f"  mit s13^2 m_3 = {t3*1e3:.2f} meV: m_ee = {m_ee_3*1e3:.2f} meV (Dok. 423: 7.1 meV); bei passenden Phasen 0  [OK]")
 print(f"  m_ee < 28-122 meV (KamLAND-Zen, NME-abhaengig)  [OK]")
 
 print()

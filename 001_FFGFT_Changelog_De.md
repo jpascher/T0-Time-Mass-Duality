@@ -2443,3 +2443,29 @@ Der Absatz „Wo die Rechnungen stehen“ steht jetzt auch in Dok. 005, 016, 020
 Die Gesamtserie enthält noch die Fassungen davor. Inhaltlich betrifft das Teil 7 (Dok. 318, 319, 321, 322, 324, 330) und Teil 8 (Dok. 372, 373, 384), mit einzelnen Sätzen auch Teil 1, 5, 6 und 9 (Dok. 006, 189, 289, 402).
 
 Register: R204 (neu); R203 ergänzt, Brückenliste angepasst.
+
+## 26. Dezember 2026 — Dok. 423: Wo die Neutrinos sitzen
+
+### Dok. 423 — Vier Orbits, vier Teilchensorten (De/En, je 11 S.)
+
+Dok. 340 verteilt die drei Neutrinos auf drei Orbits von GF(27)*, und einen davon führt Dok. 346 als Orbit von Elektron, Myon und Tau. Das Dokument löst den Widerspruch auf.
+
+**Der Sitz der Neutrinos.** Von den vier Orbits liegt nur O₁ auf den neun Fixpunkten des Trägers, denn nur seine drei Elemente haben die Spur null und liegen auf einer Geraden. Das gilt für jeden der zwölf Erzeuger [B][L]. Dass Neutrinos an Fixpunkten sitzen, ist gesetzt (Dok. 320, 411) [SETZUNG]. Also gehören alle drei zu O₁, wie es Dok. 354 und die erste Fassung von Dok. 346 schon hatten. Die Massen aus Dok. 340 bleiben unverändert [K]; O₃ und O₄ liefern dort nur die Zahlen.
+
+**Vier Sorten.** Jeder Orbit hat eine Stufe N von 0 bis 3, den Logarithmus des Exponenten zur Basis 2 modulo 4. Spur mal Stufe, durch drei geteilt, gibt genau die Ladungen 0, ±1/3, ±2/3 und ±1 [B][L]. Von 24 möglichen Zuordnungen sind nur zwei mit der Multiplikation verträglich [B][L]. Gesetzt ist diejenige, in der die geladenen Leptonen in O₄ bleiben; dann sitzen die Down-Quarks in O₂ und die Up-Quarks in O₃ [SETZUNG]. Isospin, Hyperladung und Farbklasse folgen aus derselben Stufe [B][L].
+
+**Was sich ändert.** Der quadratische Rest modulo 13 steht für den schwachen Isospin und nicht für elektrische Neutralität; neutral ist, was Spur null hat. Weil auch das Einselement Spur null hat, ist Schritt 4 der Kette in Dok. 355 geschlossen. In der zweiten Lesart (Majorana) tragen alle drei Neutrinos zum Doppelbetazerfall bei, zusammen 7,1 meV statt 6,0 meV [S]; Hauptlesart bleibt Dirac.
+
+**Was offen bleibt.** Warum die Ladung der Stufe folgt, und die Wahl zwischen den beiden verträglichen Zuordnungen [S].
+
+Prüfskript: `2/python/Dok423_Skripte/pruef_423_neutrino_orbit.py` (45/45). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok423.lean` (22 Sätze ohne `sorry`) [L].
+
+### Dok. 007, 022, 320, 330, 340, 342 bis 348, 353 bis 357, 363, 372, 373, 384, 390, 400 und 411 (De/En) — auf den Stand von Dok. 423 gebracht
+
+Neu gefasst sind Satz A, B, C und E von Dok. 346, Satz A und D von Dok. 347 und Satz B von Dok. 348, dazu die Belegtabelle in Dok. 357. Dok. 400 enthält eine berichtigte Formel: Die vierte Wicklungszahl ist modulo 3 gleich −3Q und nicht gleich N [B]. Dok. 411 beantwortet die offene Frage, warum f₁ als einziger Orbit keine Basis bildet.
+
+Prüfskripte angepasst: `pruef_340_neutrino_galois.py` (13/13), `pruef_343f_zweite_schicht.py`, `pruef_346_ladungsquantisierung.py`, `pruef_347_gell_mann.py` (22/22), `pruef_348_ckm.py`, `pruef_353_koide_amplitude.py` (11/11), `pruef_355_ssb.py` (24/24), `pruef_400_hyperladung_anomalie.py` (24/24). Das Teilchenbild zu Dok. 356 ist mit den neuen Orbits gezeichnet.
+
+README, DOCUMENTS und `2/lean/README.md` sind angepasst. Die Bücher (Narrativ, QMB) und die Webseiten enthalten noch die alte Zuordnung.
+
+Register: R206 (neu); Verweise bei R108, R110, R111, R164 und R183, Brückenliste angepasst.

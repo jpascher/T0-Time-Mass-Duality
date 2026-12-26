@@ -62,39 +62,36 @@ def which(k): return next(n for n,o in orbs.items() if k%13 in o)
 print("Z₁₃-Orbits unter beiden Involutionen:")
 for n,o in orbs.items():
     neg=sorted({(-k)%13 for k in o}); mi=sorted({pow(k,-1,13) for k in o})
-    print(f"  {n} {o}: k→−k → {which(neg[0])};   k→k⁻¹ → {which(mi[0])} {'SELBSTINVERS → Majorana' if mi==o else '→ Dirac'}")
+    print(f"  {n} {o}: k→−k → {which(neg[0])};   k→k⁻¹ → {which(mi[0])} {'selbstinvers' if mi==o else 'nicht selbstinvers'}")
 assert sorted({pow(k,-1,13) for k in orbs["O1"]})==orbs["O1"]
 assert sorted({pow(k,-1,13) for k in orbs["O3"]})==orbs["O3"]
 assert sorted({pow(k,-1,13) for k in orbs["O2"]})==orbs["O4"]
 print("  Kuriosität [S]: (max O1)²−1 =", 9*9-1, "= |GF(81)*|;  (max O4)²−1 =", 11*11-1, "= Δm²_atm/m_ν² (Dok. 340)")
 print("""
 Quantenzahlen aus der Algebra [B]:
-  Schicht {f3,f4} ≙ Z₁₃-Orbits O2,O4 (zueinander invers)  → Dirac-Profil (k→k⁻¹)
-  Schicht {f1,f2} ≙ Z₁₃-Orbits O1,O3 (selbstinvers)       → Majorana-Profil
-  Beide Schichten: Z₂-Parität 1 (massiver Sektor, Dok. 339), keine Farbe, drei Zustände je Klasse.
+  Schicht {f3,f4} ≙ Z₁₃-Orbits O2,O4 (zueinander invers unter k→k⁻¹)
+  Schicht {f1,f2} ≙ Z₁₃-Orbits O1,O3 (selbstinvers unter k→k⁻¹)
+  Beide Schichten: Z₂-Parität 1 (massiver Sektor, Dok. 339), drei Zustände je Klasse.
   Sektorpaarung k→−k (Kehrwert, Dualitaet): f1↔f2 (O1↔O3), f3↔f4 (O2↔O4).
   Antiteilchen (Negation): f_i↔g_i; keine Klasse faellt auf sich selbst → Hauptlesart Dirac,
   Majorana (k→k⁻¹) ist die zweite Lesart [S].
-Deutung [S]:
-  {f3,f4} = geladene Leptonen (Dirac).  {f1,f2} = Neutrinosektor (algebraische Majorana-Schicht);
-  Dok. 340 setzt nu1 in O1 = f1, nu2 in O3 = f2, nu3 in O4.
+Zuordnung [SETZUNG] (Dok. 423):
+  f1 = alle drei Neutrinos (einzige Klasse mit Spur null), f2 = Up-Quarks, f3 = Down-Quarks, f4 = geladene Leptonen.
+  Dok. 340 liest an O1, O3, O4 nur die Zahlen der Neutrinomassen ab.
 Korrektur: Dok. 341 legt für Leptonen nur Ordnung 26 fest, keine Klasse.
 """)
 
-print("="*66); print("Aufloesung: Majorana/Dirac der aktiven Neutrinos (Dok. 340)"); print("="*66)
-print("Dok. 340: nu1 in O1, nu2 in O3 (zweite Lesart: Majorana), nu3 in O4 (Dirac).")
-print("Kein Widerspruch zu 343: der quadratische Charakter bestimmt die Eigenschaft")
-print("des Feldes. Hauptlesart ist Dirac [S], Majorana die zweite Lesart [S].")
-print("Alle drei aktiven Neutrinos sind besetzt.")
-print("Kein leerer Platz, kein steriles Neutrino aus dieser Algebra. [B]")
+print("="*66); print("Dirac oder Majorana (Dok. 340, 344, 423)"); print("="*66)
+print("Alle drei Neutrinos sitzen in O1 (Dok. 423). O3 ist ebenfalls selbstinvers und traegt die geladenen")
+print("Up-Quarks; die Selbstinversheit allein zeigt also kein Majorana-Teilchen an.")
+print("Hauptlesart ist Dirac [S], Majorana die zweite Lesart [S].")
+print("Alle vier Klassen sind besetzt: kein steriles Neutrino aus dieser Algebra.")
 import math
 mnu=4.54e-3
 mv=[mnu, (14/3)**0.5*mnu, 11*mnu]
-print(f"nu1(O1): {mv[0]*1000:.2f} meV")
-print(f"nu2(O3): {mv[1]*1000:.2f} meV")
-print(f"nu3(O4): {mv[2]*1000:.2f} meV")
-print(f"Vorhersage [B]: nu3 hat keine Majorana-Phase.")
+print("Massen (Dok. 340): "+", ".join(f"nu{i+1} {m*1000:.2f} meV" for i,m in enumerate(mv)))
 mee=mv[0]*(1-0.307)*(1-0.022)+mv[1]*0.307*(1-0.022)
-print(f"m_ee zweite Lesart (nur nu1,nu2): {mee*1000:.1f} meV, <= {(mv[0]+mv[1])*1000:.2f} meV; Hauptlesart Dirac: m_ee = 0")
-print("IH staerker ausgeschlossen, weil nu3-Beitrag wegfaellt.")
+mee3=mee+mv[2]*0.022
+assert abs(mee*1000-6.02)<0.02 and abs(mee3*1000-7.12)<0.02
+print(f"m_ee zweite Lesart: {mee*1000:.1f} meV ohne nu3, {mee3*1000:.1f} meV mit allen drei (Phasen null); Hauptlesart Dirac: m_ee = 0")
 print("Alle Assertions bestanden.")

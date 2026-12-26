@@ -29,23 +29,23 @@ assert abs(l2_check - 1.0) < 1e-15, "l2-Norm != 1"
 print(f"OK 2: Z3-Gleichverteilungsgewicht = 1/sqrt(2) = {weight:.8f} [B]")
 
 # ============================================================
-# 3. Kopplungsmatrix M^(13) aus Dok. 348
+# 3. Kopplungsmatrix M^(14) aus Dok. 348 (Neutrinos x geladene Leptonen)
 # ============================================================
-M13 = np.array([[-1, 0, 1],
-                [ 1,-1, 0],
-                [ 0, 1,-1]], dtype=float)
+M14 = np.array([[ 1, 0,-1],
+                [-1, 1, 0],
+                [ 0,-1, 1]], dtype=float)
 
 # Normierung: Frobenius-Norm pro Zeile / sqrt(Anzahl Nicht-Null)
 for i in range(3):
-    nonzero = M13[i][M13[i] != 0]
+    nonzero = M14[i][M14[i] != 0]
     assert len(nonzero) == 2, f"Zeile {i}: nicht genau 2 Nicht-Null-Einträge"
     # Die l2-Norm jeder Zeile ist sqrt(2); normiert auf Einheitsvektor
     # ergibt sich 1/sqrt(2) pro Eintrag (Dok. 348 Satz C)
-    norm_row = np.linalg.norm(M13[i])
+    norm_row = np.linalg.norm(M14[i])
     assert abs(norm_row - sqrt2) < 1e-14, f"Zeile {i}: ||Zeile||_2 != sqrt(2)"
     norm_per_entry = abs(nonzero[0]) / norm_row
     assert abs(norm_per_entry - 1/sqrt2) < 1e-14, f"Zeile {i}: |M_ij|_norm != 1/sqrt2"
-print(f"OK 3: ||M^(13) Zeile||_2 = sqrt(2); normierte Eintraege = 1/sqrt(2) [B]")
+print(f"OK 3: ||M^(14) Zeile||_2 = sqrt(2); normierte Eintraege = 1/sqrt(2) [B]")
 
 # ============================================================
 # 4. Identifikation d/c = 1 / (1/sqrt(2)) = sqrt(2)

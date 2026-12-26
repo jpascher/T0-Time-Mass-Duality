@@ -21,3 +21,4 @@ import FfgftPilot.Harmonik
 import FfgftPilot.GF9
 import FfgftPilot.ZweiHaelften
 import FfgftPilot.FarbeFixpunkte
+import FfgftPilot.Dok423

@@ -5,6 +5,7 @@ Prüfskript zu Dok. 355: SSB SU(2)_L x U(1)_Y -> U(1)_EM aus T4/Z3-Geometrie
 Johann Pascher, 7. September 2026
 
 Aktualisiert am 1.10.2026: Higgs-Dublett I3 = (+1/2, -1/2) mit Q = (+1, 0); Einselement (k=0) hat Legendre-Symbol 0 und liegt in keinem Frobenius-Orbit, Schritt 4 offen; Y = +1 nicht aus Dok. 347 Satz A herleitbar (QR -> Y = -1), Hyperladung offen [S]; Z0 <-> T3 - Q sin^2(theta_W) mit e_L-Beispiel; M_W/M_Z mit cos(theta_W) = 0,8770 gegen 0,8814 (vgl. Dok. 355 und Dok. 190, R146).
+Aktualisiert am 26.12.2026: Schritt 4 aus der Spur des Einselements (Dok. 423, Dok. 190 R206); Y = +1 aus Dok. 400.
 """
 import math
 
@@ -73,8 +74,29 @@ chk(1 in orbits[0] and orbits[0] == [1, 3, 9],
     "1 in O_1 = {1,3,9} ist der Exponent k=1 (g^1), nicht das Einselement")
 L_vac = legendre(k_vacuum, 13)
 chk(L_vac == 0,
-    f"Legendre-Symbol (0/13) = {L_vac}: weder QR noch NQR -> "
-    "'triviales Element ist QR' (Schritt 4) nicht belegt [S]")
+    f"Legendre-Symbol (0/13) = {L_vac}: weder QR noch NQR -> daraus folgt Schritt 4 nicht")
+
+# Schritt 4: Spur in GF(27) = GF(3)[x]/(x^3+2x+1), Elemente als (c0, c1, c2)
+def mul(a, b):
+    c = [0]*5
+    for i in range(3):
+        for j in range(3):
+            c[i+j] += a[i]*b[j]
+    for d in (4, 3):                       # x^3 = x + 2
+        v = c[d]; c[d] = 0; c[d-2] += v; c[d-3] += 2*v
+    return tuple(v % 3 for v in c[:3])
+def spur(y):
+    f = mul(y, mul(y, y)); ff = mul(f, mul(f, f))
+    s = tuple((a+b+c) % 3 for a, b, c in zip(y, f, ff))
+    assert s[1] == s[2] == 0
+    return s[0]
+potenz = [(1, 0, 0)]
+for _ in range(25):
+    potenz.append(mul(potenz[-1], (0, 1, 0)))
+chk(len(set(potenz)) == 26 and spur(potenz[0]) == 0 and spur(potenz[13]) == 0,
+    "Spur des Einselements 1+1+1 = 0, ebenso fuer -1: neutral (Schritt 4) [B], Lesart gesetzt")
+spur_null = {e % 13 for e in range(26) if spur(potenz[e]) == 0}
+chk(spur_null == {0, 1, 3, 9}, "Spur null haben nur +-1 und der Neutrino-Orbit O_1 samt Negation [B]")
 
 # ── S2b: Hyperladung — Y = +1 nicht aus Dok. 347 Satz A herleitbar ──────────
 print("\nS2b: Hyperladung des Vakuums (Schritte 5-7)")
@@ -90,15 +112,13 @@ chk(abs(Q_satzA - (-1)) < 1e-14,
     f"damit Q = I3 + Y/2 = {Q_satzA:+.1f} statt 0")
 nqr_needed = (Y_higgs + 1) * 3/4
 chk(abs(nqr_needed - 1.5) < 1e-14,
-    f"Y = +1 verlangte NQR = {nqr_needed} (nicht ganzzahlig) -> Schritt 6 offen [S]")
-# Hyperladung der geladenen Leptonen aus QR/NQR allein: offen (Dok. 190, R146)
-print("  [S] Y = +1 des Higgs-Dubletts ist SM-Eingang, in FFGFT nicht hergeleitet;")
-print("      Hyperladung der geladenen Leptonen offen (Dok. 190, R146).")
+    f"Y = +1 verlangte NQR = {nqr_needed} (nicht ganzzahlig): Y folgt nicht aus dem Bit")
+print("  Y = +1 des Higgs-Dubletts folgt aus der Yukawa-Invarianz (Dok. 400, eigenes Skript) [B]")
 
-# Mit SM-Setzung Y = +1 (nicht FFGFT-hergeleitet): Q_vak = 0
+# Zweiter Weg: I3 = -1/2 und Y = +1 (Dok. 400) geben Q_vak = 0
 Q_vacuum = I3_phi0 + Y_higgs/2
 chk(abs(Q_vacuum) < 1e-14,
-    f"mit SM-Eingang Y = +1: Q_vak = I3 + Y/2 = {Q_vacuum} (Gell-Mann-Nishijima)")
+    f"mit Y = +1 (Dok. 400): Q_vak = I3 + Y/2 = {Q_vacuum} (Gell-Mann-Nishijima)")
 
 # ── S3: U(1)_Q als Restgruppe ────────────────────────────────────────────────
 print("\nS3: U(1)_Q als Restgruppe")
@@ -154,9 +174,9 @@ chk(abs(s2_onshell - 0.2232) < 5e-4,
 
 # ── Zusammenfassung ──────────────────────────────────────────────────────────
 print(f"\n=== Dok. 355 Pruefskript: {N_OK}/{N_ALL} OK ===")
-print("  Q_vak = 0 mit SM-Eingang Y = +1; I3 = (+1/2, -1/2), Q = (+1, 0)")
-print("  Schritt 4 (k=0 ist QR) und Schritt 6 (Y = +1 aus Legendre-Symbol): offen [S]")
-print("  Hyperladung der geladenen Leptonen offen (Dok. 190, R146) [S]")
+print("  Q_vak = 0 auf zwei Wegen: Spur des Einselements null; I3 = -1/2 mit Y = +1 (Dok. 400)")
+print("  Schritt 4 belegt unter zwei Setzungen (Vakuum = Einselement, Spur = Vorzeichen der Ladung)")
+print("  Offen: Haendigkeit des Sd-Sektors (Schritt 5) [S]")
 print(f"  Goldstone-Bosonen: {n_goldstone} (W+, W-, Z0); Photon masselos [B]")
 print("  Z0 <-> T3 - Q sin^2(theta_W)")
 print(f"  sin^2(theta_W) = {sin2_thetaW_ffgft}, Abw. {abw_thetaW*100:+.2f} % [K]; "

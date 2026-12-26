@@ -31,7 +31,7 @@ for f,roots in poly_roots.items():
     print(f"  {f}: {roots} → Frobenius: {cyc[0]}→{cyc[1]}→{cyc[2]} ✓")
 print("  [B]")
 
-print("\nSatz B: Kopplungsmatrix f3×f4 (Quarks × geladene Leptonen)")
+print("\nSatz B: Kopplungsmatrix f3×f4 (Down-Quarks × geladene Leptonen)")
 f3=[5,15,19]; f4=[7,11,21]
 M=[]
 for k1 in f3:
@@ -75,5 +75,16 @@ assert sorted(k%13 for k in f3)==[2,5,6] and sorted(k%13 for k in f4)==[7,8,11],
 M34=np.array([[{0:0,1:1,2:-1}[bilin(pows[k1],pows[k2])] for k2 in f4F] for k1 in f3],dtype=float)
 assert np.array_equal(M34,-np.eye(3)) and np.array_equal(M34,M34.T), "M34 ist nicht -I"
 print("  → M14 = -M13 und M34 = -I: Die Beträge hängen nicht davon ab, ob f3 oder f4 die Leptonen trägt [B]")
+
+print("\nSatz B: Kopplungsmatrix f2×f3 (Up- × Down-Quarks), Frobenius-Reihenfolge")
+f2F=[17,25,23]
+M23=np.array([[{0:0,1:1,2:-1}[bilin(pows[k1],pows[k2])] for k2 in f3] for k1 in f2F],dtype=float)
+print(f"  Matrix:\n  {M23}")
+S=np.roll(np.eye(3),1,axis=0); w=np.exp(2j*np.pi/3)
+U=np.array([[w**(i*j) for j in range(3)] for i in range(3)])/np.sqrt(3)      # Wellen ueber die drei Elemente
+D=U.conj().T@M23@U
+assert np.array_equal(M23,np.eye(3)-np.ones((3,3))) and np.array_equal(M23@S,S@M23), "M23 ist nicht I-J"
+assert np.allclose(D,np.diag([-2,1,1])), "M23 ist zwischen Wellen nicht diagonal"
+print("  → M23 = I - J, vertauscht mit dem Dreierzyklus, zwischen Wellen diag(-2, 1, 1): Grundform ohne Mischung [B]")
 
 print("\nAlle Assertions bestanden. [B]")

@@ -1,0 +1,305 @@
+% 423_Neutrino_Orbit_En_ch.tex
+% Johann Pascher, 26 Dec. 2026
+% Where the neutrinos sit: four orbits, four kinds of particle
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\LeanM}{\textbf{[L]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\Tr}{\mathrm{Tr}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+\providecommand{\leandatei}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/lean/#1}{\nolinkurl{2/lean/#1}}}
+
+\chapter*{Where the Neutrinos Sit}
+\addcontentsline{toc}{chapter}{Where the Neutrinos Sit}
+
+\begin{abstract}
+Doc.~340 spreads the three neutrinos over three orbits of GF$(27)^*$. Doc.~346 lists one of these as the orbit of electron, muon and tau. The two cannot both hold. This document resolves the contradiction: of the four orbits only one lies on the nine fixed points of the carrier, namely $O_1$, and according to Doc.~411 the neutrinos sit at fixed points. So all three belong to $O_1$, as Doc.~354 already says. The masses from Doc.~340 stay. This frees one orbit, and at the same time one had been missing for the down quarks. The four orbits then stand for the four kinds neutrino, down quark, up quark and charged lepton, in turn with the charges $0$, $\frac13$, $\frac23$ and $1$. The charge of an element is the product of two numbers that can be read off it. The calculations are proved, the assignment to the particles is set.
+\end{abstract}
+
+\section*{Status markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+
+\medskip\noindent\textbf{Where the calculations are.} One script recomputes everything, a Lean module proves the algebraic statements:
+\begin{itemize}\raggedright
+  \item all numbers and assignments of this document (45/45):\\
+    \skript{Dok423_Skripte/pruef_423_neutrino_orbit.py}
+  \item proofs of all statements marked \LeanM{} (22 theorems):\\
+    \leandatei{Dok339_Pilot/FfgftPilot/Dok423.lean}
+\end{itemize}
+
+\section*{Terms and symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+GF$(27)$ & number system with $27$ elements, calculated modulo~3 (Doc.~339) \\
+$g$ & generator; every element except $0$ is a power $g^k$, $k=0,\dots,25$ \\
+$\varphi$ & Frobenius, $y\mapsto y^3$, that is $k\mapsto3k$; the step from one generation to the next (Docs.~346, 348) \SetzM \\
+orbit & three elements that $\varphi$ permutes in turn \\
+$O_1,\dots,O_4$ & the four orbits, labelled by $k$ modulo~13 (Doc.~339) \\
+$f_1,\dots,f_4$ & the same orbits as classes in GF$(27)^*$: $f_1$ belongs to $O_1$, $f_2$ to $O_3$, $f_3$ to $O_2$, $f_4$ to $O_4$ (Docs.~342, 343) \\
+$-y$ & negation; it leads from the particle to the antiparticle (Docs.~343, 344) \SetzM \\
+$\Tr(y)$ & trace, the sum $y+\varphi(y)+\varphi^2(y)$; it is $0$, $+1$ or $-1$ \\
+$N$ & step of an orbit, $0$ to $3$ (Section~\ref{sec:423stufe}) \\
+$A$, $B$ & the threefoldness of the carrier and its partner (Docs.~407, 409); $A$ has nine fixed points \\
+$m_\nu$ & base mass of the neutrinos, $\frac{\xi^2}{2}m_e=4.54\,$meV (Docs.~007, 340) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What this is about}
+
+Doc.~340 reads the masses of the neutrinos off the orbits of GF$(27)^*$. It assigns $\nu_1$ to $O_1$, $\nu_2$ to $O_3$ and $\nu_3$ to $O_4$. Two things in this do not fit the other documents.
+
+$O_4$ is the orbit of electron, muon and tau (Doc.~346). A neutral particle has no business there. And Doc.~340 counts one neutrino per orbit, while Docs.~346, 348 and 411 count one kind of particle per orbit, with the three generations inside it.
+
+So the question is which orbit the neutrinos belong to.
+
+\section{Straight line or triangle}
+
+One can picture the $27$ elements as points, three boards with three by three points each. An orbit consists of three points: $y$, $\varphi(y)$ and $\varphi^2(y)$. Either the step from the first to the second is the same as from the second to the third. Then the three lie on a straight line. Or the step changes, and they form a triangle.
+
+By how much the step changes can be calculated. In GF$(27)$ it is exactly the sum of the three elements, the trace:
+\begin{equation}
+(\varphi-1)^2=\varphi^2-2\varphi+1=\varphi^2+\varphi+1=\Tr\qquad\BM,\ \LeanM ,
+\end{equation}
+because modulo~3, $-2$ is the same as $1$. The trace has only three possible values, $0$, $+1$ and $-1$. It divides the $27$ elements into three boards of nine each.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\definecolor{farbnu}{RGB}{31,66,120}
+\definecolor{farbup}{RGB}{0,128,112}
+\definecolor{farbdn}{RGB}{190,130,20}
+\definecolor{farbel}{RGB}{178,48,60}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,line cap=round,line join=round,font=\small]
+\foreach \s/\t in {0/{trace $0$: neutral},4.7/{trace $+1$: positive},9.4/{trace $-1$: negative}} {
+  \begin{scope}[shift={(\s,0)}]
+    \draw[gray!45,rounded corners=3pt] (-1.55,-1.55) rectangle (1.55,1.55);
+    \node at (0,1.95) {\t};
+  \end{scope}}
+% trace 0
+\begin{scope}
+  \draw[farbnu,line width=2pt] (-1,1)--(1,1);
+  \draw[farbnu,line width=2pt,densely dashed] (-1,-1)--(1,-1);
+  \foreach \i in {-1,0,1} {\fill[farbnu] (\i,1) circle[radius=2.6pt]; \draw[farbnu,fill=white,line width=1pt] (\i,-1) circle[radius=2.6pt];}
+  \foreach \i/\l in {-1/{-1},0/{0},1/{+1}} {\fill[gray] (\i,0) circle[radius=2.2pt]; \node[gray!60!black,above=0.5pt] at (\i,0) {$\l$};}
+  \node[farbnu,above=1.5pt] at (0.5,1) {$\nu$}; \node[farbnu,below=1.5pt] at (0.5,-1) {$\bar\nu$};
+\end{scope}
+% trace +1
+\begin{scope}[shift={(4.7,0)}]
+  \draw[farbel,line width=1.6pt,densely dashed] (1,1)--(-1,0)--(1,-1)--cycle;
+  \draw[farbdn,line width=1.6pt,densely dashed] (-1,1)--(0,0)--(-1,-1)--cycle;
+  \draw[farbup,line width=2pt] (0,1)--(1,0)--(0,-1)--cycle;
+  \foreach \p in {(0,1),(1,0),(0,-1)} \fill[farbup] \p circle[radius=2.8pt];
+  \foreach \p in {(-1,1),(0,0),(-1,-1)} \draw[farbdn,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \foreach \p in {(1,1),(-1,0),(1,-1)} \draw[farbel,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \node[farbdn,above=1.5pt] at (-1,1) {$\bar d$}; \node[farbup,above=1.5pt] at (0,1) {$u$}; \node[farbel,above=1.5pt] at (1,1) {$e^+$};
+\end{scope}
+% trace -1
+\begin{scope}[shift={(9.4,0)}]
+  \draw[farbel,line width=2pt] (-1,-1)--(1,0)--(-1,1)--cycle;
+  \draw[farbdn,line width=2pt] (1,-1)--(0,0)--(1,1)--cycle;
+  \draw[farbup,line width=1.6pt,densely dashed] (0,-1)--(-1,0)--(0,1)--cycle;
+  \foreach \p in {(0,1),(-1,0),(0,-1)} \draw[farbup,fill=white,line width=1pt] \p circle[radius=2.8pt];
+  \foreach \p in {(1,1),(0,0),(1,-1)} \fill[farbdn] \p circle[radius=2.8pt];
+  \foreach \p in {(-1,1),(1,0),(-1,-1)} \fill[farbel] \p circle[radius=2.8pt];
+  \node[farbel,above=1.5pt] at (-1,1) {$e^-$}; \node[farbup,above=1.5pt] at (0,1) {$\bar u$}; \node[farbdn,above=1.5pt] at (1,1) {$d$};
+\end{scope}
+\end{tikzpicture}
+
+\small The $27$ elements on three boards. An orbit is three points of the same colour, the three generations of one kind. For the neutrinos they lie on a straight line, for all charged particles they form a triangle. The antiparticles are dashed. Section~\ref{sec:423stufe} shows which kind sits on which triangle.
+\end{minipage}
+\end{center}
+
+The trace is the same for all three elements of an orbit:
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Orbit & $O_1$ ($f_1$) & $O_2$ ($f_3$) & $O_3$ ($f_2$) & $O_4$ ($f_4$) \\
+\midrule
+Trace & $0$ & $+1$ & $+1$ & $-1$ \\
+Position & line & triangle & triangle & triangle \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the negative elements the sign is reversed, zero stays zero.
+
+\begin{quote}
+\textbf{Theorem A} \BM, \LeanM. Among the four orbits exactly one has trace zero, namely $O_1$. This holds for each of the twelve possible generators.
+\end{quote}
+
+The addition matters. Whether an exponent is a quadratic residue modulo~13 depends on the generator one counts with; for half of the generators the two layers are swapped (Doc.~343). Taking the generator from $f_1$ was therefore a convention. Now there is a reason for it: $f_1$ is the only class that differs from the others.
+
+\section{The same nine points}
+
+On the board with trace zero lie nine elements: $0$, $+1$, $-1$, the three of $f_1$ and the three of $-f_1$. The carrier also has nine distinguished points, the fixed points of the threefoldness $A$. Its partner $B$ keeps three of them fixed and permutes the other six in two cycles of three (Doc.~411). The Frobenius does the same on the board. It keeps $0$, $+1$ and $-1$ fixed and takes $f_1$ and $-f_1$ round in turn. This is more than a resemblance.
+
+\begin{quote}
+\textbf{Theorem B} \BM, \LeanM. The nine fixed points and the nine elements with trace zero have the same structure. There is an invertible map between them under which addition corresponds to addition, $B$ to $\varphi$ and the point reflection to the negation. The three common fixed points of $A$ and $B$ go to $0$, $+1$ and $-1$.
+\end{quote}
+
+The elements of the other three orbits lie on no fixed point.
+
+According to Docs.~320 and 411 the neutrinos sit at fixed points \SetzM. Then only $O_1$ is left for them, and that for all three. The antineutrinos sit on $-O_1$, at the three opposite fixed points.
+
+This is not new. Doc.~354 places the three generations of neutrinos on $f_1$ and gives them the Galois weight zero there; if the weight is read as the trace, this is exactly right. The first version of Doc.~346, too, had $\nu_e$, $\nu_\mu$ and $\nu_\tau$ in $O_1$. They ended up on three orbits only because Doc.~340 reads the numbers of the masses off there.
+
+This also answers a question from Doc.~411. There it was noticed that the three elements of $f_1$ add up to zero and form no basis, unlike those of $f_2$, $f_3$ and $f_4$. It remained open whether this is connected with the special role of the neutrinos. It is: a sum of zero means that the three lie on a straight line, and the two lines $f_1$ and $-f_1$ consist of fixed points.
+
+\section{What becomes of the masses}
+
+Nothing changes about the masses from Doc.~340:
+\begin{equation}
+m_1:m_2:m_3=1:\sqrt{\tfrac{14}{3}}:11,\qquad 4.54\,/\,9.81\,/\,49.96\,\text{meV}\qquad\KM .
+\end{equation}
+There, $O_3$ and $O_4$ were only the places where the numbers were read off. The $11$ does not need $O_4$; Doc.~340 itself gives the calculation $11=13-2$.
+
+At the three places of $O_1$ the masses look like this. One place stands by itself, the other two exchange with each other (Doc.~411) \SetzM. In units of $m_\nu$,
+\begin{equation}
+M=\begin{pmatrix}\sqrt{14/3}&0&0\\0&6&-5\\0&-5&6\end{pmatrix},\qquad m_1=6-5=1,\qquad m_3=6+5=11\qquad\BM .
+\end{equation}
+The lightest and the heaviest neutrino thus belong to the same pair of places. The sum $m_1+m_3=12\,m_\nu$ is the quantity $\kappa$ from Doc.~340, and the $5$ appears there in the fraction $\frac{5}{24}$. Why it is these numbers is open \SM.
+
+An orbit is therefore one kind of particle with three generations. For the charged particles the states of definite mass are waves over the three elements, for the neutrinos they belong to the places (Doc.~411). Which of the three places stands by itself is set; in $O_1$ all three are equivalent.
+
+\section{Four orbits, four kinds}\label{sec:423stufe}
+
+If all neutrinos sit in $O_1$, then $O_3$ is free. At the same time one orbit had been missing: there was none for the down quarks (Docs.~356, 384). Leaving colour aside, a generation has four kinds of particle: neutrino, down quark, up quark and charged lepton. There are four orbits. Which belongs to which?
+
+All exponents modulo~13 are reached if one starts at $1$ and keeps doubling:
+\begin{equation}
+1,\ 2,\ 4,\ 8,\ 3,\ 6,\ 12,\ 11,\ 9,\ 5,\ 10,\ 7\ \text{ and again }1\qquad\BM,\ \LeanM .
+\end{equation}
+After four steps one is in the same orbit, one generation further on, because $2^4=16$ equals $3$ modulo~13, and that is the Frobenius. In this way each orbit gets a number from $0$ to $3$, the step $N$: $O_1$ has $0$, $O_2$ has $1$, $O_3$ has $2$, $O_4$ has $3$. When two exponents are multiplied, their steps add; after $3$ comes $0$ again.
+
+The charges, too, rise in four equal steps: $0$, $\frac13$, $\frac23$, $1$. According to Docs.~336 and 344 the charge is a count from $0$ to $3$, divided by three.
+
+\begin{quote}
+\textbf{Theorem C} \BM, \LeanM. The four kinds can be distributed over the four orbits in $24$ ways. If one requires that the charge steps also add when exponents are multiplied, exactly two remain. In both, the neutrinos sit in $O_1$ and the up quarks in $O_3$. They differ only in whether the charged lepton sits in $O_4$ and the down quark in $O_2$, or the other way round.
+\end{quote}
+
+In the corpus the charged lepton is in $O_4$ (Docs.~346, 348). This stays \SetzM, and $O_2$ belongs to the down quarks. Until now $O_2$ stood for the up quarks.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Orbit & Exponents & Step $N$ & Kind \SetzM & Charge & Colour class & Residue bit \\
+\midrule
+$O_1$ & $1$, $3$, $9$ & $0$ & neutrinos & $0$ & $0$, colourless & residue \\
+$O_2$ & $2$, $6$, $5$ & $1$ & $d$, $s$, $b$ & $-\frac13$ & $1$, coloured & non-residue \\
+$O_3$ & $4$, $12$, $10$ & $2$ & $u$, $c$, $t$ & $+\frac23$ & $2$, coloured & residue \\
+$O_4$ & $8$, $11$, $7$ & $3$ & $e$, $\mu$, $\tau$ & $-1$ & $0$, colourless & non-residue \\
+\bottomrule
+\end{tabular}
+\end{center}
+The colour class is the step modulo~3. Doc.~346 had taken $k$ modulo~3 for it, and that is not constant in any orbit. The step is.
+
+\section{The charge as a product of two numbers}
+
+The step gives the size of the charge, the trace its sign:
+\begin{equation}
+\boxed{\ Q(y)=\frac{\Tr(y)\cdot N(y)}{3}\ }\qquad\SetzM .
+\end{equation}
+On the $24$ elements other than $0$, $+1$ and $-1$, the value $0$ occurs six times, and $\pm\frac13$, $\pm\frac23$ and $\pm1$ occur three times each \BM, \LeanM. These are the twelve fermions and their twelve antiparticles, each exactly once.
+
+\textbf{Neutral means trace zero.} Nine elements are neutral: the neutrinos, the antineutrinos and $0$, $+1$, $-1$. The unit element is among them. In Doc.~355 it stands for the vacuum, and there the step that it is neutral was the one left open. Nine further elements are positive, nine negative.
+
+\textbf{The negation reverses the charge.} It changes the sign of the trace and leaves the step as it is \BM, \LeanM. This is what a passage to the antiparticle has to do. The reciprocal does not do it. This supports what was set in Docs.~343 and 344.
+
+\textbf{The same list is in Doc.~344.} In Furey's construction the eight states of a generation have the numbers $0,1,1,1,2,2,2,3$, and their antiparticles have the same with a minus sign. With three colours for the quarks this is exactly $\Tr\cdot N$ \BM.
+
+The sign is not a test of its own. Which of the two halves one calls particle is free. For the down quark it is $-f_3$, and $f_3$ is its antiparticle.
+
+\section{What the residue bit means}
+
+Doc.~346 sorts the orbits by whether their exponents are quadratic residues modulo~13. $O_1$ and $O_3$ are residues, $O_2$ and $O_4$ are non-residues \BM, \LeanM. This was read as neutral and charged. With the up quarks in $O_3$ that no longer works.
+
+Residues are exactly the orbits with an even step \BM, \LeanM, that is neutrino and up quark. These are the upper partners of the weak doublets. Non-residues are down quark and charged lepton, the lower ones. The residue bit is the weak isospin. For the particles, that is without antiparticles, all three numbers follow from the step:
+\begin{equation}
+I_3=\frac{(-1)^N}{2},\qquad Q=(-1)^N\,\frac{N}{3},\qquad Y=(-1)^N\,\frac{2N-3}{3},\qquad Q=I_3+\frac Y2\qquad\BM,\ \LeanM .
+\end{equation}
+For $Y$ this gives $-1$, $\frac13$, $\frac13$ and $-1$. Doc.~400 obtains the same values in a completely different way.
+
+Two maps that the corpus already knows thereby acquire a clear meaning.
+
+\textbf{The weak force} turns the neutrino into an electron and the up quark into a down quark. Both are the same move, one step down: from $2$ to $1$ and from $0$ to $3$.
+
+\textbf{The reciprocal} $k\mapsto-k$ belongs to the duality $\tilde T\cdot m=1$. It shifts by two steps \BM, \LeanM. It thereby connects the neutrino with the up quark and the charged lepton with the down quark, always a lepton with the quark that has the same isospin. That leptons and quarks belong together in this way is known from the theory of Pati and Salam, in which the lepton is the fourth colour \cite{PatiSalam} \EM.
+
+Among all $24$ distributions only the two of Theorem~C have at once the neutrinos on trace zero, the residue bit as isospin and the reciprocal as exchange of lepton and quark \BM. With the up quarks in $O_2$ and the down quarks in $O_3$ only the first of these would work.
+
+\section{What else changes}
+
+\textbf{Dirac or Majorana.} The main reading remains Dirac \SM; neutrinoless double beta decay then does not occur. The second reading, Majorana, rested on $O_1$ and $O_3$ going into themselves under $k\mapsto1/k$ (Docs.~340, 343). Now the up quarks sit in $O_3$. They are charged and cannot be their own antiparticles. As a sign of Majorana this criterion is therefore not enough. The second reading remains possible for the neutrinos all the same. Then all three contribute to double beta decay, and the $6.0\,$meV of Doc.~340, calculated without $\nu_3$, become $7.1\,$meV if all phases are zero; with suitable phases the three contributions can also cancel \SM.
+
+\textbf{Sterile neutrinos.} All $24$ elements are taken. There is no room for further neutrinos \SM. Handedness does not occur in GF$(27)^*$ (Doc.~347); each element stands for both.
+
+\textbf{Mixing of the quarks.} Up and down quarks are $f_2$ and $f_3$. What Doc.~348 calculates between $f_3$ and $f_4$ now connects down quarks and charged leptons: each generation couples only to its own. Between up and down quarks the same matrix is cyclic \BM, \LeanM, and for states of definite mass this means, as in Doc.~411: in the basic form there is no mixing.
+
+\section{How far this carries}
+
+What is proved is the algebra: which orbits lie on straight lines, that the line belongs to the fixed points, the steps and the number of distributions. What is set is the meaning: that neutrinos sit at fixed points, that the charge follows the step, that the charged lepton is in $O_4$ and that the Frobenius counts the generations.
+
+The charges of the particles were known; nothing is predicted here. What speaks for the assignment is that a single requirement excludes $22$ of $24$ possibilities, and that the remaining two reproduce isospin, hypercharge and colour class correctly without anything being added. This is not yet a derivation from the carrier.
+
+\section{Unit check}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$(\varphi-1)^2=\Tr$, step $N$ & $1$ & numbers, no unit \\
+$Q=\Tr\cdot N/3$, $\;Q=I_3+Y/2$ & $1$ & electric charge $Q\,e$ in C \\
+$m_\nu=\frac{\xi^2}{2}m_e$ & $E$ & $m_\nu c^2=\frac{\xi^2}{2}m_ec^2$ \\
+$M$ in units of $m_\nu$ & $1$ & $1$; masses in $\mathrm{eV}/c^2$ \\
+$m_1+m_3=12\,m_\nu$ & $E$ & $\mathrm{kg}$ on both sides \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All formulas balance.
+
+\section{Result}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Question & Answer & Status \\
+\midrule
+Where do the neutrinos sit? & all three in $O_1$, the only orbit on the nine fixed points & \BM, \LeanM; neutrinos at fixed points \SetzM \\
+Does $\nu_3$ belong to $O_4$? & no; $O_4$ belongs to the charged leptons & follows from the above \\
+Do the orbits count masses or kinds? & kinds; the masses stand at the three places of one orbit & \SetzM \\
+What remains of Doc.~340? & all masses and differences & \KM \\
+What is neutral? & what has trace zero, for every generator & \BM, \LeanM; reading \SetzM \\
+How are the kinds distributed? & $\nu$, $d$, $u$, $e$ on $O_1$ to $O_4$; two of $24$ possibilities & \BM, \LeanM; choice of $e$ \SetzM \\
+What does the residue bit mean? & weak isospin & \BM, \LeanM; reading \SetzM \\
+Double beta decay, second reading & $7.1\,$meV with all three, $6.0\,$meV without $\nu_3$ & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What remains open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Why the charge follows the step. In Doc.~344 $N$ counts occupied states, here it counts doublings of the exponent. A derivation connecting the two is missing \SM.
+\item Whether the charged lepton sits in $O_4$ and the down quark in $O_2$ or the other way round. The algebra does not distinguish the two cases \SetzM.
+\item Where the numbers $\frac{14}{3}$, $6$ and $-5$ at the three places come from \SM.
+\item Handedness. GF$(27)^*$ does not know it (Docs.~347, 349) \SM.
+\end{itemize}
+
+\section*{Tools and method}
+\addcontentsline{toc}{section}{Tools and method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus and its earlier versions, calculations, writing and running the check script, the proofs in Lean, the figure and working out the \LaTeX\ sources. The author contributed the assignment of the neutrinos to $f_1$ in Docs.~346 and 354 and the task of resolving the contradiction.
+
+\begin{thebibliography}{9}
+\bibitem{PatiSalam} J.~C.~Pati, A.~Salam, \textit{Lepton number as the fourth ``color''}, Phys.\ Rev.\ D \textbf{10} (1974) 275--289.
+\end{thebibliography}

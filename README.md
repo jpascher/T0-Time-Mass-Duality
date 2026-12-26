@@ -307,9 +307,10 @@ what is input, what follows, is always clearly declared.
 | FFGFT↔GALG: T_Planck as legitimate SI interface; time emergence | [Dok. 337](2/pdf/337_Zeit_Emergenz_FFGFT_GALG_En.pdf) |
 | Harmonic primes {5,7,11,13} forced by 3^k−1; p=13 unique prime with ord=3 worldwide [B] | [Doc. 342](2/pdf/342_Faktorisierung_Harmonik_En.pdf) / [343](2/pdf/343_Zeta_Galois_FFGFT_En.pdf) |
 | ζ_{T⁴/Z₃}(s)=(1−3⁻ˢ)ζ(s); Euler factor threshold p*≈9.76 = 7-limit; ξ as resolution floor [B] | [Doc. 343](2/pdf/343_Zeta_Galois_FFGFT_En.pdf) |
-| Fermion charge quantisation from Legendre symbol mod 13; Q∈{0,±1/3,±2/3,±1} forced [B] | [Doc. 346](2/pdf/346_Ladungsquantisierung_Galois_En.pdf) |
-| Gell-Mann–Nishijima Q=I₃+Y/2 from jE7 projector and Legendre symbol [B] | [Doc. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_En.pdf) |
-| Coupling matrix f₃×f₄ = permutation matrix; f₁×f₃ entries 1/√2; 3 generations from Frobenius [B] | [Doc. 348](2/pdf/348_Generationen_Orbits_En.pdf) |
+| Charge from trace and step of the four orbits; Q∈{0,±1/3,±2/3,±1} forced [B] | [Doc. 346](2/pdf/346_Ladungsquantisierung_Galois_En.pdf) |
+| Gell-Mann–Nishijima Q=I₃+Y/2 from the step of the orbit [B]; Y also from anomaly freedom | [Doc. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_En.pdf) / [400](2/pdf/400_Hyperladung_Anomalie_En.pdf) |
+| Down quarks and charged leptons couple generation by generation, neutrinos and charged leptons with 1/√2; cycle of three of the Frobenius [B] | [Doc. 348](2/pdf/348_Generationen_Orbits_En.pdf) |
+| All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_En.tex) |
 | SI bridge: all constants from ξ | [Dok. 013](2/pdf/013_T0_SI_En.pdf) |
 | E = mc² = E = m: unit identity | [Dok. 077](2/pdf/077_E-mc2_En.pdf) |
 | Natural units, static and correction-free | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_En.pdf) |
@@ -820,8 +821,8 @@ of refinement (R96). Check script:
 
 Convergence of FFGFT and Matzke's GALG on the same algebraic object.
 Su[0] = Vss[0] exactly: neutrino = vacuum state of Clifford-Fock space [B].
-N_k idempotents, tripotent vacua, jE7 projector. Theorem H: sector pairing
-k↦−k has no fixed points among primitive classes → all neutrinos Dirac [B/S].
+N_k idempotents, tripotent vacua, jE7 projector. Theorem H: the antiparticle arises by the
+negation x ↦ −x, which has no fixed point among the primitive classes → all neutrinos Dirac [B/S].
 nEXO (5–20 meV) decides.
 Check script: `pruef_344_furey_galg.py`.
 → [DE](2/pdf/344_Furey_GALG_FFGFT_De.pdf) · [EN](2/pdf/344_Furey_GALG_FFGFT_En.pdf)
@@ -837,31 +838,27 @@ verified 4 September 2026 against arXiv, INSPIRE, APS.
 
 ### Doc. 346 — Charge quantisation from GF(27)* (DE+EN, 7/6 pp.)
 
-Two Galois properties classify all Standard Model fermions without free parameters:
-(1) Quadratic residue mod 13 ↔ electric neutrality [B]; (2) N mod 3 ↔ colour charge [B].
-Combination: QR+singlet = neutrino; NQR+singlet = charged lepton; NQR+triplet = quark;
-QR+triplet = forbidden (no coloured neutral fermion). Legendre symbol (k/13) gives
-charge quantisation Q ∈ {0,±1/3,±2/3,±1} from algebra alone [B].
+Two Galois properties classify all Standard Model fermions without free parameters. Each of the four orbits has a step
+N = 0, 1, 2, 3, the logarithm of the exponent to base 2; N/3 is the size of the charge and N mod 3 the colour class [B]. The trace gives the sign, and
+neutral is what has trace zero [B]. Together this gives Q ∈ {0,±1/3,±2/3,±1}. The quadratic residue mod 13 is the parity of N and separates the two
+partners of the weak doublets. Which orbit belongs to which particles is set: neutrinos, down quarks, up quarks, charged leptons (Doc. 423).
 Check script: `pruef_346_ladungsquantisierung.py`.
 → [DE](2/pdf/346_Ladungsquantisierung_Galois_De.pdf) · [EN](2/pdf/346_Ladungsquantisierung_Galois_En.pdf)
 
 ### Doc. 347 — Gell-Mann–Nishijima from Galois structure (DE+EN, 7/6 pp.)
 
-Q = I₃ + Y/2 algebraically derived [B]:
-Y = −1 + (4/3)·NQR from Legendre symbol (Doc. 346); I₃ = ±1/2 from jE7 projector (Doc. 344).
-All four fermion charges {0, −1, +2/3, −1/3} exact, no free parameters.
-Theorem E [S] of Doc. 346 closed. Open: SU(2)_L chirality (needs Cl(6) bridge);
-CKM mixing angles (permutation matrix established [B], angles [S]).
+I₃ = ±1/2 follows from the jE7 projector (Doc. 344) and, on the orbits, from the residue character mod 13 [B]. The hypercharge Y does not follow from this bit
+alone, because each side holds a lepton and a quark [B]. It follows from anomaly freedom and the neutrality of the neutrinos (Doc. 400) and, with the same
+values, from the step of the orbit (Doc. 423) [B]. All four fermion charges {0, −1, +2/3, −1/3} come out exactly. Open are the SU(2)_L chirality, which
+needs a bridge to Cl(6), and the CKM mixing angles [S].
 Check script: `pruef_347_gell_mann.py`.
 → [DE](2/pdf/347_Gell_Mann_Nishijima_Galois_De.pdf) · [EN](2/pdf/347_Gell_Mann_Nishijima_Galois_En.pdf)
 
 ### Doc. 348 — Generation structure and coupling matrix from GF(27) (DE+EN, 7/6 pp.)
 
-Root orbits of irreducible polynomials f₁–f₄ are genuine Frobenius orbits;
-three elements = three generations [B]. Trace bilinear form
-Tr_{GF(27)/GF(3)}(g^{k+j}) gives coupling structure:
-f₃×f₄ (charged leptons × quarks) = permutation matrix [B]; Gen.2↔Gen.3 swap forced.
-f₁×f₃ (neutrinos × charged leptons): 1/√2 weights [B]; consistent with large PMNS angles.
+The root orbits of the irreducible polynomials f₁–f₄ are genuine Frobenius orbits with three elements each [B]; reading them as three generations is
+set. The trace bilinear form gives the couplings: f₃×f₄ (down quarks × charged leptons) is diagonal, f₂×f₃ (up × down quarks) is cyclic and without mixing
+in the basic form, f₁×f₄ (neutrinos × charged leptons) has weights 1/√2, in line with the large PMNS angles [B].
 CKM complexity analysed: CP phase δ_CP ≈ 68° not derivable from GF(27)* (ℤ₃ phases give 120°);
 usable as phase anchor (same status as v = 246 GeV).
 Check script: `pruef_348_ckm.py`.
@@ -907,14 +904,15 @@ of the fourth Frobenius orbit in ℤ₁₃:
 
 - **Δm²_atm = (11²−1)·m_ν² = 2.476×10⁻³ eV²** (dev. 1.0 %) [K]
 - **Δm²_sol = (11/3)·m_ν² = 7.565×10⁻⁵ eV²** (dev. 0.46 %) [B]
-- Orbit₃ {4,10,12} self-inverse [B], read as Majorana character [S] (R183); Σ(Orbit₃) = 26 = |GF(27)*| [B]
-- Neutrino masses (normal hierarchy): m₁=4.54 meV, m₃=9.81 meV, m₂=49.96 meV [K]
+- Σ(Orbit₃) = 26 = |GF(27)*| [B]. Here the orbits supply the numbers; as particles all three neutrinos sit in Orbit₁ (Doc. 423)
+- Neutrino masses (normal hierarchy): m₁=4.54 meV, m₂=9.81 meV, m₃=49.96 meV [K]
+- Double beta decay: main reading Dirac, m_ee = 0; second reading Majorana, m_ee ≈ 7.1 meV with all three neutrinos, 6.0 meV without ν₃ [S]
 - Venting amplitude p_vent = 5/24 proven algebraically; SICC formula ≡ standard
   oscillation formula (no free parameter) [K]
 
-**Falsifiable predictions:** m₁=4.54, m₃=9.81, m₂=49.96 meV (CMB-S4, Euclid);
-Δm²_atm/Δm²_sol = 32.73.  
-Check script: `pruef_340_neutrino_galois.py` (10/10 assertions).  
+**Falsifiable predictions:** m₁=4.54, m₂=9.81, m₃=49.96 meV (CMB-S4, Euclid);
+Δm²_atm/Δm²_sol = 32.73; the algebra has no room for sterile neutrinos (Doc. 423).  
+Check script: `pruef_340_neutrino_galois.py` (13/13 assertions).  
 → [DE](2/pdf/340_Neutrino_Galois_De.pdf) · [EN](2/pdf/340_Neutrino_Galois_En.pdf)
 
 ### Doc. 341 — GF(27) in GALG: algebraic bridge FFGFT↔GALG (DE+EN, 14 pp. each)

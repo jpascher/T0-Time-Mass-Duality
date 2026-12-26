@@ -15,10 +15,12 @@
 \input{../ch/000_Statusmarker_Legende_De_ch}
 
 \providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
-\medskip\noindent\textbf{Wo die Rechnungen stehen.} Zwei Skripte prüfen die Einteilung der Orbits in Reste und Nichtreste und die Ladungswerte:
+\medskip\noindent\textbf{Wo die Rechnungen stehen.} Drei Skripte prüfen die Einteilung der Orbits und die Ladungswerte:
 \begin{itemize}\raggedright
-  \item quadratische Reste mod~13 und Legendre-Symbol der Orbits $O_1$ bis $O_4$ (Satz~A, C):\\
+  \item quadratische Reste mod~13, Legendre-Symbol, Stufe und Spur der Orbits $O_1$ bis $O_4$ (Satz~A bis~C, E):\\
     \skript{Dok346_Skripte/pruef_346_ladungsquantisierung.py}
+  \item Neutrinos an den Fixpunkten, Ladung als Spur mal Stufe, die $24$ möglichen Zuordnungen (Dok.~423):\\
+    \skript{Dok423_Skripte/pruef_423_neutrino_orbit.py}
   \item Ladungswerte aus Anomaliefreiheit und neutralen Neutrinos (Dok.~400):\\
     \skript{Dok400_Skripte/pruef_400_hyperladung_anomalie.py}
 \end{itemize}
@@ -27,13 +29,13 @@
 
 Die elektrische Ladungsquantisierung und die Farb-Singlett/Triplett-Struktur
 des Standardmodells folgen aus zwei algebraischen Eigenschaften der
-GF$(27)^*$-Orbits: (1) Quadratischer Rest mod~13 $\leftrightarrow$ elektrisch
-neutral; (2) $N \bmod 3$ kodiert die Farbladung. Die Kombination beider
-Eigenschaften ordnet alle Fermionen des Standardmodells vollständig ein ---
-ohne freie Parameter; welcher Orbit zu welchen Teilchen gehört, ist dabei gesetzt \SetzM. Dies ergänzt Dok.~339 (Gluonen aus Dreier-Orbits) und
+GF$(27)^*$-Orbits. Die erste ist die Stufe $N=0,1,2,3$ eines Orbits, der Logarithmus des Exponenten
+zur Basis~2 modulo~4: $N/3$ ist der Betrag der Ladung, $N\bmod3$ die Farbklasse. Die zweite ist die Spur. Sie gibt das Vorzeichen, und
+neutral ist, was Spur null hat. Beide zusammen ordnen alle Fermionen des Standardmodells
+ein, ohne freie Parameter; welcher Orbit zu welchen Teilchen gehört, ist dabei gesetzt \SetzM\ (Dok.~423). Ob ein Exponent
+quadratischer Rest modulo~13 ist, unterscheidet die beiden Partner der schwachen Dubletts. Dies ergänzt Dok.~339 (Gluonen aus Dreier-Orbits) und
 Dok.~336 (Ladungsquantisierung als $\mathbb{Q}$-Injektion) um die vollständige
-Fermion-Klassifikation. Satz~E schlägt Gell-Mann--Nishijima $Q=I_3+Y/2$ als Folge der
-Witt-Paar-Operator-Zerlegung vor --- eine präzise offene Frage für ein Folgedokument.
+Fermion-Klassifikation. Aus der Stufe folgt auch Gell-Mann--Nishijima $Q=I_3+Y/2$ (Satz~E).
 
 \section{Ausgangslage}
 
@@ -53,18 +55,18 @@ jedes Orbits entsprechen den drei Farben.
 \textbf{Dok.~341 \BM.} Der $\mathbb{Z}_3$-Ladungsoperator $N \bmod 3 \in GF(3)$
 klassifiziert Farb-Singlett ($N\equiv0$) und Farb-Triplett ($N\equiv1,2$).
 
-\textbf{Neu (Dok.~346).} Die Eigenschaft ``quadratischer Rest mod~13'' der
-GF$(27)^*$-Orbits klassifiziert elektrische Neutralität.
+\textbf{Neu (Dok.~346).} Die Orbits von GF$(27)^*$ selbst tragen diese Einteilung: Jeder hat eine feste Stufe $N$, und
+der Restcharakter modulo~13 ist deren Parität.
 
-\section{Satz A --- Quadratische Reste und elektrische Neutralität}
+\section{Satz A --- Quadratische Reste und schwacher Isospin}
 
-\begin{theorem}[Elektrische Neutralität $\leftrightarrow$ QR mod 13 \BM]
+\begin{theorem}[QR mod 13 trennt die Partner der Dubletts; Arithmetik \BM, Zuordnung \SetzM]
 Die primitiven GF$(27)^*$-Orbits zerfallen in zwei Klassen:
 \begin{itemize}
 \item $O_1=\{1,3,9\}$ und $O_3=\{4,10,12\}$: alle Elemente sind
-  quadratische Reste mod~13. Diese Orbits tragen $Q_\mathrm{el}=0$.
+  quadratische Reste mod~13. Diese Orbits tragen die oberen Partner, Neutrinos und Up-Quarks, $I_3=+\tfrac12$.
 \item $O_2=\{2,5,6\}$ und $O_4=\{7,8,11\}$: alle Elemente sind
-  quadratische Nicht-Reste mod~13. Diese Orbits tragen $Q_\mathrm{el}\neq0$.
+  quadratische Nicht-Reste mod~13. Diese Orbits tragen die unteren Partner, Down-Quarks und geladene Leptonen, $I_3=-\tfrac12$.
 \end{itemize}
 \end{theorem}
 
@@ -84,69 +86,72 @@ dass die quadratischen Reste mod~13 genau $\{1,3,4,9,10,12\}$ sind, dass das
 Legendre-Symbol nach dem Euler-Kriterium $k^6\equiv\pm1 \pmod{13}$ eine Rechnung und keine
 Tabelle ist, und dass $O_1,O_3$ ganz in den Resten und $O_2,O_4$ ganz in den Nichtresten
 liegen. Ebenso bewiesen ist die Aussage der Anmerkung zur externen Prüfung (Satz~E), dass
-$N=k\bmod3$ in keinem der vier Orbits konstant ist. Die Zuordnung der Orbits zu Teilchen
-(Satz~B, D) und die Ladungswerte selbst (Satz~C) sind nicht Gegenstand des Beweises.
+$k\bmod3$ in keinem der vier Orbits konstant ist. Das Modul \texttt{Dok423.lean} beweist die Stufen, die Spuren und
+das Produkt aus beiden (Satz~B, C, E). Die Zuordnung der Orbits zu Teilchen ist nicht Gegenstand der Beweise.
 
-\textbf{Physikalische Bedeutung \BM.} Die algebraische Majorana-Schicht $\{O_1,O_3\}$ (Dok.~343)
-ist exakt die QR-Schicht. Die Dirac-Schicht $\{O_2,O_4\}$ ist exakt die NQR-Schicht.
-Die zwei algebraischen Kriterien -- Majorana/Dirac und QR/NQR -- sind
-deckungsgleich und bedeuten dasselbe: QR $=$ elektrisch neutral. Physikalisch ist die
-Hauptlesart der Neutrinos Dirac, die Majorana-Lesart die zweite \SM.
+\textbf{Neutral ist etwas anderes.} Ein Rest ist nicht von selbst neutral: $O_3$ besteht aus Resten und trägt die geladenen
+Up-Quarks. Neutral ist, was Spur null hat, und das ist unter den vier Orbits nur $O_1$ \BM\,\LM\ (Satz~C, Dok.~423).
+
+\textbf{Die beiden Schichten aus Dok.~343.} Die Schicht $\{O_1,O_3\}$, deren Orbits unter $k\mapsto k^{-1}$ in sich übergehen,
+ist genau die QR-Schicht, $\{O_2,O_4\}$ genau die NQR-Schicht \BM. Majorana-Teilchen zeigt das nicht an, denn die Up-Quarks
+sind geladen. Hauptlesart der Neutrinos ist Dirac, Majorana die zweite \SM.
 
 \noindent\textit{Präzisierung zum Erzeuger:} Die Orbits $O_1,\dots,O_4$ sind
 Exponentenmengen bezüglich eines gewählten Erzeugers~$g$ von GF$(27)^*$. Dass
 $O_1,O_3$ genau die quadratischen Reste und $O_2,O_4$ genau die Nichtreste
 mod~13 sind, ist reine Arithmetik in $\mathbb{Z}_{13}$ \BM\,\LM. Welchen Klassen
-$f_i$ diese Orbits entsprechen, hängt dagegen von der Wahl des Erzeugers ab:
-Erzeugerunabhängig ist nur die Aufteilung in die Schichten $\{f_1,f_2\}$ und
-$\{f_3,f_4\}$; mit einem Erzeuger aus $f_3$ oder $f_4$ tauschen QR- und
+$f_i$ diese Orbits entsprechen, hängt dagegen von der Wahl des Erzeugers ab; mit einem Erzeuger aus $f_3$ oder $f_4$ tauschen QR- und
 NQR-Schicht \BM\,\LM. Die Zuordnung hier folgt der Konvention aus Dok.~342,
-den Erzeuger als Wurzel von $f_1$ zu wählen \SetzM\ (Dok.~343, Satz~D$'''$).
+den Erzeuger als Wurzel von $f_1$ zu wählen \SetzM\ (Dok.~343, Satz~D$'''$). Dok.~423 gibt den Grund: Für jeden Erzeuger ist $f_1$ die
+einzige der vier Klassen mit Spur null.
 
 \section{Satz B --- Vollständige Fermion-Klassifikation}
 
-\begin{theorem}[Zwei Galois-Eigenschaften ordnen alle Fermionen; Zuordnung zu den Teilchen \SetzM]
-Die Kombination von (1) QR/NQR-Eigenschaft mod~13 und (2) $N\bmod3$-Farbladung
-ordnet alle Fermionen des Standardmodells ein:
+Die Zahl~2 ist Primitivwurzel modulo~13: Durch Verdoppeln erreicht man von $1$ aus alle Exponenten. Nach vier Schritten steht man im
+selben Orbit, denn $2^4\equiv3$, und das ist der Frobenius. Jeder Orbit hat deshalb eine feste Stufe $N=\log_2 k\bmod4$ \BM\,\LM.
+
+\begin{theorem}[Die Stufe ordnet alle Fermionen; Zuordnung zu den Teilchen \SetzM]
+Die Stufe $N$ bestimmt Farbklasse $N\bmod3$ und Restcharakter ($N$ gerade: QR):
 \begin{center}
-\begin{tabular}{llll}
+\begin{tabular}{lllll}
 \toprule
-QR mod 13 & $N \bmod 3$ & Teilchentyp & Beispiel \\
+Orbit & $N$ & $N \bmod 3$ & QR mod 13 & Teilchen \\
 \midrule
-QR (neutral) & $\equiv 0$ (Singlett) & Neutrino & $\nu_e,\nu_\mu,\nu_\tau$ \\
-QR (neutral) & $\equiv 1,2$ (Triplett) & --- & (kommt nicht vor) \\
-NQR (geladen) & $\equiv 0$ (Singlett) & gel.\ Lepton & $e,\mu,\tau$ \\
-NQR (geladen) & $\equiv 1,2$ (Triplett) & Quark & up, down, \ldots \\
+$O_1$ & $0$ & $0$ (Singlett) & QR & Neutrinos $\nu_e,\nu_\mu,\nu_\tau$ \\
+$O_2$ & $1$ & $1$ (Triplett) & NQR & Down-Quarks $d,s,b$ \\
+$O_3$ & $2$ & $2$ (Triplett) & QR & Up-Quarks $u,c,t$ \\
+$O_4$ & $3$ & $0$ (Singlett) & NQR & gel.\ Leptonen $e,\mu,\tau$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{theorem}
 
-Dass die Zeile ``QR + Triplett'' leer bleibt, folgt nicht aus den Orbits allein. Es ist die Zuordnung nach dem
-Standardmodell \SetzM: Dort gibt es kein elektrisch neutrales farbiges Fermion. Die Farbklasse $k\bmod3$ ist in keinem der
-vier Orbits konstant (Anmerkung in Satz~E); in $O_1=\{1,3,9\}$ sind die Werte $1,0,0$. ``Singlett'' und ``Triplett''
-kennzeichnen in der Tabelle deshalb das Teilchen, nicht den ganzen Orbit.
+Von den $24$ möglichen Zuordnungen der vier Teilchensorten zu den vier Orbits sind genau zwei damit verträglich, dass sich die
+Ladungsstufen beim Multiplizieren der Exponenten addieren \BM\,\LM\ (Dok.~423, Satz~C). In beiden sitzen die Neutrinos in $O_1$ und die
+Up-Quarks in $O_3$; dass das geladene Lepton in $O_4$ steht und nicht in $O_2$, ist gesetzt \SetzM.
+Ein neutrales farbiges Fermion kommt nicht vor: Farblos sind $N=0$ und $N=3$, und neutral ist nur $N=0$ \BM.
 
-\section{Satz C --- Ladungsquantisierung aus dem Legendre-Symbol}
+\section{Satz C --- Ladungsquantisierung aus Spur und Stufe}
 
-Die Klassifikation QR/NQR ist äquivalent zum Legendre-Symbol
-$\left(\frac{k}{13}\right)\in\{+1,-1\}$. Die elektrische Ladung ist damit:
+Die Spur $\mathrm{Tr}(y)=y+y^3+y^9$ ist für alle drei Elemente eines Orbits gleich und hat nur die Werte $0$, $+1$, $-1$. Zusammen mit
+der Stufe gibt sie die Ladung:
 \[
-  Q_\mathrm{el} = 0 \quad\Longleftrightarrow\quad \left(\frac{k}{13}\right)=+1
-  \quad \text{für alle } k \in O_i.
+  Q_\mathrm{el}(y) = \frac{\mathrm{Tr}(y)\cdot N(y)}{3},\qquad
+  Q_\mathrm{el}=0 \quad\Longleftrightarrow\quad \mathrm{Tr}(y)=0 .
 \]
-Das ist eine algebraische Herleitung der Ladungsquantisierung $Q\in\{0,\pm\frac{1}{3},\pm\frac{2}{3},\pm1\}$
-aus der Galois-Struktur allein \BM.
+Auf den $24$ beweglichen Elementen kommen genau die Werte $Q\in\{0,\pm\frac{1}{3},\pm\frac{2}{3},\pm1\}$ vor, die Null sechsmal, jeder andere
+dreimal \BM\,\LM: zwölf Fermionen und zwölf Antiteilchen. Dass dieses Produkt die elektrische Ladung ist, ist gesetzt \SetzM\ (Dok.~423).
+Mit dem Legendre-Symbol $\left(\frac{k}{13}\right)=(-1)^N$ gilt für die Teilchen, ohne Antiteilchen, ebenso
+$Q=\left(\frac{k}{13}\right)N/3$, also $0$, $-\frac13$, $+\frac23$, $-1$ für $N=0,1,2,3$ \BM\,\LM.
 
 \textbf{Verbindung zu Dok.~336 \BM.} Die dortige Injektion $\iota(Q)=(3Q\bmod3,\lfloor Q\rfloor)$
-und das Legendre-Symbol sind komplementäre Beschreibungen:
-$\iota$ gibt den Zahlenwert, das Legendre-Symbol gibt die Gruppentheorie.
+liest aus der Ladung die Farbklasse ab; die Stufe ist $N=3|Q|$. Beide Beschreibungen passen zusammen.
 
 \section{Satz D --- Drei Generationen aus Orbitelementen}
 
 Jeder primitive Orbit hat exakt drei Elemente, und der Frobenius führt sie im
 Dreierzyklus ineinander über \BM. Dass die drei Elemente eines Orbits
-$O_k=\{k,\,3k\bmod13,\,9k\bmod13\}$ die drei Generationen sind, ist gesetzt \SetzM\ (Dok.~411):
+$O_k=\{k,\,3k\bmod13,\,9k\bmod13\}$ für die drei Generationen stehen, ist gesetzt \SetzM\ (Dok.~411):
 \[
   \{k\} \to \text{1.\ Generation},\quad
   \{3k\bmod13\} \to \text{2.\ Generation},\quad
@@ -158,24 +163,24 @@ $O_k=\{k,\,3k\bmod13,\,9k\bmod13\}$ die drei Generationen sind, ist gesetzt \Set
 \toprule
 Orbit & Gen.~1 & Gen.~2 & Gen.~3 \\
 \midrule
-$O_1=\{1,3,9\}$ & \multicolumn{3}{l}{$\nu_1$ (Dok.~340)} \\
-$O_3=\{4,10,12\}$ & \multicolumn{3}{l}{$\nu_2$ (Dok.~340)} \\
-$O_4=\{7,8,11\}$ & $e^-$ & $\mu^-$ & $\tau^-$ (auch $\nu_3$, Dok.~340) \\
-$O_2=\{2,5,6\}$ & $u$ (up-artig) & $c$ & $t$ \\
+$O_1=\{1,3,9\}$ & $\nu_e$ & $\nu_\mu$ & $\nu_\tau$ \\
+$O_2=\{2,5,6\}$ & $d$ & $s$ & $b$ \\
+$O_3=\{4,10,12\}$ & $u$ & $c$ & $t$ \\
+$O_4=\{7,8,11\}$ & $e^-$ & $\mu^-$ & $\tau^-$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent Die Zuordnung in dieser Tabelle ist gesetzt \SetzM. Die Antiteilchen entstehen durch die
 Negation $x\mapsto-x$ \SetzM, auf den Exponenten $k\mapsto k+13\pmod{26}$: Sie behalten den Rest
-mod~13 und wechseln die $\mathbb{Z}_2$-Parität, so wie $-\delta m$ in Dok.~049. Der Kehrwert
+mod~13 und wechseln die $\mathbb{Z}_2$-Parität, so wie $-\delta m$ in Dok.~049. Die Spur wechselt dabei das Vorzeichen und mit ihr die
+Ladung \BM\,\LM. Der Kehrwert
 $k\mapsto-k$ ($O_1\leftrightarrow O_3$, $O_2\leftrightarrow O_4$) gehört zur Dualität
-$\tilde{T}\cdot m=1$, nicht zum Antiteilchen.
+$\tilde{T}\cdot m=1$, nicht zum Antiteilchen; er tauscht Lepton und Quark mit gleichem Isospin.
 
-\noindent Dok.~340 zählt die Neutrinomassen je Orbit ($\nu_1$ in $O_1$, $\nu_2$ in $O_3$, $\nu_3$ in
-$O_4$), dieser Satz die Generationen je Orbitelement. Für die Neutrinos decken sich die beiden
-Zählungen nicht, und $\nu_3$ liegt als neutrales Teilchen in einem Nichtrest-Orbit, den Satz~A als
-geladen führt; wie beides zusammenhängt, ist offen \SM.
+\noindent Jeder Orbit ist eine Teilchensorte mit drei Generationen. Dok.~340 liest die Massen der Neutrinos an $O_1$, $O_3$ und $O_4$ ab;
+das betrifft die Zahlen. Als Teilchen sitzen alle drei in $O_1$, dem einzigen Orbit auf den Fixpunkten des Trägers (Dok.~423).
+Zustände mit fester Masse sind bei den geladenen Teilchen Wellen über die drei Elemente, bei den Neutrinos gehören sie zu den Plätzen (Dok.~411).
 
 \textbf{Anmerkung \SM.} Die Zuordnung Gen.~1/2/3 innerhalb eines Orbits
 via Frobenius-Potenz $k\mapsto3k$ ist plausibel (Frobenius = Generations-Automorphismus),
@@ -183,36 +188,29 @@ aber die explizite Massenhierarchie innerhalb einer Generation braucht
 die Yukawa-Formel aus Dok.~338. Die Tabelle zeigt die Zuordnung, nicht eine Ableitung.
 
 
-\section{Satz E --- Gell-Mann-Nishijima aus Witt-Paar-Operatoren (offen) \SM}
+\section{Satz E --- Gell-Mann-Nishijima aus der Stufe}
 
-\textbf{Motivation.} Die drei Witt-Paar-Zahlenoperatoren $N_1,N_2,N_3$ aus Dok.~344
-erfüllen $N=N_1+N_2+N_3$. Im Standardmodell gilt:
+Für die Teilchen, ohne Antiteilchen, folgen Isospin, Hyperladung und Ladung aus $N$:
 \[
-  Q = I_3 + \frac{Y}{2}, \qquad
-  I_3 = \frac{1}{2}(N_1-N_2), \qquad
-  Y = \frac{1}{3}(N_1+N_2-2N_3).
+  I_3=\frac{(-1)^N}{2},\qquad Y=(-1)^N\,\frac{2N-3}{3},\qquad Q=(-1)^N\,\frac N3 = I_3+\frac Y2 .
 \]
-Neutrino: $N_1=N_2=N_3=0\Rightarrow Q=0$ $\checkmark$;
-Positron: $N_1=N_2=N_3=1\Rightarrow I_3=0$, $Y=0$, $Q=0$ -- die vorgeschlagene Zerlegung reproduziert das Positron nicht ($\times$).
-\textbf{Warum \SM.} Für Quarks ist die Zerlegung $N\to(N_1,N_2,N_3)$ nicht eindeutig ohne
-zusätzliche Zuordnungsregel. Die Formel gibt das richtige $Q$ für das Neutrino (nicht für das Positron, siehe oben)
-und verlangt für jeden Quarkzustand eine explizite Zuordnung von $N_1,N_2,N_3$, um geprüft zu werden.
-Dies ist die präzise offene Frage für ein Folgedokument: Kann die Witt-Paar-Zerlegung der
-GF$(27)^*$-Orbits $I_3$ und $Y$ algebraisch erzwingen?
+Das gibt $Y=-1,\frac13,\frac13,-1$ für $N=0,1,2,3$, die Werte aus Dok.~400 \BM\,\LM. Bei den Antiteilchen wechseln alle drei Zahlen das Vorzeichen.
+
+\textbf{Was für die einzelnen Farben offen ist \SM.} Die drei Witt-Paar-Zahlenoperatoren $N_1,N_2,N_3$ aus Dok.~344
+erfüllen $N=N_1+N_2+N_3$. Der naheliegende Ansatz $I_3=\frac{1}{2}(N_1-N_2)$, $Y=\frac{1}{3}(N_1+N_2-2N_3)$ gibt für das Neutrino
+($N_1=N_2=N_3=0$) richtig $Q=0$, für das Positron ($N_1=N_2=N_3=1$) aber $I_3=Y=Q=0$ und nicht $1$ ($\times$). Isospin und Hyperladung hängen also an der
+Summe $N$ und nicht an dieser Zerlegung. Wie sich die drei Farben eines Quarks auf die Orbits verteilen, sagt die Galois-Struktur nicht.
 
 \textbf{Anmerkung zur externen Prüfung.}
 Eine externe Prüfung schlug $Q(g^k)=(k\bmod3)/3$ elementweise vor.
-Das stimmt für den Zahlenoperator $N(g^k)=k\bmod3$ (Dok.~341) mit $Q=N/3$ (Dok.~336),
-aber $N$ ist nicht konstant innerhalb eines Orbits (z.B.\ $O_1=\{1,3,9\}$
-hat $k\bmod3\in\{1,0,0\}$), sodass $Q$ kein einzelner Wert je Orbitelement ist ---
-es ist eine orbitgemittelte bzw.\ Grundzustands-Eigenschaft. Die korrekte Orbit-Ebene-Aussage ist Satz~A (QR/NQR).
-Gell-Mann-Nishijima verlangt die einzelne Zerlegung in $N_1,N_2,N_3$ und bleibt \SM.
+Der Rest $k\bmod3$ ist aber innerhalb eines Orbits nicht konstant (z.B.\ $O_1=\{1,3,9\}$
+hat $k\bmod3\in\{1,0,0\}$) \BM\,\LM. Konstant ist die Stufe $N=\log_2k\bmod4$ (Satz~B); mit ihr ist $Q=\pm N/3$ für jedes Element eines Orbits
+derselbe Wert.
 
 \section{Prüfskript}
 
 \texttt{pruef\_346\_ladungsquantisierung.py} --- verifiziert QR/NQR-Zuordnung,
-Legendre-Symbol, vollständige Klassifikationstabelle. Alle Assertions bestanden \BM.
-Satz~E ist noch nicht skriptbar (er braucht eine explizite Zuordnung von $N_1,N_2,N_3$).
+Legendre-Symbol, Stufe, Spur, Klassifikationstabelle und Satz~E. Alle Assertions bestanden \BM.
 
 \section{Einheitenprüfung}
 
@@ -225,7 +223,7 @@ Formel & natürliche Einheiten & SI \\
 $\iota(Q)=(3Q\bmod3,\;\lfloor Q\rfloor)$ & $1$ & $Q=q/e$ (Ladung in Einheiten von $e$) \\
 $\left(\frac{k}{13}\right)\equiv k^{6} \pmod{13}$ & $1$ & $1$ (Zahl) \\
 $Q=I_3+Y/2$ & $1$ & $q = e\,(I_3+Y/2)$ [C] \\
-$Q=N/3$, $N=k\bmod3$ & $1$ & $q=eN/3$ [C] \\
+$Q=\mathrm{Tr}\cdot N/3$, $N=\log_2k\bmod4$ & $1$ & $q=e\,\mathrm{Tr}\cdot N/3$ [C] \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -241,23 +239,22 @@ $Q$, $I_3$, $Y$, $N$ und $k$ sind reine Zahlen. Erst $q=Qe$ trägt eine Dimensio
 \toprule
 Satz & Inhalt & Status \\
 \midrule
-A & QR mod 13 $\leftrightarrow$ elektrische Neutralität & \BM \\
-B & QR + $N\bmod3$ ordnet alle Fermionen; Zuordnung zu den Teilchen & \SetzM \\
-C & Ladungsquantisierung aus Legendre-Symbol & \BM \\
+A & QR mod 13: Partner der schwachen Dubletts & \BM\,\LM, Zuordnung \SetzM \\
+B & Stufe $N$ ordnet alle Fermionen & \BM\,\LM, Zuordnung \SetzM \\
+C & Ladung $=$ Spur mal Stufe durch drei; neutral $=$ Spur null & \BM\,\LM, als Ladung \SetzM \\
 D & Dreierzyklus der Orbits & \BM \\
   & seine drei Elemente sind die drei Generationen & \SetzM \\
-E & Gell-Mann-Nishijima aus Witt-Paar-Operatoren & \SM \\
+E & Gell-Mann-Nishijima aus der Stufe & \BM\,\LM \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{Was damit vollständig ist:} Die Frage, warum es genau die beobachteten
-Ladungssektoren gibt (0, $\pm1/3$, $\pm2/3$, $\pm1$), hat jetzt eine
-algebraische Antwort: QR-Eigenschaft mod~13 und $N\bmod3$-Farbladung
-aus GF$(27)^*$.
+Ladungssektoren gibt (0, $\pm1/3$, $\pm2/3$, $\pm1$), hat eine
+algebraische Antwort: vier Orbits mit den Stufen $0$ bis $3$ und eine Spur mit den Werten $0$ und $\pm1$.
 
-\textbf{Was noch offen ist \SM:} Die explizite Dublett-Struktur von SU$(2)_L$
-(linkshändige Paare) aus der Galois-Algebra.
+\textbf{Was noch offen ist \SM:} Warum die Ladung der Stufe folgt (Dok.~423) und warum nur linkshändige Teilchen
+SU$(2)_L$-Dubletts bilden; Händigkeit kommt in der Galois-Algebra nicht vor (Dok.~347).
 
 \section*{Vermerk zur Verwendung von KI-Assistenz}
 
@@ -271,5 +268,6 @@ Johann Pascher (ORCID 0009-0000-6518-4064). Externe algebraische Prüfung am 4.~
 \bibitem{P341} J.~Pascher, \textit{Dok.~341: GF(27) in GALG und FFGFT}, FFGFT-Korpus (Sept.\ 2026).
 \bibitem{P343} J.~Pascher, \textit{Dok.~343: Zeta-Funktion des T$^4$/Z$_3$-Torus}, FFGFT-Korpus (Sept.\ 2026).
 \bibitem{P344} J.~Pascher, \textit{Dok.~344: Furey-Fermionen in GALG und FFGFT}, FFGFT-Korpus (Sept.\ 2026).
+\bibitem{P423} J.~Pascher, \textit{Dok.~423: Wo die Neutrinos sitzen}, FFGFT-Korpus (Dez.\ 2026).
 \bibitem{Furey2015} C.~Furey, \textit{Standard model physics from an algebra?}, Ph.D.\ Thesis, Waterloo 2015, arXiv:1611.09182.
 \end{thebibliography}

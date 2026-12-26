@@ -361,3 +361,4 @@
 | 420 | Gas und Galaxien — Der Durchflug im Bullet Cluster mit Gas, und eine Regel für alle Scheibengalaxien | [PDF](2/pdf/420_Gas_Galaxien_De.pdf) |
 | 421 | Die Massenlücke der starken Kraft — Was die Sicht der FFGFT an der Frage ändert | [PDF](2/pdf/421_Massenluecke_De.pdf) |
 | 422 | Vom Quark zum Proton — Was aus der Dreiheit folgt und was offen bleibt | [PDF](2/pdf/422_Quark_Proton_De.pdf) |
+| 423 | Wo die Neutrinos sitzen — Vier Orbits, vier Teilchensorten | [LaTeX](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_De.tex) |

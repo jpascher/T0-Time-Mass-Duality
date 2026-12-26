@@ -120,8 +120,8 @@ check("Verhältnisse m_h/M_Z = 11/8 (+0,15 %), m_t/M_Z = (11/8)^2 (-0,10 %)", ab
 check("sin^2 theta13 = (25 xi)^(2/3) = 0,0223", abs((25*xi) ** (2/3) - 0.02231) < 1e-5)
 s12, s13 = 0.307, 0.0220
 mee = abs((1 - s12) * (1 - s13) * mnu + s12 * (1 - s13) * m2)
-check("m_ee (Majorana nu1, nu2, Phasen 0) = 6,0 meV", abs(mee - 6.0) < 0.05, f"{mee:.2f}")
-check("m_ee destruktiv = 0,13 meV; Obergrenze 14,4 meV", abs(abs((1-s12)*(1-s13)*mnu - s12*(1-s13)*m2) - 0.13) < 0.01 and abs(mnu + m2 - 14.35) < 0.01)
+check("m_ee zweite Lesart (Majorana), ohne nu3, Phasen 0 = 6,0 meV", abs(mee - 6.0) < 0.05, f"{mee:.2f}")
+check("m_ee zweite Lesart mit allen drei Neutrinos in O1 (Dok. 423) = 7,1 meV", abs(mee + s13*m3 - 7.12) < 0.02, f"{mee + s13*m3:.2f}")
 
 print("\n6. g-2, elektroschwach (Dok. 158, 382, 372, 373, 323)")
 f = 1 / xi

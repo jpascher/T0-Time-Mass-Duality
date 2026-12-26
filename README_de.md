@@ -314,9 +314,10 @@ was Eingabe ist, was folgt, ist immer klar deklariert.
 | GF(27) in GALG: G(3) ohne GF(27) [B]; Ordnung-26-Elemente in G(6) [B]; Vakuum = Frobenius-Trennung [B] | [Dok. 341](2/pdf/341_GF27_GALG_FFGFT_De.pdf) |
 | Harmonische Primen {5,7,11,13} durch 3^k−1 erzwungen; p=13 einzige Primzahl mit ord=3 weltweit [B] | [Dok. 342](2/pdf/342_Faktorisierung_Harmonik_De.pdf) / [343](2/pdf/343_Zeta_Galois_FFGFT_De.pdf) |
 | ζ_{T⁴/Z₃}(s)=(1−3⁻ˢ)ζ(s); Euler-Faktor-Schwelle p*≈9,76 = 7-limit; ξ als Auflösungsboden [B] | [Dok. 343](2/pdf/343_Zeta_Galois_FFGFT_De.pdf) |
-| Ladungsquantisierung aus Legendre-Symbol mod 13; Q∈{0,±1/3,±2/3,±1} erzwungen [B] | [Dok. 346](2/pdf/346_Ladungsquantisierung_Galois_De.pdf) |
-| Gell-Mann-Nishijima Q=I₃+Y/2 aus jE7-Projektor und Legendre-Symbol [B] | [Dok. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_De.pdf) |
-| Kopplungsmatrix f₃×f₄ = Permutationsmatrix; f₁×f₃ Einträge 1/√2; 3 Generationen aus Frobenius [B] | [Dok. 348](2/pdf/348_Generationen_Orbits_De.pdf) |
+| Ladung aus Spur und Stufe der vier Orbits; Q∈{0,±1/3,±2/3,±1} erzwungen [B] | [Dok. 346](2/pdf/346_Ladungsquantisierung_Galois_De.pdf) |
+| Gell-Mann-Nishijima Q=I₃+Y/2 aus der Stufe des Orbits [B]; Y auch aus Anomaliefreiheit | [Dok. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_De.pdf) / [400](2/pdf/400_Hyperladung_Anomalie_De.pdf) |
+| Down-Quarks und geladene Leptonen koppeln Generation für Generation, Neutrinos und geladene Leptonen mit 1/√2; Dreierzyklus des Frobenius [B] | [Dok. 348](2/pdf/348_Generationen_Orbits_De.pdf) |
+| Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_De.tex) |
 | SI-Brücke: alle Konstanten aus ξ | [Dok. 013](2/pdf/013_T0_SI_De.pdf) |
 | E = mc² = E = m: Einheiten-Identität | [Dok. 077](2/pdf/077_E-mc2_De.pdf) |
 | Natürliche Einheiten, statisch und korrekturfrei | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_De.pdf) |
@@ -841,8 +842,8 @@ Prüfskript: `pruef_332_krueger_periodizitaet.py`.
 
 Konvergenz von FFGFT und Matzkes GALG auf dasselbe algebraische Objekt.
 Su[0] = Vss[0] exakt: Neutrino = Vakuumzustand des Clifford-Fock-Raums [B].
-N_k-Idempotente, Tripotente Vakua, jE7-Projektor. Satz H: Sektorpaarung
-k↦−k hat keinen Fixpunkt unter den primitiven Klassen → alle Neutrinos Dirac [B/S].
+N_k-Idempotente, Tripotente Vakua, jE7-Projektor. Satz H: Das Antiteilchen entsteht durch die
+Negation x ↦ −x, und die hat keinen Fixpunkt unter den primitiven Klassen → alle Neutrinos Dirac [B/S].
 nEXO (5–20 meV) entscheidet.
 Prüfskript: `pruef_344_furey_galg.py`.
 → [DE](2/pdf/344_Furey_GALG_FFGFT_De.pdf) · [EN](2/pdf/344_Furey_GALG_FFGFT_En.pdf)
@@ -858,31 +859,27 @@ vs. ξ^{p_i}), aber FFGFT erzwingt die Exponenten aus Galois-Gruppenordnungen [K
 
 ### Dok. 346 — Ladungsquantisierung aus GF(27)* (DE+EN, 7/6 S.)
 
-Zwei Galois-Eigenschaften klassifizieren alle SM-Fermionen ohne freie Parameter:
-(1) Quadratischer Rest mod 13 ↔ elektrisch neutral [B]; (2) N mod 3 ↔ Farbladung [B].
-Kombination: QR+Singlett = Neutrino; NQR+Singlett = geladenes Lepton; NQR+Triplett = Quark;
-QR+Triplett = verboten (kein farbiges neutrales Fermion). Legendre-Symbol (k/13)
-liefert Q ∈ {0,±1/3,±2/3,±1} aus der Algebra [B].
+Zwei Galois-Eigenschaften klassifizieren alle SM-Fermionen ohne freie Parameter. Jeder der vier Orbits hat eine Stufe
+N = 0, 1, 2, 3, den Logarithmus des Exponenten zur Basis 2; N/3 ist der Betrag der Ladung und N mod 3 die Farbklasse [B]. Die Spur gibt das Vorzeichen, und
+neutral ist, was Spur null hat [B]. Zusammen ergibt das Q ∈ {0,±1/3,±2/3,±1}. Der quadratische Rest mod 13 ist die Parität von N und trennt die beiden
+Partner der schwachen Dubletts. Welcher Orbit zu welchen Teilchen gehört, ist gesetzt: Neutrinos, Down-Quarks, Up-Quarks, geladene Leptonen (Dok. 423).
 Prüfskript: `pruef_346_ladungsquantisierung.py`.
 → [DE](2/pdf/346_Ladungsquantisierung_Galois_De.pdf) · [EN](2/pdf/346_Ladungsquantisierung_Galois_En.pdf)
 
 ### Dok. 347 — Gell-Mann-Nishijima aus der Galois-Struktur (DE+EN, 7/6 S.)
 
-Q = I₃ + Y/2 algebraisch hergeleitet [B]:
-Y = −1 + (4/3)·NQR aus Legendre-Symbol (Dok. 346); I₃ = ±1/2 aus jE7-Projektor (Dok. 344).
-Alle vier Fermionladungen {0, −1, +2/3, −1/3} exakt, kein freier Parameter.
-Satz E [S] aus Dok. 346 geschlossen. Offen: SU(2)_L-Chiralität (braucht Cl(6)-Brücke);
-CKM-Mischungswinkel (Permutationsmatrix [B], Winkel [S]).
+I₃ = ±1/2 folgt aus dem jE7-Projektor (Dok. 344) und auf den Orbits aus dem Restcharakter mod 13 [B]. Die Hyperladung Y folgt nicht aus diesem Bit allein,
+denn auf beiden Seiten stehen ein Lepton und ein Quark [B]. Sie folgt aus Anomaliefreiheit und Neutralität der Neutrinos (Dok. 400) und mit denselben
+Werten aus der Stufe des Orbits (Dok. 423) [B]. Alle vier Fermionladungen {0, −1, +2/3, −1/3} kommen exakt heraus. Offen sind die SU(2)_L-Chiralität, die
+eine Brücke zu Cl(6) braucht, und die CKM-Mischungswinkel [S].
 Prüfskript: `pruef_347_gell_mann.py`.
 → [DE](2/pdf/347_Gell_Mann_Nishijima_Galois_De.pdf) · [EN](2/pdf/347_Gell_Mann_Nishijima_Galois_En.pdf)
 
 ### Dok. 348 — Generationenstruktur und Kopplungsmatrix aus GF(27) (DE+EN, 7/6 S.)
 
-Nullstellen-Orbits der irreduziblen Polynome f₁–f₄ sind echte Frobenius-Orbits;
-drei Elemente = drei Generationen [B]. Spur-Bilinearform Tr_{GF(27)/GF(3)}(g^{k+j})
-gibt Kopplungsstruktur: f₃×f₄ (geladene Leptonen × Quarks) = Permutationsmatrix [B];
-Gen.2↔Gen.3-Tausch algebraisch erzwungen. f₁×f₃ (Neutrinos × geladene Leptonen):
-1/√2-Gewichte [B]; konsistent mit großen PMNS-Winkeln.
+Die Nullstellen-Orbits der irreduziblen Polynome f₁–f₄ sind echte Frobenius-Orbits mit je drei Elementen [B]; sie als drei Generationen zu lesen ist
+gesetzt. Die Spur-Bilinearform gibt die Kopplungen: f₃×f₄ (Down-Quarks × geladene Leptonen) ist diagonal, f₂×f₃ (Up- × Down-Quarks) ist zyklisch und
+in der Grundform ohne Mischung, f₁×f₄ (Neutrinos × geladene Leptonen) hat Gewichte 1/√2, passend zu den großen PMNS-Winkeln [B].
 CKM-Komplexität analysiert: CP-Phase δ_CP ≈ 68° nicht aus GF(27)* herleitbar
 (ℤ₃-Phasen geben 120°); als Phasenanker verwendbar (Status wie v = 246 GeV).
 Prüfskript: `pruef_348_ckm.py`.
@@ -927,22 +924,22 @@ Element des vierten Frobenius-Orbits in ℤ₁₃:
 
 - **Δm²_atm = 120·m_ν² = (11²−1)·m_ν² = 2.476×10⁻³ eV²** (Abw. 1.0 %) [K]
 - **Δm²_sol = (11/3)·m_ν² = (|ℤ₁₃|−2)/3·m_ν² = 7.565×10⁻⁵ eV²** (Abw. 0.46 %) [B]
-- Orbit₄ = 2⁻¹·Orbit₁ in ℤ₁₃ [B]; Orbit₃ {4,10,12} selbstinvers [B], als Majorana-Charakter
-  gelesen [S] (R183); Σ(Orbit₃) = 26 = |GF(27)*| [B]
-- Neutrinomassen (normale Hierarchie): m₁ = 4.54 meV, m₃ = 9.81 meV, m₂ = 49.96 meV;
+- Orbit₄ = 2⁻¹·Orbit₁ in ℤ₁₃ [B]; Σ(Orbit₃) = 26 = |GF(27)*| [B]. Die Orbits liefern hier die Zahlen;
+  als Teilchen sitzen alle drei Neutrinos in Orbit₁ (Dok. 423)
+- Neutrinomassen (normale Hierarchie): m₁ = 4.54 meV, m₂ = 9.81 meV, m₃ = 49.96 meV;
   Σmᵢ = 64.3 meV < 120 meV (Planck 2018) [K]
 - Kohärente Venting-Amplitude **p_vent = 5/24 = |A₅:A₄| / Kissing(D₄)**, algebraisch
   bewiesen via Branching-Rule ρ₄↓_A₄ = ρ₃^A₄ ⊕ ρ₁^A₄ [B]
 - SICC-Venting-Formel ≡ Standard-Oszillationsformel (kein freier Parameter) [K]
 - Mischungswinkel aus Orbit-2-Elementen: cos²(2π·2/13) ≈ sin²θ₁₂ (5.1 %),
   cos²(2π·5/13) ≈ sin²θ₂₃ (2.8 %) [K]
-- m_ee ≈ 7.1 meV < 36 meV (KamLAND-Zen) [K]
+- Doppelbetazerfall: Hauptlesart Dirac, m_ee = 0; zweite Lesart Majorana, m_ee ≈ 7.1 meV mit allen drei Neutrinos,
+  6.0 meV ohne ν₃ (KamLAND-Zen: < 28–122 meV) [S]
 
-**Falsifizierbare Vorhersagen:** (1) m₁=4.54, m₃=9.81, m₂=49.96 meV — testbar via
-CMB-S4, Euclid; (2) Δm²_atm/Δm²_sol = 32.73 (gemessen: 33.20); (3) Sterile Neutrinos
-(falls existent) sind Majorana mit m_min = 4·m_ν = 18.2 meV — testbar via IceCube,
-SBN (Fermilab), BEST.  
-Prüfskript: `pruef_340_neutrino_galois.py` (10/10 Assertions).  
+**Falsifizierbare Vorhersagen:** (1) m₁=4.54, m₂=9.81, m₃=49.96 meV — testbar via
+CMB-S4, Euclid; (2) Δm²_atm/Δm²_sol = 32.73 (gemessen: 33.20); (3) Für sterile Neutrinos ist in der
+Algebra kein Platz (Dok. 423).  
+Prüfskript: `pruef_340_neutrino_galois.py` (13/13 Assertions).  
 → [DE](2/pdf/340_Neutrino_Galois_De.pdf) · [EN](2/pdf/340_Neutrino_Galois_En.pdf)
 
 ### Dok. 341 — GF(27) in GALG: algebraische Brücke FFGFT↔GALG (DE+EN, je 14 S.)
