@@ -201,11 +201,22 @@ bicoherence test on 2469 Riemann zeros (Doc.~316, August 2026): coupling
 at prime powers ($b^2=0.76$--$0.85$), none at composites
 ($b^2=0.018$--$0.025$), contrast factor 30--50.
 
+The reason lies in the Euler product:
+\begin{equation}
+  \zeta(s) = \prod_p \frac{1}{1 - p^{-s}}, \qquad
+  \log \zeta(s) = \sum_{p,k} \frac{1}{k}\,p^{-ks}.
+\end{equation}
+Each prime stands on its own; there are no mixed terms between different
+primes. The dual length spectrum therefore contains only $k \ln p$ --
+logarithms of \emph{individual} primes.
+
 \subsection{What the grid parameter $\sigma$ achieves}
 
 \textbf{[X]} All $\sigma$ values have composite denominators and form
 mixed points without their own resonance line. Their function is that of
-a sampling grid.
+a sampling grid: they determine the steps in which the search space is
+traversed. That is an implementation choice, not a physical statement;
+different success rates between grid widths are sampling artefacts.
 
 \section{Topology: winding number instead of frequency ratio}
 
@@ -213,6 +224,11 @@ a sampling grid.
 decides, not $r$. Pure fifth: $W=0.5850$ (irrational) $\to$ open.
 Tempered: $W=7/12$ (rational) $\to$ closed after 12 steps. Closure is
 an artefact of rationalisation.
+
+\textbf{Consequence for resonance methods:} An undamped resonance on pure
+number ratios does not close by itself. Closed resonance points require a
+discrete, rationalised phase grid -- closure is an artefact of
+discretisation, not a property of arithmetic.
 
 \section{Structural scaling limit}
 
@@ -223,10 +239,31 @@ $N(\lambda)\sim C_d\lambda^{d/2}$; the arithmetic counting density as
 $N(T)\sim T\ln T$ -- not a power. A compact resonance space cannot carry
 a spectrum of density $T\ln T$.
 
+The arithmetic counting density of the Riemann zeros follows, by
+Riemann--von Mangoldt (proved),
+\begin{equation}
+  N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi} - \frac{T}{2\pi}
+  + \frac78 + O(1/T).
+\end{equation}
+$T\ln T$ is not a power: the local exponent
+$\mathrm{d}\ln N/\mathrm{d}\ln T = 1 + 1/(\ln(T/2\pi)-1)$ is never
+constant, whereas the Weyl law gives a fixed exponent $d/2$. Curvature,
+boundary and orbifold points change only lower orders.
+
+\textbf{Consequence for factorisation:} The failure of resonance-based
+methods at cryptographically relevant bit sizes is not merely a matter of
+floating-point accuracy but a structural limit: the number of
+distinguishable modes required grows faster than a finite resonance space
+can provide.
+
 \textbf{Delimitation.} This obstruction does not apply to Shor's
 algorithm. Shor seeks one period of one concrete number (finite task,
 $2n+3$ qubits). What limits Shor at large $n$ is the gate count
-($\sim n^3$) and error-correction overhead -- a \emph{resource limit}.
+($\sim n^3$) and error-correction overhead -- a \emph{resource limit}. Shor's algorithm falls into two parts: evaluating
+$f(x)=a^x \bmod n$ is classical arithmetic with a gate count that grows
+with the bit size; the subsequent quantum Fourier transform finds the
+period in the states already prepared. Theoretically the method reaches
+$O((\log n)^3)$; in practice state preparation is the limit.
 
 \subsection{The precision barrier}
 
@@ -263,6 +300,30 @@ a representation without generating new information. Measured on the
 Riemann zeros (Doc.~316): peaks at $\ln 2,\ln 3,\ln 5,\ln 7,\ln 11,
 \ln 13$ where information is present; no peaks at composite arguments.
 
+A spectral method can \emph{find} the period if it is present in the
+prepared data; it cannot \emph{generate} it. Obtaining the input data --
+modular exponentiation -- remains the limiting step.
+
+\section{Unit Check}
+
+The quantities of this document are numbers or ratios; only the
+resolution $\Delta f$ carries a unit.
+
+\begin{center}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lll}
+\toprule
+Formula & Natural units & SI \\
+\midrule
+$a^r \equiv 1 \pmod n$, $r\mid\lambda(n)$ & $1$ & $1$ \\
+$W=\log_2 r$ & $1$ & $1$ \\
+$N(T)\sim T\ln T$ & $1$ (count) & $1$ \\
+$\Delta f\approx f_0/n^2$ & $E$ ($[f_0]=E$) & Hz ($f_0$ in Hz) \\
+$\xi=4/30000$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
 \section{Balance}
 
 \begin{center}
@@ -284,11 +345,24 @@ Fourier transform generates information & \textbf{[X]} projection \\
 \end{tabular}
 \end{center}
 
+The key statement: the resonance description of period finding is correct,
+but its carriers are the primes. An adjustable search grid generates no
+resonances; it samples a search space. And the scaling limit is not
+technical but structural: a compact resonance space cannot carry the
+arithmetic density.
+
 \section{Verification}
 
 Scripts in \texttt{2/python/Shor\_Skripte/} (standard library,
 assertions, seed 20780458): \texttt{s1\_periodensuche.py},
 \texttt{s2\_grenzen.py}, \texttt{s3\_thermik\_zustandsraum.py}.
+\texttt{s1\_periodensuche.py} checks the correctness of period finding
+(seven semiprimes fully factorised), measures the scaling via the mean
+multiplicative order (growth exponent $0.95$, i.e.\ practically $O(n)$),
+factorises all $\sigma$ denominators and compares with trial division and
+Pollard~$\rho$. \texttt{s2\_grenzen.py} checks the Weyl obstruction against
+an equidistant register, the delimitation from Shor's task, the resource
+estimate for RSA sizes and the winding number.
 
 \section{Relation to the corpus}
 

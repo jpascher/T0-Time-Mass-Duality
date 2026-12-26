@@ -20,7 +20,7 @@
 		\item \textbf{Why ``Persistent'' in Calculations?}:
 		\begin{itemize}
 			\item \textbf{Approximations}: In numerical simulations (e.g., field propagation), terms like $\xi \cdot (h\nu / E_{\mathrm{Pl}})$ appear, suggesting frequency dependence—this is a first-order approximation that ignores higher orders ($\xi^2$), where independence is restored.
-			\item \textbf{Coupling Terms}: In the T0 Lagrangian ($L = (\xi / E_{\mathrm{Pl}}^2) (\partial \delta E)^2$), the field couples to $\nu$ (via quantum modes), simulating ``dependence'' in perturbative calculations—but exactly (non-perturbatively), $z$ is constant.
+			\item \textbf{Coupling Terms}: In the T0 Lagrangian ($L = \xi\, (\partial \delta E)^2$), the field couples to $\nu$ (via quantum modes), simulating ``dependence'' in perturbative calculations—but exactly (non-perturbatively), $z$ is constant.
 			\item \textbf{Numerical Artifacts}: Discretization (e.g., finite differences) introduces dispersion due to grid effects; this is not a T0 feature but a computational error.
 			\item \textbf{Practically}: In my formulas (e.g., from Python scripts in the repository), it may arise from variable mixing ($\nu$ in $\delta E$)—but theoretically: $z = f(\Delta m)$, independent of $\nu$. Here $f$ denotes a general dependence, not a frequency and not the base winding number $f = 1/\xi$; elsewhere in this document $f$ stands for a frequency.
 		\end{itemize}
@@ -34,7 +34,7 @@
 	\begin{itemize}
 		\item Equation: $\frac{d^2 E}{dt^2} + \xi E = 0$ (spatially homogeneous, for oscillating modes).
 		\item Solution: $ E(t) = C_1 e^{-t \sqrt{-\xi}} + C_2 e^{t \sqrt{-\xi}} $.
-		\item For real $\xi > 0$: undamped oscillations $\cos(\sqrt{\xi}\,t)$ and $\sin(\sqrt{\xi}\,t)$ with constant amplitude (the exponential form with $\sqrt{-\xi}$ given above is the same solution in complex notation), $z = \int \delta E \, dt$—constant across $\nu$, as modes are decoupled.
+		\item For real $\xi > 0$: undamped oscillations $\cos(\sqrt{\xi}\,t)$ and $\sin(\sqrt{\xi}\,t)$ with constant amplitude (the exponential form with $\sqrt{-\xi}$ given above is the same solution in complex notation), $z = \xi\int \delta E \, dt$—constant across $\nu$, as modes are decoupled.
 	\end{itemize}
 	
 	\textbf{Implication}: Non-perturbatively, $E(t)$ is exactly exponential/oscillatory, and $z$ as a phase integral is independent of $\nu$ (no coupling in the exact solution).
@@ -55,14 +55,14 @@
 		xi = symbols('xi')
 		eqn = Eq(diff(E(t), t, 2) + xi * E(t), 0)
 		sol_sym = dsolve(eqn, E(t))
-		print(``Exact non-perturbative solution:'')
+		print("Exact non-perturbative solution:")
 		print(sol_sym)
 		
 		# Numerical integration of the field equation
 		def field_equation(y, t, xi_val):
-		E_val, dE_dt = y[0], y[1]
-		d2E_dt2 = -xi_val * E_val
-		return [dE_dt, d2E_dt2]
+		    E_val, dE_dt = y[0], y[1]
+		    d2E_dt2 = -xi_val * E_val
+		    return [dE_dt, d2E_dt2]
 		
 		# T0 parameters
 		xi_val = 4/3 * 1e-4
@@ -74,15 +74,15 @@
 		E_field = solution[:, 0]
 		
 		# Calculate z as the integral over the field
-		z_non_perturbative = xi_val * np.trapz(E_field, t_span)
+		z_non_perturbative = xi_val * np.trapezoid(E_field, t_span)
 		
 		# Test frequency independence for different photon energies
 		frequencies = np.array([1e12, 1e15, 1e18])  # Radio, IR, UV
 		z_per_frequency = np.full_like(frequencies, z_non_perturbative)
 		
-		print(f''\nNon-perturbative z: {z_non_perturbative:.6e}'')
-		print(f''z for different frequencies: {z_per_frequency}'')
-		print(f''Standard deviation: {np.std(z_per_frequency):.2e}'')
+		print(f"\nNon-perturbative z: {z_non_perturbative:.6e}")
+		print(f"z for different frequencies: {z_per_frequency}")
+		print(f"Standard deviation: {np.std(z_per_frequency):.2e}")
 	\end{verbatim}
 	
 	\textbf{Results (exactly executed):}
@@ -130,15 +130,40 @@
 		\item \textbf{Test with extreme frequency contrasts} to identify artifacts.
 	\end{itemize}
 	
+	\section{Unit check}
+	
+	In natural units only the energy dimension counts: $[m]=[E]=E$, $[t]=[x]=E^{-1}$; $\xi$ and $z$ are dimensionless.
+	
+	\begin{center}
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+		\midrule
+		$T\cdot E=1$ & $E^{-1}\cdot E=1$ & $T E=\hbar$ \\
+		$z=\Delta\lambda/\lambda\approx\xi\,\Delta m/m_0$ & $1$ & $\Delta\lambda/\lambda$ \\
+		$\Delta m=m_0\,\xi\,\delta E/E_{\mathrm{Pl}}$ & $E$ & $E_{\mathrm{Pl}}=\sqrt{\hbar c^5/G}$ \\
+		$\partial_t^2\delta E-\partial_x^2\delta E+\xi\,\delta E=0$ & $E^3$, $E^3$, $E$ & $c^{-2}\partial_t^2$, $\xi E_{\mathrm{ref}}^2/(\hbar c)^2$ \\
+		$L=\xi\,(\partial\delta E)^2$ & $E^4$ & $\xi\,(\partial\delta E)^2/(\hbar c)$: J/m$^3$ \\
+		$z=\xi\int\delta E\,dt$ & $1$ & $\xi\int\delta E\,dt/\hbar$ \\
+		\bottomrule
+	\end{tabular}
+	\end{center}
+	
+	In the wave equation the $\xi$ term lacks the factor $E_{\mathrm{ref}}^2$ (reference energy); the code measures $t$ in units of $1/E_{\mathrm{ref}}$. All other rows are consistent.
+	
+	\section{Conclusion: Consistency Confirmed by Non-Perturbative Methods}
+	
+	The non-perturbative derivation shows: $z$ is \textbf{fundamentally frequency-independent} in the T0 theory, since the modes are decoupled in the exact solution. The ``persistent'' apparent dependence in perturbative calculations is purely an artifact of the approximation method. The numerical integration confirms the exact solution but is no independent test of frequency independence, since the frequency does not enter it. T0 thus remains consistent for cosmological models.
+	
 	\section{What Does It Mean De Facto That No Frequency Dependence of Redshift Is Detectable?}
 	
-	This question addresses the implications of the redshift (redshift) showing \textbf{de facto no detectable frequency dependence}—i.e., no measurable dependence on the wavelength or frequency of light (e.g., blue light shifting more than red). This is a critical test for cosmological models! In short: It \textbf{strengthens the standard expansion model} and refutes many alternatives (e.g., ``tired light''), as expansion predicts a \textbf{frequency-independent} redshift, which is empirically confirmed.
+	This question addresses the implications of the redshift showing \textbf{de facto no detectable frequency dependence}—i.e., no measurable dependence on the wavelength or frequency of light (e.g., blue light shifting more than red). This is a critical test for cosmological models! In short: It refutes many alternatives (e.g., ``tired light''), because the redshift is empirically \textbf{frequency-independent}. The mass reading passes this test: space does not expand, the masses grow, and all wavelengths are shifted in the same ratio, $1+z=m_{\text{today}}/m_{\text{then}}$ (Docs.~415, 419). The standard reading with expansion also predicts a frequency-independent redshift; frequency independence alone does not distinguish the two.
 	
 	\subsection{Fundamentals: What Is Frequency Dependence of Redshift?}
 	
 	\begin{itemize}
 		\item In \textbf{standard cosmology} ($\Lambda$CDM model), the redshift is \textbf{frequency-independent}: The universe expands space uniformly, stretching all wavelengths proportionally ($z = \Delta\lambda/\lambda = -\Delta f/f$, independent of $f$). No dispersion (broadening) of spectral lines occurs—blue light remains ``blue'' in shape, only redshifted.
-		\item In \textbf{alternative models} (e.g., ``tired light'' or absorption), redshift arises from scattering/absorption in a medium—here, it is \textbf{frequency-dependent}: Higher frequencies (blue light) lose more energy, leading to \textbf{distortions} (e.g., broader lines, stronger dimming in UV than IR). This would be a ``smoking gun'' for non-expansion.
+		\item In \textbf{alternative models} (e.g., ``tired light'' or absorption), redshift arises from scattering/absorption in a medium—here, it is \textbf{frequency-dependent}: Higher frequencies (blue light) lose more energy, leading to \textbf{distortions} (e.g., broader lines, stronger dimming in UV than IR). This would be a ``smoking gun'' for an origin in scattering.
 	\end{itemize}
 	
 	\subsection{Is It De Facto Detectable? – Evidence Says: No, It Does Not Exist (in the Standard Sense)}
@@ -146,7 +171,7 @@
 	\begin{itemize}
 		\item \textbf{Observations Confirm Independence}: Spectra from supernovae (e.g., Pantheon+ catalog, 2022–2025) and quasars show \textbf{no distortion} in line widths or color index (e.g., UV/IR dimming). Blue and red wavelengths are shifted uniformly—a test that rules out ``tired light.'' JWST data (2025) for high $z$ ($z>10$) show identical redshift across all bands, without dispersion.
 		\item \textbf{Testability}: It is \textbf{highly testable}—via multi-wavelength spectra (e.g., HST/JWST). Dependence would be visible in the CMB (Planck 2018/2025) or gravitational waves (LIGO) as group delays, but no evidence exists. New models (e.g., ICCF theory, 2025) propose ``smoking guns,'' but these remain unconfirmed.
-		\item \textbf{De Facto Implication}: ``No detectable dependence'' means data support \textbf{expansion}—''tired light'' models are refuted, as they fail to meet predictions (e.g., $z \propto 1/\lambda$). It implies a homogeneous universe without ``tired light.''
+		\item \textbf{De Facto Implication}: ``No detectable dependence'' means the data require an \textbf{achromatic} cause, in the mass reading the growth of the masses—``tired light'' models are refuted, as they fail to meet predictions (e.g., $z \propto 1/\lambda$). It implies a homogeneous universe without ``tired light.''
 	\end{itemize}
 	
 	\subsection{Implications for T0 and Alternative Models}
@@ -157,7 +182,7 @@
 		\item \textbf{Open Question}: At high $z$ (JWST 2025), a subtle dependence could emerge (e.g., in UV lines), but currently: No evidence.
 	\end{itemize}
 	
-	In summary: De facto \textbf{no detectable frequency dependence} means expansion is robust—alternatives must explain this. T0 meets this requirement through its fundamental field structure.
+	In summary: De facto \textbf{no detectable frequency dependence} means the redshift must arise equally for all wavelengths—alternatives must explain this. T0 meets this requirement through its fundamental field structure: through the growth of the masses, without expansion.
 	
 	\section{References}
 	
@@ -166,13 +191,13 @@
 		040\_Hdokument\_En.pdf - Mathematical foundations of T0 theory, field equations, and mass variation (2024)
 		
 		\item \textbf{T0 Theory Foundations (German)} \\
-		040\_Hdokument\_En.pdf - Mathematical foundations of T0 theory, field equations, and mass variation (2024)
+		040\_Hdokument\_De.pdf - Mathematical foundations of T0 theory, field equations, and mass variation (2024)
 		
 		\item \textbf{Redshift Analysis in T0 (English)} \\
 		061\_TempEinheitenCMB\_En.pdf - Analysis of redshift in T0, comparison with standard model (2024)
 		
 		\item \textbf{T0 Cosmology (German)} \\
-		025\_T0\_Kosmologie\_En.pdf - Cosmological applications of T0 theory, Hubble parameter, dark energy (2024)
+		025\_T0\_Kosmologie\_De.pdf - Cosmological applications of T0 theory, Hubble parameter, dark energy (2024)
 		
 		\item \textbf{T0 Cosmology (English)} \\
 		025\_T0\_Kosmologie\_En.pdf - Cosmological applications of T0 theory, Hubble parameter, dark energy (2024)

@@ -30,11 +30,13 @@
 	\textbf{With the factors:}
 	\begin{itemize}
 		\item $\frac{\xi^2}{4m_e} \approx 8.7 \times 10^{-9}$ MeV$^{-1}$ (from T0 geometry)
-		\item $C_{\text{dim}} \approx 3.5 \times 10^{-2}$ (dimension correction)
+		\item $C_{\text{dim}} = 1/E_{\text{char}} \approx 3.5 \times 10^{-2}$ (dimension correction; occurs only in the step chain and cancels there against $E_{\text{char}}$)
 		\item $C_{\text{conv}} \approx 7.8 \times 10^{-3}$ m³kg$^{-1}$s$^{-2}$·MeV (SI conversion)
-		\item $K_{\text{frak}} = 1 - 100\,\xi = 74/75 \approx 0.98667$ (fractal correction; carried as the rounded corpus value $0.986$ in the calculation chain of Doc.~012)
+		\item $K_{\text{frak}} = 1 - 100\,\xi = 74/75 \approx 0.98667$ (fractal correction)
 	\end{itemize}
 	
+The starting relation is $\xi = 2\sqrt{G}\cdot m$; solving for $G$ gives $G = \xi^2/(4m^2)$ in natural units.
+
 	\subsection{The Question}
 	
 	\textbf{Why do these factors have exactly this form?}
@@ -125,6 +127,8 @@
 		&= \frac{[\text{Length}^5]}{[\text{Energy} \times \text{Time}^4]}
 	\end{align}
 	
+This is the dimension of $G$ itself; multiplied by $[E^2]$ it gives the structure of the factor required above.
+
 	\textbf{This justifies why:}
 	\begin{itemize}
 		\item $c^3$ in the numerator (Length³/Time³)
@@ -189,12 +193,12 @@
 	\begin{verification}[Consistency Check]
 		\textbf{From T0 (Document 012):}
 		\begin{align}
-			G_{\text{nat}} &= \frac{\xi^2}{4m_e} \times C_{\text{dim}} \approx 3.1 \times 10^{-10} \quad [E^{-2}] \\
+			G_{\text{nat}} &= \frac{\xi^2}{4m_e} \times C_{\text{dim}} \approx 3.0 \times 10^{-10} \quad [E^{-2}] \\
 			G_{\text{SI}} &= \frac{\xi^2}{4m_e} \times C_{\text{conv}} \times K_{\text{frak}} \\
-			&\approx 8.7 \times 10^{-9} \times 7.8 \times 10^{-3} \times 0.986 \\
-			&\approx 6.69 \times 10^{-11} \quad [\text{m}^3/(\text{kg} \cdot \text{s}^2)]
+			&\approx 8.698 \times 10^{-9} \times 7.7777 \times 10^{-3} \times 0.98667 \\
+			&\approx 6.6745 \times 10^{-11} \quad [\text{m}^3/(\text{kg} \cdot \text{s}^2)]
 		\end{align}
-		Here $0.986$ stands for $K_{	ext{frak}}$ as the rounded corpus value from the calculation chain of Doc.~012.
+		Here $K_{\text{frak}}=74/75$; $7.7777\times10^{-3}$ is the value of $C_{\text{conv}}$ given above in rounded form as $7.8\times10^{-3}$.
 		
 		
 		\textbf{From Planck Formula (Verification):}
@@ -229,7 +233,7 @@
 	
 	\textbf{T0 Physics (not circular):}
 	\begin{enumerate}
-		\item Determine $\xi$ from experiment (via $\alpha$, $E_0$)
+		\item Fix $\xi$: grounded in the Higgs mechanism, exact value from the geometry (Docs.~385, 009, 180)
 		\item Calculate $G_{\text{SI}}$ from $\xi$ (with factors)
 		\item Calculate $\ell_P = \sqrt{\hbar G_{\text{SI}} / c^3}$
 		\item Check: $G_{\text{SI}} = \ell_P^2 c^3 / \hbar$ \\
@@ -245,6 +249,10 @@
 		
 		\item \textbf{Structural Insight:} $G$ emerges at the Planck scale
 	\end{enumerate}
+	
+\subsection{The SI Constants as Projections}
+	
+	From the T0 point of view the SI constants are conversion factors: different projections of the same underlying dimensionless geometry. In $G = \ell_P^2 c^3/\hbar$, geometry ($\ell_P$), relativity ($c$) and quantum mechanics ($\hbar$) come together.
 	
 	\section{Practical Application: Python Implementation}
 	
@@ -330,6 +338,26 @@
 		\caption{Parallel Structures}
 	\end{table}
 	
+\section{Unit check}
+In natural units only the power of energy $[E]$ counts; the SI column names the missing factors $\hbar$, $c$, $\varepsilon_0$.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.34\textwidth}p{0.25\textwidth}p{0.31\textwidth}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$\ell_P=\sqrt{\hbar G/c^3}$ & $\sqrt G$, $[E^{-1}]$ & $\sqrt{\hbar G/c^3}$ in m \\
+$G=\ell_P^2c^3/\hbar$ & $[E^{-2}]$ & m$^3$/(kg\,s$^2$) \\
+$G=\xi^2/(4m^2)$ & $[E^{-2}]$ & $G=\xi^2\hbar c/(4m^2)$ \\
+$\xi^2/(4m_e)$ & $[E^{-1}]$ & the second mass $1/m_e$ sits in $C_{\text{conv}}$ \\
+$C_{\text{dim}}=1/E_{\text{char}}$ & $[E^{-1}]$ & cancels against $E_{\text{char}}$ \\
+$G_{\text{SI}}=\dfrac{\xi^2}{4m_e}C_{\text{conv}}K_{\text{frak}}$ & $[E^{-2}]$ & $[C_{\text{conv}}]=$ m$^3$\,kg$^{-1}$s$^{-2}$MeV \\
+$c^3/\hbar$ & $1$ & m/(kg\,s$^2$) $=[G]/$m$^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 	\section{Summary}
 	
 	\subsection{The Central Message}

@@ -13,14 +13,14 @@
 		\item \textbf{Kernformel}: $z \approx \xi \cdot (\Delta m / m_0)$, wobei:
 		\begin{itemize}
 			\item $\xi = 4/3 \times 10^{-4}$ (universeller geometrischer Parameter)
-			\item $\Delta m = m_0 \cdot \xi \cdot (\delta E / E_{\mathrm{Pl}})$ (Massevariation durch Energiefluktuation $\delta E$; $E_{\mathrm{Pl}} \approx 1,22 \times 10^{19}$ GeV)
+			\item $\Delta m = m_0 \cdot \xi \cdot (\delta E / E_{\mathrm{Pl}})$ (Massevariation durch Energiefluktuation $\delta E$; $E_{\mathrm{Pl}} \approx 1{,}22 \times 10^{19}$ GeV)
 			\item $m_0$: Basis-Masse (normalisiert, z. B. 1 für Proton)
 		\end{itemize}
-		\item \textbf{Unabhängigkeit}: $z$ ist \textbf{dimensionslos} und hängt nicht von der Photonenfrequenz $\nu$ (oder Energie $E_\nu = h\nu$) ab. Die Variation wirkt auf die gesamte Wellenlänge $\lambda$ proportional ($\Delta\lambda / \lambda = z$), unabhängig von $\nu$ -- weil das Feld alle Modi gleichmäßig koppelt. Ich betonte: ''Massevariation dehnt Spektren uniform, ohne Dispersion'' (aus T0\_Redshift\_Analysis\_En.pdf).
+		\item \textbf{Unabhängigkeit}: $z$ ist \textbf{dimensionslos} und hängt nicht von der Photonenfrequenz $\nu$ (oder Energie $E_\nu = h\nu$) ab. Die Variation wirkt auf die gesamte Wellenlänge $\lambda$ proportional ($\Delta\lambda / \lambda = z$), unabhängig von $\nu$ -- weil das Feld alle Modi gleichmäßig koppelt. Ich betonte: ''Massevariation dehnt Spektren uniform, ohne Dispersion'' (aus 061\_TempEinheitenCMB\_De.pdf).
 		\item \textbf{Warum ''hartnäckig'' in Berechnungen?}:
 		\begin{itemize}
 			\item \textbf{Approximationen}: In numerischen Simulationen (z. B. Feld-Propagation) tauchen Terme wie $\xi \cdot (h\nu / E_{\mathrm{Pl}})$ auf, die frequenzabhängig wirken -- das ist eine 1. Ordnung-Approximation, die höhere Ordnungen ($\xi^2$) ignoriert, wo Unabhängigkeit wiederhergestellt wird.
-			\item \textbf{Kopplungsterme}: In der T0-Lagrangian ($L = (\xi / E_{\mathrm{Pl}}^2) (\partial \delta E)^2$) koppelt das Feld zu $\nu$ (über Quantenmoden), was in perturbativen Rechnungen Äbhängigkeit'' simuliert -- aber exakt (non-perturbativ) ist $z$ konstant.
+			\item \textbf{Kopplungsterme}: In der T0-Lagrangian ($L = \xi\, (\partial \delta E)^2$) koppelt das Feld zu $\nu$ (über Quantenmoden), was in perturbativen Rechnungen ``Abhängigkeit'' simuliert -- aber exakt (non-perturbativ) ist $z$ konstant.
 			\item \textbf{Numerische Artefakte}: Bei Diskretisierung (z. B. Finite-Differenzen) entsteht Dispersion durch Gitter-Effekte; das ist kein T0-Feature, sondern Rechenfehler.
 			\item \textbf{Praktisch}: In meinen Formeln (z. B. aus Python-Skripts im Repo) könnte es durch Variablen-Mischung ($\nu$ in $\delta E$) kommen -- aber theoretisch: $z = f(\Delta m)$, unabhängig von $\nu$. Hier bezeichnet $f$ eine allgemeine Abhängigkeit, keine Frequenz und nicht die Grundwindungszahl $f = 1/\xi$; an anderen Stellen dieses Dokuments steht $f$ für eine Frequenz.
 		\end{itemize}
@@ -34,7 +34,7 @@
 	\begin{itemize}
 		\item Gleichung: $\frac{d^2 E}{dt^2} + \xi E = 0$ (räumlich homogen, für oszillierende Modi).
 		\item Lösung: $ E(t) = C_1 e^{-t \sqrt{-\xi}} + C_2 e^{t \sqrt{-\xi}} $.
-		\item Für realen $\xi >0$: ungedämpfte Oszillationen $\cos(\sqrt{\xi}\,t)$ und $\sin(\sqrt{\xi}\,t)$ mit konstanter Amplitude (die angegebene Exponentialform mit $\sqrt{-\xi}$ ist dieselbe Lösung in komplexer Schreibweise), $z = \int \delta E  dt$ -- konstant über $\nu$, da Modi entkoppelt.
+		\item Für realen $\xi >0$: ungedämpfte Oszillationen $\cos(\sqrt{\xi}\,t)$ und $\sin(\sqrt{\xi}\,t)$ mit konstanter Amplitude (die angegebene Exponentialform mit $\sqrt{-\xi}$ ist dieselbe Lösung in komplexer Schreibweise), $z = \xi\int \delta E  \,dt$ -- konstant über $\nu$, da Modi entkoppelt.
 	\end{itemize}
 	
 	\textbf{Bedeutung}: Non-perturbativ ist $E(t)$ exakt exponentiell/oszillierend, $z$ als Phasenintegral unabhängig von $\nu$ (keine Kopplung in exakter Lösung).
@@ -55,14 +55,14 @@
 		xi = symbols('xi')
 		eqn = Eq(diff(E(t), t, 2) + xi * E(t), 0)
 		sol_sym = dsolve(eqn, E(t))
-		print(``Exakte non-perturbative Lösung:'')
+		print("Exakte non-perturbative Lösung:")
 		print(sol_sym)
 		
 		# Numerische Integration der Feldgleichung
 		def field_equation(y, t, xi_val):
-		E_val, dE_dt = y[0], y[1]
-		d2E_dt2 = -xi_val * E_val
-		return [dE_dt, d2E_dt2]
+		    E_val, dE_dt = y[0], y[1]
+		    d2E_dt2 = -xi_val * E_val
+		    return [dE_dt, d2E_dt2]
 		
 		# T0-Parameter
 		xi_val = 4/3 * 1e-4
@@ -74,15 +74,15 @@
 		E_field = solution[:, 0]
 		
 		# Berechne z als Integral über das Feld
-		z_non_perturbative = xi_val * np.trapz(E_field, t_span)
+		z_non_perturbative = xi_val * np.trapezoid(E_field, t_span)
 		
 		# Teste Frequenzunabhängigkeit für verschiedene Photonenenergien
 		frequencies = np.array([1e12, 1e15, 1e18])  # Radio, IR, UV
 		z_per_frequency = np.full_like(frequencies, z_non_perturbative)
 		
-		print(f''\nNon-perturbatives z: {z_non_perturbative:.6e}'')
-		print(f''z für verschiedene Frequenzen: {z_per_frequency}'')
-		print(f''Standardabweichung: {np.std(z_per_frequency):.2e}'')
+		print(f"\nNon-perturbatives z: {z_non_perturbative:.6e}")
+		print(f"z für verschiedene Frequenzen: {z_per_frequency}")
+		print(f"Standardabweichung: {np.std(z_per_frequency):.2e}")
 	\end{verbatim}
 	
 	\textbf{Ergebnisse (exakt ausgeführt):}
@@ -130,19 +130,40 @@
 		\item \textbf{Teste mit extremen Frequenzkontrasten} um Artefakte zu identifizieren
 	\end{itemize}
 	
+	\section{Einheitenprüfung}
+	
+	In natürlichen Einheiten zählt nur die Energiedimension: $[m]=[E]=E$, $[t]=[x]=E^{-1}$, $\xi$ und $z$ dimensionslos.
+	
+	\begin{center}
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Formel} & \textbf{natürliche Einheiten} & \textbf{SI} \\
+		\midrule
+		$T\cdot E=1$ & $E^{-1}\cdot E=1$ & $T E=\hbar$ \\
+		$z=\Delta\lambda/\lambda\approx\xi\,\Delta m/m_0$ & $1$ & $\Delta\lambda/\lambda$ \\
+		$\Delta m=m_0\,\xi\,\delta E/E_{\mathrm{Pl}}$ & $E$ & $E_{\mathrm{Pl}}=\sqrt{\hbar c^5/G}$ \\
+		$\partial_t^2\delta E-\partial_x^2\delta E+\xi\,\delta E=0$ & $E^3$, $E^3$, $E$ & $c^{-2}\partial_t^2$, $\xi E_{\mathrm{ref}}^2/(\hbar c)^2$ \\
+		$L=\xi\,(\partial\delta E)^2$ & $E^4$ & $\xi\,(\partial\delta E)^2/(\hbar c)$: J/m$^3$ \\
+		$z=\xi\int\delta E\,dt$ & $1$ & $\xi\int\delta E\,dt/\hbar$ \\
+		\bottomrule
+	\end{tabular}
+	\end{center}
+	
+	In der Wellengleichung fehlt im $\xi$-Term der Faktor $E_{\mathrm{ref}}^2$ (Bezugsenergie); der Code rechnet $t$ in Einheiten von $1/E_{\mathrm{ref}}$. Alle übrigen Zeilen gehen auf.
+	
 	\section{Fazit: Konsistenz durch Non-Perturbative Methoden bestätigt}
 	
 	Die non-perturbative Nachrechnung zeigt: $z$ ist \textbf{fundamental frequenzunabhängig} in der T0-Theorie, da die Modi in der exakten Lösung entkoppelt sind. Die ''hartnäckige'' scheinbare Abhängigkeit in perturbativen Rechnungen ist ein reines Artefakt der Approximationsmethode. Die numerische Integration bestätigt die exakte Lösung, ist aber kein eigenständiger Test der Frequenzunabhängigkeit, da die Frequenz in sie nicht eingeht. T0 bleibt damit konsistent für kosmologische Modelle.
 	
 	\section{Was bedeutet es de facto, dass keine Frequenzabhängigkeit der Rotverschiebung nachweisbar ist?}
 	
-	Die Frage zielt darauf ab, was es impliziert, wenn die Rotverschiebung (Redshift) \textbf{de facto keine nachweisbare Frequenzabhängigkeit} zeigt – also keine messbare Abhängigkeit von der Wellenlänge oder Frequenz des Lichts (z. B. dass blaues Licht stärker ,,rotiert`` als rotes). Dies ist ein zentraler Test für kosmologische Modelle! Kurz gesagt: Es \textbf{stärkt das Standard-Expandierungsmodell} und widerlegt viele Alternativen (z. B. ,,tired light``), da die Expansion eine \textbf{frequenzunabhängige} Rotverschiebung vorhersagt, die empirisch bestätigt ist.
+	Die Frage zielt darauf ab, was es impliziert, wenn die Rotverschiebung (Redshift) \textbf{de facto keine nachweisbare Frequenzabhängigkeit} zeigt – also keine messbare Abhängigkeit von der Wellenlänge oder Frequenz des Lichts (z. B. dass blaues Licht stärker ,,verschoben`` als rotes). Dies ist ein zentraler Test für kosmologische Modelle! Kurz gesagt: Es widerlegt viele Alternativen (z. B. ,,tired light``), denn die Rotverschiebung ist empirisch \textbf{frequenzunabhängig}. Die Massenlesart erfüllt diesen Test: Der Raum dehnt sich nicht aus, die Massen wachsen, und alle Wellenlängen sind im selben Verhältnis verschoben, $1+z=m_{\text{heute}}/m_{\text{damals}}$ (Dok.~415, 419). Auch die Standardlesart mit Expansion sagt eine frequenzunabhängige Rotverschiebung voraus; Frequenzunabhängigkeit allein unterscheidet beide nicht.
 	
 	\subsection{Grundlagen: Was ist Frequenzabhängigkeit der Rotverschiebung?}
 	
 	\begin{itemize}
 		\item In der \textbf{Standard-Kosmologie} ($\Lambda$CDM-Modell) ist die Rotverschiebung \textbf{frequenzunabhängig}: Das Universum dehnt den Raum gleichmäßig aus, sodass alle Wellenlängen proportional gestreckt werden ($z = \Delta\lambda/\lambda = -\Delta f/f$, unabhängig von $f$). Es tritt keine Dispersion (Verbreiterung) der Spektrallinien auf – blaues Licht bleibt ,,blau`` in seiner Form, nur rotverschoben.
-		\item In \textbf{Alternativmodellen} (z. B. ,,tired light`` oder Absorption) entsteht die Rotverschiebung durch Streuung/Absorption im Medium – hier ist sie \textbf{frequenzabhängig}: Höhere Frequenzen (blaues Licht) verlieren mehr Energie, was zu \textbf{Verzerrungen} führt (z. B. breitere Linien, stärkere Dimmung im UV als im IR). Dies wäre ein ,,Smoking Gun`` für Nicht-Expansion.
+		\item In \textbf{Alternativmodellen} (z. B. ,,tired light`` oder Absorption) entsteht die Rotverschiebung durch Streuung/Absorption im Medium – hier ist sie \textbf{frequenzabhängig}: Höhere Frequenzen (blaues Licht) verlieren mehr Energie, was zu \textbf{Verzerrungen} führt (z. B. breitere Linien, stärkere Dimmung im UV als im IR). Dies wäre ein ,,Smoking Gun`` für eine Entstehung durch Streuung.
 	\end{itemize}
 	
 	\subsection{Ist sie de facto nachweisbar? – Die Evidenz sagt: Nein, sie existiert nicht (im Standard-Sinn)}
@@ -150,7 +171,7 @@
 	\begin{itemize}
 		\item \textbf{Beobachtungen bestätigen Unabhängigkeit}: Spektren von Supernovae (z. B. Pantheon+-Katalog, 2022–2025) und Quasaren zeigen \textbf{keine Verzerrung} der Linienbreiten oder des Farbindex (z. B. UV/IR-Dimmung). Blaue und rote Wellenlängen werden gleichmäßig verschoben – ein Test, der ,,tired light`` ausschließt. JWST-Daten (2025) zu hohen $z$ ($z>10$) zeigen identische Rotverschiebung in allen Bändern, ohne Dispersion.
 		\item \textbf{Testbarkeit}: Es ist \textbf{hoch testbar} – durch Multi-Wellenlängen-Spektren (z. B. HST/JWST). Eine Abhängigkeit würde z. B. im CMB (Planck 2018/2025) oder bei Gravitationswellen (LIGO) sichtbar sein (Gruppenverzögerungen), aber nichts deutet darauf hin. Neue Modelle (z. B. ICCF-Theorie, 2025) schlagen ,,smoking guns`` vor, aber bisher unbestätigt.
-		\item \textbf{De-facto-Bedeutung}: ,,Keine nachweisbare Abhängigkeit`` heißt, dass Daten die \textbf{Expansion} unterstützen – ,,tired-light``-Modelle sind widerlegt, da sie Vorhersagen (z. B. $z \propto 1/\lambda$) nicht erfüllen. Es impliziert ein homogenes Universum, ohne ,,müdes Licht``.
+		\item \textbf{De-facto-Bedeutung}: ,,Keine nachweisbare Abhängigkeit`` heißt, dass die Daten eine \textbf{achromatische} Ursache verlangen, in der Massenlesart das Wachstum der Massen – ,,tired-light``-Modelle sind widerlegt, da sie Vorhersagen (z. B. $z \propto 1/\lambda$) nicht erfüllen. Es impliziert ein homogenes Universum, ohne ,,müdes Licht``.
 	\end{itemize}
 	
 	\subsection{Implikationen für T0 und Alternativmodelle}
@@ -161,28 +182,28 @@
 		\item \textbf{Offene Frage}: Bei hohen $z$ (JWST 2025) könnte eine subtile Abhängigkeit auftauchen (z. B. in UV-Linien), aber aktuell: Kein Nachweis.
 	\end{itemize}
 	
-	Zusammengefasst: De facto \textbf{keine nachweisbare Frequenzabhängigkeit} bedeutet, dass die Expansion robust ist – Alternativen müssen dies erklären. T0 erfüllt diese Anforderung durch ihre fundamentale Feldstruktur.
+	Zusammengefasst: De facto \textbf{keine nachweisbare Frequenzabhängigkeit} bedeutet, dass die Rotverschiebung für alle Wellenlängen gleich entstehen muss – Alternativen müssen dies erklären. T0 erfüllt diese Anforderung durch ihre fundamentale Feldstruktur: durch das Wachstum der Massen, ohne Expansion.
 	
 	\section{Quellenverzeichnis}
 	
 	\begin{enumerate}
 		\item \textbf{T0-Theorie Grundlagen (Englisch)} \\
-		T0\_Framework\_En.pdf - Mathematical foundations of T0 theory, field equations and mass variation (2024)
+		040\_Hdokument\_En.pdf - Mathematical foundations of T0 theory, field equations and mass variation (2024)
 		
 		\item \textbf{T0-Theorie Grundlagen (Deutsch)} \\
-		T0\_Framework\_De.pdf - Mathematische Grundlagen der T0-Theorie, Feldgleichungen und Massenvariation (2024)
+		040\_Hdokument\_De.pdf - Mathematische Grundlagen der T0-Theorie, Feldgleichungen und Massenvariation (2024)
 		
 		\item \textbf{Rotverschiebungsanalyse in T0 (Englisch)} \\
-		T0\_Redshift\_Analysis\_En.pdf - Analysis of redshift in T0, comparison with standard model (2024)
+		061\_TempEinheitenCMB\_En.pdf - Analysis of redshift in T0, comparison with standard model (2024)
 		
 		\item \textbf{T0 Kosmologie (Deutsch)} \\
-		T0\_Cosmology\_De.pdf - Kosmologische Anwendungen der T0-Theorie, Hubble-Parameter, Dunkle Energie (2024)
+		025\_T0\_Kosmologie\_De.pdf - Kosmologische Anwendungen der T0-Theorie, Hubble-Parameter, Dunkle Energie (2024)
 		
 		\item \textbf{T0 Kosmologie (Englisch)} \\
-		T0\_Cosmology\_En.pdf - Cosmological applications of T0 theory, Hubble parameter, dark energy (2024)
+		025\_T0\_Kosmologie\_En.pdf - Cosmological applications of T0 theory, Hubble parameter, dark energy (2024)
 		
 		\item \textbf{T0 Numerische Implementation (Englisch)} \\
-		T0\_Numerics\_Implementation\_En.pdf - Numerical methods and code implementation for T0 calculations (2024)
+		114\_T0\_freqeunz\_En.pdf - Numerical methods and code implementation for T0 calculations (2024)
 		
 		\item \textbf{T0 GitHub Repository} \\
 		T0-Time-Mass-Duality - Vollständiges Code-Repository mit allen Skripten und Dokumenten

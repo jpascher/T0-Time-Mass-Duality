@@ -20,7 +20,7 @@ import numpy as np
 np.random.seed(20780458)
 r2 = np.sqrt(2.0); TWO_PI = 2*np.pi
 p = np.array([3/2, 1.0, 2/3])            # Lepton-Exponenten (Dok 203), geom. Folge Verh. 2/3
-K_frak = 0.986                           # fraktale Konstante (Dok 203, Z.174)
+K_frak = 74/75                            # fraktale Konstante 1 - 100 xi (Dok. 133, 203)
 
 print("="*74)
 print("BINDET DER FIXPUNKT theta / die Brechungsstaerke? (radial vs Winkel)")

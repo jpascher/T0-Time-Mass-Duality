@@ -1,5 +1,5 @@
 # Updated 1 Oct 2026: charged leptons labelled NQR (O4), Y = -1 open; gray = nu_R in the Dirac case (per Doc. 340/R108 needed at least for nu3) instead of "absent; Dirac" (cf. Doc. 356, 346).
-# Updated 1 Oct 2026: outer ring per orbit table of Doc. 346 (O1 = nu, O3 = anti-nu [QR]; O4 = e, mu, tau, O2 = quarks [NQR]); title/footer: charge quantisation [B] (Doc. 346), hypercharge of the charged leptons open [S] (Doc. 190, R146) instead of "all quantum numbers algebraically forced" (cf. Doc. 356, 346).
+# Updated 1 Oct 2026: outer ring per orbit table of Doc. 346 (O1 = nu_1, O3 = nu_2 [QR]; O4 = e, mu, tau, O2 = quarks [NQR]); title/footer: charge quantisation [B] (Doc. 346), hypercharge of the charged leptons open [S] (Doc. 190, R146) instead of "all quantum numbers algebraically forced" (cf. Doc. 356, 346).
 # Updated 1 Oct 2026: down quarks d, s, b no longer coloured as O2 (orbit table of Doc. 346 assigns O2 only to u, c, t), own neutral colour: NQR (Doc. 346 Thm. B), orbit not assigned [S] (cf. Doc. 356, 346).
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.pdfgen import canvas
@@ -114,7 +114,7 @@ ROW1 = H-118; ROW2 = H-248; ROW3 = H-398; ROW4 = H-508
 # Title
 c.setFont("Helvetica-Bold", 11); c.setFillColorRGB(0,0,0)
 c.drawCentredString(LBL_W+FW/2, H-12,
-    "Standard Model Particles from GF(27)* — charge quantisation [B], Y of charged leptons open [S]")
+    "Standard Model Particles from GF(27)* — charge quantisation [B], Y=-1 from anomaly freedom [B]")
 c.setFont("Helvetica", 9)
 c.drawCentredString(LBL_W+FW/2, H-24,
     "FFGFT · J. Pascher 2026 · Doc. 346/347/348/349")
@@ -128,7 +128,7 @@ def rlabel(y, lines):
     for i,l in enumerate(lines): c.drawString(4, y-i*11, l)
 
 rlabel(ROW1+8,  ["Neutrinos","(QR)"])
-rlabel(ROW2+8,  ["Charged","leptons","(NQR, O4)","Y=-1 open"])
+rlabel(ROW2+8,  ["Charged","leptons","(NQR, O4)","Y=-1 (Doc.400)"])
 rlabel(ROW3+8,  ["Up quarks","(NQR)"])
 rlabel(ROW4+8,  ["Down","quarks","(NQR)"])
 
@@ -139,8 +139,8 @@ for col in range(3):
     dublett_box(cx-R-PAD, ROW4-R-PAD, cx+R+PAD, ROW3+R+PAD)
 
 c.setFont("Helvetica", 8); c.setFillColorRGB(0.65,0.10,0.10)
-c.drawCentredString(LBL_W+FW/2, ROW1+R+PAD+6, "SU(2)L-doublet = Sd-sector [B] Doc.349")
-c.drawCentredString(LBL_W+FW/2, ROW3+R+PAD+6, "SU(2)L-doublet = Sd-sector [B] Doc.349")
+c.drawCentredString(LBL_W+FW/2, ROW1+R+PAD+6, "SU(2)L-doublet = Sd-sector [S] Doc.349")
+c.drawCentredString(LBL_W+FW/2, ROW3+R+PAD+6, "SU(2)L-doublet = Sd-sector [S] Doc.349")
 
 # Particles
 # (col, row, sym, Q, YL, YR, orbit_col, gen3, nu_right, color_ring)
@@ -226,21 +226,21 @@ c.setFillColorRGB(0,0,0); c.setFont("Helvetica-Bold",12)
 c.drawCentredString(HX+HW/2,HY+HH/2+1,"H0")
 c.setFont("Helvetica",7); c.setFillColorRGB(0.2,0.2,0.2)
 c.drawString(RX,HY-9,"Q=0")
-c.drawString(RX,HY-19,"T~.m=1 replaces Higgs (Doc.019)  Exp. established [X]")
+c.drawString(RX,HY-19,"Higgs = projection of T~.m=1  Exp. established [X]")
 
 # Legend
 entries = [
     ("hdr",None,      "Outer ring = Galois orbit:"),
     ("dot",BLUE_DARK, "O1: neutrinos (blue) [QR]"),
-    ("txt",None,      "O3: antineutrinos [QR], not shown"),
+    ("txt",None,      "O3: ν2 [QR], not shown"),
     ("dot",BLUE_MID,  "O4: charged leptons (light blue) [NQR]"),
     ("dot",GREEN_DARK,"O2: up quarks u, c, t [NQR]"),
     ("dot",DOWN_NQR,  "d, s, b: NQR (Doc. 346 Thm. B),"),
     ("txt",None,      "    orbit not assigned [S]"),
     ("hdr",None,      "Middle ring = chirality:"),
-    ("dot",PURPLE,    "Left violet = Sd = left-h. [B]"),
-    ("dot",ORANGE,    "Right orange = Su = right-h. [B]"),
-    ("dot",GRAY,      "Gray = νR in Dirac case (at least ν3) [S]"),
+    ("dot",PURPLE,    "Left violet = Sd = left-h. [S]"),
+    ("dot",ORANGE,    "Right orange = Su = right-h. [S]"),
+    ("dot",GRAY,      "Gray = νR in Dirac case (main reading) [S]"),
     ("hdr",None,      "Colour ring (quarks only):"),
     ("rgb",None,      "r/g/b = colour charge [B] Doc.346"),
     ("rdash",None,    "Red dashed = SU(2)L doublet"),
@@ -286,5 +286,5 @@ for i,(typ,col,txt) in enumerate(entries):
 
 c.setFont("Helvetica",6.5); c.setFillColorRGB(0.4,0.4,0.4)
 c.drawCentredString(W/2,10,
-    "Charge quantisation from GF(27)* [B] (Doc. 346); hypercharge of the charged leptons open [S] (Doc. 190, R146) · FFGFT J. Pascher 2026")
+    "Charge quantisation from GF(27)* [B] (Doc. 346); Y=-1 from anomaly freedom [B] (Doc. 400) · FFGFT J. Pascher 2026")
 c.save(); print(f"OK: {OUT}")

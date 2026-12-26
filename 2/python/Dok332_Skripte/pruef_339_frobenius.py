@@ -80,9 +80,9 @@ print("ALLE 6 ASSERTIONS BESTANDEN")
 print("=" * 65)
 print(f"""
 Physikalische Interpretation (Status [K]):
-  Fixpunkte {{+1,-1}} = Z2 = massiver Sektor (Teilchen/Antiteilchen)
+  Fixpunkte {{+1,-1}} = Z2 = massiver Sektor (Teilchen/Antiteilchen, x -> -x [SETZUNG])
   8 Dreier-Orbits    = 8 Gluonen (masseloser Sektor, SU(3)-adjungiert)
-  Photon (U(1))      = ausserhalb GF(27)*, nicht in dieser Struktur
+  Photon (U(1))      = GF(3)*, dieselbe Menge wie die Fixpunkte; Zuordnung offen [S]
 
 Offene Fragen:
   - Explizite Darstellungsabbildung Orbit -> Gluon-Farbe noch nicht gesichert

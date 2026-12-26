@@ -108,9 +108,9 @@ check("G-Rest aus Anker m_e ist algebraisch das Doppelte des E_P-Restes (G ~ E_P
       abs(Ga/G_codata - (EP/EPa)**2) < 1e-12, f"E_P {(EPa/EP-1)*100:+.2f} %, G {(Ga/G_codata-1)*100:+.2f} %")
 check("Elektronrest der Kette -1,32 % entspricht -99 xi (Nähe zu 100 xi hängt am angepassten Faktor 10)",
       abs(chain['e']/100/xi + 98.9) < 0.3, f"{chain['e']/100/xi:.1f} xi")
-C_chain = Ga/(xi**2/(4*me)*0.986)
-check("C_conv aus der Kette 7,58e-3 gegen Korpuswert 7,783e-3: Unterschied 2,6 % (angepasst, R141)",
-      abs(C_chain-7.58e-3) < 0.01e-3 and abs(7.783e-3/C_chain-1-0.0268) < 0.002, f"{C_chain:.4e}")
+C_chain = Ga/(xi**2/(4*me)*K_rule)
+check("C_conv aus der Kette 7,57e-3 gegen Korpuswert 7,7777e-3: Unterschied 2,7 % (G: -2,6 %; angepasst, R141)",
+      abs(C_chain-7.57e-3) < 0.005e-3 and abs(7.7777e-3/C_chain-1-0.027) < 0.001, f"{C_chain:.4e}")
 check("G-Formel: 0,986 statt 74/75 macht 0,068 %", abs((K_rule/0.986-1)*100 - 0.068) < 0.001, f"{(K_rule/0.986-1)*100:.3f} %")
 
 print("\n4. Andere Größen unter demselben Namen")

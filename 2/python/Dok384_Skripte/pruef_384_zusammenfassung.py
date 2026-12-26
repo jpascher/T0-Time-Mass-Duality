@@ -71,7 +71,7 @@ L0 = xi * lP
 check("L0 = xi l_P = 2,155e-39 m", abs(L0 - 2.155e-39) < 0.001e-39, f"{L0:.4e}")
 check("tau0 = xi t_P = 7,19e-48 s", abs(xi * tP - 7.19e-48) < 0.01e-48)
 check("E_P/xi = 9,16e22 GeV", abs(EP / 1e3 / xi - 9.16e22) < 0.01e22)
-check("Ketten-C_conv = 7,58e-3", abs(7.783e-3 * G_anchor / G_cod - 7.58e-3) < 0.01e-3, f"{7.783e-3*G_anchor/G_cod:.4e}")
+check("Ketten-C_conv = 7,57e-3", abs(7.7777e-3 * G_anchor / G_cod - 7.57e-3) < 0.005e-3, f"{7.7777e-3*G_anchor/G_cod:.4e}")
 
 print("\n3. Zeitstruktur (Dok. 295, 306, 381)")
 xs = [xi]
@@ -181,7 +181,7 @@ check("Koide mit PDG 2024 (1776,93): Q - 2/3 = -0,017 xi", abs((Q24 - 2/3) / xi 
 check("Dm2_atm gegen 2,500e-3 (Dok. 340): -1,0 %", abs(rel(120 * (mnu*1e-3)**2, 2.500e-3) + 0.96) < 0.05)
 check("Formabstand |(1-100xi) - (1-xi)^100| = 8,8e-5", abs(abs((1 - 100*xi) - (1 - xi)**100) - 8.76e-5) < 0.01e-5)
 check("Lücke gepoolt 2 sqrt2 - 2,7244 = 0,104", abs(2*math.sqrt(2) - 2.7244 - 0.104) < 0.001)
-check("G mit 74/75 statt 0,986: +0,07 %", abs((74/75) / 0.986 * (1 + 0.000036) - 1 - 0.0007) < 0.0001)
+check("G mit 74/75 und C_conv = 7,7777e-3: +0,003 %", abs(((4/3e4)**2/(4*0.511)*7.7777e-3*74/75/6.6743e-11 - 1)*100 - 0.003) < 0.001)
 check("alpha^-1 = 7500 (74/75)/54 = 3700/27", abs(7500 * (74/75) / 54 - 3700/27) < 1e-9)
 
 print("\n11. Higgs-Prüfung von xi (Dok. 354, 320)")

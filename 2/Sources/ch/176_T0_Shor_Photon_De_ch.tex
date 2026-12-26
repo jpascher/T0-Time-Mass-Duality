@@ -52,7 +52,8 @@ Zur Vermeidung von Verwechslungen unterscheidet dieses Dokument strikt:
   \item \textbf{Geometrischer Raum:} $\xi = 4/30000 \approx 1{,}333\times10^{-4}$
     -- der Strukturparameter der FFGFT. Fest, nicht einstellbar.
   \item \textbf{Algebraischer Raum:} $\xi_{\text{Higgs}} \approx
-    1{,}038\times10^{-5}$ -- Feldkorrektur im Vakuumerwartungswert.
+    1{,}038\times10^{-5}$ -- Feldkorrektur im Vakuumerwartungswert
+    (in älteren Fassungen geführt; kein eigener zweiter Parameter, siehe Dok.~174).
   \item \textbf{Zahlentheoretischer Raum} $\mathbb{Z}/N\mathbb{Z}$:
     \emph{kein} universeller Parameter. Die Periode $r$ wird durch
     $\mathrm{lcm}(p-1,q-1)$ bestimmt -- eine individuelle arithmetische
@@ -60,6 +61,8 @@ Zur Vermeidung von Verwechslungen unterscheidet dieses Dokument strikt:
 \end{enumerate}
 Die Faktorisierung lebt ausschließlich im dritten Raum. Weder $\xi$ noch
 $\xi_{\text{Higgs}}$ haben dort eine Funktion.
+$\xi$ ist aus dem Higgs-Mechanismus begründet ($1{,}30\cdot10^{-4}$, Dok.~385); den
+genauen Wert $4/30000$ legt die Geometrie fest (Dok.~009, 180).
 \end{keyresult}
 
 \section{Die Aufbereitung}
@@ -91,7 +94,8 @@ Algorithmus~\cite{BSI2023, Padho2026}. Sie macht etwa
 etwa 5\,\% ausmacht~\cite{Padho2026}.
 
 \begin{keyresult}[Die Aufbereitung ist ein arithmetisches Problem]
-Die Aufbereitung ist ein klassischer Prozess, spezifiziert als
+Ein Verfahren, das sie zu umgehen verspricht, verschiebt den Aufwand, statt ihn zu
+beseitigen. Die Aufbereitung ist ein klassischer Prozess, spezifiziert als
 $(a,1) \rightarrow (a, x^a \bmod N)$~\cite{Shor1997, IACR2014}.
 Die modulare Exponentiation ist der \textbf{Flaschenhals} des
 Algorithmus und macht rund 95\,\% der Gatterkosten
@@ -99,6 +103,11 @@ aus~\cite{BSI2023, Padho2026}.
 \end{keyresult}
 
 \subsection{Die Kosten der Aufbereitung}
+
+\textbf{[K]} Die modulare Exponentiation ist eine \emph{klassische, deterministische}
+Funktion. Ihre Auswertung enthält keine quantenmechanische Komponente: Auf einem
+Quantenrechner läuft sie als reversibler klassischer Schaltkreis, in einem
+optischen Aufbau wird sie als räumliche oder spektrale Struktur aufgeprägt.
 
 Die modulare Exponentiation ist in \emph{jeder Technologie} gleich
 aufwändig. Die Implementierung in Quantenschaltkreisen ist aufgrund
@@ -123,6 +132,12 @@ Klassische Tabelle & $2^n$ Werte & $10^{617}$ Werte \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+Der Quantenschaltkreis ist unter den Varianten, die nicht jeden Funktionswert einzeln
+tragen, die billigste bekannte: Er kodiert die Rechenregel statt der Werte und braucht
+daher nur polynomialen Aufwand ($8{,}6\cdot10^{9}$ Gatter für RSA-2048). Eine optische
+Maske müsste jeden Funktionswert einzeln tragen -- für RSA-2048 mehr Elemente, als das
+beobachtbare Universum Atome hat ($10^{80}$).
 
 \subsection{Was die Superposition dabei leistet}
 
@@ -316,9 +331,33 @@ Vergleich mehrerer Werte. Die Fouriertransformation macht diesen
 Vergleich physikalisch -- durch Interferenz löscht sich alles aus
 außer den Frequenzen $k/r$, und aus wenigen Messungen folgt $r$ per
 Kettenbruchentwicklung.
+Ein Qubit-Register liefert bei jeder Messung ein einzelnes probabilistisches Ergebnis -- die
+Periode erscheint erst durch Mittelwertbildung über viele Läufe; ein optisches
+Interferenzsystem zeigt das vollständige Intensitätsmuster in einem Lauf als physikalische Größe.
 
 \section{Photonische Realisierung}
 \label{sec:photonik}
+
+\subsection{MZI-Netze}
+
+Ein Mach-Zehnder-Interferometer realisiert Phasendrehungen
+\begin{equation}
+  \Delta\phi = \frac{2\pi jk}{n},
+\end{equation}
+die genau den Twiddle-Faktoren der diskreten Fouriertransformation entsprechen. Ein Netz
+solcher Interferometer führt die Fouriertransformation als direkte Wellenoperation aus.
+Die Twiddle-Faktoren $e^{2\pi i jk/n}$ erscheinen als Phasenbeziehungen zwischen den Pfaden, die
+Strahlteiler mischen Wellenpaare wie die Butterfly-Operationen der schnellen Fouriertransformation
+(Cooley--Tukey): Zwei Eingangswellen werden gemischt, mit dem Twiddle-Faktor multipliziert und auf
+zwei Ausgänge verteilt. Vertraute Entsprechungen sind die \emph{Linse}, die in der Zeit, die das
+Licht zum Durchlaufen braucht, eine optische Fouriertransformation ausführt, und das
+\emph{Gitterspektrometer}, das Licht durch physikalische Interferenz in seine Frequenzkomponenten
+zerlegt. Ein solches System berechnet die Transformation nicht, es \emph{ist} eine -- wie eine
+Linse keine Fouriertransformation berechnet, sondern ausführt.
+
+\textbf{[B]} Die Fouriertransformation ist daher kein Alleinstellungsmerkmal des Quantenrechners.
+Sie ist eine Wellenoperation, die optisch, akustisch oder elektronisch realisierbar ist. Der
+Unterschied liegt in der Zustandsaufbereitung, nicht in der Transformation.
 
 \subsection{Der thermische Vorteil optischer Realisierung}
 
@@ -338,7 +377,7 @@ Supraleitendes Qubit & $5{,}0\cdot10^{9}$ & $300$ & $8{,}0\cdot10^{-4}$
 Supraleitendes Qubit & $5{,}0\cdot10^{9}$ & $0{,}020$ & $12{,}0$
   & $6{,}2\cdot10^{-6}$ \\
 Photon 1550\,nm & $1{,}93\cdot10^{14}$ & $300$ & $30{,}9$
-  & $3{,}7\cdot10^{-14}$ \\
+  & $3{,}9\cdot10^{-14}$ \\
 Photon 600\,nm & $5{,}0\cdot10^{14}$ & $300$ & $80{,}0$
   & $1{,}8\cdot10^{-35}$ \\
 \bottomrule
@@ -360,7 +399,9 @@ $10$--$25$~kW im Dauerbetrieb, ein optisches Netz nichts.
 Der thermische Vorteil folgt direkt aus $h\nu/k_BT$ und ist der
 stärkste bekannte Vorteil photonischer gegenüber supraleitender
 Realisierung. Er betrifft \emph{Infrastruktur} -- Kühlung, Energie,
-Baugröße --, nicht die Rechenmächtigkeit.
+Baugröße --, nicht die Rechenmächtigkeit. Beide Realisierungen können im Prinzip dieselben
+Algorithmen ausführen; die Photonik hat eigene Schwierigkeiten (deterministische
+Zwei-Photonen-Gatter, Photonenverlust als dominanter Fehlerkanal).
 \end{keyresult}
 
 \subsection{Woher die exponentielle Dimension kommt}
@@ -383,8 +424,11 @@ $m$ ununterscheidbare Photonen in $n$ Moden & $\binom{n+m-1}{m}$ \\
 
 25 Photonen in 50 Moden ergeben $3{,}5\cdot10^{19}$. Der Sprung kommt
 aus der \emph{Tensorproduktstruktur}, nicht aus dem Trägermedium.
-Photonische Quantenrechner existieren (KLM-Schema, messungsbasierte
-Verfahren).
+Ein einzelnes Photon in einem MZI-Netz realisiert dieselbe $n$-dimensionale Unitäre wie
+eine klassische Welle -- klassisch simulierbar. Erst mit mehreren ununterscheidbaren Photonen
+wächst die Dimension exponentiell. Photonische Quantenrechner existieren (KLM-Schema,
+messungsbasierte Verfahren); ein Gegensatz „Optik gegen Quantenrechner“ stellte eine Technologie
+gegen ein Rechenmodell.
 
 \subsection{Was den Rechenvorteil trägt -- offene Frage}
 
@@ -392,11 +436,24 @@ Verfahren).
 Schaltkreis aus ausschließlich Clifford-Gattern ($H$, $S$, CNOT) ist
 klassisch in Polynomzeit simulierbar, unabhängig von der erzeugten
 Verschränkung. Verschränkung allein trägt den Rechenvorteil nicht.
+Der GHZ-Zustand $(\ket{0\cdots0} + \ket{1\cdots1})/\sqrt2$ ist maximal verschränkt und
+entsteht aus $H$ und $n-1$ CNOT -- bei $1000$ Qubits genügen rund $2\cdot10^{6}$ Bit für
+die vollständige klassische Beschreibung.
+
+Weitere Gegenbeispiele: DQC1 zeigt einen vermuteten Vorteil bei fast verschwindender
+Verschränkung; Boson-Sampling beruht auf Ununterscheidbarkeit und Permanenten. Jozsa und
+Linden (2003) zeigen, dass Verschränkung für exponentiellen Vorteil bei reinen Zuständen
+\emph{notwendig} ist -- über die Hinlänglichkeit sagt der Satz nichts.
 
 Diskutiert werden Kontextualität, Nicht-Stabilisiertheit
 (``Magie'') und die Interferenzstruktur selbst; keiner dieser
 Kandidaten ist als alleiniger Träger etabliert. Dieses Dokument benennt
 die Frage als offen.
+
+\textbf{Was daraus für die Faktorisierung folgt.} Die optische Realisierung löst das
+Problem nicht: Der begrenzende Schritt ist die Aufbereitung -- die Auswertung von
+$a^x \bmod N$ über alle $x$ --, und die ist Arithmetik. Ein Netz kann eine aufbereitete
+Superposition umformen; es kann keine erzeugen.
 
 \subsection{Topologische Einschränkung}
 
@@ -425,15 +482,22 @@ kompakten Mannigfaltigkeit nach $N(\lambda) \sim C_d\lambda^{d/2}$.
 Arithmetische Zähldichten wachsen dagegen wie $N(T) \sim T\ln T$
 (Riemann-von Mangoldt). Das ist keine Potenz.
 
+\textbf{Folge:} Ein endlicher Zustandsraum kann ein solches Spektrum grundsätzlich nicht
+vollständig tragen -- höchstens einen Anfangsabschnitt. Unendliche Spektren dieser Dichte
+verlangten einen \emph{entrollten Dilatationsbereich} (Dok.~315, 316), keinen kompakten
+Resonanzraum.
+
 \begin{keyresult}[Wichtige Abgrenzung]
 Diese Obstruktion trifft \textbf{nicht} Shors Algorithmus. Shor sucht
 \emph{eine} Periode \emph{einer konkreten} Zahl $N$ -- eine endliche
 Aufgabe, für die ein Register mit $2n+3$ Qubits ausreicht.
 
 Was Shor bei großen $N$ limitiert: Gatterzahl $\sim n^3$ und
-Fehlerkorrektur-Overhead. Für RSA-2048: etwa $4099$ logische Qubits,
+Fehlerkorrektur-Overhead (rund $10^3$ physikalische je logisches Qubit). Für RSA-2048: etwa $4099$ logische Qubits,
 $8{,}6\times10^9$ Gatter, $4{,}1\times10^6$ physikalische Qubits.
-Das ist eine \emph{Ressourcengrenze}, nicht eine strukturelle.
+Das ist eine \emph{Ressourcengrenze}, im Prinzip durch bessere Hardware überwindbar, anders als
+eine strukturelle. Die Weyl-Obstruktion betrifft die vollständige Darstellung \emph{unendlicher}
+arithmetischer Spektren; sie gegen Shor ins Feld zu führen, überdehnt sie.
 \end{keyresult}
 
 \subsection{Primzahlen als Generatoren}
@@ -443,6 +507,10 @@ Bikohärenztest an 2469 Riemann-Nullstellen (Dok.~316) zeigt
 Phasenkopplung genau bei Primzahlpotenzen ($b^2 = 0{,}76$--$0{,}85$)
 und keine bei zusammengesetzten Zahlen ($b^2 = 0{,}018$--$0{,}025$).
 
+Das physikalische Gegenstück ist die Obertonreihe: In $n f_0$ bringen genau die Primzahlordnungen
+neue Klangfarben ein; $4 = 2\cdot2$, $6 = 2\cdot3$, $9 = 3\cdot3$ sind Kombinationen schon
+vorhandener Achsen.
+
 \section{Einordnung des Quantenrechners}
 
 \textbf{[K]} Shors Algorithmus faktorisiert auf Quantenhardware
@@ -451,13 +519,39 @@ spezifisches Problem.
 
 \begin{itemize}
   \item \textbf{[X]} \emph{Allgemeiner exponentieller Quantenvorteil:}
-    nicht nachgewiesen.
+    nicht nachgewiesen. Shor ist ein Einzelfall, kein Beleg für einen allgemeinen Vorteil.
   \item \textbf{[X]} \emph{Vorteil liegt in der FT:} Diese ist eine
     Wellenoperation, in der Optik sogar schneller realisierbar. Der
     Flaschenhals ist die Aufbereitung.
   \item \textbf{[X]} \emph{Weyl limitiert Shor:} Shor löst eine
     endliche Aufgabe; Weyl gilt für unendliche Spektren.
 \end{itemize}
+
+Der Kern: Eine Periode auszulesen ist ein spektroskopisches Messproblem an aufbereiteten
+Wellenfeldern. Die Messung findet, was aufbereitet wurde; die Aufbereitung ist der teure Teil.
+
+\section{Einheitenprüfung}
+\label{sec:einheitenpruefung}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Formel} & \textbf{natürliche Einheiten} & \textbf{SI} \\
+\midrule
+$\bar n = 1/(e^{h\nu/k_BT}-1)$ & $\nu/T$: $E/E=1$ & $h\nu/(k_BT)$: J/J $=1$ \\[4pt]
+$\Delta\phi = 2\pi jk/n$ & 1 & 1 \\[4pt]
+$N(\lambda)\sim C_d\lambda^{d/2}$, $N(T)\sim T\ln T$ & Zähldichten: 1 & 1 \\[4pt]
+$W=\log_2 r$ & 1 & 1 \\[4pt]
+Carnot: $T_{\text{warm}}/T_{\text{kalt}}-1\approx3\cdot10^{4}$ & $E/E$: 1 & K/K: 1 \\[4pt]
+$f(x)=a^x \bmod N$ & ganze Zahlen: 1 & 1 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+Mit $\hbar=c=k_B=\varepsilon_0=1$ ist $h\nu=2\pi\nu$ eine Energie und $T$ eine Energie; in SI stellt
+$h/k_B$ die Verbindung zwischen Frequenz und Temperatur her. Alle Formeln gehen dimensional auf.
 
 \section{Bilanz}
 
@@ -466,6 +560,9 @@ spezifisches Problem.
 \toprule
 Aussage & Status \\
 \midrule
+QFT ist eine Interferenzoperation, erzeugt keine neue Information & \textbf{[K]} gemessen \\
+Windungszahl entscheidet über den Schluss der Bahn & \textbf{[K]} \\
+Primzahlen tragen die Resonanzstruktur & \textbf{[K]} Bikohärenz gemessen \\
 Aufbereitung ist ein arithmetisches Problem & \textbf{[K]} \\
 Aufbereitung ist der Flaschenhals (95\,\% der Gatterkosten) & \textbf{[K]} \\
 Quanten-Aufbereitung ist teurer als klassische & \textbf{[K]} \\
@@ -476,12 +573,18 @@ Optische FT ist extrem schnell (Pikosekunden, TBit/s) & \textbf{[K]} \\
 Optik thermodynamisch privilegiert & \textbf{[K]} $h\nu/k_BT$ \\
 Exponentielle Dimension aus dem Medium & \textbf{[X]} Tensorstruktur \\
 Verschränkung trägt den Rechenvorteil & \textbf{[X]} Gottesman-Knill \\
+Endlicher Raum trägt unendliches $T\ln T$-Spektrum & \textbf{[X]} Weyl \\
 Weyl-Obstruktion limitiert Shor & \textbf{[X]} Ressourcengrenze \\
 Allgemeiner Quantenvorteil & \textbf{[X]} nicht nachgewiesen \\
 $\xi$ hat Funktion in $\mathbb{Z}/N\mathbb{Z}$ & \textbf{[X]} getrennte Räume \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\textbf{Der tragende Satz.} Die Fouriertransformation ist eine Projektion -- sie findet Struktur,
+erzeugt sie aber nicht. Das gilt gleichermaßen für die klassische FFT, die optische Realisierung und
+die QFT. Die Faktorisierung lebt im Raum $\mathbb{Z}/N\mathbb{Z}$, wo die Geometrieparameter der FFGFT
+keine Funktion haben.
 
 \section{Bezug zum Korpus}
 
@@ -497,7 +600,8 @@ Die Aussagen dieses Dokuments sind durch drei Skripte reproduzierbar
 
 \begin{itemize}
   \item \texttt{s1\_periodensuche.py} -- Korrektheit der Periodenfindung,
-    Skalierungsmessung, Primfaktorzerlegung der $\sigma$-Nenner,
+    Skalierungsmessung (gemessener Wachstumsexponent der mittleren Ordnung $0{,}95$, also
+    effektiv $O(N)$), Primfaktorzerlegung der $\sigma$-Nenner,
     Verfahrensvergleich.
   \item \texttt{s2\_grenzen.py} -- Weyl-Obstruktion, Abgrenzung von
     Shors Aufgabe, Ressourcenabschätzung, Windungszahl-Probe.

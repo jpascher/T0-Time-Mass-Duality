@@ -1,5 +1,5 @@
 # Aktualisiert am 1.10.2026: geladene Leptonen als NQR (O4) beschriftet, Y = -1 offen; Grau = nu_R im Dirac-Fall (nach Dok. 340/R108 mind. fuer nu3 noetig) statt "absent; Dirac" (vgl. Dok. 356, 346).
-# Aktualisiert am 1.10.2026: Aussenring nach Orbit-Tabelle Dok. 346 (O1 = nu, O3 = Anti-nu [QR]; O4 = e, mu, tau, O2 = Quarks [NQR]); Titel/Fusszeile: Ladungsquantisierung [B] (Dok. 346), Hyperladung der geladenen Leptonen offen [S] (Dok. 190, R146) statt "alle Quantenzahlen algebraisch erzwungen" (vgl. Dok. 356, 346).
+# Aktualisiert am 1.10.2026: Aussenring nach Orbit-Tabelle Dok. 346 (O1 = nu_1, O3 = nu_2 [QR]; O4 = e, mu, tau, O2 = Quarks [NQR]); Titel/Fusszeile: Ladungsquantisierung [B] (Dok. 346), Hyperladung der geladenen Leptonen offen [S] (Dok. 190, R146) statt "alle Quantenzahlen algebraisch erzwungen" (vgl. Dok. 356, 346).
 # Aktualisiert am 1.10.2026: Down-Quarks d, s, b nicht mehr als O2 gefaerbt (Orbit-Tabelle Dok. 346 ordnet O2 nur u, c, t zu), eigene neutrale Farbe: NQR (Dok. 346 Satz B), Orbit nicht zugeordnet [S] (vgl. Dok. 356, 346).
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.pdfgen import canvas
@@ -114,7 +114,7 @@ ROW1 = H-118; ROW2 = H-248; ROW3 = H-398; ROW4 = H-508
 # Titel
 c.setFont("Helvetica-Bold", 11); c.setFillColorRGB(0,0,0)
 c.drawCentredString(LBL_W+FW/2, H-12,
-    "Standardmodell-Teilchen aus GF(27)* — Ladungsquantisierung [B], Y der gel. Leptonen offen [S]")
+    "Standardmodell-Teilchen aus GF(27)* — Ladungsquantisierung [B], Y=-1 aus Anomaliefreiheit [B]")
 c.setFont("Helvetica", 9)
 c.drawCentredString(LBL_W+FW/2, H-24,
     "FFGFT · J. Pascher 2026 · Dok. 346/347/348/349")
@@ -128,7 +128,7 @@ def rlabel(y, lines):
     for i,l in enumerate(lines): c.drawString(4, y-i*11, l)
 
 rlabel(ROW1+8,  ["Neutrinos","(QR)"])
-rlabel(ROW2+8,  ["gel. Leptonen","(NQR, O4)","Y=-1 offen"])
+rlabel(ROW2+8,  ["gel. Leptonen","(NQR, O4)","Y=-1 (Dok.400)"])
 rlabel(ROW3+8,  ["Up-Quarks","(NQR)"])
 rlabel(ROW4+8,  ["Down-","Quarks","(NQR)"])
 
@@ -139,8 +139,8 @@ for col in range(3):
     dublett_box(cx-R-PAD, ROW4-R-PAD, cx+R+PAD, ROW3+R+PAD)
 
 c.setFont("Helvetica", 8); c.setFillColorRGB(0.65,0.10,0.10)
-c.drawCentredString(LBL_W+FW/2, ROW1+R+PAD+6, "SU(2)L-Dublett = Sd-Sektor [B] Dok.349")
-c.drawCentredString(LBL_W+FW/2, ROW3+R+PAD+6, "SU(2)L-Dublett = Sd-Sektor [B] Dok.349")
+c.drawCentredString(LBL_W+FW/2, ROW1+R+PAD+6, "SU(2)L-Dublett = Sd-Sektor [S] Dok.349")
+c.drawCentredString(LBL_W+FW/2, ROW3+R+PAD+6, "SU(2)L-Dublett = Sd-Sektor [S] Dok.349")
 
 # Teilchen
 parts = [
@@ -222,21 +222,21 @@ c.setFillColorRGB(0,0,0); c.setFont("Helvetica-Bold",12)
 c.drawCentredString(HX+HW/2,HY+HH/2+1,"H0")
 c.setFont("Helvetica",7); c.setFillColorRGB(0.2,0.2,0.2)
 c.drawString(RX,HY-9,"Q=0")
-c.drawString(RX,HY-19,"T~·m=1 statt Higgs (Dok.019)  Exp. gesichert [X]")
+c.drawString(RX,HY-19,"Higgs = Projektion von T~·m=1  Exp. gesichert [X]")
 
 # Legende
 entries = [
     ("hdr",None,      "Außenring = Galois-Orbit:"),
     ("dot",BLUE_DARK, "O1: Neutrinos (blau) [QR]"),
-    ("txt",None,      "O3: Antineutrinos [QR], nicht gezeigt"),
+    ("txt",None,      "O3: ν2 [QR], nicht gezeigt"),
     ("dot",BLUE_MID,  "O4: gel. Leptonen (hellblau) [NQR]"),
     ("dot",GREEN_DARK,"O2: Up-Quarks u, c, t [NQR]"),
     ("dot",DOWN_NQR,  "d, s, b: NQR (Dok. 346 Satz B),"),
     ("txt",None,      "    Orbit nicht zugeordnet [S]"),
     ("hdr",None,      "Mittelring = Chiralität:"),
-    ("dot",PURPLE,    "Links violett = Sd = linksh. [B]"),
-    ("dot",ORANGE,    "Rechts orange = Su = rechtsh. [B]"),
-    ("dot",GRAY,      "Grau = νR im Dirac-Fall (mind. ν3) [S]"),
+    ("dot",PURPLE,    "Links violett = Sd = linksh. [S]"),
+    ("dot",ORANGE,    "Rechts orange = Su = rechtsh. [S]"),
+    ("dot",GRAY,      "Grau = νR im Dirac-Fall (Hauptlesart) [S]"),
     ("hdr",None,      "Farbring (nur Quarks):"),
     ("rgb",None,      "r/g/b = Farbladung [B] Dok.346"),
     ("rdash",None,    "Rot gestrichelt = SU(2)L-Dublett"),
@@ -282,5 +282,5 @@ for i,(typ,col,txt) in enumerate(entries):
 
 c.setFont("Helvetica",6.5); c.setFillColorRGB(0.4,0.4,0.4)
 c.drawCentredString(W/2,10,
-    "Ladungsquantisierung aus GF(27)* [B] (Dok. 346); Hyperladung der geladenen Leptonen offen [S] (Dok. 190, R146) · FFGFT J. Pascher 2026")
+    "Ladungsquantisierung aus GF(27)* [B] (Dok. 346); Y=-1 aus Anomaliefreiheit [B] (Dok. 400) · FFGFT J. Pascher 2026")
 c.save(); print(f"OK: {OUT}")

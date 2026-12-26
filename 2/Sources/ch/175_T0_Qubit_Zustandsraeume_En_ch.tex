@@ -210,7 +210,7 @@ $n$ qubits & Basis states & Real parameters & Classical equivalent \\
 3  & 8            & 14        & 3 bits \\
 10 & 1,024        & 2,046     & 10 bits \\
 50 & $10^{15}$    & $2\times10^{15}$ & 50 bits \\
-300 & $10^{90}$   & $2\times10^{90}$ & $\approx$ number of atoms in the universe \\
+300 & $10^{90}$   & $2\times10^{90}$ & 300 bits ($10^{90}$ exceeds the number of atoms in the universe, $\approx10^{80}$) \\
 \bottomrule
 \end{tabular}
 }
@@ -226,8 +226,8 @@ but the collective growth of an
 
 The four \textbf{Bell states} are the
 maximally entangled two-qubit states ---
-each a complete orthonormal basis
-of the entangled subspace:
+together they form a complete orthonormal basis
+of the two-qubit space:
 \begin{align}
   \ket{\Phi^+} &= \tfrac{1}{\sqrt{2}}(\ket{00} + \ket{11}), \\
   \ket{\Phi^-} &= \tfrac{1}{\sqrt{2}}(\ket{00} - \ket{11}), \\
@@ -319,6 +319,12 @@ this would require error-corrected qubits.
 \label{sec:three-ways}
 % ============================================================
 
+Chapters~173--175 yield three
+fundamentally different strategies for encoding more
+than two states.
+They differ not only technically ---
+they differ in what they mean physically.
+
 \begin{center}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{p{2.8cm}p{3cm}p{3.5cm}p{3.5cm}}
@@ -349,8 +355,11 @@ but requires $n$ physical objects and error-corrected
 entanglement operations between them.
 
 Qudit coding gains information \emph{per object}
-($\log_2 d > 1$), but the exponential
-growth is slower.
+($\log_2 d > 1$). For $d=4$ and 1 object: 2 bits, for 2 qubits
+also 2 bits --- the same. Likewise 2 ququarts ($4^2=16$) and
+4 qubits ($2^4=16$) are equal.
+Qudits and qubit registers are \emph{mathematically equivalent},
+but physically differ in robustness.
 
 Superposition is always present --- it is the basis
 for quantum interference, the actual driving force
@@ -423,6 +432,15 @@ resonator to the readout interaction.
 \label{sec:qnd}
 % ============================================================
 
+In the previous section the readout interaction was described
+as the step that drives the intermediate
+torsion configuration into a stable pole.
+That is correct --- for \emph{invasive} measurement methods.
+
+There is, however, a class of readout methods that
+does not carry out this step:
+the \textbf{Quantum Non-Demolition measurement} (QND).
+
 \subsection{What QND Means}
 
 A QND measurement reads an observable $\hat{A}$
@@ -484,6 +502,27 @@ polarisation accordingly --- but it transfers no
 energy into the torsion mode, because it is not resonant.
 The geometric state is invariant under this coupling.
 
+This is the difference from invasive measurement:
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Method} & \textbf{Interaction} & \textbf{State afterwards} \\
+\midrule
+Resonant fluorescence &
+Photon is absorbed, excites transition &
+State changed (excited, then decay) \\[6pt]
+Spin-to-charge\newline conversion &
+Electron tunnels out of the resonator &
+State destroyed (electron gone) \\[6pt]
+\textbf{Faraday/Kerr} &
+Photon passes dispersively, no absorption &
+\textbf{State unchanged --- QND} \\
+\bottomrule
+\end{tabular}
+} % resizebox
+\end{center}
+
 \textbf{The interpretation:}
 That a state can be measured repeatedly without disturbance
 after the first measurement is predicted equally by FFGFT and
@@ -518,7 +557,37 @@ Why this is so is shown by the potential-landscape picture.
 \begin{foundation}[FFGFT: torsion potential, transitions and readout strength]
 The complete picture of qubit states is a
 \textbf{potential landscape with two stable minima}
-and a saddle between them.
+and a saddle between them:
+
+\medskip
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.5cm}p{9cm}}
+\toprule
+\textbf{Region} & \textbf{Physical meaning} \\
+\midrule
+Minimum $\ket{\uparrow}$ &
+Stable torsion configuration type~1.
+Deep enough that weak couplings do not
+lift the state out --- QND readout possible. \\[6pt]
+Minimum $\ket{\downarrow}$ &
+Stable torsion configuration type~2.
+The same depth, mirror image. \\[6pt]
+Slope / saddle &
+Intermediate torsion: the phase $\phi$ determines
+how far the state is from which minimum.
+No true minimum --- metastable over the
+coherence time $T_2$.\\[6pt]
+Transition (phase superposed) &
+Every point between the two minima is a
+geometrically defined state ---
+continuously parameterised by $(\theta, \phi)$
+on the Bloch sphere, discrete at the end points. \\
+\bottomrule
+\end{tabular}
+} % resizebox
+\end{center}
+\medskip
 
 \textbf{The readout strength decides what happens:}
 
@@ -569,9 +638,21 @@ The apparent ``randomness'' of standard QM
 is the epistemic ignorance of this phase ---
 not an ontological randomness of the system.
 
-The picture applies to all $d$ levels of a qudit:
+\textbf{In FFGFT language:}
+Stable torsion configurations are geometric minima.
+Intermediate torsions are positions on the slope.
+The readout interaction is an external force
+that drives the system along the potential landscape.
+Depending on the starting position and the strength of the force:
+either staying in the minimum (QND)
+or deterministic rolling into the next one (invasive).
+
+\textbf{The picture applies to all $d$ levels of a qudit:}
 not two minima, but $d$ minima ---
 with $d-1$ saddle points between them.
+The transitions between neighbouring levels
+follow the same logic: stable in the minimum,
+deterministically driven from the slope.
 \end{foundation}
 
 \begin{keypoint}[QND and superposition --- no contradiction]
@@ -598,6 +679,19 @@ geometrically founded picture.
 \label{sec:two-levels}
 % ============================================================
 
+The previous sections have developed quantum states
+mainly using the example of the spin qubit ---
+a single electron in a nanometre cage.
+There is, however, a qualitatively different class of realisation:
+the \textbf{photonic resonator}.
+
+Both are resonators in the sense of Doc.~173.
+Both enforce discrete states through geometry.
+But they sit on \emph{different levels}
+of the $\xi$ hierarchy --- and that has fundamental
+consequences for temperature, stability and
+the kind of information they carry.
+
 \subsection{Spin Qubit: Minimal Resonator at Level \texorpdfstring{$N \approx 8$}{N≈8}}
 
 A spin qubit is the absolute minimum of a
@@ -607,7 +701,7 @@ two permitted orientations.
 
 The energy scale comes from
 \textbf{quantum confinement} at $\xi$ level $N \approx 8$
-(nanometre scale).
+(nanometre scale, Doc.~173).
 The spacing between the two spin states
 in a typical magnetic field ($B \approx 1$\,T)
 lies at:
@@ -639,7 +733,7 @@ it is the macroscopic geometry of the entire crystal.}
 
 The energy scale of an optical photon:
 \begin{equation}
-  E_\text{photon} \;\approx\; 1\text{--}2\,\text{eV}
+  E_\text{photon} \;\approx\; 0.8\text{--}1.6\,\text{eV}
   \quad (780\text{--}1550\,\text{nm}),
 \end{equation}
 so:
@@ -748,7 +842,7 @@ $N \approx 9$--10 ($\mu$m--mm scale) \\[4pt]
 $10^{18}$--$10^{23}$ atoms as collective crystal \\[4pt]
 \textbf{Energy scale} &
 $\Delta E \approx 0.1$--1\,meV &
-$E_\text{photon} \approx 1$--2\,eV \\[4pt]
+$E_\text{photon} \approx 0.8$--1.6\,eV \\[4pt]
 \textbf{$\Delta E / k_BT$(300\,K)} &
 $\approx 0.004$--0.04 (too small!) &
 $\approx 40$ (robust) \\[4pt]
@@ -761,6 +855,12 @@ Stable: phase thermally unreachable \\[4pt]
 \textbf{Discreteness from} &
 Quantum confinement (1 particle) &
 Macroscopic mode geometry \\[4pt]
+\textbf{Condition~1} &
+Single QD: precise, but perturbable &
+Macroscopic single crystal: extremely robust \\[4pt]
+\textbf{Minimal structure} &
+2 states (spin-up/down) &
+Not restricted: continuous phase \\[4pt]
 \textbf{Typical application} &
 Digital qubit, quantum gate &
 Analogue signal processing, photonic computing, 6G \\
@@ -778,8 +878,13 @@ of the $\xi$ scaling ladder.
 
 At level $N \approx 8$: the confinement energy minimum
 lies at meV --- not thermally robust at 300\,K.
+The two stable torsion configurations (spin-up/down)
+are geometrically enforced, but can be thermally overwhelmed.
+
 At level $N \approx 9$--10: the collective mode minimum
 lies at eV --- completely thermally robust.
+The stable configurations (photon modes, interference states)
+are geometrically enforced \emph{and} thermally stable.
 
 The $\xi$ parameter generates a universal
 energy hierarchy: each level carries the energy
@@ -793,6 +898,8 @@ it explains why biological systems use photonic
 mechanisms (photosynthesis, bird navigation via light)
 and not spin qubit systems for quantum effects:
 nature works at the thermally robust level.
+In bird navigation the light serves for excitation; the quantum effect
+itself is spin coherence there (Doc.~173).
 \end{foundation}
 
 % ============================================================
@@ -934,6 +1041,8 @@ $\sim 1500$--$2000$.
 The $N$ column of the table does not follow the factor 7500 per level either:
 1\,MHz $\to$ 100\,MHz gives $\Delta N = 0.9$ there, with 7500 per level
 it would be $\ln 100/\ln 7500 = 0.52$.
+The $N$ values of this table rise with energy; in the length ladder
+$L_N = L_0\,(1/\xi)^N$ of Doc.~173, by contrast, $N$ rises with length.
 
 \textbf{In this picture optical fiber is not a new technology ---
 it is the consistent continuation of the same trend
@@ -1223,7 +1332,7 @@ something remarkable happens: they \textbf{converge}.
 on $\xi$-level $N \approx 8$ (nanometer scale)
 lies at $\Delta E \approx 0.5$--2\,eV ---
 precisely in the optical range,
-1550\,nm to 700\,nm wavelength.
+2500\,nm to 620\,nm wavelength.
 
 \textbf{Fiber-optic communication}
 operates at 1550\,nm ($E \approx 0.8$\,eV) ---
@@ -1250,6 +1359,8 @@ Exciton Bohr radius (CdSe) & $a_X \approx 5.5$\,nm & $\sim$1\,eV \\
 }
 \end{center}
 
+The values in the energy column are orders of magnitude; CdSe dots emit at about 2\,eV.
+
 This is not a materials-science convention ---
 it is geometrically forced by the $\xi$-hierarchy.
 The same scale level that determines the refractive index
@@ -1266,20 +1377,67 @@ material components operate.
 \end{keyresult}
 
 % ============================================================
-\section{\texorpdfstring{$\xi$}{xi}-Level Separation as Stability Principle}
+\section{\texorpdfstring{$\xi$}{xi}-Level Separation as Stability Principle
+  of the Natural Hierarchy}
 \label{sec:xi-separation}
 % ============================================================
 
+The $\xi$ hierarchy is more than a classification
+of length scales. It is a
+\textbf{stability structure}.
+
+Every level $N$ is a stable coupling regime ---
+torsion configurations on this scale couple
+strongly to one another (within the level)
+and weakly to all other levels
+(between the levels).
+
 \subsection{The Coupling Formula Between Levels}
 
-Between different $\xi$ levels, the coupling strength decreases
-exponentially with the level difference $\Delta N$:
+The strength of the coupling between two torsion configurations
+on levels $N_1$ and $N_2$ scales with:
 \begin{equation}
-  \Gamma_{\Delta N} \;\propto\; \xi^{\Delta N}.
+  \boxed{C(N_1, N_2) \;\propto\; \xi^{|N_1 - N_2|}.}
 \end{equation}
-For $\Delta N = 1$: $\xi^1 \approx 1.333 \times 10^{-4}$ (weak but non-zero).
-For $\Delta N = 2$: $\xi^2 \approx 1.78 \times 10^{-8}$ (extremely weak).
-For $\Delta N = 4$: $\xi^4 \approx 3.2 \times 10^{-16}$ (practically non-existent).
+Since $\xi \approx 1.333 \times 10^{-4} \ll 1$,
+the coupling falls exponentially with the level distance:
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrl}
+\toprule
+$\Delta N = |N_1 - N_2|$ &
+$\xi^{\Delta N}$ &
+Order of magnitude &
+Consequence \\
+\midrule
+0 & 1 & $10^0$ &
+Full coupling --- same level,
+strong interaction \\[4pt]
+1 & $\xi$ & $10^{-4}$ &
+Weak coupling ---
+e.g.\ photon couples to
+quantum-dot transition \\[4pt]
+2 & $\xi^2$ & $10^{-8}$ &
+Very weak ---
+e.g.\ optical photon
+to nuclear level \\[4pt]
+3 & $\xi^3$ & $10^{-12}$ &
+Practically zero ---
+e.g.\ phonon (atomic level)
+to molecular structure \\[4pt]
+4 & $\xi^4$ & $10^{-16}$ &
+Not measurable ---
+e.g.\ atomic vibration
+to cellular structure \\[4pt]
+6 & $\xi^6$ & $10^{-24}$ &
+Absolutely negligible ---
+e.g.\ atomic vibration
+to cosmological structure \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
 
 \subsection{Fractal Self-Similarity \emph{Because of} the Damping}
 
@@ -1312,6 +1470,57 @@ each level is practically invisible to the next-but-one.
 The coupling falls exponentially with level distance.
 This is the mechanism that makes the fractal
 self-similarity of nature \emph{stable}.
+
+\textbf{The rare exceptions} --- places where one level
+actually influences another ---
+are geometrically predictable:
+they are always cases where $\Delta N$ is small,
+i.e.\ the energy scales lie close together:
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{4cm}cp{6cm}}
+\toprule
+\textbf{Phenomenon} &
+\textbf{$\Delta N$} &
+\textbf{Why coupling is possible} \\
+\midrule
+Quantum dot absorbs
+optical photon &
+$\approx 1$ &
+$\xi^1 \approx 10^{-4}$: weak,
+but resonantly enhanced ---
+energy levels match \\[6pt]
+Photosynthesis: photon
+excites FMO complex &
+$\approx 1$ &
+Protein shell tunes the levels
+to $\Delta N \approx 1$ ---
+biological fine tuning
+of the $\xi$ resonance \\[6pt]
+Phonon disturbs
+spin coherence (decoherence) &
+$\approx 0.5$ &
+Phonon energy ($\sim$meV)
+and spin splitting ($\sim$meV)
+on the same level ---
+hence decoherence unavoidable \\[6pt]
+Laser pulse switches
+quantum-dot state &
+$\approx 1$ &
+Resonant coupling via
+$\Delta N \approx 1$ ---
+deliberately addressed \\[6pt]
+Optical photon passes
+lattice without scattering &
+$\approx 2$ &
+$\xi^2 \approx 10^{-8}$:
+too weak for coupling ---
+matter transparent \\
+\bottomrule
+\end{tabular}
+} % resizebox
+\end{center}
 \end{foundation}
 
 % ============================================================
@@ -1379,7 +1588,8 @@ encodes $\log_2 d$ bits.
 What happens when one entangles $n$ such qudits?
 
 The total state space has dimension $d^n$.
-For $d = 4$ (spin-orbital ququart) and $n$ qudits:
+For $d = 4$ (spin-orbital ququart, two lowest orbitals
+$\times$ spin-up/down) and $n$ qudits:
 \begin{equation}
   d^n \;=\; 4^n \;=\; (2^2)^n \;=\; 2^{2n}.
 \end{equation}
@@ -1395,6 +1605,13 @@ A register of $n = 10$ such qudits
 has dimension $4^{10} = 1,048,576$ ---
 the same as 20 classical qubits, but
 only 10 physical objects at $\xi$ level $N \approx 8$.
+
+The $\xi$ hierarchy enforces this level:
+all these quantum dots sit geometrically
+at $N \approx 8$. This is no accident of
+materials science --- it is the geometric foundation
+(Doc.~173) that prescribes which scales
+can form stable quantum resonators.
 \end{keyresult}
 
 % ============================================================
@@ -1532,6 +1749,33 @@ the lower error bound?
 \end{significance}
 
 % ============================================================
+\section{Unit check}
+\label{sec:unit-check-175}
+% ============================================================
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+\midrule
+$\Delta E_Z=g^*\mu_B B$ & $\mu_B=e/(2m_e)$, $B$: $E^2$; $\Rightarrow E$ & J \\[4pt]
+$E=hf$ & $E=2\pi f$: $E$ & J \\[4pt]
+$N_{\max}\approx E_{\text{photon}}/(k_BT)$ & $E/T$: 1 & J/J $=1$ \\[4pt]
+$C(N_1,N_2)\propto\xi^{|N_1-N_2|}$ & 1 & 1 \\[4pt]
+$E^{\text{FFGFT}}=-\cos(a-b)\,\bigl(1-\xi(\Delta\theta)^2/(\pi^2 D_f)\bigr)$ & 1 & 1 \\[4pt]
+$\exp(-\xi\,\ell/D_f)$ & $\ell/\ell_{\text{ref}}$: 1 & $\ell/\ell_{\text{ref}}$: 1 \\[4pt]
+$L_\xi=\xi\,\ell_P\,(1/\xi)^N$ & $E^{-1}$ & m \\[4pt]
+$E_{\text{photon}}\ge 2m_ec^2$ & $E\ge 2m_e$ & J \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+With $\hbar=c=k_B=\varepsilon_0=1$ all formulas are dimensionally consistent. In the compiler term
+$\exp(-\xi\ell/D_f)$, $\ell$ is counted in units of a reference length $\ell_{\text{ref}}$.
+
+% ============================================================
 \section{Summary}
 \label{sec:summary-175}
 % ============================================================
@@ -1628,6 +1872,11 @@ Wang, C. et al.
 CMOS-compatible voltages.}
 Nature \textbf{562}, 101--104 (2018).
 
+\bibitem{Zhu2021}
+Zhu, D. et al.
+\textit{Integrated photonics on thin-film lithium niobate.}
+Adv.\ Opt.\ Photon.\ \textbf{13}, 242--352 (2021).
+
 \bibitem{Reck1994}
 Reck, M. et al.
 \textit{Experimental realization of any discrete unitary operator.}
@@ -1642,5 +1891,26 @@ Bell Syst.\ Tech.\ J.\ \textbf{27}, 379--423 (1948).
 Knill, E., Laflamme, R. \& Milburn, G.\,J.
 \textit{A scheme for efficient quantum computation with linear optics.}
 Nature \textbf{409}, 46--52 (2001).
+
+\bibitem{Bragg1913}
+Bragg, W.\,H. \& Bragg, W.\,L.
+\textit{The reflection of X-rays by crystals.}
+Proc.\ R.\ Soc.\ A \textbf{88}, 428--438 (1913).
+
+\bibitem{Dirac1928}
+Dirac, P.\,A.\,M.
+\textit{The quantum theory of the electron.}
+Proc.\ R.\ Soc.\ A \textbf{117}, 610--624 (1928).
+
+\bibitem{Khaetskii2002}
+Khaetskii, A.\,V., Loss, D. \& Glazman, L.
+\textit{Electron spin decoherence in quantum dots due to interaction with
+nuclei.}
+Phys.\ Rev.\ Lett.\ \textbf{88}, 186802 (2002).
+
+\bibitem{Kok2007}
+Kok, P. et al.
+\textit{Linear optical quantum computing with photonic qubits.}
+Rev.\ Mod.\ Phys.\ \textbf{79}, 135--174 (2007).
 
 \end{thebibliography}

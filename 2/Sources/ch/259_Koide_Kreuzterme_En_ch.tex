@@ -1,17 +1,17 @@
 % ============================================================
 %  Analytical Verification: FFGFT Koide Calculation
-%  Complete Conversation Log (Chapter content EN)
+%  Analytical Verification (Chapter content EN)
 % ============================================================
 
-\title{Dok.~259 — Koide Cross-Terms:\\
+\title{Doc.~259 — Koide Cross-Terms:\\
 FFGFT Koide Calculation\\[0.5em]
-\large Complete Conversation Log}
+\large Structure, Residual and Algebraic Analysis}
 \author{Johann Pascher}
 \date{May 2026}
 \maketitle
 
 \begin{center}
-\textit{Context: Dok.~258 --- The Recurrence of 2/3} \\[2pt]
+\textit{Context: Doc.~258 --- The Recurrence of 2/3} \\[2pt]
 \textit{FFGFT archive: DOI 10.5281/zenodo.20474821}
 \end{center}
 
@@ -19,13 +19,13 @@ FFGFT Koide Calculation\\[0.5em]
 \newpage
 
 %=============================================================
-\section{Verification of the Calculations in Dok.~258}
+\section{Verification of the Calculations in Doc.~258}
 %=============================================================
 
-I have reviewed the calculations in the document \texttt{258\_Koide\_2-3\_De.pdf}
-as far as they are explicitly stated. The focus is on three roads leading
-to $2/3$ at $D=3$, the FFGFT exponent ladder, the fractal dimensions,
-and the Koide quantity.
+The following analysis checks the calculations in \texttt{258\_Koide\_2-3\_En.pdf}.
+All explicit statements are verified numerically and algebraically.
+The subjects are the three roads leading to $2/3$ at $D=3$, the FFGFT exponent
+ladder, the fractal dimensions and the Koide quantity.
 
 \subsection{Three Roads to $2/3$ and Their $(3+\varepsilon)$-Expansion}
 
@@ -84,7 +84,7 @@ $K_{\text{frak}}$ cancelling in ratios. \textbf{Claim correct.}
 
 \subsection{Prediction $Q\approx0.6677$}
 
-From [Dok.~192]: $Q_{\text{FFGFT}}\approx0.6677$, $\Delta_K\approx+0.003$.
+From [Doc.~192]: $Q_{\text{FFGFT}}\approx0.6677$, $\Delta_K\approx+0.003$.
 
 Deviation from $2/3\approx0.666666\ldots$:
 \[
@@ -115,6 +115,9 @@ Python bisection in Section~3 of this document.
 %=============================================================
 
 
+Why do cross-terms arise, and does this pattern also appear in other mathematical
+contexts? This question leads to a general structural observation.
+
 \subsection{Why Do Cross-Terms Arise in the Koide Formula?}
 
 \[
@@ -126,15 +129,25 @@ Expanding the denominator:
   (x_e+x_\mu+x_\tau)^2 = x_e^2+x_\mu^2+x_\tau^2
   + \underbrace{2x_ex_\mu+2x_ex_\tau+2x_\mu x_\tau}_{\text{cross-terms}}.
 \]
-The cross-terms $2x_ix_j$ ($i\neq j$) make the condition $Q=2/3$ non-trivial.
+The cross-terms are $2x_ix_j$ with $i\neq j$.
+If $Q=2/3$ is to hold, then
+\[
+  \frac{x_e^2+x_\mu^2+x_\tau^2}{(x_e+x_\mu+x_\tau)^2}=\frac{2}{3}.
+\]
+This is not simply the case for arbitrary numbers.
+The cross-terms in the denominator make it complicated.
 
 \subsection{Why Do Cross-Terms Trouble Certain Physical Theories?}
 
 In FFGFT the cross-terms carry exponents $\xi^{5/4}$, $\xi^{13/12}$, $\xi^{5/6}$
 --- not in $\tfrac{1}{3}\mathbb{Z}$ (topological quantisation). This forces
 either an adjustment of $\xi$ or a residual $\Delta_K\neq0$.
+That is exactly what happens: $Q_{\text{FFGFT}}\approx0.6677$ instead of $0.6666\ldots$
 
 \subsection{Where Does This Pattern Appear Elsewhere?}
+
+The structure $\sum a_i^2/(\sum a_i)^2$ is a normalised deviation quotient
+(similar to a ``Gini coefficient'' for vectors).
 
 \paragraph{a) Geometry / Vector calculus.}
 $Q=\|x\|^2/(u\cdot x)^2=1/(3\cos^2\theta)$ (with $\|u\|=\sqrt{3}$).
@@ -142,7 +155,7 @@ Cross-terms correspond to the angular dependence.
 
 \paragraph{b) Statistics / Economics.}
 $\sum y_i^2/(\sum y_i)^2$ equals 1 at complete inequality and $1/n$ at equality.
-Koide value $2/3$ corresponds to an intermediate mixing degree.
+Koide value $2/3$ corresponds to an intermediate mixing degree of 3 components.
 
 \paragraph{c) Quantum mechanics (density matrices).}
 $\sum_i|\psi_i|^4/(\sum_i|\psi_i|^2)^2$ is the purity.
@@ -150,6 +163,7 @@ Cross-terms appear in the projector expansion.
 
 \paragraph{d) Number theory / Diophantine equations.}
 $Q=2/3$ gives $3\sum x_i^2=2(\sum x_i)^2$.
+This is a quadratic Diophantine equation.
 Koide showed: $x_i\propto1+\sqrt{2}\cos(\phi+\delta_i)$.
 The pattern appears in magic-angle theory in neutrino physics.
 
@@ -177,7 +191,8 @@ with $\delta_1=0$, $\delta_2=2\pi/3$, $\delta_3=4\pi/3$.
 $\sum\cos(\phi+\delta_i)=0$, $\sum\cos^2(\phi+\delta_i)=3/2$.
 \begin{align*}
   \sum x_i &= 3\lambda \\
-  \sum x_i^2 &= \lambda^2(3+0+2\cdot\tfrac{3}{2}) = 6\lambda^2 \\
+  \sum x_i^2 &= \lambda^2\sum(1+2\sqrt{2}\cos(\phi+\delta_i)+2\cos^2(\phi+\delta_i)) \\
+              &= \lambda^2(3+0+2\cdot\tfrac{3}{2}) = 6\lambda^2 \\
   Q &= \frac{6\lambda^2}{(3\lambda)^2} = \frac{2}{3} \quad\checkmark
 \end{align*}
 The 120$^\circ$ phase symmetry balances the cross-terms exactly.
@@ -201,6 +216,11 @@ $N(\xi)=\sum_ir_i\xi^{p_i}$, $Q=N/Z^2$.
   \xi^{1.5} &\approx 1.53\times10^{-6} \\
   \xi^1 &= 1.33\times10^{-4} \\
   \xi^{2/3} &\approx 2.610\times10^{-3}
+\end{align*}
+\begin{align*}
+  \sqrt{1.53\times10^{-6}} &\approx 1.237\times10^{-3} \\
+  \sqrt{1.33\times10^{-4}} &\approx 1.153\times10^{-2} \\
+  \sqrt{2.610\times10^{-3}} &\approx 5.109\times10^{-2}
 \end{align*}
 \begin{align*}
   N &\approx 1.333\cdot1.53\times10^{-6}+3.2\cdot1.33\times10^{-4}
@@ -252,7 +272,7 @@ Bisection search ($R-2K=0$) yields:
 $\xi_{\text{Koide}}\approx1.372\times10^{-4}$ (from the document).
 \[
   t_{\text{Koide}} = \xi_{\text{Koide}}^{1/6}, \quad
-  \log_{10}t = \tfrac{1}{6}(0.1375-4) = -0.64375
+  \log_{10}t = \tfrac{1}{6}(0.1374-4) = -0.64378
   \quad\Rightarrow\; t\approx0.227.
 \]
 FFGFT's $\xi=4/30000\approx1.3333\times10^{-4}$ is about $2.9\%$ smaller,
@@ -301,12 +321,21 @@ $\tfrac{1}{3}\mathbb{Z}=\{\ldots,-1,-2/3,-1/3,0,1/3,2/3,1,4/3,5/3,2,\ldots\}$
   \item $13/12\approx1.083$: between $1$ and $4/3$ --- not in $\tfrac{1}{3}\mathbb{Z}$
   \item $5/6\approx0.833$: between $2/3$ and $1$ --- not in $\tfrac{1}{3}\mathbb{Z}$
 \end{itemize}
+None of the three cross-term exponents lies in the permitted lattice.
+
+\subsection{Consequence}
+
+In a pure $\tfrac{1}{3}\mathbb{Z}$ model the cross-terms would also need exponents
+from this set. This forces either an adjustment of $\xi$
+($\to\xi_{\text{Koide}}\approx1.372\times10^{-4}$)
+or a residual $\Delta_K\neq0$ ($\to\Delta_K\approx+0.003$).
 
 \subsection{General Mathematical Pattern}
 
 This structure appears wherever one has $\sum a_ix^{\alpha_i}/(\sum b_ix^{\beta_i})^2$
 and the $\alpha_i,\beta_i$ come from different additive subgroups of $\mathbb{Q}$.
-The cross-term exponents $(\alpha_i+\alpha_j)/2$ generally do not lie in the
+The cross-term exponents $(\alpha_i+\alpha_j)/2$
+(if $\beta_i=\alpha_i/2$) generally do not lie in the
 original group even if all $\alpha_i$ do. Examples: statistics (variance vs. mean),
 QFT (mixing propagators), signal processing (intermodulation products).
 
@@ -331,6 +360,8 @@ $f_1+2f_2=7$, $2f_1+f_2=8$.
 
 Exponents in $\tfrac{1}{6}\mathbb{Z}$: $p_e=9/6$, $p_\mu=6/6$, $p_\tau=4/6$.
 But FFGFT demands $\tfrac{1}{3}\mathbb{Z}$ (denominator 3, not 6).
+The 6 arises because the $p_i$ are rational numbers with denominator 2 or 3
+(lowest common denominator 6).
 Cross-term exponent (e, $\mu$):
 \[
   \frac{9/6+6/6}{2}=\frac{15}{12}=\frac{5}{4}
@@ -487,7 +518,7 @@ $\xi_{\text{Koide}}\approx1.372\times10^{-4}$, about $2.9\%$ larger.
 
 \[
   t_{\text{Koide}}=(1.372\times10^{-4})^{1/6},
-  \quad \log_{10}t=\tfrac{1}{6}(0.1375-4)=-0.64375,
+  \quad \log_{10}t=\tfrac{1}{6}(0.1374-4)=-0.64378,
 \]
 \[
   t_{\text{Koide}}\approx0.2270.
@@ -495,29 +526,29 @@ $\xi_{\text{Koide}}\approx1.372\times10^{-4}$, about $2.9\%$ larger.
 
 \subsection{Calculation of $R$ and $K$ with $t=0.2270$}
 
-$t^2=0.05153$, $t^3=0.01170$, $t^4=0.002656$,
-$t^6=0.0001369$, $t^9=1.602\times10^{-6}$,
-$t^{9/2}=0.002656\cdot0.4764=0.001265$.
+$t^2=0.05153$, $t^3=0.01170$, $t^4=0.002655$,
+$t^6=0.0001368$, $t^9=1.600\times10^{-6}$,
+$t^{9/2}=0.002655\cdot0.4764=0.001265$.
 
 \textbf{$R$:}
-$\tfrac{4}{3}t^9=2.136\times10^{-6}$,
-$\tfrac{16}{5}t^6=0.0004381$,
-$\tfrac{25}{9}t^4=0.007378$,
-$R=0.0078182$.
+$\tfrac{4}{3}t^9=2.134\times10^{-6}$,
+$\tfrac{16}{5}t^6=0.0004378$,
+$\tfrac{25}{9}t^4=0.007376$,
+$R=0.0078156$.
 
 \textbf{$Z$ and $Z^2$:}
-$Z=0.001460+0.02093+0.08588=0.10827$, $Z^2=0.011724$.
+$Z=0.001460+0.02093+0.08588=0.10827$, $Z^2=0.011722$.
 
 \textbf{Check $R=2K$:}
 \[
-  K=0.011724-0.0078182=0.0039058, \quad 2K=0.0078116.
+  K=0.011722-0.0078156=0.0039064, \quad 2K=0.0078128.
 \]
 \[
-  R-2K=0.0078182-0.0078116=0.0000066\approx0\quad\checkmark
+  R-2K=0.0078156-0.0078128=0.0000028\approx0\quad\checkmark
 \]
 (Remaining difference from rounding in $t$; exact $t_{\text{Koide}}$ gives zero.)
 
-\textbf{Check:} $Q=0.0078182/0.011724\approx0.66667=2/3\;\checkmark$
+\textbf{Check:} $Q=0.0078156/0.011722\approx0.6667\approx2/3\;\checkmark$
 
 \subsection{Summary}
 
@@ -528,10 +559,10 @@ $Z=0.001460+0.02093+0.08588=0.10827$, $Z^2=0.011724$.
 \toprule
 \textbf{Quantity} & \textbf{FFGFT $\xi$} & \textbf{$\xi_{\text{Koide}}$} \\
 \midrule
-$\xi$      & $1.3333\times10^{-4}$ & $1.372\times10^{-4}$ \\
-$R$        & $0.007678$ & $0.007818$ \\
-$K$        & $0.003821$ & $0.003906$ \\
-$2K$       & $0.007641$ & $0.007812$ \\
+$\xi$      & $1.3333\times10^{-4}$ & $1.3718\times10^{-4}$ \\
+$R$        & $0.007678$ & $0.007830$ \\
+$K$        & $0.003821$ & $0.003915$ \\
+$2K$       & $0.007641$ & $0.007830$ \\
 $R-2K$     & $+0.000037$ & $\approx0$ \\
 $Q$        & $0.6677$ & $0.66667$ \\
 $\Delta_K$ & $+0.0032$ & $0$ \\
@@ -567,16 +598,23 @@ Condition $R=2K$:
   \right).
 \]
 
+Simplifying the roots:
+$\sqrt{(4/3)(16/5)}=8/\sqrt{15}$,
+$\sqrt{(4/3)(25/9)}=10/(3\sqrt{3})$,
+$\sqrt{(16/5)(25/9)}=4\sqrt{5}/3$.
+
 \subsection{Substitution $t=\xi^{1/6}$, then $u=\sqrt{t}$}
 
-After substitution and multiplication by 45:
+With $\xi^{3/2}=t^9$, $\xi=t^6$, $\xi^{2/3}=t^4$,
+$\xi^{5/4}=t^{15/2}$, $\xi^{13/12}=t^{13/2}$, $\xi^{5/6}=t^5$ the equation reads:
 \[
   \tfrac{4}{3}t^9+\tfrac{16}{5}t^6+\tfrac{25}{9}t^4
   -\tfrac{32}{\sqrt{15}}\,t^{15/2}
   -\tfrac{40}{3\sqrt{3}}\,t^{13/2}
   -\tfrac{16\sqrt{5}}{3}\,t^5 = 0.
 \]
-With $u=\sqrt{t}$ (all exponents become integer), after simplification:
+Because of the half-integer exponents set $u=\sqrt{t}$. After multiplication by 45
+and with $1/\sqrt{15}=\sqrt{15}/15$, $1/\sqrt{3}=\sqrt{3}/3$:
 \[
   60u^{18}+144u^{12}+125u^8
   -96\sqrt{15}\,u^{15}
@@ -593,7 +631,7 @@ Numerical confirmation: $t\approx0.2270$, $u=\sqrt{t}\approx0.4764$.
 This is the exact algebraic condition for $Q=2/3$ in FFGFT.
 It mixes powers of $u$ from 8 to 18. Cross-term exponents (15, 13, 10) contribute
 negatively, pure-term exponents (18, 12, 8) positively.
-The solution $u_{\text{Koide}}=0.47654$ is the only root in the range $0<u<1$.
+The solution $u_{\text{Koide}}=0.47655$ is the only root in the range $0<u<1$.
 $\xi_{\text{Koide}}$ is an \textbf{algebraic number}.
 
 %=============================================================
@@ -652,10 +690,36 @@ a factor $u^m$. After cancellation: a polynomial with nonzero constant term.
 
 In the range $0<u<1$ the original equation has exactly one root:
 \[
-  u_{\text{Koide}}=0.47654
+  u_{\text{Koide}}=0.47655
   \quad\Rightarrow\quad
   \xi_{\text{Koide}}=u_{\text{Koide}}^{12}=1.3718\times10^{-4}.
 \]
+
+% ------------------------------------------------------------
+\subsection{Unit check}
+% ------------------------------------------------------------
+
+In natural units (\(\hbar=c=k_B=1\)) only the power of energy counts; in SI the constants are written out.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+\midrule
+\(m_i=r_i\,\xi^{p_i}\,v\) & \(E=E\) & \(m_ic^2=r_i\xi^{p_i}v\) \\
+\(x_i=\sqrt{m_i}\) & \(E^{1/2}\) & \(\sqrt{\text{kg}}\) \\
+\(Q=\sum x_i^2/(\sum x_i)^2=N/Z^2\) & \(E/E=1\) & kg/kg = 1 \\
+\(Q=1/(3\cos^2\theta)\) & \(1=1\) & 1 \\
+\(\Delta_K=(R-2K)/(R+K)\) & \(E/E=1\) & 1 \\
+\(N(u)=0,\;u=\xi^{1/12}\) & \(1\) & 1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+All formulas are dimensionally consistent.
 
 \subsection{Summary}
 
@@ -664,12 +728,13 @@ product $N(u)$, a polynomial of degree 72 with rational coefficients;
 $\xi_{\text{Koide}}$ is thus algebraic of degree at most 72.
 
 The fact that FFGFT's $\xi=4/30000$ lies so close to this algebraic number is
-non-trivial --- it speaks for underlying geometric consistency.
+non-trivial --- it speaks for an underlying geometric
+or topological proximity.
 The cross-terms are not negligible --- they are almost as large as the pure terms
 and must be exactly balanced to achieve $Q=2/3$.
 
 \bigskip
 \begin{flushright}
-\textit{End of conversation log, May 2026}\\
-\textit{Analytical verification for Dok.~258 (J.~Pascher, FFGFT)}
+\textit{End of verification, May 2026}\\
+\textit{Analytical verification for Doc.~258 (J.~Pascher, FFGFT)}
 \end{flushright}

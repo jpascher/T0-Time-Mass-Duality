@@ -79,10 +79,10 @@ check("Weg Dok. 375 (v aus m_e, E_P über C_conv) gegen direkten Weg: Faktor = 1
       abs(q - 1/(1 + dev['e']/100)) < 2e-3, f"{q:.4f} gegen {1/(1+dev['e']/100):.4f}")
 
 print("\n5. C_conv als Kurzform")
-K = 0.986
+K = 74/75
 Cimp = Ga / (xi**2/(4*me) * K)
-check("C_conv aus der Ein-Anker-Kette: 7,58e-3 (Dok. 012: 7,783e-3, Unterschied = Rest der Kette)",
-      abs(Cimp - 7.58e-3) < 0.01e-3, f"{Cimp:.4e}")
+check("C_conv aus der Ein-Anker-Kette: 7,57e-3 (Dok. 012: 7,7777e-3, Unterschied = Rest der Kette)",
+      abs(Cimp - 7.57e-3) < 0.005e-3, f"{Cimp:.4e}")
 
 print("\n" + "=" * 70)
 print(f"ERGEBNIS: {ok}/{n} Prüfungen bestanden")

@@ -18,7 +18,7 @@ xi = mpf(4)/30000
 hbar = mpf("1.054571817e-34"); c = mpf(299792458); eV = mpf("1.602176634e-19"); MeV_J = eV*10**6
 G_meas = mpf("6.67430e-11")
 me_MeV = mpf("0.51099895"); v_SM = mpf("246.21965")          # GeV, aus G_F
-C_conv = mpf("7.783e-3"); K_frak = mpf("0.986")
+C_conv = mpf("7.783e-3"); K_frak = mpf("0.986")   # Zahlen des gehashten Eintrags; gleiches Produkt wie 7.7777e-3 * 74/75 (Dok. 012, 045)
 
 # FFGFT
 v_T0 = me_MeV/1000/(mpf(4)/3*xi**mpf(1.5))

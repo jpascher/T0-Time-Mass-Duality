@@ -206,11 +206,23 @@ August 2026): Kopplung bei Primzahlpotenzen ($b^2 = 0{,}76$--$0{,}85$),
 keine bei zusammengesetzten Zahlen ($b^2 = 0{,}018$--$0{,}025$),
 Kontrast Faktor 30--50.
 
+Der Grund liegt im Euler-Produkt:
+\begin{equation}
+  \zeta(s) = \prod_p \frac{1}{1 - p^{-s}}, \qquad
+  \log \zeta(s) = \sum_{p,k} \frac{1}{k}\,p^{-ks}.
+\end{equation}
+Jede Primzahl steht für sich; es gibt keine Mischterme zwischen
+verschiedenen Primzahlen. Das duale Längenspektrum enthält daher nur
+$k \ln p$ -- Logarithmen \emph{einzelner} Primzahlen.
+
 \subsection{Was der Rasterparameter $\sigma$ leistet}
 
 \textbf{[X]} Alle $\sigma$-Werte haben zusammengesetzte Nenner und
 bilden Mischpunkte ohne eigene Resonanzlinie. Ihre Funktion ist die
-eines Abtastrasters.
+eines Abtastrasters: Sie bestimmen, in welchen Schritten der Suchraum
+durchlaufen wird. Das ist eine implementierungstechnische Wahl, keine
+physikalische Aussage; unterschiedliche Erfolgsraten zwischen den
+Rasterweiten sind Artefakte der Abtastung.
 
 \section{Topologie: Windungszahl statt Frequenzverhältnis}
 
@@ -219,6 +231,12 @@ $W = \log_2(r)$, nicht $r$ selbst. Reine Quinte: $W = 0{,}5850$
 (irrational) $\to$ offen. Temperierte: $W = 7/12$ (rational)
 $\to$ geschlossen nach 12 Schritten. Schließung ist ein Artefakt der
 Rationalisierung.
+
+\textbf{Folge für Resonanzverfahren:} Eine ungedämpfte Resonanz auf
+reinen Zahlenverhältnissen schließt sich nicht von selbst. Geschlossene
+Resonanzpunkte erfordern ein diskretes, rationalisiertes Phasenraster
+-- die Schließung ist ein Artefakt der Diskretisierung, nicht eine
+Eigenschaft der Arithmetik.
 
 \section{Strukturelle Skalierungsgrenze}
 
@@ -229,11 +247,33 @@ wächst nach $N(\lambda) \sim C_d\lambda^{d/2}$; die arithmetische
 Zähldichte nach $N(T) \sim T\ln T$ -- keine Potenz. Ein kompakter
 Resonanzraum kann ein Spektrum der Dichte $T\ln T$ nicht tragen.
 
+Die arithmetische Zähldichte der Riemann-Nullstellen folgt nach
+Riemann--von Mangoldt (bewiesen)
+\begin{equation}
+  N(T) = \frac{T}{2\pi}\ln\frac{T}{2\pi} - \frac{T}{2\pi}
+  + \frac78 + O(1/T).
+\end{equation}
+$T\ln T$ ist keine Potenz: Der lokale Exponent
+$\mathrm{d}\ln N/\mathrm{d}\ln T = 1 + 1/(\ln(T/2\pi)-1)$ ist nie
+konstant, während das Weyl-Gesetz einen festen Exponenten $d/2$ liefert.
+Krümmung, Rand und Orbifold-Punkte ändern nur niedrigere Ordnungen.
+
+\textbf{Folge für die Faktorisierung:} Das Versagen
+resonanzbasierter Verfahren bei kryptographisch relevanten Bitgrößen ist
+nicht allein eine Frage der Fließkommagenauigkeit, sondern eine
+strukturelle Grenze: Die Zahl der benötigten unterscheidbaren Moden wächst
+schneller, als ein endlicher Resonanzraum sie bereitstellen kann.
+
 \textbf{Abgrenzung.} Diese Obstruktion trifft nicht Shors Algorithmus.
 Shor sucht eine Periode einer konkreten Zahl (endliche Aufgabe, $2n+3$
 Qubits). Was Shor bei großen $n$ begrenzt, ist die Gatterzahl
 ($\sim n^3$) und der Fehlerkorrektur-Overhead -- eine
-\emph{Ressourcengrenze}.
+\emph{Ressourcengrenze}. Shors Algorithmus zerfällt in zwei Teile: Die
+Auswertung von $f(x)=a^x \bmod n$ ist klassische Arithmetik mit einer mit
+der Bitgröße wachsenden Gatterzahl; die anschließende
+Quanten-Fouriertransformation findet die Periode in den bereits
+präparierten Zuständen. Theoretisch erreicht das Verfahren
+$O((\log n)^3)$; praktisch limitiert die Zustandspräparation.
 
 \subsection{Die Präzisionsbarriere}
 
@@ -270,6 +310,31 @@ Gemessen an den Riemann-Nullstellen (Dok.~316): Peaks bei
 $\ln 2,\ln 3,\ln 5,\ln 7,\ln 11,\ln 13$, weil dort Information
 vorhanden ist; keine Peaks bei zusammengesetzten Argumenten.
 
+Ein spektrales Verfahren kann die Periode \emph{finden}, wenn sie in den
+präparierten Daten vorhanden ist; es kann sie nicht \emph{erzeugen}. Die
+Beschaffung der Eingangsdaten -- die modulare Exponentiation -- bleibt der
+limitierende Schritt.
+
+\section{Einheitenprüfung}
+
+Die Größen dieses Dokuments sind Zahlen oder Verhältnisse; nur die
+Auflösung $\Delta f$ hat eine Einheit.
+
+\begin{center}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lll}
+\toprule
+Formel & natürliche Einheiten & SI \\
+\midrule
+$a^r \equiv 1 \pmod n$, $r\mid\lambda(n)$ & $1$ & $1$ \\
+$W=\log_2 r$ & $1$ & $1$ \\
+$N(T)\sim T\ln T$ & $1$ (Anzahl) & $1$ \\
+$\Delta f\approx f_0/n^2$ & $E$ ($[f_0]=E$) & Hz ($f_0$ in Hz) \\
+$\xi=4/30000$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
 \section{Bilanz}
 
 \begin{center}
@@ -291,11 +356,25 @@ Fouriertransformation erzeugt Information & \textbf{[X]} Projektion \\
 \end{tabular}
 \end{center}
 
+Der tragende Satz: Die Resonanzbeschreibung der Periodenfindung ist
+richtig, aber ihre Träger sind die Primzahlen. Ein einstellbares Suchraster
+erzeugt keine Resonanzen, sondern tastet einen Suchraum ab. Und die
+Skalierungsgrenze ist nicht technisch, sondern strukturell: Ein kompakter
+Resonanzraum kann die arithmetische Dichte nicht tragen.
+
 \section{Verifikation}
 
 Skripte in \texttt{2/python/Shor\_Skripte/} (Standardbibliothek,
 Assertions, Seed 20780458): \texttt{s1\_periodensuche.py},
 \texttt{s2\_grenzen.py}, \texttt{s3\_thermik\_zustandsraum.py}.
+\texttt{s1\_periodensuche.py} prüft die Korrektheit der Periodenfindung
+(sieben Semiprimzahlen vollständig faktorisiert), misst die Skalierung
+über die mittlere multiplikative Ordnung (Wachstumsexponent $0{,}95$, also
+praktisch $O(n)$), zerlegt alle $\sigma$-Nenner in Primfaktoren und
+vergleicht mit Probeteilung und Pollard~$\rho$. \texttt{s2\_grenzen.py}
+prüft die Weyl-Obstruktion gegen ein äquidistantes Register, die
+Abgrenzung von Shors Aufgabe, die Ressourcenabschätzung für RSA-Größen
+und die Windungszahl.
 
 \section{Bezug zum Korpus}
 

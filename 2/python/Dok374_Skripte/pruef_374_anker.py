@@ -60,7 +60,7 @@ p_eff = log(meas)/log(xi)
 chk("B4 m_e/m_P keine einfache xi-Potenz", abs(p_eff*6-round(p_eff*6)) > 0.05, f"xi^{F(p_eff):.4f}")
 
 print("--- C  FFGFT-eigene Kette xi -> G -> l_P -> E_P (Dok. 012/013/180) ---")
-C_conv = mpf("7.783e-3"); K_frak = mpf("0.986"); me_MeV = mpf("0.511")
+C_conv = mpf("7.7777e-3"); K_frak = mpf(74)/75; me_MeV = mpf("0.511")
 G_T0 = xi**2/(4*me_MeV)*C_conv*K_frak
 chk("C1 G = xi^2/(4 m_e) C_conv K_frak", abs(G_T0/G-1) < mpf("1e-4"), f"{F(G_T0):.5e}, {F(100*(G_T0/G-1)):+.4f} %")
 C_dim = 1/mpf("28.8"); C_conv_split = C_conv/C_dim

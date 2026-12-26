@@ -78,14 +78,19 @@ exceeds that of direct division.
 reason is the number of candidates to be distinguished: the period $r$ divides
 $\lambda(N) = \mathrm{lcm}(p-1,q-1)$ and can take values of order $N$. A
 sequential search therefore requires $O(N)$ steps -- considerably worse than
-trial division with $O(\sqrt{N})$.
+trial division with $O(\sqrt{N})$. A single period test
+(modular exponentiation) costs only $O((\log N)^2)$ operations; the effort comes
+from the number of candidates, not from the test itself.
 
 \subsection{Influence of the grid width}
 
 \textbf{[K]} Different $\sigma$ values yield different success rates. These
 differences are \emph{sampling artefacts}: a finer grid finds more candidates
 but costs more steps. There is no \enquote{optimal} $\sigma$ in a physical
-sense -- only a trade-off between resolution and effort.
+sense -- only a trade-off between resolution and effort. In the original implementation
+with exact rational arithmetic there is the further point that the fraction
+objects (numerator and denominator) grow in size with every step; a finer grid is
+therefore doubly expensive.
 
 \begin{keyresult}[Why $\sigma$ generates no resonances]
 The bicoherence test on the Riemann zeros (Doc.~316, August 2026) shows: genuine
@@ -140,6 +145,21 @@ qualities, while $4 = 2\cdot2$ and $6 = 2\cdot3$ are combinations.
 A method that treats primes as orthogonal axes works structurally correctly. A
 method that treats a composite grid width as a resonance parameter does not.
 
+\subsection{Size of the number and mode space}
+
+\textbf{[S]} All information that a factorisation method can extract from a
+number is already contained in the number itself. The methods reveal existing
+arithmetic relations, they do not create information; no superdeterminism is
+needed for this. The size of $N$ also fixes in advance which vibration modes are
+possible at all: within these limits only certain resonance patterns occur, and
+they follow rules. This is the same statement as the Weyl limit above, read from
+the side of the number. It suggests that one can predict which periods resonate
+strongly without checking all of them -- a kind of mathematical foresight, not
+mystical but pattern recognition in number-theoretic structures. Consequently,
+neural networks should also be able to learn such patterns. The test series does
+not examine this conjecture; it remains a hypothesis, and the Weyl limit says
+that it can at most shift the effort of the period search, not remove it.
+
 \section{Balance}
 
 \begin{center}
@@ -149,6 +169,7 @@ Statement & Status \\
 \midrule
 Period finding is a spectral problem & \textbf{[K]} \\
 Primes carry the resonance structure & \textbf{[K]} measured by bicoherence \\
+Size of $N$ fixes the mode space, patterns are predictable & \textbf{[S]} \\
 Preparation accounts for $\sim$95\,\% of gate cost & \textbf{[K]} (Doc.~176) \\
 Sequential period search is $O(N)$ & \textbf{[K]} measured \\
 $\sigma$ values are sampling grids & \textbf{[K]} \\

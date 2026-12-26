@@ -30,6 +30,34 @@ The electron exception at the jE7 projector is the known Furey problem \SM.
     \skript{Dok344_Skripte/pruef_344_furey_galg.py}
 \end{itemize}
 
+\section{Starting point and Doug's results}
+
+Doug Matzke has rebuilt Furey's construction in his GALG tool and obtains
+a complete fermion spectrum over Cl$(6)$:
+
+\begin{table}[H]
+\centering
+\caption{Furey fermions in GALG Cl$(6)$ (Matzke, 3~September 2026)}
+\begin{tabular}{cll}
+\toprule
+Index & Su (up fermions) & Sd (down fermions) \\
+\midrule
+0 & neutrino & anti-neutrino \\
+1--3 & anti-dn quark (red, green, blue) & dn quark (red, green, blue) \\
+4--6 & up quark (red, green, blue) & anti-up quark (red, green, blue) \\
+7 & positron & electron \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number operator $N = N_1+N_2+N_3$ with Witt pairs
+$B_1 = -i(e_4{\wedge}e_5)$, $B_2 = -i(e_1{\wedge}e_3)$, $B_3 = -i(e_2{\wedge}e_6)$ and
+$N_k = -1 + (-i\,B_k)$ yields the charge quantum numbers:
+\[
+  N(\mathrm{Su}) = [0,1,1,1,2,2,2,3], \qquad
+  N(\mathrm{Sd}) = [0,-1,-1,-1,-2,-2,-2,-3].
+\]
+
 \section{Theorem A --- $N_k$ are idempotents in characteristic 3}
 
 $N_k = -1 + (-i\,B_k)$, $B_k^2 = -1$ (Witt pair):
@@ -37,12 +65,14 @@ $N_k = -1 + (-i\,B_k)$, $B_k^2 = -1$ (Witt pair):
 N_k^2 = 1 + 2i\,B_k + (-1)(-1) = 2 + 2i\,B_k \equiv -1 + (-i\,B_k) \pmod{3} = N_k. \quad \BM
 \]
 The sum loses its scalar part since $-3\equiv0$: $N_1+N_2+N_3 \equiv (-i)\sum B_k = N$.
+Doug's output confirms it: $N$ has no scalar term.
 
 \section{Theorem B --- $N$ is a tripotent}
 
 With $b_k=-i\,B_k$ one has $b_k^2=1$, the $b_k$ commute, and $N=b_1+b_2+b_3$ (since $-3=0$). Hence
 $N^2=3+2\sum_{j<k}b_jb_k=-(b_1b_2+b_1b_3+b_2b_3)$, purely of grade~4, and
 $N^3=-2\sum_kb_k-3\,b_1b_2b_3=N$ in characteristic~3; so also $N^4=N^2$ \BM\,\LM\ (\texttt{2/\allowbreak lean/\allowbreak Dok339\_Pilot/\allowbreak FfgftPilot/\allowbreak CliffordGF9.lean}).
+Read differently: $N^2=\sum_kN_k^2+2\sum_{j<k}N_jN_k=N+(\text{cross terms})$; the grade-4 part is a further idempotent, since $(N^2)^2=N^4=N^2$, and $N^3=N^2\cdot N=N$ \BM.
 Doug's output: \texttt{N**3 = N}, \texttt{N**4 = N**2} --- exactly this.
 
 The single products $N_kN_j$ ($k\neq j$) have parts of grade~0, 2 and~4; only the sum $N^2$ is purely of grade~4.
@@ -99,15 +129,15 @@ neither carries any of the quantum numbers that distinguish other objects.
 In FFGFT the step is more precise: Vss[0] corresponds to the $n=0$ state on
 the torus; the Galois orbit $O_1$ assigns it the mass $m_{\nu_1}=4.54$~meV
 (Doc.~340). The absolute mass in meV arises through the SI energy scale:
-$\xi$ is derived from Galois group orders \KM,
+$\xi=4/30000$ is fixed by the geometry \textbf{[SETZUNG]} (Docs.~009, 180),
 the torus quantum numbers $(r_e, p_e)$ give $m_e$ parameter-free \KM,
 and $v=246$~GeV is the SI unit choice (no free parameter,
 but a scale fixation). Doug sets no units, so this step
 does not exist in GALG. The identification Su[0] $=$ Vss[0]
 is algebraically exact \BM; in FFGFT it means ``ground state with smallest
 mass'', not ``massless object''.
-The absolute value 4.54~meV is parameter-free: $\xi$~\KM\ (Galois group orders,
-Doc.~338), $m_e$~\KM\ (torus quantum numbers, Doc.~006), $v=246$~GeV =
+The absolute value 4.54~meV is parameter-free: $\xi$~\textbf{[SETZUNG]} (geometry,
+Docs.~009, 180), $m_e$~\KM\ (torus quantum numbers, Doc.~006), $v=246$~GeV =
 SI scale fixation (not a free constant).
 \end{quote}
 
@@ -115,12 +145,12 @@ SI scale fixation (not a free constant).
 
 \textbf{D --- sigma \BM.} $e_1\to e_2\to e_4\to e_1$, $e_3\to e_6\to e_5\to e_3$;
 \texttt{\{1:2,2:4,4:1,3:6,6:5,5:3\}}, two 3-cycles, $\sigma^3=\mathrm{id}$.
-Doc.~341 contains this formula; Doug's \texttt{all\_g1\_g5good} is the $\sigma$-invariant sum.
+Doc.~341 contains this formula; Doug's \texttt{all\_g1\_g5good} is the $\sigma$-invariant sum $\sum_k\mathrm{ap}_k$, which explains the Vss compatibility.
 
 \textbf{E --- jE7 $\equiv$ $N_k$ as projectors \BM; electron exception \SM.}
 $F\cdot jE7 = +F$ for all Su (8/8); $F\cdot jE7 = -F$ for 7/8 of Sd (Sd[7]=electron fails).
-Same for $N_k$. Known Furey problem. FFGFT: electron in Dirac layer $\{f_3,f_4\}$,
-neutrino in Majorana layer $\{f_1,f_2\}$ (Doc.~343, Theorem~D$'''$). Common root open \SM.
+Same for $N_k$. Known Furey problem: the electron is the only particle in Sd without an Su counterpart with the same Witt-pair quantum numbers. FFGFT: electron in Dirac layer $\{f_3,f_4\}$,
+neutrino in the algebraic Majorana layer $\{f_1,f_2\}$ (Doc.~343, Theorem~D$'''$). Common root open \SM.
 
 \textbf{F --- Tripotent for even vacua \BM.}
 $(V_k+P)^2=-V_k$, $(V_k+P)^3=V_k$ for $k\in\{0,2,4\}$;
@@ -155,9 +185,13 @@ The Galois algebra fixes the algebraic property \BM; the physical Majorana
 condition is an additional assumption \SM.
 \end{theorem}
 
+\noindent The antiparticle arises by the negation $x\mapsto-x$ \textbf{[SETZUNG]}; the
+reciprocal belongs to the duality $\tilde{T}\cdot m=1$. No class is mapped to itself by the
+negation. The main reading is therefore Dirac, Majorana the second reading \SM.
+
 \textbf{Position of anti-neutrinos \BM/\SM.}
 GALG: $\bar\nu=$ Sd[0] $=$ Vss[1] in the odd vacuum (sigma-orbit, other sector, Doc.~339).
-FFGFT: the anti-neutrino would lie in the negation $f_1\leftrightarrow g_1$
+FFGFT: the anti-neutrino lies in the negation $f_1\leftrightarrow g_1$ \textbf{[SETZUNG]}
 (Doc.~343, Theorem~D$''$) --- order-13 class $g_1$, other sector.
 Both frameworks place the anti-neutrino in the structurally ``other'' sector.
 
@@ -166,47 +200,53 @@ The prediction $m_{ee} = |m_1 U_{e1}^2 + m_2 U_{e2}^2| \approx 6.0$~meV
 (with $m_1 = 4.54$, $m_2 = 9.81$~meV from Doc.~340, $s_{12}^2 = 0.307$, $s_{13}^2 = 0.022$:
 $0.678\cdot4.54 + 0.300\cdot9.81 = 3.08 + 2.94 = 6.0$~meV) assumes physical Majorana neutrinos
 $\nu_{1,2}$. If $\nu_1,\nu_2$ are instead Dirac particles (as in Furey), $m_{ee}$ vanishes entirely.
-The $m_{ee}$ prediction is conditioned on the Majorana assumption \SM.
+The $m_{ee}$ prediction is conditioned on the Majorana assumption: it is the prediction of
+the second reading \SM; in the main reading (Dirac) $m_{ee}=0$.
 
 \textbf{Open question \SM.} Common algebraic root of the electron inconsistency
 in GALG/Furey and the Majorana/Dirac layer in FFGFT.
 
 \textbf{Empirical decision.} nEXO (sensitivity $m_{\beta\beta}\approx5$--$20$~meV depending on nuclear matrix element) decides:
-signal at $\sim6$~meV $\Rightarrow$ Majorana (Doc.~340 confirmed, Theorem~H refuted);
+signal at $\sim6$~meV $\Rightarrow$ Majorana (second reading, Doc.~340, confirmed; Theorem~H refuted);
 no signal $\Rightarrow$ consistent with Dirac (Theorem~H confirmed or destructive interference).
 
-\section{Theorem H --- The Galois algebra forces Dirac neutrinos}
+\section{Theorem H --- Dirac neutrinos as the main reading of the Galois algebra}
 
-\begin{theorem}[Dirac constraint \BM\ under assumption \SM]
-If the sector pairing $k \mapsto -k$ in GF$(27)^*$ corresponds to the physical
-charge conjugation~$C$, then \textbf{all} neutrinos are Dirac particles.
+\begin{theorem}[No fixed point of charge conjugation \BM, assignment \textbf{[SETZUNG]}]
+If the physical charge conjugation~$C$ is the negation $x\mapsto-x$ in GF$(27)^*$,
+then in this reading \textbf{all} neutrinos are Dirac particles.
 \end{theorem}
 
 \begin{proof}
 A Majorana particle is a fixed point of charge conjugation: $\nu=\bar\nu$,
 i.e.\ class $f_i$ must map to itself under~$C$.
 
-Under the sector pairing $k \mapsto -k \pmod{26}$:
+Since $-1=x^{13}$, the negation acts on the exponents as $k\mapsto k+13 \pmod{26}$:
 \begin{align}
-f_1=\{1,3,9\} &\;\mapsto\; \{25,23,17\} = f_2 \neq f_1 \notag\\
-f_2=\{17,23,25\} &\;\mapsto\; f_1 \neq f_2 \notag\\
-f_3=\{5,15,19\} &\;\mapsto\; f_4 \neq f_3 \notag\\
-f_4=\{7,11,21\} &\;\mapsto\; f_3 \neq f_4 \notag
+f_1=\{1,3,9\} &\;\mapsto\; \{14,16,22\} = g_1 \neq f_1 \notag\\
+f_2=\{17,23,25\} &\;\mapsto\; \{4,10,12\} = g_2 \neq f_2 \notag\\
+f_3=\{5,15,19\} &\;\mapsto\; \{18,2,6\} = g_3 \neq f_3 \notag\\
+f_4=\{7,11,21\} &\;\mapsto\; \{20,24,8\} = g_4 \neq f_4 \notag
 \end{align}
 
-No primitive class is a fixed point of the sector pairing \BM.
-A Majorana fixed point would require $f_i \mapsto f_i$ --- this does not exist
-in GF$(27)^*$. The anti-particle of the neutrino $f_1$ is $f_2$: $\nu_1 \neq \bar\nu_1$. \qquad$\square$
+None of the four primitive classes is a fixed point of the negation \BM; in
+characteristic~3, $-x=x$ only for $x=0$.
+The antiparticle of the neutrino $f_1$ is $g_1$, that of $f_2$ is $g_2$:
+$\nu_1 \neq \bar\nu_1$, $\nu_2 \neq \bar\nu_2$. \qquad$\square$
 \end{proof}
 
-\textbf{Assumption \SM.} The argument holds if $k\mapsto-k$ in GF$(27)^*$
-corresponds to physical charge conjugation~$C$. In Doc.~336 the Frobenius
-involution $x\mapsto x^3$ is identified with the sector separation; the
-identification with~$C$ is physically motivated there but not algebraically proved.
+The sector pairing $k\mapsto-k \pmod{26}$ likewise has no fixed point among the primitive
+classes ($f_1\leftrightarrow f_2$, $f_3\leftrightarrow f_4$) \BM. It is, however, the reciprocal
+and belongs to the duality $\tilde{T}\cdot m=1$, not to the antiparticle.
 
-\textbf{Consistency \BM.} In GALG/Furey (Doc.~344, Theorem~C):
+\textbf{Assumption.} The argument holds if the negation $x\mapsto-x$ corresponds to the
+physical charge conjugation~$C$ \textbf{[SETZUNG]}; it is the same map as $-\delta m$ in
+Doc.~049. Dirac is therefore the main reading; the Majorana reading by the criterion
+$k\mapsto k^{-1}$ remains the second reading. Both are readings \SM, not proved.
+
+\textbf{Consistency.} In GALG/Furey (Doc.~344, Theorem~C):
 $\mathrm{Sd}[0]=\mathrm{Vss}[1]\neq\mathrm{Vss}[0]=\mathrm{Su}[0]$,
-i.e.\ $\bar\nu\neq\nu$ --- fully consistent with this theorem.
+i.e.\ $\bar\nu\neq\nu$ --- consistent with this theorem.
 
 \subsection*{Plain language: What is $m_{ee}$ and why does it matter?}
 
@@ -250,9 +290,9 @@ For Dirac neutrinos, neutrinoless double beta decay ($0\nu\beta\beta$) is
 \begin{table}[H]\centering
 \caption{Predictions: Majorana (Doc.~340) vs.\ Dirac (Theorem~H)}
 \begin{tabular}{lll}\toprule
-& Majorana $\nu_1,\nu_2$ \SM & Dirac all \BM \\\midrule
+& second reading: Majorana $\nu_1,\nu_2$ \SM & main reading: Dirac all \SM \\\midrule
 $m_{ee}$ & $\approx 6.0$~meV & $=0$ \\
-$0\nu\beta\beta$ & allowed, $\sim10$~meV & exactly forbidden \\
+$0\nu\beta\beta$ & allowed, $\sim6.0$~meV & exactly forbidden \\
 nEXO signal & $\sim6$~meV at phases~$\approx0$ & no signal \\
 KamLAND-Zen & consistent ($<28$--$122$~meV, 2025) & consistent \\\bottomrule
 \end{tabular}
@@ -264,6 +304,11 @@ excludes Majorana with Doc.~340 masses (phases~$\approx0$) and is consistent
 with Theorem~H. A signal at $\sim6$~meV refutes Theorem~H and confirms the
 Majorana interpretation \BM/\SM\ of Doc.~340.
 
+\textbf{Remark.} The sum $m_1 U_{e1}^2 + m_2 U_{e2}^2$ can also give $m_{ee} \approx 0.13$~meV for
+Majorana neutrinos at destructive interference (phase angle $\approx \pi$) --- below any reachable
+sensitivity. In this limiting case Majorana versus Dirac would not be decidable experimentally.
+The FFGFT masses (phases $\approx 0$), however, favour constructive interference and thus the clear signal.
+
 \section*{What we know better since Galois}
 
 \subsection*{Why exactly the primes \{5,7,11,13\} --- \KM}
@@ -273,16 +318,16 @@ They are the only primes entering $|\mathrm{GF}(3^k)^*|$ at $k=3,4,5,6$.
 $p=13$ is the worldwide unique prime with $\mathrm{ord}_p(3)=3$.
 This follows necessarily from the group structure --- no choice (Doc.~342, R106).
 
-\subsection*{Where $\xi=4/30000$ comes from --- \KM}
+\subsection*{Where $\xi=4/30000$ comes from --- \textbf{[SETZUNG]}}
 Before: defined, not derived.
-Now: $\xi$ follows algebraically from the identity
+Now: the identity
 $(r_\mu/r_e)^2/\xi=43200=|\mathrm{GF}(9)^*|^2\cdot5^2\cdot|\mathrm{GF}(27)|$
-and the torus winding numbers $r_\mu/r_e=12/5$.
-$\xi$ is not a free constant (Doc.~338, R101).
+with the torus winding numbers $r_\mu/r_e=12/5$ agrees with $\xi=4/30000$; it does not ground $\xi$ (Docs.~338, 384).
+$\xi$ is grounded in the Higgs mechanism ($1.30\cdot10^{-4}$, Doc.~385); the exact value $4/30000$ is fixed by the geometry (Docs.~009, 180).
 
 \subsection*{Why the neutrino mass is 4.54 meV --- \KM}
 Before: from $\xi^2/2\times m_e$ (Doc.~007), without explanation of origin.
-Now closed: $\xi$~\KM\ (Galois group orders, Doc.~338),
+Now closed: $\xi$~\textbf{[SETZUNG]} (geometry, Docs.~009, 180),
 $m_e$~\KM\ (torus quantum numbers $n=1,\ell=0,j=\tfrac{1}{2}$, Doc.~006),
 $v=246$~GeV = SI scale fixation (not a free parameter, but a unit choice).
 The 4.54~meV follow without any free constant --- parameter-free.
@@ -304,11 +349,11 @@ Three independent routes converge \BM.
 
 \subsection*{A sharp open question instead of a vague one --- \BM/\SM}
 Before: unclear whether neutrinos are Majorana or Dirac.
-Now precise: the sector pairing has no fixed point
-$\Rightarrow$ no Majorana possible under assumption $k\mapsto-k=C$
+Now precise: the negation has no fixed point
+$\Rightarrow$ no Majorana possible under the choice $C\colon x\mapsto-x$
 (Theorem~H) \BM/\SM.
-If yes: $m_{ee}=0$ exactly, $0\nu\beta\beta$ forbidden.
-If no: $m_{ee}\approx6.0$~meV.
+Main reading Dirac: $m_{ee}=0$ exactly, $0\nu\beta\beta$ forbidden.
+Second reading Majorana: $m_{ee}\approx6.0$~meV.
 nEXO decides at $5$--$20$~meV sensitivity (NME-dependent).
 
 \subsection*{Why there are no further particles --- \BM}
@@ -323,8 +368,8 @@ GF$(27)^*$ has exactly $\varphi(26)=12$ primitive elements forming exactly
 \textbf{Two layers, no more.}
 The sector pairing $k\mapsto-k$ pairs $f_1\leftrightarrow f_2$ and
 $f_3\leftrightarrow f_4$ --- exactly two pairs, no remainder.
-Negation $f_i\leftrightarrow g_i$ yields sign partners (order~13),
-not independent new particle classes.
+Negation $f_i\leftrightarrow g_i$ yields sign partners (order~13), the antiparticles
+\textbf{[SETZUNG]}, not independent new particle classes.
 
 \textbf{Three generations, not four.}
 Each primitive class is a three-cycle.
@@ -337,7 +382,7 @@ neutrino, 3 colours $\times$ up-quark, 3 colours $\times$ down-quark,
 positron (and their Down-sector partners). No gap, no room for more.
 
 \textbf{No sterile neutrinos from this algebra.}
-The Majorana layer $\{f_1,f_2\}$ is fully occupied by $\nu_1$ and $\nu_2$.
+The algebraic Majorana layer $\{f_1,f_2\}$ is fully occupied by $\nu_1$ and $\nu_2$.
 A third Majorana slot does not exist (Doc.~343, Theorem~D$'''$).
 
 \subsection*{What we do not know better}
@@ -345,6 +390,28 @@ The electroweak scale $v=246$~GeV is not yet forced from algebraic principles --
 a unit choice, not a free parameter, but its origin is open.
 The electron exception in GALG (jE7 fails for Sd[7]=electron) has
 no algebraic explanation in FFGFT yet (Theorem~E, \SM).
+
+\section{Unit Check}
+
+In natural units ($\hbar=c=k_B=1$) only $[E]$ counts; $\xi$, orbits, classes and ratios are dimensionless. The algebra in Cl$(6)$ over GF$(9)$ carries no units; masses stand for $mc^2$ in SI.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$N_k^2=N_k$, $N^3=N$ (char.~3) & purely algebraic, no units & --- \\
+$k\mapsto k^{-1}\pmod{13}$, $k\mapsto-k$, $k\mapsto k+13\pmod{26}$ & $1$ & $1$ \\
+$m_\nu=\xi^2m_e/2$ & $[E]$ & $m_\nu c^2=\xi^2m_ec^2/2$ \\
+$m_{ee}=|m_1U_{e1}^2+m_2U_{e2}^2|$ & $[E]$ & $m_{ee}c^2$ \\
+$T_{1/2}^{-1}=G^{0\nu}|M|^2(m_{ee}/m_e)^2$ & $[E]$ ($G^{0\nu}$ in $[E]$) & $s^{-1}$, $G^{0\nu}$ in $s^{-1}$ \\
+$(r_\mu/r_e)^2/\xi=43200$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All formulas are dimensionally consistent; the algebra itself has no dimension.
 
 \section{Summary}
 
@@ -359,7 +426,7 @@ D & sigma$=\{1\to2,2\to4,4\to1,3\to6,6\to5,5\to3\}$ & \BM \\
 E & jE7$\equiv N_k$; electron exception (Furey problem) & \BM/\SM \\
 F & Collapse of the even vacua with $P$ \BM; identification with the Frobenius fixed points (Doc.~339) as a reading & \BM/\SM \\
 G & Anti-neutrino Sd[0]$=$Vss[1]$\neq$Su[0]; algebraic Majorana $\neq$ physical Majorana & \BM/\SM \\
-H & Sector pairing $k\mapsto-k$ has no fixed point: all neutrinos Dirac; $m_{ee}=0$; $0\nu\beta\beta$ forbidden & \BM/\SM \\\bottomrule
+H & Negation $x\mapsto-x$ (antiparticle) has no fixed point: main reading all neutrinos Dirac, $m_{ee}=0$; second reading Majorana, $m_{ee}\approx6.0$~meV & \BM/\SM \\\bottomrule
 \end{tabular}
 \end{table}
 

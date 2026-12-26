@@ -78,7 +78,7 @@ belege = [
     # Galois / Frobenius
     ("336", "Frobenius-Automorphismus", "Frobenius in 336"),
     ("346", "Ladungsquantisierung aus dem Legendre-Symbol", "Legendre 346"),
-    ("348", "entsprechen den drei Generationen", "Generationen 348"),
+    ("348", "als die drei Generationen gelesen", "Generationen 348"),
     ("338", "43200", "43200 in 338"),
     ("190_T0_Korrekturen", "Hyperladung der geladenen Leptonen folgt damit nicht", "R146"),
     # Koide

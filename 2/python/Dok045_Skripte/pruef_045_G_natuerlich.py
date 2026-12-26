@@ -60,13 +60,13 @@ for (N, l), s in {(10, 'e'): -2.62, (10, 'mu'): -1.60, (10, 'tau'): 0.45,
     check(f"G mit Anker m_{l}, N = {N:.4f}: {s:+.2f} %", abs(d - s) < 0.01, f"{G(l, N):.4e}")
 
 print("\n4. Der Umrechnungsfaktor C_conv (Dok. 012)")
-K = 0.986
+K = 74/75
 def C(N): return G('e', N) * 4 * mess['e'] / xi**2 / K
-check("C_conv = 4 hbar c m_e/(xi^2 m_P^2 K): N = 10 gibt 7,58e-3", abs(C(10) - 7.58e-3) < 1e-5, f"{C(10):.4e}")
-check("N = pi^2 gibt 7,78e-3", abs(C(pi**2) - 7.78e-3) < 1e-5, f"{C(pi**2):.4e}")
+check("C_conv = 4 hbar c m_e/(xi^2 m_P^2 K): N = 10 gibt 7,57e-3", abs(C(10) - 7.57e-3) < 5e-6, f"{C(10):.4e}")
+check("N = pi^2 gibt 7,775e-3", abs(C(pi**2) - 7.775e-3) < 5e-6, f"{C(pi**2):.4e}")
 check("C_conv K = hbar c f_e^2/m_e (zweite Masse und f_e^2 stecken in C_conv)",
       all(abs(C(N)*K / (hbar*c*f('e', N)**2/(mess['e']*kg)**2*mess['e']) - 1) < 1e-12 for N in (10, pi**2)))
-check("Dok. 012: 7,783e-3 gibt 6,6745e-11", abs(xi**2/(4*0.511)*7.783e-3*K - 6.6745e-11) < 1e-15)
+check("Dok. 012: 7,7777e-3 gibt 6,6745e-11", abs(xi**2/(4*0.511)*7.7777e-3*K - 6.6745e-11) < 5e-15)
 
 print("\n5. Die Zahl N")
 v = 246.21965e3

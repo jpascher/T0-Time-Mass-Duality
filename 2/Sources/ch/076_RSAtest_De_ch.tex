@@ -79,7 +79,9 @@ Suchaufwand für $r$ den Aufwand der direkten Teilung übersteigt.
 Der Grund ist die Zahl der zu unterscheidenden Kandidaten: Die Periode $r$
 teilt $\lambda(N) = \mathrm{lcm}(p-1,q-1)$ und kann Werte bis zur Größenordnung
 $N$ annehmen. Eine sequenzielle Suche benötigt damit $O(N)$ Schritte -- deutlich
-schlechter als die Probeteilung mit $O(\sqrt{N})$.
+schlechter als die Probeteilung mit $O(\sqrt{N})$. Der einzelne Periodentest
+(modulare Exponentiation) kostet nur $O((\log N)^2)$ Operationen; der Aufwand
+entsteht aus der Zahl der Kandidaten, nicht aus dem Test selbst.
 
 \subsection{Einfluss der Rasterweite}
 
@@ -87,7 +89,10 @@ schlechter als die Probeteilung mit $O(\sqrt{N})$.
 Erfolgsraten. Diese Unterschiede sind \emph{Abtastartefakte}: Ein feineres
 Raster findet mehr Kandidaten, kostet aber mehr Schritte. Es gibt kein
 \enquote{optimales} $\sigma$ im physikalischen Sinn -- nur einen Kompromiss
-zwischen Auflösung und Aufwand.
+zwischen Auflösung und Aufwand. In der ursprünglichen Implementierung mit exakter
+rationaler Arithmetik kommt hinzu, dass die Bruchobjekte (Zähler und Nenner) mit
+jedem Schritt in der Größe wachsen; ein feineres Raster ist deshalb doppelt
+teuer.
 
 \begin{keyresult}[Warum $\sigma$ keine Resonanzen erzeugt]
 Der Bikohärenztest an den Riemann-Nullstellen (Dok.~316, August 2026) zeigt:
@@ -146,6 +151,22 @@ Ein Verfahren, das Primzahlen als orthogonale Achsen behandelt, arbeitet
 strukturell korrekt. Ein Verfahren, das eine zusammengesetzte Rasterweite als
 Resonanzparameter behandelt, tut das nicht.
 
+\subsection{Größe der Zahl und Modusraum}
+
+\textbf{[S]} Alle Information, die ein Faktorisierungsverfahren aus einer Zahl
+gewinnen kann, steckt bereits in der Zahl selbst. Die Verfahren enthüllen
+vorhandene arithmetische Beziehungen, sie erzeugen keine Information; dafür ist
+kein Superdeterminismus nötig. Die Größe von $N$ legt außerdem vorab fest, welche
+Schwingungsmodi überhaupt möglich sind: Innerhalb dieser Grenzen kommen nur
+bestimmte Resonanzmuster vor, und diese folgen Regeln. Das ist dieselbe Aussage
+wie die Weyl-Grenze oben, nur von der Zahl her gelesen. Daraus ergibt sich die
+Vermutung, dass sich vorhersagen lässt, welche Perioden stark resonieren,
+ohne alle zu prüfen -- eine Art mathematischer Voraussicht, nicht mystisch,
+sondern Mustererkennung in zahlentheoretischen Strukturen. Folgerichtig sollten
+auch neuronale Netze solche Muster lernen können. Die Testreihe prüft diese
+Vermutung nicht; sie bleibt eine Hypothese, und die Weyl-Grenze sagt, dass sie
+den Aufwand der Periodensuche allenfalls verschiebt, nicht aufhebt.
+
 \section{Bilanz}
 
 \begin{center}
@@ -155,6 +176,7 @@ Aussage & Status \\
 \midrule
 Periodenfindung ist ein Spektralproblem & \textbf{[K]} \\
 Primzahlen tragen die Resonanzstruktur & \textbf{[K]} bikohärenzgemessen \\
+Größe von $N$ legt den Modusraum fest, Muster sind vorhersagbar & \textbf{[S]} \\
 Aufbereitung macht ~95\,\% der Gatterkosten aus & \textbf{[K]} (Dok.~176) \\
 Sequenzielle Periodensuche ist $O(N)$ & \textbf{[K]} gemessen \\
 $\sigma$-Werte sind Abtastraster & \textbf{[K]} \\

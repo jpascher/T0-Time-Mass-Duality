@@ -28,9 +28,11 @@ although they have nothing to do with each other:
 \toprule
  & \textbf{Preparation} & \textbf{Transformation} \\
 \midrule
+Task & modular exponentiation & period extraction \\
 Input & numbers $a$, $N$ & prepared signal \\
 Output & signal with $f(x) = a^x \bmod N$ & frequency representation \\
-Nature & classical arithmetic & wave operation \\
+Nature & arithmetic problem & wave operation \\
+Technology & classical circuit & interference / modulation \\
 Effort & \textbf{expensive} ($O(n^3)$ gates) & \textbf{cheap} ($O(n^2)$) \\
 \bottomrule
 \end{tabular}
@@ -49,13 +51,16 @@ To avoid confusion this document distinguishes strictly:
   \item \textbf{Geometric space:} $\xi = 4/30000 \approx 1.333\times10^{-4}$ --
     the structural parameter of FFGFT. Fixed, not adjustable.
   \item \textbf{Algebraic space:} $\xi_{\text{Higgs}} \approx
-    1.038\times10^{-5}$ -- field correction in the vacuum expectation value.
+    1.038\times10^{-5}$ -- field correction in the vacuum expectation value
+    (carried in older versions; not a second parameter of its own, see Doc.~174).
   \item \textbf{Number-theoretic space} $\mathbb{Z}/N\mathbb{Z}$: \emph{no}
     universal parameter. The period $r$ is determined by
     $\mathrm{lcm}(p-1,q-1)$ -- an individual arithmetic property of $N$.
 \end{enumerate}
 Factorisation lives exclusively in the third space. Neither $\xi$ nor
 $\xi_{\text{Higgs}}$ has a function there.
+$\xi$ is grounded in the Higgs mechanism ($1.30\cdot10^{-4}$, Doc.~385); the exact value
+$4/30000$ is fixed by the geometry (Docs.~009, 180).
 \end{keyresult}
 
 \section{Preparation}
@@ -65,7 +70,29 @@ $\xi_{\text{Higgs}}$ has a function there.
 \textbf{Output:} a state or signal carrying the sequence
 $f(x) = a^x \bmod N$.
 
-\subsection{What happens here}
+\subsection{What preparation is}
+
+Preparation is the evaluation of the modular exponentiation
+$f(x) = a^x \bmod N$. It is a \emph{purely arithmetic problem}.
+
+Source~\cite{IACR2014} makes clear that Shor did \textbf{not specify} the
+preparation in superposition:
+\begin{quote}
+``P.~Shor has specified the operations for the process
+$|0\rangle|0\rangle \rightarrow \frac{1}{\sqrt{q}}\sum_{a=0}^{q-1}|a\rangle|0\rangle$,
+but \textbf{not specified the operations for the process}
+$\frac{1}{\sqrt{q}}\sum_{a=0}^{q-1}|a\rangle|0\rangle \rightarrow
+\frac{1}{\sqrt{q}}\sum_{a=0}^{q-1}|a\rangle|x^a\,(\bmod\,n)\rangle$.''
+\cite{IACR2014}
+\end{quote}
+Shor specified \textbf{only} the classical process~\cite{Shor1997}:
+\[
+  (a, 1) \rightarrow (a,\; x^a \bmod N).
+\]
+
+Preparation is the \textbf{bottleneck} of Shor's algorithm~\cite{BSI2023, Padho2026}.
+It accounts for about \textbf{95\,\% of the total gate cost}, while the QFT
+accounts for only about 5\,\%~\cite{Padho2026}.
 
 \textbf{[K]} Modular exponentiation is a \emph{classical,
 deterministic} function. Its evaluation contains no quantum-mechanical
@@ -78,11 +105,18 @@ spectral structure.
 \textbf{[K]} The effort depends on the arithmetic, not on the chosen
 technology:
 
+Implementing it in quantum circuits is, because of the required
+reversibility and uncomputation, even \textbf{more expensive} than the
+classical implementation~\cite{TrappedIon2021, UoA2024}.
+
 \begin{center}
 \begin{tabular}{lll}
 \toprule
 Realisation & Effort & for RSA-2048 \\
 \midrule
+Classical binary system & $O(n^3)$ & standard square \& multiply~\cite{Shor1997} \\
+Hybrid (classical precomputation) & reduced &
+  quantum multiplications reduced by a factor $\omega$~\cite{Ekera2016} \\
 Quantum circuit & $O(n^3)$ gates & $8.6\cdot10^{9}$ gates \\
 Optical mask & $2^n$ elements & $10^{617}$ elements \\
 Classical table & $2^n$ values & $10^{617}$ values \\
@@ -159,6 +193,14 @@ physical description of analogue wave superposition -- not a quantum-
 mechanical magic.
 \end{keyresult}
 
+\subsection{Conclusion on hybrid preparation}
+
+The ``superposition'' in the preparation is at bottom the attempt to stabilise
+an analogue, parallel phase multiplication by a binary control corset so that it
+does not drown in analogue noise. That theoretical physics calls this hybrid
+state of binary control and analogue wave superposition a superposition of
+computational paths does not change the circuit-engineering reality.
+
 \subsection{Cost of hybrid preparation}
 
 \begin{center}
@@ -173,6 +215,10 @@ Hybrid & Reduced & Phased-array interference \\
 \end{tabular}
 \end{center}
 
+The hybrid preparation is not a quantum process. It is a \emph{classical
+interference network} conditioned by binary control -- and it avoids thermal noise
+by operating in the single-photon regime.
+
 \section{The Fourier Transform}
 \label{sec:ft}
 
@@ -181,10 +227,31 @@ Hybrid & Reduced & Phased-array interference \\
 
 \subsection{What happens here}
 
-\textbf{[K]} The Fourier transform is a \emph{wave operation}. It takes
+\textbf{[K]} The Fourier transform is a \emph{wave operation}. It is independent
+of the preparation and cheap in every technology~\cite{Optica2021}. It takes
 no interest in where the signal comes from or what it means -- it
 translates one representation into another. No new information arises:
 what is absent from the input signal does not appear in the output.
+
+The QFT is the step that extracts the period information from the
+state~\cite{Kumar2026}. It makes amplitudes interfere constructively -- and
+only at values that are multiples of $2^n/r$~\cite{GitHub2026}.
+
+\subsection{The optical Fourier transform}
+
+The optical Fourier transform (OFT) offers massive
+advantages~\cite{Optica2021, Wang2022}:
+\begin{itemize}
+  \item \textbf{Speed:} latencies in the picosecond range, set by the
+    optical transit time~\cite{Optica2021}.
+  \item \textbf{Bandwidth:} Tbit/s real-time processing with negligible
+    energy consumption~\cite{Optica2021}.
+  \item \textbf{Implementation:} dispersive Fourier transform, integrated
+    photonic chips or surface-plasmon-polariton-based FT~\cite{Optica2021}.
+\end{itemize}
+The OFT is a \textbf{wave operation}, realised by interference and phase
+modulation. It is \textbf{not a compute-intensive process}~\cite{Wang2022}.
+It is extremely fast, energy-efficient and needs no qubits~\cite{Optica2021, Wang2022}.
 
 \subsection{The cost}
 
@@ -202,10 +269,23 @@ Classical FFT & $O(2^n \cdot n)$ & on explicit values \\
 \end{tabular}
 \end{center}
 
+A quantum register delivers one probabilistic result per measurement -- the
+period appears only by averaging over many runs; an optical interference system
+displays the complete intensity pattern in a single run as a physical quantity.
+
 In the quantum register and in the optical network the effort is small.
 The difference between the two lies in operating temperature and
 coupling mechanism (Section~\ref{sec:photonik}), not in the transform
 itself.
+
+\subsection{The decisive insight}
+
+The Fourier transform -- whether realised optically or quantum-mechanically --
+is \emph{not the problem}. It is a \textbf{fast, efficient operation} realised by
+interference and modulation. The \emph{actual problem} is the
+\textbf{preparation} -- the modular exponentiation, an arithmetic problem of
+the same cost in every technology. The two are \emph{completely separate
+processes} and have nothing to do with each other.
 
 \subsection{What it is for}
 
@@ -239,6 +319,16 @@ which correspond exactly to the twiddle factors of the discrete Fourier
 transform. A network of such interferometers performs the Fourier transform as
 a direct wave operation.
 
+The twiddle factors $e^{2\pi i jk/n}$ appear as phase relations between the paths,
+the beam splitters mix pairs of waves like the butterfly operations of the
+fast Fourier transform (Cooley--Tukey): two input waves are mixed, multiplied by
+the twiddle factor and distributed to two outputs. Familiar analogues are the
+\emph{lens}, which performs an optical Fourier transform in the time light needs
+to pass it, and the \emph{grating spectrometer}, which splits light into its
+frequency components by physical interference. Such a system does not compute
+the transform, it \emph{is} one -- as a lens does not calculate a Fourier
+transform but carries it out.
+
 \textbf{[B]} The Fourier transform is therefore not a distinguishing feature of
 the quantum computer. It is a wave operation realisable optically,
 acoustically, or electronically. The difference lies in state preparation, not
@@ -262,7 +352,7 @@ Superconducting qubit & $5.0\cdot10^{9}$ & $300$ & $8.0\cdot10^{-4}$
 Superconducting qubit & $5.0\cdot10^{9}$ & $0.020$ & $12.0$
   & $6.2\cdot10^{-6}$ \\
 Photon 1550\,nm & $1.93\cdot10^{14}$ & $300$ & $30.9$
-  & $3.7\cdot10^{-14}$ \\
+  & $3.9\cdot10^{-14}$ \\
 Photon 600\,nm & $5.0\cdot10^{14}$ & $300$ & $80.0$
   & $1.8\cdot10^{-35}$ \\
 \bottomrule
@@ -431,6 +521,28 @@ follow that:
 on prepared wave fields. The measurement finds what was prepared; the
 preparation is the expensive part.
 
+\section{Unit check}
+\label{sec:unit-check}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI} \\
+\midrule
+$\bar n = 1/(e^{h\nu/k_BT}-1)$ & $\nu/T$: $E/E=1$ & $h\nu/(k_BT)$: J/J $=1$ \\[4pt]
+$\Delta\phi = 2\pi jk/n$ & 1 & 1 \\[4pt]
+$N(\lambda)\sim C_d\lambda^{d/2}$, $N(T)\sim T\ln T$ & counting densities: 1 & 1 \\[4pt]
+$W=\log_2 r$ & 1 & 1 \\[4pt]
+Carnot: $T_{\text{warm}}/T_{\text{cold}}-1\approx3\cdot10^{4}$ & $E/E$: 1 & K/K: 1 \\[4pt]
+$f(x)=a^x \bmod N$ & integers: 1 & 1 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+With $\hbar=c=k_B=\varepsilon_0=1$, $h\nu=2\pi\nu$ is an energy and $T$ is an energy; in SI $h/k_B$ links frequency and temperature. All formulas are dimensionally consistent.
+
 \section{Balance}
 
 \begin{center}
@@ -438,6 +550,10 @@ preparation is the expensive part.
 \toprule
 Statement & Status \\
 \midrule
+Preparation is an arithmetic problem & \textbf{[K]} \\
+Preparation is the bottleneck (95\,\% of the gate cost) & \textbf{[K]} \\
+Quantum preparation is more expensive than classical & \textbf{[K]} \\
+Optical FT is extremely fast (picoseconds, Tbit/s) & \textbf{[K]} \\
 QFT is an interference operation & \textbf{[K]} \\
 QFT generates no new information & \textbf{[K]} measured \\
 Winding number decides closure & \textbf{[K]} \\
@@ -466,11 +582,12 @@ function.
 
 The findings used are from Doc.~316 (August 2026): Weyl obstruction, bicoherence
 test, winding number versus frequency ratio, and the Fourier transform as a
-projection.
+projection. Docs.~161 and 162 treat analogue Ising machines and physical
+relaxation as an optimisation approach.
 
 \section{Verification}
 
-The statements of this document are reproducible by two scripts (standard
+The statements of this document are reproducible by three scripts (standard
 library only, target values as assertions):
 
 \begin{itemize}
@@ -485,3 +602,65 @@ library only, target values as assertions):
     frequency, Carnot cooling cost, dimension comparison of state spaces,
     Gottesman-Knill.
 \end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Shor1997}
+Shor, P.~W., ``Polynomial-Time Algorithms for Prime Factorization and
+Discrete Logarithms on a Quantum Computer'',
+\emph{SIAM Journal on Computing}, Vol.~26, No.~5, pp.~1484--1509 (1997).
+DOI: 10.1137/S0097539795293172.
+\url{https://arxiv.org/abs/quant-ph/9508027}
+
+\bibitem{IACR2014}
+``Remarks on Quantum Modular Exponentiation'',
+\emph{IACR ePrint Archive}, 2014.
+\url{https://eprint.iacr.org/archive/2014/828/}
+Makes clear that Shor did not specify the preparation in superposition.
+
+\bibitem{Padho2026}
+``Modular Exponentiation as a Circuit'',
+\emph{padho-wiki} (2026).
+\url{https://learn.padho.ai/wiki/modular-exponentiation-circuit}
+Shows: preparation accounts for 95\,\% of the gate cost, the QFT for only 5\,\%.
+
+\bibitem{BSI2023}
+Bundesamt f\"ur Sicherheit in der Informationstechnik,
+``Entwicklungsstand Quantencomputer'', Version~2.1 (2023).
+
+\bibitem{Ekera2016}
+Ekerå, M., ``Quantum information theory: Trading classical for quantum
+computation using indirection'', Elsevier (2016).
+
+\bibitem{TrappedIon2021}
+``Time overhead of Shor's algorithm in trapped ion systems'',
+\emph{International Journal of Theoretical Physics} (2021).
+
+\bibitem{UoA2024}
+``Quantum modular exponentiation circuit designs'',
+\emph{University of Athens Thesis} (2024).
+
+\bibitem{VanMeter2004}
+Van Meter, R., ``Fast Quantum Modular Exponentiation'',
+\emph{EQIS 2004 Poster}.
+
+\bibitem{Optica2021}
+``Optical Fourier transform for high-speed signal processing'',
+\emph{Optica}, Vol.~8, No.~5 (2021).
+
+\bibitem{Wang2022}
+Wang, W., et al., ``Computing Shor's algorithmic steps with interference
+patterns of classical light'',
+\emph{Scientific Reports} 12, 21099 (2022).
+DOI: 10.1038/s41598-022-25796-w.
+
+\bibitem{Kumar2026}
+Kumar, D., Raj, B., \& Singh, G.,
+``Deconstructing Shor's Algorithm Using Quantum Fourier Transform'',
+\emph{Indian Journal of Pure \& Applied Physics}, Vol.~64, No.~4 (2026).
+
+\bibitem{GitHub2026}
+``Shor's Algorithm -- Quantum Period Finding'',
+\emph{GitHub Repository}, 2026.
+
+\end{thebibliography}

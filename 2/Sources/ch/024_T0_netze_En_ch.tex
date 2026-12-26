@@ -38,10 +38,10 @@
 	\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=Dimensional Network Properties,breakable]
 		In a $d$-dimensional network:
 		\begin{itemize}
-			\item Each node has up to $2d$ direct connections, causing connectivity to grow linearly with dimension;
-			\item The geometric factor scales as $G_d = \frac{2^{d-1}}{d}$, normalizing volume and surface measures in higher dimensions;
-			\item Field propagation follows $d$-dimensional wave equations: $\partial^2 \deltafield = 0$;
-			\item Boundary conditions require $d$-dimensional specification (periodic or Dirichlet-like).
+			\item Each node has up to $2d$ direct connections, causing connectivity to grow linearly with dimension and leading to increased computational complexity;
+			\item The geometric factor scales as $G_d = \frac{2^{d-1}}{d}$, normalizing volume and surface measures in higher dimensions and directly linked to the $\xi$ scaling;
+			\item Field propagation follows $d$-dimensional wave equations, which can be generalized to $\partial^2 \deltafield = 0$ in hyperbolic spaces;
+			\item Boundary conditions require $d$-dimensional specification, which in practice is approximated by periodic or Dirichlet-like conditions to ensure stability.
 		\end{itemize}
 	\end{tcolorbox}
 	
@@ -102,6 +102,7 @@
 	\end{itemize}
 	Each parameter serves a specific mathematical purpose and scales differently with dimension, making the theory robust against dimensional variations.
 \end{tcolorbox}
+Here $\xipar_d$ and $\xipar_{\text{res}}$ are parameters of the network representation; the field parameter $\xipar = 4/30000$ itself stays fixed (Section~\ref{sec:factorization_dimensional}).
 	
 	\section{Factorization and Dimensional Effects}
 	\label{sec:factorization_dimensional}
@@ -126,7 +127,7 @@
 	therefore treats dimensional aspects of the network representation only.
 
 	\begin{equation}
-		\xipar_{\text{res}}(d) = \frac{\xipar_{\text{res}}(3)}{d-1} = \frac{0,1}{d-1}
+		\xipar_{\text{res}}(d) = \frac{\xipar_{\text{res}}(3)}{d-1} = \frac{0.1}{d-1}
 	\end{equation}
 	
 	Where $d$ represents the effective dimensionality of the factorization problem and adjusts resonance frequencies to the number's complexity.
@@ -160,13 +161,14 @@
 		\label{tab:effective_dimensions}
 	\end{table}
 	
+	The table is a rough classification. With $\xipar_{\text{res}}=0.1$ the formula $d_{\text{eff}}=\log_2(n/\xipar_{\text{res}})$ gives about $13.3$ dimensions for $n=10^3$, $23.3$ for $10^6$ and $43.2$ for $10^{12}$, and $\xipar_{\text{res,opt}}$ then becomes $0.0081$, $0.0045$ and $0.0024$. The two routes stand side by side; they differ in absolute value but show the same trend (larger number, higher dimension, smaller $\xipar_{\text{res}}$).
 	\subsection{Mathematical Formulation of Dimensionality Effects}
 	\label{subsec:mathematical_formulation}
 	
 	The optimal resonance parameter for factoring a number $n$ can be calculated as:
 	
 	\begin{equation}
-		\xipar_{\text{res,opt}}(n) = \frac{0,1}{d_{\text{eff}}(n)-1} = \frac{0,1}{\log_2\left(\frac{n}{0,1}\right)-1}
+		\xipar_{\text{res,opt}}(n) = \frac{0.1}{d_{\text{eff}}(n)-1} = \frac{0.1}{\log_2\left(\frac{n}{0.1}\right)-1}
 	\end{equation}
 	
 	This relation explains why different $\xipar$-values are required for different factorization problems and provides a mathematical framework for determining the optimal parameter. It integrates seamlessly into the spectral methods of the T0 theory and enables numerical simulations that can be implemented in neural networks.
@@ -294,10 +296,11 @@
 	The T0 model reveals a natural dimensional hierarchy connecting scales from Planck length to cosmological horizons:
 	
 	\begin{equation}
-		\frac{\xipar_{\text{res}}(d)}{\xipar_{\text{geom}}(d)} = \frac{d-1}{d \cdot 2^{d-3}} \cdot \frac{3 \cdot 10^1}{4 \cdot 10^{-4}} \approx \frac{d-1}{d \cdot 2^{d-3}} \cdot 7,5 \cdot 10^4
+		\frac{\xipar_{\text{res}}(d)}{\xipar_{\text{geom}}(d)} = \frac{0.1/(d-1)}{\tfrac{4}{3}\cdot 10^{-4}\cdot 3\cdot 2^{d-3}/d} = \frac{d}{(d-1)\,2^{d-3}} \cdot 250
 	\end{equation}
 	
 	This relation shows how resonance and geometric parameters scale differently with dimension, generating a natural scale separation comparable to the hierarchy in fine-structure constant derivation.
+With these definitions the ratio is $375$ for $d=3$ (where $\xipar_{\text{res}}(3)=0.1/2$), about $167$ for $d=4$ and about $2.2$ for $d=10$; it falls with the dimension because $\xipar_{\text{geom}}(d)$ grows with $2^{d-3}$.
 	
 	\subsection{Mathematical Relation to Number Space}
 	\label{subsec:zahlenraum_relation}
@@ -426,6 +429,77 @@
 		\caption{Hardware implementation approaches, extended with platform-specific optimizations}
 		\label{tab:hardware_approaches}
 	\end{table}
+
+	\subsection{Final Synthesis}
+	\label{subsec:final_synthesis}
+	
+	The dimensional analysis of T0 networks reveals a profound unity of mathematics, physics and computation, crowned by an elegant synthesis:
+	
+	\begin{equation}
+		\begin{split}
+			\boxed{
+				\begin{aligned}
+					&\text{T0 unification} \\
+					&= \text{geometry} (G_d) + \text{field dynamics} \\
+					&\quad (\partial^2\deltafield = 0) + \text{dimensional adaptation} \\
+					&\quad (d_{\text{eff}})
+				\end{aligned}
+			}
+		\end{split}
+	\end{equation}
+	
+	This unified framework offers a powerful approach to understanding both physical reality and mathematical structures such as factorization, all within a single elegant geometric framework characterized by the dimension-dependent factor $G_d = 2^{d-1}/d$. Future work will build on this foundation to advance empirical validation and practical implementations.
+
+\section{Unit check}
+\label{sec:units_024}
+\begin{table}[htbp]
+\centering
+\caption{Units of the load-bearing formulas}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{|l|l|l|}
+\hline
+Formula & natural units & SI \\
+\hline
+$G_d=2^{d-1}/d$ & $1$ & $1$ \\
+$\xipar_d=(G_d/G_3)\,\xipar_3$ & $1$ & $1$ \\
+$\xipar=2\sqrt{G}\,m=\tfrac{4}{3}\cdot10^{-4}$ & $[G]=E^{-2},\,[m]=E$, also $1$ & $2m\sqrt{G/(\hbar c)}$ \\
+$T(v)\cdot E(v)=1$ & $[T]=E^{-1},\,[E]=E$ & $T\,E=\hbar$ \\
+$\partial^2\deltafield=0$ & $E^2\,[\deltafield]$ & $(c^{-2}\partial_t^2-\nabla^2)\deltafield=0$, m$^{-2}\,[\deltafield]$ \\
+$d_{\text{eff}}=\log_2(n/\xipar_{\text{res}})$ & $1$ & $1$ \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+All six formulas are dimensionally consistent: $G_d$, $\xipar_d$ and $d_{\text{eff}}$ are pure numbers; the duality $T\cdot E=1$ reads $E^{-1}\cdot E$ in natural units and $T\,E=\hbar$ in SI. The network parameters $\xipar_{\text{res}}$ and $\xipar_d$ are quantities of the network representation without SI dimension.
+
+\section{Future Research Directions and Conclusions}
+\label{sec:conclusion_024}
+\subsection{Research Directions}
+The analysis suggests several directions that extend the T0 theory further:
+\begin{enumerate}
+	\item \textbf{Dimension-optimal networks}: neural architectures that determine the optimal dimensionality automatically, for example by reinforcement learning;
+	\item \textbf{Quantum T0 networks}: quantum implementations that treat higher dimensions naturally, integrated with NISQ devices;
+	\item \textbf{Adaptive dimensional scaling}: networks that adapt their dimension to the problem complexity, with applications in AI-assisted physics simulation;
+	\item \textbf{Physical-number-space transformations}: better mappings between physical space and number space, checked against data, for example from the CMB.
+\end{enumerate}
+\subsection{Philosophical Implications \textbf{[S]}}
+The dimensional analysis of T0 networks points to consequences that blur the boundary between reality and abstraction:
+\begin{itemize}
+	\item \textbf{Dimensionality as a measure of complexity}: The effective dimension of a system reflects its intrinsic complexity and offers a new picture of entropy;
+	\item \textbf{Unified geometric basis}: The factor $G_d = 2^{d-1}/d$ could be a geometric principle across all dimensions that connects mathematics and physics;
+	\item \textbf{Reality as dimensional projection}: Physical reality could be a 3+1D projection of higher-dimensional information spaces, similar to the holographic principle;
+	\item \textbf{Number-space connection}: Mathematical structures (such as numbers) and physical structures could be fundamentally connected through the dimensional mapping, with consequences for the notion of causality.
+\end{itemize}
+\subsection{Conclusions}
+\begin{enumerate}
+	\item Different dimensionalities require different parameters $\xipar_d$ of the network representation; they scale with $G_d = 2^{d-1}/d$ and form a hierarchy.
+	\item Number space and physical space have fundamentally different dimensional structures; they require a sophisticated mapping that is solvable by spectral methods.
+	\item Large numbers lie in higher effective dimensions than small ones; this describes the scaling of the algorithms, without $\xipar$ having a function in $\mathbb{Z}/N\mathbb{Z}$.
+	\item Neural network implementations must adapt their dimensionality to problem domain and problem complexity.
+	\item The physical 3+1D space is a special case of the general $d$-dimensional framework and open for later extensions.
+\end{enumerate}
+
 \begin{thebibliography}{9}
 	\bibitem{T0_tm_erweiterung}
 	Pascher, J. (2025). \textit{T0-Zeit-Masse-Erweiterung: Fraktale Korrekturen in der QFT}. T0-Repo, v2.0.

@@ -127,8 +127,7 @@ structure):
 \begin{quote}
 \texttt{gasolve([a,b,c], is\_root26): Attempted 6561 with 0 found.}
 \end{quote}
-$6561 = 3^8$ is the number of elements in a 4-trit search space ---
-exhaustive at that depth.
+$6561 = 3^8$ attempts --- exhaustive at that depth.
 
 This is not a search error or a limitation of the tool.
 It is an algebraic theorem: order~26 requires the prime factor~13,
@@ -175,7 +174,7 @@ The number~13 does not divide 80. Therefore:
 Order & Origin & Divides \\
 \midrule
 2 & $|\text{GF}(3)^*|$ & 80 \\
-4 & $\varphi(5) = 4$ & 80 \\
+4 & subgroup of GF$(9)^*$ & 80 \\
 5 & odd prime factor $|\text{GF}(81)^*|$ & 80 \\
 8 & $|\text{GF}(9)^*|$ & 80 \\
 16, 20, 40, 80 & subgroups of $\text{GF}(81)^*$ & 80 \\
@@ -289,13 +288,13 @@ $n$ & $3 \mid n$ & Subfield possible? \\
 \end{table}
 
 For G$(6)$ with $n = 8$: no GF$(27)$ subfield. But the
-minimal polynomial of $X$ factors:
+characteristic polynomial of $X$ factors:
 \begin{equation}
   \chi_X(x) = (x^3 + 2x + 1)^2 \cdot (x+1)^2
   \quad \in \text{GF}(3)[x]
 \end{equation}
-Two cubic factors --- eigenvalues in GF$(27)$ --- and one linear factor
-from GF$(3)$. GF$(27)$ appears as splitting field, not as subalgebra.
+Two cubic factors --- eigenvalues in GF$(27)$ --- and a double linear factor
+with eigenvalue in GF$(3)$. GF$(27)$ appears as splitting field, not as subalgebra.
 
 \subsection{Connection to Docs.~330/338}
 
@@ -544,6 +543,23 @@ For $X_7$ this sign flip yields a non-invertible element with $X^{27}=X$ and no
 $X^n=1$ --- exactly the behaviour Doug observed~\BM. With Doug's $E_7$ the last term
 of $X_7$ must be entered as \texttt{(-1j)*E7}.
 
+\section{Unit check}
+
+{\small\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabular}{p{6.8cm}p{2.6cm}p{4cm}}
+\toprule
+\textbf{Formula} & \textbf{natural units} & \textbf{SI}\\
+\midrule
+$(m_\mu/m_e)^2=8^2\cdot5^2\cdot27=43200$ & $1$ & dimensionless\\
+$1/\alpha=3700/27$ & $1$ & dimensionless\\
+$X^{26}=1$, $\mathrm{ord}(X)=\mathrm{ord}(S)\cdot\mathrm{ord}(U)$ & $1$ & dimensionless\\
+$[N,\,ap_i\,ap_j]=ap_i\,ap_j$ & $1$ & dimensionless\\
+\bottomrule
+\end{tabular}}
+
+\medskip
+All formulas are purely algebraic or ratios; everything is dimensionally consistent.
+
 % ============================================================
 \section{Consequences for FFGFT and GALG}
 % ============================================================
@@ -569,7 +585,11 @@ Bilaterals & $[N, ap_i ap_j] = +1$ & triality changer, gluon role & \BM \\
 
 The fine-structure constant $1/\alpha = 3700/27$ lives on the
 GF$(9)$/G$(3)$ level: $|\text{GF}(27)| = 27$ cancels in the derivation.
-The lepton mass layer and the vacuum structure both need G$(6)$.
+The lepton mass layer and the vacuum structure both need G$(6)$. The layering is thus:
+\begin{itemize}
+  \item G$(3)$: GF$(9)$, GF$(81)$, $\alpha$ structure --- Doug's working level \BM
+  \item G$(6)$: order-26 elements, lepton mass layer --- FFGFT level \KM
+\end{itemize}
 Doug's two-family split of vacuums and FFGFT's Frobenius separation
 find the same $\mathbb{Z}_3$ orbit structure from different starting points~\BM.
 
@@ -585,6 +605,12 @@ rotation $\sigma$ (Doc.~339) into two classes \BM:
 \item \textbf{Odd vacua} $\mathrm{Vss}[1,3,5]$: $\mathbb{Z}_3$ three-cycle
       (other sector); $N \bmod 3 \in \{+1,-1\}$ (multiplicity~3 each).
 \end{itemize}
+
+The multiplicities are those of the eigenspaces of $N$. For the states
+themselves, recomputation with the matrices of
+\texttt{pruef\_341\_vakuum\_witt\_z3.py} gives: $N\cdot\mathrm{Vss}[0]=0$,
+$N\cdot\mathrm{Vss}[k]=-\mathrm{Vss}[k]$ for $k=1,3,5$; $\mathrm{Vss}[2]$ and
+$\mathrm{Vss}[4]$ are not eigenstates of $N$.
 
 The bilateral products $ap_i \cdot ap_j$ shift the $N$-sector by
 $\pm 1 \bmod 3$ --- they are triality changers and play the gluon role of
@@ -606,20 +632,30 @@ divide (except by zero). Familiar examples are the real numbers $\mathbb{R}$
 and the rational numbers $\mathbb{Q}$.
 A \emph{finite} field has only finitely many elements.
 You compute ``modulo'' a prime $p$: discard all multiples of $p$.
-Example GF$(3)$: the numbers $\{0,1,2\}$ with $1+2 = 0$, $2+2 = 1$, etc.
+Example GF$(3)$: the numbers $\{0,1,2\}$ with $1+2 = 0$ (instead of 3), $2+2 = 1$ (instead of 4), etc.
 
 \subsection*{What does GF$(p^n)$ and GF$(p^n)^*$ mean?}
 
 GF$(p^n)$ is the unique finite field with exactly $p^n$ elements.
 The \emph{star} GF$(p^n)^*$ denotes all elements \emph{except zero} ---
-analogous to $\mathbb{Z}^* = \{\ldots,-1,+1,\ldots\}$ vs.\ $\mathbb{Z}$:
+analogous to $\mathbb{Z}^* = \{\ldots,-1,+1,\ldots\}$ vs.\ $\mathbb{Z}$.
+\begin{itemize}
+  \item GF$(3)$: 3 elements $\{0,1,2\}$
+  \item GF$(9)$: 9 elements (Matzke's Z3C --- pairs $(a,b)$ with $a,b \in \{0,1,2\}$
+        and an imaginary unit $i$ with $i^2 = -1$)
+  \item GF$(27)$: 27 elements
+  \item GF$(81)$: 81 elements
+\end{itemize}
+In a finite field, GF$(p^n)^*$ has exactly $p^n-1$ elements:
 \begin{equation*}
   |\text{GF}(27)| = 27 \qquad |\text{GF}(27)^*| = 26 = 27-1
 \end{equation*}
 
 \subsection*{Group order and Lagrange's theorem}
 
-GF$(p^n)^*$ is always a cyclic group of order $p^n-1$.
+GF$(p^n)^*$ is always a cyclic group of order $p^n-1$: there is always an element
+$g$ (a ``generator'') such that $g, g^2, g^3, \ldots, g^{p^n-1} = 1$ runs through
+all $p^n-1$ elements.
 The \emph{order} of an element $x$ is the smallest $k$ with $x^k = 1$.
 By Lagrange's theorem, every element order \emph{divides} $p^n - 1$.
 Think of a clock hand that returns every 4 hours: it cannot fit on a
@@ -638,17 +674,27 @@ $(m_\mu/m_e)^2 = 43200 = 8^2 \cdot 25 \cdot 27$.
 The 27 is $|\text{GF}(27)|$ (total field size including zero);
 the 8 is $|\text{GF}(9)^*|$ (group order of GF$(9)$).
 These arise because the FFGFT winding numbers on the T$^4$ torus
-are algebraically linked to these fields.
+are algebraically linked to these fields --- the Galois structure classifies
+which vibration modes can occur on the T$^4$ torus.
 
 \subsection*{Why does Doug find no GF$(27)$ in G$(3)$?}
 
 G$(3)$ uses $2\times2$ matrices over GF$(9)$; eigenvalues live in GF$(81)$.
 GF$(81)^*$ has order 80, and $13 \nmid 80$, so order 26 is impossible.
-In G$(6)$ with $8\times8$ matrices, order 26 is achievable.
+In G$(6)$ with $8\times8$ matrices there is more room: the possible orders are
+divisors of $|\text{GL}_8(\text{GF}(9))|$, and 26 is among them.
 A 5-blade example is given in §\ref{sec:minimal_en} and directly
 verifiable in GALG.
 
 % ============================================================
+
+\textbf{Continued in Doc.~344:} Doug's IPI mail of 3~September~2026 shows further
+results that supplement Doc.~341: (1)~$N_k$ idempotents with a char-3 proof
+\BM; (2)~tripotent $N^3=N$ \BM; (3)~complete Furey fermion sets Su/Sd;
+(4)~$\mathrm{Su}[0] = \mathrm{Vss}[0]$ exactly --- neutrino = vacuum \BM;
+(5)~tripotent property of the even vacua = Frobenius fixed points (Doc.~339) \BM.
+These results are documented in Doc.~344.
+
 \section*{Verification Script}
 % ============================================================
 

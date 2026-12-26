@@ -132,7 +132,8 @@ durch seine eigene Geometrie — gemessen in Vielfachen von $T_\text{rev}$ (Dok.
     T_\text{rev} = \frac{\xipar \cdot \ell_P}{c} \approx 7{,}2 \times 10^{-48}\,\text{s}
 \end{equation}
 Um die Periode $r$ zu finden, muss das System $r$ Umläufe vollziehen — also eine
-Gesamtlaufzeit von $t = r \cdot T_\text{rev}$. Bei jedem Umlauf akkumuliert ein
+Gesamtlaufzeit von $t = r \cdot T_\text{rev}$
+(für RSA-1024 mit $r \approx 2^{1024}$ sind das rund $1{,}3 \times 10^{261}$\,s). Bei jedem Umlauf akkumuliert ein
 Phasenfehler $\varepsilon$. Nach $r$ Zyklen beträgt der Gesamtfehler $r \cdot \varepsilon$.
 
 Die Kohärenz bricht zusammen, sobald der Phasenfehler $\pi/2$ überschreitet:
@@ -157,6 +158,11 @@ Jeder Rechenschritt ist ein Umlauf auf dem Torus. Jeder Umlauf akkumuliert
 $\Delta\phi = 2\pi \cdot \xipar$. Für $r \approx N$ Umläufe bei RSA-Schlüsseln
 ist der akkumulierte Fehler $r \cdot \Delta\phi \approx N \cdot 2\pi \cdot \xipar$
 — weit jenseits der Kohärenzschwelle.
+Mit $\Delta\phi = 2\pi\,\xipar = 8{,}4\times10^{-4}$ je Umlauf läge die Grenze
+$\pi/(2\Delta\phi) = 1/(4\xipar) \approx 1{,}9\times10^{3}$ Umläufe schon weit unterhalb
+der Perioden der Tabelle; $\Delta\phi$ ist daher der geometrisch feste Phasenvorschub
+je Umlauf, und wie viel davon als unkompensierter Fehler je Rechenschritt wirkt, ist die
+im Hinweis am Ende genannte offene Verbindung.
 \end{foundation}
 
 
@@ -215,7 +221,7 @@ Das ist die Mauer. Nicht aus Metall — aus Zeit und Phase.
 
 Aus derselben Geometrie, die die RSA-Zerlegung begrenzt, folgt ein positives
 Ergebnis für die Quantenfehlerkorrektur. Das Torus-Spektrum ist nicht gleichmäßig:
-Die Moden tragen mit $1/n^2$ bei, und Primzahlmoden sind die irreduziblen
+Die Moden tragen mit $1/n^2$ bei (in Dok.~183 als Annahme geführt), und Primzahlmoden sind die irreduziblen
 Resonanzknoten. Das bedeutet: Es gibt \textbf{bevorzugte, geometrisch stabile
 Positionen} im Zustandsraum des Quantencomputers.
 
@@ -291,6 +297,30 @@ reicht auch $\epsilon \to 10^{-16}$ nicht aus: man bräuchte $10^{-308}$ pro Sch
 \caption{Standard-Argumente der Quanteninformatik und FFGFT-Antworten}
 \end{table}
 
+
+\section{Einheitenprüfung}
+\label{sec:einheitenpruefung-185}
+
+\begin{center}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Formel} & \textbf{natürliche Einheiten} & \textbf{SI} \\
+\midrule
+$T_\text{rev}=\xipar\,\ell_P/c$ & $\xipar\sqrt{G}$: $E^{-1}$ & $\xipar\sqrt{\hbar G/c^5}$: s $=\xipar t_P=t_0$ \\[6pt]
+$t=r\,T_\text{rev}$ & $r\cdot E^{-1}$: $E^{-1}$ ($r$ dimensionslos) & s \\[6pt]
+$\Delta f\approx f_0/r^2$ & $E$ & $\text{s}^{-1}$ \\[6pt]
+$r_\text{krit}\approx\pi/(2\varepsilon)$, $\varepsilon\lesssim\pi/(2N)$ & 1 & 1 (Phase im Bogenmaß) \\[6pt]
+$\Delta\phi=2\pi\,\xipar$ & 1 & 1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+
+In natürlichen Einheiten ($\hbar=c=1$) zählt nur die Energiedimension; in SI ergänzen
+$\hbar$, $c$ und $G$ die Einheiten. Alle Formeln gehen dimensional auf.
+Nachgerechnet: $T_\text{rev}=7{,}19\times10^{-48}$\,s, $\pi/(2\cdot2^{1024})=8{,}7\times10^{-309}$,
+$1/N^2=3{,}1\times10^{-617}$ (RSA-1024) und $1/N^2\approx10^{-1234}$ (RSA-2048).
 
 \section{Zusammenfassung}
 

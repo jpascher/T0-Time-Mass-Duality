@@ -56,7 +56,7 @@ belege = [
     ("309", "$a_0$ (MOND-Skala", "a0 in 309"),
     ("308", "a = \\sqrt{a_N^2 + a_N\\,a_0}", "Interpolationsformel (308)"),
     ("308", "a_0 = 2\\,a_\\text{bg}", "a0 = 2 a_bg (308)"),
-    ("308", "Unruh", "Unruh-Kopplung (308)"),
+    ("308", "zwei Seiten", "zwei Seiten a_+, a_- (308)"),
     ("308", "Lesart-Artefakt", "Lambda Lesart-Artefakt (308)"),
     (R190, "Casimir--CMB-Verbindung: Identität, kein Messbeleg", "R136"),
     (R190, "Die $\\Lambda$-Formeln in Dok.~028, 143 und 149 treffen den beobachteten Wert nicht", "R137 Lambda [X]"),
