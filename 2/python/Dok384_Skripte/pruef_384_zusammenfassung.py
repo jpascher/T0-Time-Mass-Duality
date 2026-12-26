@@ -156,7 +156,7 @@ check("pi^2 xi^10 = 1,75e-38", abs(pi**2 * xi**10 - 1.7526e-38) < 0.001e-38)
 
 print("\n8. QM (Dok. 147, 230, 175)")
 check("pi-Gatter: 1 - K_frak = 100 xi = 1,33 %", abs(100 * xi * 100 - 1.333) < 0.001)
-check("Lücke 2 sqrt2 - 2,74 = 0,088 (3,1 %)", abs(2*math.sqrt(2) - 2.7396 - 0.0888) < 0.0005)
+check("Lücke 2 sqrt2 - 2,74 = 0,089 (3,1 %)", abs(2*math.sqrt(2) - 2.7396 - 0.0888) < 0.0005)
 check("xi/(2 pi) = 2,1e-5", abs(xi / (2*pi) - 2.12e-5) < 0.01e-5)
 
 print("\n9. Zusätze (Tabellen in Dok. 384)")

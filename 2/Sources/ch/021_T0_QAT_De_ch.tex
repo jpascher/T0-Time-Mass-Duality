@@ -11,9 +11,9 @@
 	
 	\subsection{T0 Zeit-Masse-Dualitätstheorie}
 	
-	Der Parameter $\xi = \frac{4}{3} \times 10^{-4}$ ist keine empirische Optimierung, sondern leitet sich aus ersten Prinzipien der T0-Theorie der Zeit-Masse-Dualität ab. Diese fundamentale Konstante repräsentiert den minimalen Rauschpegel, der physikalischen Systemen inhärent ist, und bietet eine natürliche Regularisierungsgrenze für numerische Präzisionslimits.
+	Der Parameter $\xi = \frac{4}{3} \times 10^{-4}$ ist keine empirische Optimierung, sondern leitet sich aus ersten Prinzipien der T0-Theorie der Zeit-Masse-Dualität ab. $\xi$ ist aus dem Higgs-Mechanismus begründet ($1{,}30 \cdot 10^{-4}$, Dok.~385); den genauen Wert $4/30000$ legt die Geometrie fest (Dok.~009, 180). Diese fundamentale Konstante repräsentiert den minimalen Rauschpegel, der physikalischen Systemen inhärent ist, und bietet eine natürliche Regularisierungsgrenze für numerische Präzisionslimits.
 	
-	Die vollständige theoretische Herleitung ist im T0 Theory GitHub Repository verfügbar\footnote{}, einschließlich:
+	Die vollständige theoretische Herleitung ist im T0 Theory GitHub Repository verfügbar\footnote{\url{https://github.com/jpascher/T0-Time-Mass-Duality}}, einschließlich:
 	\begin{itemize}
 		\item Mathematische Formulierung der Zeit-Masse-Dualität
 		\item Herleitung fundamentaler Konstanten
@@ -72,7 +72,7 @@
 	
 	\begin{itemize}
 		\item \textbf{Relativ geringerer Drop:} T0-QAT zeigt eine um 51\,\% kleinere Leistungsverschlechterung durch die Quantisierung ($1{,}44$ statt $2{,}94$)
-		\item \textbf{Absolut höherer Fehler:} In beiden Spalten liegt der Fehler von T0-QAT über dem Standardansatz ($9{,}50$ statt $0{,}32$ in voller Präzision, $10{,}94$ statt $3{,}25$ quantisiert, Faktor $3{,}4$)
+		\item \textbf{Absolut höherer Fehler:} In beiden Spalten liegt der Fehler von T0-QAT über dem Standardansatz ($9{,}50$ statt $0{,}32$ in voller Präzision, Faktor $30$; $10{,}94$ statt $3{,}25$ quantisiert, Faktor $3{,}4$)
 		\item \textbf{Rauschresilienz:} Mit $\xi$-aware Rauschen trainierte Modelle reagieren weniger empfindlich auf Präzisionsvariationen in niedrigeren Bits
 		\item \textbf{Rolle von $\xi$:} Die eingesetzte Rauschamplitude ist $\xi \cdot 80000 = 10{,}67$; der Skalierungsfaktor $80000$ ist datensatzspezifisch gewählt, $\xi$ legt die Amplitude also nicht allein fest
 	\end{itemize}
@@ -84,67 +84,67 @@
 	Der T0-QAT Ansatz modifiziert Standard-Training durch Injektion von physikalisch-informiertem Rauschen während des Forward Pass:
 	
 	\begin{verbatim}
-		# Fundamentale Konstante aus T0 Theorie
-		xi = 4.0/3 * 1e-4
-		
-		def forward_with_xi_noise(model, x):
-		weight = model.fc.weight
-		bias = model.fc.bias
-		
-		# Physikalisch-informierte Rausch-Injektion
-		noise_w = xi * xi_scaling * torch.randn_like(weight)
-		noise_b = xi * xi_scaling * torch.randn_like(bias)
-		
-		noisy_w = weight + noise_w
-		noisy_b = bias + noise_b
-		
-		return F.linear(x, noisy_w, noisy_b)
+# Fundamentale Konstante aus T0 Theorie
+xi = 4.0/3 * 1e-4
+
+def forward_with_xi_noise(model, x):
+    weight = model.fc.weight
+    bias = model.fc.bias
+
+    # Physikalisch-informierte Rausch-Injektion
+    noise_w = xi * xi_scaling * torch.randn_like(weight)
+    noise_b = xi * xi_scaling * torch.randn_like(bias)
+
+    noisy_w = weight + noise_w
+    noisy_b = bias + noise_b
+
+    return F.linear(x, noisy_w, noisy_b)
 	\end{verbatim}
 	
 	\subsection{Vollständiger Experimenteller Code}
 	
 	\begin{verbatim}
-		import torch
-		import torch.nn as nn
-		import torch.optim as optim
-		import torch.nn.functional as F
-		
-		# xi aus T0-Theorie (Zeit-Masse-Dualität)
-		xi = 4.0/3 * 1e-4
-		
-		class SimpleNet(nn.Module):
-		def __init__(self):
-		super().__init__()
-		self.fc = nn.Linear(10, 1, bias=True)
-		
-		def forward(self, x, noisy_weight=None, noisy_bias=None):
-		if noisy_weight is None:
-		return self.fc(x)
-		else:
-		return F.linear(x, noisy_weight, noisy_bias)
-		
-		# T0-QAT Training Loop
-		def train_t0_qat(model, x, y, epochs=300):
-		optimizer = optim.Adam(model.parameters(), lr=0.005)
-		xi_scaling = 80000.0  # Datensatz-spezifische Skalierung
-		
-		for epoch in range(epochs):
-		optimizer.zero_grad()
-		weight = model.fc.weight
-		bias = model.fc.bias
-		
-		# Physikalisch-informierte Rausch-Injektion
-		noise_w = xi * xi_scaling * torch.randn_like(weight)
-		noise_b = xi * xi_scaling * torch.randn_like(bias)
-		noisy_w = weight + noise_w
-		noisy_b = bias + noise_b
-		
-		pred = model(x, noisy_w, noisy_b)
-		loss = F.mse_loss(pred, y)
-		loss.backward()
-		optimizer.step()
-		
-		return model
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import torch.nn.functional as F
+
+# xi aus T0-Theorie (Zeit-Masse-Dualität)
+xi = 4.0/3 * 1e-4
+
+class SimpleNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc = nn.Linear(10, 1, bias=True)
+
+    def forward(self, x, noisy_weight=None, noisy_bias=None):
+        if noisy_weight is None:
+            return self.fc(x)
+        else:
+            return F.linear(x, noisy_weight, noisy_bias)
+
+# T0-QAT Training Loop
+def train_t0_qat(model, x, y, epochs=300):
+    optimizer = optim.Adam(model.parameters(), lr=0.005)
+    xi_scaling = 80000.0  # Datensatz-spezifische Skalierung
+
+    for epoch in range(epochs):
+        optimizer.zero_grad()
+        weight = model.fc.weight
+        bias = model.fc.bias
+
+        # Physikalisch-informierte Rausch-Injektion
+        noise_w = xi * xi_scaling * torch.randn_like(weight)
+        noise_b = xi * xi_scaling * torch.randn_like(bias)
+        noisy_w = weight + noise_w
+        noisy_b = bias + noise_b
+
+        pred = model(x, noisy_w, noisy_b)
+        loss = F.mse_loss(pred, y)
+        loss.backward()
+        optimizer.step()
+
+    return model
 	\end{verbatim}
 	
 	\section{Diskussion}
@@ -172,7 +172,7 @@
 	Vollständiger Code, experimentelle Daten und theoretische Herleitungen sind in den assoziierten GitHub Repositories verfügbar:
 	
 	\begin{itemize}
-		\item \textbf{Theoretische Grundlage:} 
+		\item \textbf{Theoretische Grundlage:} \url{https://github.com/jpascher/T0-Time-Mass-Duality}
 	\end{itemize}
 	
 	\begin{thebibliography}{9}

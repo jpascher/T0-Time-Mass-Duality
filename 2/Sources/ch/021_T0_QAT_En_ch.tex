@@ -11,9 +11,9 @@
 	
 	\subsection{T0 Time-Mass Duality Theory}
 	
-	The parameter $\xi = \frac{4}{3} \times 10^{-4}$ is not an empirical optimization but derives from first principles in the T0 Theory of Time-Mass Duality. This fundamental constant represents the minimal noise floor inherent in physical systems and provides a natural regularization boundary for numerical precision limits.
+	The parameter $\xi = \frac{4}{3} \times 10^{-4}$ is not an empirical optimization but derives from first principles in the T0 Theory of Time-Mass Duality. $\xi$ is grounded in the Higgs mechanism ($1.30 \cdot 10^{-4}$, Doc.~385); the exact value $4/30000$ is fixed by the geometry (Docs.~009, 180). This fundamental constant represents the minimal noise floor inherent in physical systems and provides a natural regularization boundary for numerical precision limits.
 	
-	The complete theoretical derivation is available in the T0 Theory GitHub Repository\footnote{}, including:
+	The complete theoretical derivation is available in the T0 Theory GitHub Repository\footnote{\url{https://github.com/jpascher/T0-Time-Mass-Duality}}, including:
 	\begin{itemize}
 		\item Mathematical formulation of time-mass duality
 		\item Derivation of fundamental constants
@@ -72,7 +72,7 @@
 	
 	\begin{itemize}
 		\item \textbf{Relatively Smaller Drop:} T0-QAT shows a 51\,\% smaller performance degradation from quantization ($1.44$ instead of $2.94$)
-		\item \textbf{Higher Absolute Error:} In both columns the error of T0-QAT lies above the standard approach ($9.50$ instead of $0.32$ at full precision, $10.94$ instead of $3.25$ quantized, factor $3.4$)
+		\item \textbf{Higher Absolute Error:} In both columns the error of T0-QAT lies above the standard approach ($9.50$ instead of $0.32$ at full precision, factor $30$; $10.94$ instead of $3.25$ quantized, factor $3.4$)
 		\item \textbf{Noise Resilience:} Models trained with $\xi$-aware noise react less sensitively to precision variations in lower bits
 		\item \textbf{Role of $\xi$:} The noise amplitude used is $\xi \cdot 80000 = 10.67$; the scaling factor $80000$ is chosen per dataset, so $\xi$ does not fix the amplitude by itself
 	\end{itemize}
@@ -84,67 +84,67 @@
 	The T0-QAT approach modifies standard training by injecting physics-informed noise during the forward pass:
 	
 	\begin{verbatim}
-		# Fundamental constant from T0 Theory
-		xi = 4.0/3 * 1e-4
-		
-		def forward_with_xi_noise(model, x):
-		weight = model.fc.weight
-		bias = model.fc.bias
-		
-		# Physics-informed noise injection
-		noise_w = xi * xi_scaling * torch.randn_like(weight)
-		noise_b = xi * xi_scaling * torch.randn_like(bias)
-		
-		noisy_w = weight + noise_w
-		noisy_b = bias + noise_b
-		
-		return F.linear(x, noisy_w, noisy_b)
+# Fundamental constant from T0 Theory
+xi = 4.0/3 * 1e-4
+
+def forward_with_xi_noise(model, x):
+    weight = model.fc.weight
+    bias = model.fc.bias
+
+    # Physics-informed noise injection
+    noise_w = xi * xi_scaling * torch.randn_like(weight)
+    noise_b = xi * xi_scaling * torch.randn_like(bias)
+
+    noisy_w = weight + noise_w
+    noisy_b = bias + noise_b
+
+    return F.linear(x, noisy_w, noisy_b)
 	\end{verbatim}
 	
 	\subsection{Complete Experimental Code}
 	
 	\begin{verbatim}
-		import torch
-		import torch.nn as nn
-		import torch.optim as optim
-		import torch.nn.functional as F
-		
-		# xi from T0-Theory (Time-Mass Duality)
-		xi = 4.0/3 * 1e-4
-		
-		class SimpleNet(nn.Module):
-		def __init__(self):
-		super().__init__()
-		self.fc = nn.Linear(10, 1, bias=True)
-		
-		def forward(self, x, noisy_weight=None, noisy_bias=None):
-		if noisy_weight is None:
-		return self.fc(x)
-		else:
-		return F.linear(x, noisy_weight, noisy_bias)
-		
-		# T0-QAT Training Loop
-		def train_t0_qat(model, x, y, epochs=300):
-		optimizer = optim.Adam(model.parameters(), lr=0.005)
-		xi_scaling = 80000.0  # Dataset-specific scaling
-		
-		for epoch in range(epochs):
-		optimizer.zero_grad()
-		weight = model.fc.weight
-		bias = model.fc.bias
-		
-		# Physics-informed noise injection
-		noise_w = xi * xi_scaling * torch.randn_like(weight)
-		noise_b = xi * xi_scaling * torch.randn_like(bias)
-		noisy_w = weight + noise_w
-		noisy_b = bias + noise_b
-		
-		pred = model(x, noisy_w, noisy_b)
-		loss = F.mse_loss(pred, y)
-		loss.backward()
-		optimizer.step()
-		
-		return model
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import torch.nn.functional as F
+
+# xi from T0-Theory (Time-Mass Duality)
+xi = 4.0/3 * 1e-4
+
+class SimpleNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc = nn.Linear(10, 1, bias=True)
+
+    def forward(self, x, noisy_weight=None, noisy_bias=None):
+        if noisy_weight is None:
+            return self.fc(x)
+        else:
+            return F.linear(x, noisy_weight, noisy_bias)
+
+# T0-QAT Training Loop
+def train_t0_qat(model, x, y, epochs=300):
+    optimizer = optim.Adam(model.parameters(), lr=0.005)
+    xi_scaling = 80000.0  # Dataset-specific scaling
+
+    for epoch in range(epochs):
+        optimizer.zero_grad()
+        weight = model.fc.weight
+        bias = model.fc.bias
+
+        # Physics-informed noise injection
+        noise_w = xi * xi_scaling * torch.randn_like(weight)
+        noise_b = xi * xi_scaling * torch.randn_like(bias)
+        noisy_w = weight + noise_w
+        noisy_b = bias + noise_b
+
+        pred = model(x, noisy_w, noisy_b)
+        loss = F.mse_loss(pred, y)
+        loss.backward()
+        optimizer.step()
+
+    return model
 	\end{verbatim}
 	
 	\section{Discussion}
@@ -172,7 +172,7 @@
 	Complete code, experimental data, and theoretical derivations are available in the associated GitHub repositories:
 	
 	\begin{itemize}
-		\item \textbf{Theoretical Foundation:} 
+		\item \textbf{Theoretical Foundation:} \url{https://github.com/jpascher/T0-Time-Mass-Duality}
 	\end{itemize}
 	
 	\begin{thebibliography}{9}

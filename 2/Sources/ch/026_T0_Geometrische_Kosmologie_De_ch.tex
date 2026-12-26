@@ -91,89 +91,89 @@
 	\end{thebibliography}
 	\section*{Anhang: Python-Code der Simulation}
 	\begin{lstlisting}[language=Python, caption={Konzeptioneller Python-Code für die FEM-Simulation der geometrischen Rotverschiebung.}, label={lst:fem_code}]
-		import numpy as np
-		import heapq
-		# --- 1. Globale T0-Parameter ---
-		XI = 1.340e-4 # Kalibrierter T0-Parameter
-		C_SPEED = 299792.458 # km/s
-		# GEOMETRIC_FACTOR_C removed - no free geometric factor needed
-		def simulate_t0_field(grid_size):
-		``''''Simuliert ein statisches T0-Vakuumfeld mit Fluktuationen.''''''
-		# Vereinfachte Simulation: Normalverteilte Fluktuationen, deren
-		# Amplitude durch XI skaliert wird. Eine echte Simulation würde die
-		# T0-Feldgleichung numerisch lösen (z.B. mit FEniCS).
-		np.random.seed(42)
-		base_field = np.ones((grid_size, grid_size, grid_size))
-		fluctuations = np.random.normal(0, XI, (grid_size, grid_size, grid_size))
-		return base_field + fluctuations
-		
-		def calculate_path_cost(field_value):
-		``''''Die ``Kosten'' (effektive Distanz), um einen Gitterpunkt zu durchqueren.''''''
-		# Der Weg durch einen Punkt mit höherer Feldenergie ist ``länger''.
-		return 1.0 * field_value
-		
-		def find_geodesic_path(t0_field, start_node, end_node):
-		``''''Findet den kürzen Pfad (Geodäte) mittels Dijkstra-Algorithmus.''''''
-		grid_size = t0_field.shape[0]
-		distances = np.full((grid_size, grid_size, grid_size), np.inf)
-		distances[start_node[0], start_node[1], start_node[2]] = 0
-		pq = [(0, start_node[0], start_node[1], start_node[2])] # Prioritätswarteschlange (Distanz, x, y, z)
-		visited = np.full((grid_size, grid_size, grid_size), False)
-		while pq:
-		dist, x, y, z = heapq.heappop(pq)
-		if visited[x, y, z]:
-		continue
-		visited[x, y, z] = True
-		if (x, y, z) == end_node:
-		return dist
-		# Iteriere über alle 26 Nachbarn im 3D-Gitter
-		for dx in [-1, 0, 1]:
-		for dy in [-1, 0, 1]:
-		for dz in [-1, 0, 1]:
-		if dx == 0 and dy == 0 and dz == 0:
-		continue
-		nx, ny, nz = x + dx, y + dy, z + dz
-		if 0 <= nx < grid_size and 0 <= ny < grid_size and 0 <= nz < grid_size:
-		# Distanz zum Nachbarn (euklidisch)
-		move_dist = np.sqrt(dx**2 + dy**2 + dz**2)
-		# Kosten basierend auf dem T0-Feld des Nachbarn
-		cost = calculate_path_cost(t0_field[nx, ny, nz])
-		new_dist = dist + move_dist * cost
-		if new_dist < distances[nx, ny, nz]:
-		distances[nx, ny, nz] = new_dist
-		heapq.heappush(pq, (new_dist, nx, ny, nz))
-		return distances[end_node[0], end_node[1], end_node[2]]
-		
-		# --- 2. Simulation durchführen ---
-		GRID_SIZE = 100 # Gittergröß e für die Simulation
-		START_NODE = (0, 50, 50)
-		END_NODE = (99, 50, 50)
-		print(``1. Simuliere T0-Vakuumfeld...'')
-		t0_vacuum = simulate_t0_field(GRID_SIZE)
-		print(``2. Berechne geodätischen Pfad durch das Feld...'')
-		effective_path_length = find_geodesic_path(t0_vacuum, START_NODE, END_NODE)
-		# Euklidische Distanz als Referenz
-		euclidean_distance = np.sqrt((END_NODE[0] - START_NODE[0])**2 + (END_NODE[1] - START_NODE[1])**2 + (END_NODE[2] - START_NODE[2])**2)
-		# --- 3. Ergebnisse berechnen und ausgeben ---
-		print(f''\n--- Ergebnisse ---'')
-		print(f''Euklidische Distanz (d): {euclidean_distance:.4f} Einheiten'')
-		print(f''Effektive Pfadlänge (Leff): {effective_path_length:.4f} Einheiten'')
-		# Geometrische Rotverschiebung z
-		redshift_z = (effective_path_length - euclidean_distance) / euclidean_distance
-		print(f''Geometrische Rotverschiebung (z): {redshift_z:.6f}'')
-		# Herleitung der Hubble-Konstante
-		# H0 über Hubble-Energie: E_H = E0 * xi^(41/4), H0 = E_H/hbar
-		# Für unsere Simulation normalisieren wir d auf 1 Mpc
-		dist_Mpc = 1.0 # Angenommene Distanz von 1 Mpc
-		z_per_Mpc = redshift_z / euclidean_distance * (3.26e6 * GRID_SIZE) # Skalierung auf Mpc
-		H0_simulated = C_SPEED * z_per_Mpc
-		# Direkte Berechnung aus der T0-Formel
-		# H0 über Hubble-Energie: 66.2 km/s/Mpc
-		H0_formula = 66.2  # E_H/hbar via E_H = E0 * xi^(41/4)
-		print(``\n--- Kosmologische Vorhersage ---'')
-		print(f''Simulierte Hubble-Konstante (H0): {H0_simulated:.2f} km/s/Mpc'')
-		print(f''Formel-basierte Hubble-Konstante (H0): {H0_formula:.2f} km/s/Mpc'')
-		print(``\nHinweis: H0_formula ist fest eingetragen und wird nicht aus der'')
-		print(``Simulation berechnet; H0_simulated hängt von GRID_SIZE ab.'')
+import numpy as np
+import heapq
+# --- 1. Globale T0-Parameter ---
+XI = 1.340e-4 # Kalibrierter T0-Parameter
+C_SPEED = 299792.458 # km/s
+# GEOMETRIC_FACTOR_C removed - no free geometric factor needed
+def simulate_t0_field(grid_size):
+    """Simuliert ein statisches T0-Vakuumfeld mit Fluktuationen."""
+    # Vereinfachte Simulation: Normalverteilte Fluktuationen, deren
+    # Amplitude durch XI skaliert wird. Eine echte Simulation würde die
+    # T0-Feldgleichung numerisch lösen (z.B. mit FEniCS).
+    np.random.seed(42)
+    base_field = np.ones((grid_size, grid_size, grid_size))
+    fluctuations = np.random.normal(0, XI, (grid_size, grid_size, grid_size))
+    return base_field + fluctuations
+
+def calculate_path_cost(field_value):
+    """Die "Kosten'' (effektive Distanz), um einen Gitterpunkt zu durchqueren."""
+    # Der Weg durch einen Punkt mit höherer Feldenergie ist "länger''.
+    return 1.0 * field_value
+
+def find_geodesic_path(t0_field, start_node, end_node):
+    """Findet den kürzen Pfad (Geodäte) mittels Dijkstra-Algorithmus."""
+    grid_size = t0_field.shape[0]
+    distances = np.full((grid_size, grid_size, grid_size), np.inf)
+    distances[start_node[0], start_node[1], start_node[2]] = 0
+    pq = [(0, start_node[0], start_node[1], start_node[2])] # Prioritätswarteschlange (Distanz, x, y, z)
+    visited = np.full((grid_size, grid_size, grid_size), False)
+    while pq:
+        dist, x, y, z = heapq.heappop(pq)
+        if visited[x, y, z]:
+            continue
+        visited[x, y, z] = True
+        if (x, y, z) == end_node:
+            return dist
+        # Iteriere über alle 26 Nachbarn im 3D-Gitter
+        for dx in [-1, 0, 1]:
+            for dy in [-1, 0, 1]:
+                for dz in [-1, 0, 1]:
+                    if dx == 0 and dy == 0 and dz == 0:
+                        continue
+                    nx, ny, nz = x + dx, y + dy, z + dz
+                    if 0 <= nx < grid_size and 0 <= ny < grid_size and 0 <= nz < grid_size:
+                        # Distanz zum Nachbarn (euklidisch)
+                        move_dist = np.sqrt(dx**2 + dy**2 + dz**2)
+                        # Kosten basierend auf dem T0-Feld des Nachbarn
+                        cost = calculate_path_cost(t0_field[nx, ny, nz])
+                        new_dist = dist + move_dist * cost
+                        if new_dist < distances[nx, ny, nz]:
+                            distances[nx, ny, nz] = new_dist
+                            heapq.heappush(pq, (new_dist, nx, ny, nz))
+    return distances[end_node[0], end_node[1], end_node[2]]
+
+# --- 2. Simulation durchführen ---
+GRID_SIZE = 100 # Gittergröß e für die Simulation
+START_NODE = (0, 50, 50)
+END_NODE = (99, 50, 50)
+print("1. Simuliere T0-Vakuumfeld...")
+t0_vacuum = simulate_t0_field(GRID_SIZE)
+print("2. Berechne geodätischen Pfad durch das Feld...")
+effective_path_length = find_geodesic_path(t0_vacuum, START_NODE, END_NODE)
+# Euklidische Distanz als Referenz
+euclidean_distance = np.sqrt((END_NODE[0] - START_NODE[0])**2 + (END_NODE[1] - START_NODE[1])**2 + (END_NODE[2] - START_NODE[2])**2)
+# --- 3. Ergebnisse berechnen und ausgeben ---
+print(f"\n--- Ergebnisse ---")
+print(f"Euklidische Distanz (d): {euclidean_distance:.4f} Einheiten")
+print(f"Effektive Pfadlänge (Leff): {effective_path_length:.4f} Einheiten")
+# Geometrische Rotverschiebung z
+redshift_z = (effective_path_length - euclidean_distance) / euclidean_distance
+print(f"Geometrische Rotverschiebung (z): {redshift_z:.6f}")
+# Herleitung der Hubble-Konstante
+# H0 über Hubble-Energie: E_H = E0 * xi^(41/4), H0 = E_H/hbar
+# Für unsere Simulation normalisieren wir d auf 1 Mpc
+dist_Mpc = 1.0 # Angenommene Distanz von 1 Mpc
+z_per_Mpc = redshift_z / euclidean_distance * (3.26e6 * GRID_SIZE) # Skalierung auf Mpc
+H0_simulated = C_SPEED * z_per_Mpc
+# Direkte Berechnung aus der T0-Formel
+# H0 über Hubble-Energie: 66.2 km/s/Mpc
+H0_formula = 66.2  # E_H/hbar via E_H = E0 * xi^(41/4)
+print("\n--- Kosmologische Vorhersage ---")
+print(f"Simulierte Hubble-Konstante (H0): {H0_simulated:.2f} km/s/Mpc")
+print(f"Formel-basierte Hubble-Konstante (H0): {H0_formula:.2f} km/s/Mpc")
+print("\nHinweis: H0_formula ist fest eingetragen und wird nicht aus der")
+print("Simulation berechnet; H0_simulated hängt von GRID_SIZE ab.")
 	\end{lstlisting}
 	Das Listing ist konzeptionell und verwendet \texttt{XI = 1.340e-4}. \texttt{H0\_formula = 66.2} ist fest eingetragen, stammt aus der älteren Form mit $\xi^{41/4}$ und wird nicht aus der Simulation berechnet; der Wert der Strukturform ist $66{,}82$~km/s/Mpc. Das Listing ausgeführt (\texttt{GRID\_SIZE = 100}) ergibt $z = 6{,}0 \times 10^{-6}$ und $H_0^{\text{sim}} = c \cdot z/d \cdot (3{,}26 \times 10^6 \cdot 100) \approx 5{,}9 \times 10^{6}$~km/s/Mpc; mit \texttt{GRID\_SIZE = 30} $z = 1{,}7 \times 10^{-5}$ und $H_0^{\text{sim}} \approx 1{,}75 \times 10^{7}$~km/s/Mpc. Der Skalierungsfaktor $3{,}26 \times 10^6 \cdot$\texttt{GRID\_SIZE} mischt Lichtjahre und Mpc und legt keine physikalische Länge pro Gitterzelle fest; $H_0^{\text{sim}}$ hängt daher von der Gittergröße ab.
