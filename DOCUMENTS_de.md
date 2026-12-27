@@ -25,7 +25,6 @@
 | 014 | Natürliche Einheiten in der theoretischen Physik: Eine Abhandlung im Kontext der T0-Theorie | [PDF](2/pdf/014_T0_nat-si_De.pdf) |
 | 015 | Natürliche Einheitensysteme | [PDF](2/pdf/015_NatEinheitenSystematik_De.pdf) |
 | 016 | Abstract | [PDF](2/pdf/016_T0_Vollstaendige_Berchnungen_De.pdf) |
-| 018 | Anomale magnetische Momente in der FFGFT-Theorie | [PDF](2/pdf/018_T0_Anomale-g2-10_De.pdf) |
 | 018 | Anomale magnetische Momente in der FFGFT-Theorie — Revision 12 | [PDF](2/pdf/018_T0_Anomale-g2-12_De.pdf) |
 | 019 | T0-Theorie: Lagrangian-Formulierung | [PDF](2/pdf/019_T0_lagrndian_De.pdf) |
 | 020 | T0 Quantenfeldtheorie: Vollständige Erweiterung | [PDF](2/pdf/020_T0_QM-QFT-RT_De.pdf) |
@@ -69,7 +68,6 @@
 | 059 | Vollständiges Teilchenspektrum | [PDF](2/pdf/059_system_De.pdf) |
 | 060 | Musik und T0-Physik: Strukturparallelen — Pythagoreisches Komma, 5-Limit-Koeffizienten und fraktale Renormierung | [PDF](2/pdf/060_Musik_T0_Parallelen_De.pdf) |
 | 060 | musical spiral 137 | [PDF](2/pdf/060_musical-spiral-137-_De.pdf) |
-| 060a | Musikalische Spirale 137 | [PDF](2/pdf/060a_Musikalische_Spirale_137_De.pdf) |
 | 061 | Temperatureinheiten in natürlichen Einheiten: T0-Theorie und statisches Universum — -basierte universelle Methodik mit vollständigen CMB-Berechnungen | [PDF](2/pdf/061_TempEinheitenCMB_De.pdf) |
 | 062 | T0-Modell: Universelle Energiebeziehungen für Mol- und Candela-Einheiten | [PDF](2/pdf/062_Moll_Candela_De.pdf) |
 | 063 | T0-Theorie: Kosmische Beziehungen | [PDF](2/pdf/063_cosmic_De.pdf) |
@@ -141,6 +139,7 @@
 | 168 | Das Periodensystem als -Geometrie: — Radiale Massenleiter und angulare Schalenstruktur — aus einem gemeinsamen Ursprung | [PDF](2/pdf/168_T0_Periodensystem_xi_De.pdf) |
 | 169 | Nachfolgeuntersuchungen zu Dok. 168: — Angulare Korrekturen Bindungsenergien Schwere Elemente | [PDF](2/pdf/169_T0_Nachfolge_De.pdf) |
 | 170 | Diskrete Komplexitätsschwellen in der T0-Theorie — Ein universelles Organisationsprinzip | [PDF](2/pdf/170_bewustsein_De.pdf) |
+| 170a | Analoge Vorverarbeitung als Rechenprinzip: Das Gehör, die Cochlea und hybride photonische Systeme | [PDF](2/pdf/170a_Analog_Gehoer_De.pdf) |
 | 171 | Jenseits der Strings: — Ein konzeptueller Vergleich der fundamentalen Natur von Raum, Zeit und Materie | [PDF](2/pdf/171_string-torsus_De.pdf) |
 | 172 | T0-Theorie / FFGFT: Dialog mit Avi Rosenthal — Geometrische Konvergenz zweier unabhängiger Ansätze | [PDF](2/pdf/172_T0_Avi_Dialog_De.pdf) |
 | 173 | FFGFT: Quantum Dots, Synapses and Resonators | [PDF](2/pdf/173_T0_Quantenpunkt_De.pdf) |

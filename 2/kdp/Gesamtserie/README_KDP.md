@@ -88,7 +88,7 @@ oder gekürzt werden.
 
 **27. Dezember 2026:** Alle neun Teile nach der Umbruchprüfung neu gebaut, mit neuen Druckumschlägen. Diese Zahlen
 ersetzen die vom 26. Dezember. Seiten De/En:
-eBook 499/485, 457/445, 458/446, 371/359, 437/417, 370/355, 375/367, 447/428, 235/228;
-Paperback 499/485, 459/447, 458/446, 375/363, 452/432, 375/360, 379/371, 453/434, 240/233;
-Hardcover 506/491, 467/452, 463/453, 378/370, 459/439, 381/368, 385/375, 464/447, 247/237.
+eBook 499/485, 457/445, 459/446, 371/359, 438/417, 370/355, 375/367, 448/429, 235/228;
+Paperback 499/485, 459/447, 459/446, 375/363, 453/432, 375/360, 379/371, 454/435, 240/233;
+Hardcover 506/491, 467/452, 464/454, 378/370, 459/439, 381/368, 385/375, 464/448, 247/237.
 Quantengravitation bleibt bei 160/151 Seiten. KPF-Dateien und KDP-Upload stehen weiter aus.

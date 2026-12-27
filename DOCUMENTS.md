@@ -25,7 +25,6 @@
 | 014 | Natural Units in Theoretical Physics: A Treatise in the Context of T0 Theory | [PDF](2/pdf/014_T0_nat-si_En.pdf) |
 | 015 | Natural Unit Systems | [PDF](2/pdf/015_NatEinheitenSystematik_En.pdf) |
 | 016 | T0 Theory: Calculation of Particle Masses and Physical Constants | [PDF](2/pdf/016_T0_Vollstaendige_Berchnungen_En.pdf) |
-| 018 | Anomalous Magnetic Moments in FFGFT Theory Geometric Derivation from Time-Mass Duality — Purely Geometric Formulas and Precise Ratio Predictions | [PDF](2/pdf/018_T0_Anomale-g2-10_En.pdf) |
 | 018 | Anomalous Magnetic Moments in FFGFT Theory Geometric Derivation from Time-Mass Duality — Purely Geometric Formulas and Precise Ratio Predictions — Revision 12 | [PDF](2/pdf/018_T0_Anomale-g2-12_En.pdf) |
 | 019 | T0-Theory: The T0-Time-Mass Duality | [PDF](2/pdf/019_T0_lagrndian_En.pdf) |
 | 020 | T0 Quantum Field Theory: Complete Extension QFT, Quantum Mechanics and Quantum Computers in the T0-Framework From fundamental equations to technological applica | [PDF](2/pdf/020_T0_QM-QFT-RT_En.pdf) |
@@ -68,7 +67,6 @@
 | 059 | Complete Particle Spectrum: From Standard Model Complexity to T0 Universal Field | [PDF](2/pdf/059_system_En.pdf) |
 | 060 | Music and T0 Physics: Structural Parallels — Pythagorean Comma, 5-Limit Coefficients and Fractal Renormalization | [PDF](2/pdf/060_Musik_T0_Parallelen_En.pdf) |
 | 060 | musical spiral 137 | [PDF](2/pdf/060_musical-spiral-137-_En.pdf) |
-| 060a | Musikalische Spirale 137 | [PDF](2/pdf/060a_Musikalische_Spirale_137_En.pdf) |
 | 061 | Temperature Units in Natural Units: T0 Theory and Static Universe — -Based Universal Methodology with Complete CMB Calculations | [PDF](2/pdf/061_TempEinheitenCMB_En.pdf) |
 | 062 | T0 Model: Universal Energy Relations for Mol and Candela Units | [PDF](2/pdf/062_Moll_Candela_En.pdf) |
 | 063 | T0-Theory: Cosmic Relations | [PDF](2/pdf/063_cosmic_En.pdf) |
@@ -140,6 +138,7 @@
 | 168 | The Periodic Table as -Geometry: — Radial Mass Ladder and Angular Shell Structure — from a Common Origin | [PDF](2/pdf/168_T0_Periodensystem_xi_En.pdf) |
 | 169 | Follow-up Investigations to Doc. 168: — Angular Corrections Binding Energies Heavy Elements | [PDF](2/pdf/169_T0_Nachfolge_En.pdf) |
 | 170 | Discrete Complexity Thresholds in T0 Theory — A Universal Organisational Principle | [PDF](2/pdf/170_bewustsein_En.pdf) |
+| 170a | Analog Preprocessing as a Computing Principle: the Ear, the Cochlea and Hybrid Photonic Systems | [PDF](2/pdf/170a_Analog_Gehoer_En.pdf) |
 | 171 | Beyond Strings: — A Conceptual Comparison of the Fundamental Nature of Space, Time and Matter | [PDF](2/pdf/171_string-torsus_En.pdf) |
 | 172 | T0 Theory / FFGFT: Dialogue with Avi Rosenthal — Geometric Convergence of Two Independent Approaches | [PDF](2/pdf/172_T0_Avi_Dialog_En.pdf) |
 | 173 | FFGFT: Quantum Dots, Synapses and Resonators | [PDF](2/pdf/173_T0_Quantenpunkt_En.pdf) |
@@ -157,7 +156,7 @@
 | 186 | FFGFT Analytics: Mathematical Foundations | [PDF](2/pdf/186_FFGFT_Photonik_Analyse_En.pdf) |
 | 186 | FFGFT Analytics: Mathematical Foundations | [PDF](2/pdf/186_FFGFT_Photonik_En.pdf) |
 | 186a | FFGFT Photonik Hardware | [PDF](2/pdf/186a_FFGFT_Photonik_Hardware_En.pdf) |
-| 187 | FFGFT Analytics: Mathematical Foundations | [PDF](2/pdf/187_T0_FFGFT_Photonik_En.pdf) |
+| 187 | FFGFT: Photonics, Matrix Space and B-Meson Anomalies | [PDF](2/pdf/187_T0_FFGFT_Photonik_En.pdf) |
 | 188 | Geometric Foundations of FFGFT | [PDF](2/pdf/188_T0_Geometrie_Grundlagen_En.pdf) |
 | 189 | 189 TorusAbleitung | [PDF](2/pdf/189_TorusAbleitung_En.pdf) |
 | 190 | Corrections and Clarifications — Archive 2 — FFGFT / T0-Time-Mass Duality — Frozen 7 September 2026 (edition 23 August 2026, R86–R114) | [PDF](2/pdf/190_T0_Korrekturen_Archiv2_En.pdf) |

@@ -2519,3 +2519,47 @@ Alle LaTeX-Quellen sind Absatz für Absatz auf fremdsprachige Reste geprüft. In
 Alle Bücher sind mit diesen Quellen neu gebaut, Ränder und KDP-Seitengrenzen geprüft. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`.
 
 Register: kein Eintrag.
+
+
+## 27. Dezember 2026 — Dok. 354: einfache Erklärung zum Higgs, Dok. 091: Abbildung 1, Doppel entfernt
+
+### Dok. 354 — Einfach erklärt (De/En)
+
+Neuer Abschnitt nach der Kurzfassung. Er erklärt ohne Formeln, wie Higgs-Feld, Vakuum und Higgs-Teilchen in der FFGFT zusammenhängen: Das Higgs-Feld ist das Zeitfeld, umgekehrt gelesen, das Vakuum sein Grundzustand und das Higgs-Teilchen eine Schwankung der Masse. Der ausgerollte Raum ist das Bild, der Torus das Original (Dok. 285). Gemessen ist die Resonanz bei 125 GeV [E]; dass sie als eigenes Teilchen erscheint, ist eine Lesart [S].
+
+### Dok. 091 — Abbildung 1 (De/En)
+
+Die Abbildung fehlte, und die Bildunterschrift kündigte ein Unsicherheitsband über den Cutoff-Faktor α an. Ein solches Band gibt es nicht: α steckt über ξ = A₃α⁴ bereits in ξ und wählt nur den Punkt auf der Kurve ξ(γ). Zu ξ = 4/30000 gehören α ≈ 0,38 und γ ≈ −7,95 mit L_ξ ≈ 100 µm. Skript: `2/python/Dok091_Skripte/abb_091_xi_gamma.py`. Der Satz, die CMB-Temperatur fixiere ξ fast vollständig, ist berichtigt: Sie legt die Kurve fest.
+
+### A271, A272, A280, A281 — Belege geprüft (De/En)
+
+Die als rekonstruiert oder unvollständig markierten Einträge sind bibliographisch geprüft, die Vermerke entfernt. Zwei Belege waren falsch oder ungenau: Der Titel der Arbeit von Lairez existierte so nicht, gemeint ist arXiv:2409.15085 (2024). Für T₂ von rund 100 µs stand Arute et al. (2019); dafür ist jetzt Kim et al. (2023) mit Median 127 µs angegeben. Wiener hat die Seitenangabe erhalten.
+
+### Doppelte Dokumente
+
+Gelöscht sind Dok. 018 in der Fassung g2-10 (gleicher Inhalt wie g2-12), 060a (gleich mit `060_musical-spiral-137-`), 186a (gleich mit `186_FFGFT_Photonik`) und die leere Hülle 144a (Inhalt in Dok. 143 und 144). Verweise auf g2-10 in `DOCUMENTS` und im Buch „Von Alpha = 1“ zeigen auf g2-12.
+
+**170a (Das Gehör) ist kein Doppel.** Das Dokument war am 1. Juni durch eine leere Seite ersetzt und am 3. September mit den übrigen gelöscht worden. Es ist aus der Git-Historie wiederhergestellt (16 Seiten, De/En). 006a ist eine ältere Fassung von Dok. 006 und 046 und bleibt gelöscht.
+
+Dok. 187 En trägt jetzt den eigenen Titel statt den von Dok. 186. Neu gebaut sind die Bücher Teil 3 und Teil 8 mit Umschlägen, der A-Serie-Gesamtband und „Von Alpha = 1“.
+
+Register: kein Eintrag.
+
+
+## 27. Dezember 2026 — Dok. 205, 384: was „Torus“ heißt, Dok. 320: Status von T·m = 1
+
+### Dok. 205 und 384 — Der Torus als mathematische Struktur (De/En)
+
+Beide Einstiegstexte sagen jetzt ausdrücklich, dass der Torus eine mathematische Struktur ist und kein Gegenstand mit fester Größe. Dieselbe Struktur wird mehrfach angewendet und ist je nach Skala zu lesen: für jedes System mit eigenem Halbmesser ħ/(mc) (Dok. 182 [SETZUNG]), für das Ganze mit der Abschlusslänge (Dok. 312). Gleich bleibt die Art der Schließung, nicht das Maß (Dok. 262). Der Torus legt fest, welche Schwingungen erlaubt sind; er ist nicht die Gestalt des Feldes im Raum (Dok. 366).
+
+### Dok. 320 — T·m = 1 (De/En)
+
+Der Text nannte die Relation „keine Annahme“, die Tabelle führte sie als [SETZUNG]. Beides steht jetzt getrennt wie in Dok. 354: Für jedes Teilchen ist sie hergeleitet [B], als Zeitfeld auch im Vakuum ist sie eine [SETZUNG].
+
+### Dok. 241 — Der Torus beschreibt die Natur (De/En)
+
+Der Satz, die Modenstruktur des Torus sei „die Natur selbst“, ist angepasst: Sie beschreibt, wie die Natur gebaut ist. Das passt zum folgenden Abschnitt desselben Dokuments, der Geometrie und Maßstäbe Sprachen nennt, und zu Dok. 095, 261 und 262.
+
+Gelöscht sind die vier Rahmendateien von Dok. 018 in den Fassungen g2-11 und Rev10, deren Kapiteldateien es nicht mehr gibt. Neu gebaut sind die Bücher Teil 5, 7 und 8, dazu die Umschläge von Teil 5.
+
+Register: kein Eintrag.
