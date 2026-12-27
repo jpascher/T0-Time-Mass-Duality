@@ -3,7 +3,7 @@
 Teil 1  Satz 1: kleine Schritte, x < 0,059.             Teil 2  Satz 2: verschobene Kaesten, x < 0,2 (Bausteine, Zellrechnung, Weg, Gitter).
 Teil 3  Wie hoch eine Schwelle liegen kann (Anhang B).  Teil 4  Was es bringt: Zahlen.
 Teil 5  Starke Kraft (Satz 3, Anhang C).                Teil 6  Rechnung auf groben Gittern (Anhang D, liest gitter_ergebnisse.txt).
-Teil 7  Zwei Wege, die nicht genuegen (Satz 4, Anhang E).
+Teil 7  Zwei Wege, die nicht genuegen (Satz 4, Anhang E).  Teil 8  Was x misst (Saetze 5 und 6, Anhang F).
 Aufruf: python3 pruef_428_ein_zehntel.py   (numpy, scipy; unter zwei Minuten; mit gcc laeuft zusaetzlich die Intervallrechnung zelle_428.c)"""
 import itertools, math, os, shutil, subprocess, sys, tempfile, time
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
@@ -390,4 +390,28 @@ def lauf(y0,l,N=4000):                                            # richtiges Te
     for _ in range(N): k1=b0*g_**3+b1*g_**5; g_+=H*(b0*(g_+H/2*k1)**3+b1*(g_+H/2*k1)**5)
     return 6/g_**2
 yy=lauf(50.,nv*ln(2)); p("zweite Reihenfolge ab 6/g^2 = 50: stark nach 41 Verdopplungen, bei 5 10^-12 fm; richtig ist dort 6/g^2 = 26",nv==41 and abs(L0*1e15*2.**nv/4.7e-12-1)<.02 and abs(yy-26)<.6,f"{nv}, {L0*1e15*2.**nv:.2e} fm, {yy:.1f}")
+print("== Teil 8: Was x misst, und wo der Weg aus Anhang C endet (Anhang F)")
+b=[]; b2=[]                                                       # Satz 5 genau am Z_2-Feld aus Teil 6 (256 Einstellungen)
+for be in (.2,.35,.5,.7,1.):
+    l,U=np.linalg.eigh(Tm(be)); l=np.clip(l[::-1]/l[-1],0,None); U=U[:,::-1]
+    for t in (1,2,3):
+        z1,z2=(l**t).sum(),(l**(2*t)).sum(); x=2*ln(z1)-ln(z2); q_=l**t/z1; S_=-float((q_[q_>0]*np.log(q_[q_>0])).sum()); b+=[abs(x+ln(float((q_*q_).sum())))<1e-12,l1(z1-1)-1e-12<=x<=2*l1(z1-1)+1e-12,x<=S_+1e-12]
+        for c in [np.ones(256)]+[abs(rng.normal(size=256)) for _ in range(6)]:
+            w_=(U.T@c)**2; g_=[2*(ln(z1)+ln((w_*l**(2*a)).sum())-ln((w_*l**(t+2*a)).sum())) for a in (0,.5,1,2,4,40)]; b2+=[min(g_)>=x-1e-12,np.all(np.diff(g_)<=1e-12),g_[-1]>=2*ln(z1)-1e-12]
+p("Satz 5: x = -ln Spur rho^2, x <= S, ln(1+R) <= x <= 2 ln(1+R) (Z_2-Feld genau)",all(b),f"{len(b)} Pruefungen")
+p("Satz 5: jeder Zustand phi gibt eine obere Schranke; je naeher am Vakuum, desto besser, nie unter 2 ln(1+R) (Z_2-Feld genau)",all(b2),f"{len(b2)} Pruefungen")
+def zm(S,m2): k=[4*np.sin(PI*(np.arange(s//2)+.5)/s)**2 for s in S]; return float(np.log(m2+np.add.outer(np.add.outer(np.add.outer(k[0],k[1]),k[2]),k[3])).sum())   # Feld aus Anhang B, mit Masse
+b=[]; cs=[]
+for m_ in (0.,.4,.8,1.2):
+    psi=zm((128,)*4,m_*m_)/128**4-(0 if m_ else ln(2)/24/128**4)
+    for L in (2,4,6,8,12,24)[:5+(m_==0)]:
+        ZB,Z1,Z2=zm((L,2*L,2*L,2*L),m_*m_),zm((L,)*4,m_*m_),zm((2*L,)*4,m_*m_); x=2*ZB-Z2; c1,c2=Z1-L**4*psi,Z2-16*L**4*psi; b+=[abs(x+c2-2*(ZB-8*L**4*psi))<1e-9*Z2,c1>=0 and c2>=-1e-6,x<=16*c1-c2+1e-6,x>=XS or c2<=x*x/XS+1e-6]
+        if not m_: cs.append((x,c1))
+p("Satz 6: x(L) + c(2L) = 2(ln Z_B - 8 L^4 psi), x(L) <= 16 c(L) - c(2L), und aus x < x* folgt c(2L) <= x^2/x* (Feld aus Anhang B mit vier Massen)",all(b),f"{len(b)} Pruefungen")
+r4=lambda n_: 8*sum(q for q in range(1,n_+1) if n_%q==0 and q%4); al=[(-1)**n_*r4(n_)/n_**2 for n_ in range(1,1501)]; al=np.cumsum(al); gl_=-float((al[-400:-1]+al[-399:]).mean()/2)/(16*PI**2)
+p("ohne Luecke bleibt c stehen: im Gegenbeispiel aus Anhang B geht es gegen ln(2)/24 = 0,029, der Abstand faellt mit 1/L^2; dasselbe gibt die Summe ueber die Umlaeufe",all(x_>y_ for (_,x_),(_,y_) in itertools.pairwise(cs)) and abs(cs[-1][1]-ln(2)/24)<5e-4 and abs((cs[-2][1]-ln(2)/24)/(cs[-1][1]-ln(2)/24)-4)<.3 and abs(gl_-ln(2)/24)<2e-4,"c = "+", ".join(f"{c_:.4f}" for _,c_ in cs)+f"; Umlaeufe {gl_:.4f}")
+N8=8*(.8e-15/L0)**4; p("an der kleinsten Laenge hat der Kasten 1,5 10^95 Plaetze; getrennt gerechnet muesste psi auf 7 10^-97 genau sein",abs(N8/1.5e95-1)<.03 and abs(.1/N8/7e-97-1)<.08 and N8>1e95,f"{N8:.1e}, {.1/N8:.1e}")
+ub=lambda b_: float(cr((1,0),Fr(b_).limit_denominator(10**6))); g1=brentq(lambda b_:384*ub(b_)**4-math.sqrt(math.expm1(XS/2)),1,3); g2=brentq(lambda b_:(384*9*ub(b_)**6)**2-math.expm1(XS/2),1,4)
+p("Spur A >= 384 u^4 erreicht 0,1078 bei 6/g^2 = 2,01; (384 mal 9 u^6)^2 erreicht 0,0116 bei rund 2,7",abs(g1-2.01)<.005 and abs(g2-2.7)<.06 and abs(math.expm1(XS/2)-.0116)<5e-5,f"{g1:.3f}, {g2:.3f}")
+f8=lambda b_: (bes((1,1),b_)/8/bes((0,0),b_)); p("Spiegelungspositivitaet braucht c_r >= 0: Durchlaesse aller Ladungen bis (4,4) nicht negativ; einzelne Flaeche: |tr U|^2 im Mittel 1 + 8 c_8 >= 1",all(bes((q,r_),b_)>=-1e-13 for q in range(5) for r_ in range(5) for b_ in (.5,1.48,2.,2.7)) and 1+8*f8(2.)>1,f"1 + 8 c_8 = {1+8*f8(2.)*1:.3f} bei 2")
 print(f"\n{ok}/{n} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok<n)

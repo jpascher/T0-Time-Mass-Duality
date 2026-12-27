@@ -89,9 +89,11 @@ oder gekürzt werden.
 **27. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–428 als neuen
 Teil VI; der Rückseitentext ist ergänzt. Die Beschreibung auf KDP nennt noch Dok. 396–420 und ist beim nächsten Upload
 auf 396–428 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 26. Dezember. Seiten De/En:
-eBook 499/487, 457/445, 459/446, 371/359, 439/420, 371/355, 376/368, 450/433, 352/343;
-Paperback 499/487, 459/447, 459/446, 375/363, 454/435, 376/360, 380/372, 456/439, 358/349;
-Hardcover 506/493, 467/452, 464/455, 380/368, 461/442, 382/369, 386/379, 469/449, 368/354.
+eBook 499/487, 457/445, 459/446, 371/359, 439/420, 371/355, 376/368, 450/433, 359/349;
+Paperback 499/487, 459/447, 459/446, 375/363, 454/435, 376/360, 380/372, 456/439, 365/355;
+Hardcover 506/493, 467/452, 464/455, 380/368, 461/442, 382/369, 386/379, 469/449, 374/359.
 Alle Druckumschläge passen zu diesen Seitenzahlen. Quantengravitation hat 161/154 Seiten, Umschläge in
-`2/kdp/QG_Quantengravitation/`. Die KPF-Dateien müssen aus den neuen eBook-PDFs in Kindle Create neu erzeugt werden;
-der Upload auf KDP steht aus.
+`2/kdp/QG_Quantengravitation/`. Die KPF-Dateien müssen aus den neuen eBook-PDFs in Kindle Create neu erzeugt werden.
+Die Druckausgaben werden seit dem Abend des 27. Dezember 2026 auf KDP ersetzt, zuerst Teil 1 bis 6, Quantengravitation,
+Dunkle Materie und Kein Anfang. Teil 7 bis 9, das Narrativ, die A-Serie, die beiden Hyperbit-Bände und „Quanten, Bell und
+Quantenrechner“ folgen, sobald ihre neuen Dateien im Repo stehen.

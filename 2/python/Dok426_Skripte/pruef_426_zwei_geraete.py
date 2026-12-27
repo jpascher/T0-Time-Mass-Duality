@@ -5,8 +5,8 @@ Teil 2: Die Tafel: Rechenbeispiel in Bruechen, Satz 2 fuer zwei bis vier Teilche
 Teil 3: Satz 3 (Hauptsatz), das voll verschraenkte Paar, Satz 4 (ein einziges Paar genuegt).
 Teil 4: Reihenfolge, Satz 5 (nicht zugleich), durchgehende Zeit des geschlossenen Raums.
 Teil 5: Laufzeit der Verbindung.
-Teil 6: Satz 6, warum S bei 2 Wurzel 2 endet.
-Teil 7: Rauschen an den Zeigern als moeglicher Vorgang, mit seinen Bedingungen.
+Teil 6: Satz 6, warum S bei 2 Wurzel 2 endet, und woher die runde Zustandskugel kommt.
+Teil 7: Rauschen an den Zeigern als moeglicher Vorgang, mit seinen Bedingungen; ein Uhrwerk ohne Zufallszahl.
 Teil 8: Was sich messen laesst, Satz 7 (Signal und Abweichung).
 Aufruf: python3 pruef_426_zwei_geraete.py   (numpy, scipy; unter einer Minute)"""
 import os
@@ -225,6 +225,13 @@ ri = lambda g: np.array([math.cos(gr(g)), math.sin(gr(g))]); E6 = lambda a, b: s
 p("der Gegenpol gibt E = -cos(a-b) und erreicht 2 Wurzel 2", abs(E6(10, 47)+math.cos(gr(37))) < 1e-12 and abs(abs(E6(0, 45)-E6(0, 135)+E6(90, 45)+E6(90, 135))-2*W2) < 1e-12)
 t = np.linspace(0, 2*math.pi, 1441); R = np.stack([np.cos(t), np.sin(t)], 1); eck = R/np.abs(R).sum(1)[:, None]; e1 = lambda a: np.abs(a).sum(-1)
 p("mit einem Quadrat statt der Kugel gaebe dieselbe Regel bis S = 4", abs(max((e1(k+eck)+e1(k-eck)).max() for k in eck[::12])-4) < 1e-9)
+rn3 = np.random.default_rng(4262); zz = lambda: (lambda q: q/np.linalg.norm(q))(rn3.normal(size=2)+1j*rn3.normal(size=2)); pk = lambda q: np.array([2*(np.conj(q[0])*q[1]).real, 2*(np.conj(q[0])*q[1]).imag, abs(q[0])**2-abs(q[1])**2])
+gx = 2*math.pi*np.arange(16)/16; X1, X2 = np.meshgrid(gx, gx, indexing="ij"); w0 = math.sqrt(1+.3**2); u = []                                    # zwei Wellen gleicher Frequenz auf einem Torus, Masse 0,3: e^(i x1) und e^(i x2)
+def energie(q, t):                                                                         # Energie der Ueberlagerung, |dt|^2 + |grad|^2 + m^2 | |^2, auf dem Gitter gemittelt
+    a_, b_ = q[0]*np.exp(1j*(X1-w0*t)), q[1]*np.exp(1j*(X2-w0*t)); return np.mean(abs(-1j*w0*(a_+b_))**2+abs(1j*a_)**2+abs(1j*b_)**2+.09*abs(a_+b_)**2)/(2*w0**2)
+for _ in range(300):
+    q, c_ = zz(), zz(); f1 = np.exp(1j*rn3.uniform(0, 7)); an1 = abs(np.vdot(c_, q))**2; u.append((abs(np.linalg.norm(pk(q))-1), np.abs(pk(q*f1)-pk(q)).max(), abs(an1-(1+pk(c_)@pk(q))/2), abs(energie(q, rn3.uniform(0, 9))-1)))
+m_ = np.mean([pk(zz()) for _ in range(5)], 0); p("Zustandskugel: Ueberlagerungen zweier Wellen auf einem Torus liegen auf einer runden Kugel, die Energie bleibt, der Anteil jeder anderen Zerlegung ist (1 + a.r)/2; Mischungen liegen innen", np.max(u) < 1e-12 and np.linalg.norm(m_) < 1, f"300 Faelle, groesste Abweichung {np.max(u):.0e}")
 
 print("== Teil 7: Rauschen an den Zeigern")
 def wellen(M, N, a, dom=0.):                                                              # M Wellen gleicher Staerke, zwei Zeiger ohne feste Phase zueinander; dom = Anteil einer festen Welle
@@ -258,6 +265,30 @@ p("in Materie ist die Feldstaerke nicht ueberall gleich (eindimensionales Beispi
 mo = np.r_[1:13, -12:0]; am = np.exp(2j*math.pi*rng.random(24)); an = lambda ph: np.array([(lambda s: s[0]/sum(s))([abs(np.sum(am*np.exp(2j*math.pi*(mo*x-ph*k))))**2 for x in (0, .37)]) for k in range(75)])
 gl0, gl1 = an(np.full(24, -1/75)), an(np.where(mo > 0, -1/75, 1/75)); s = np.sort(gl1); d = max(np.max(np.arange(1, 76)/75-s), np.max(s-np.arange(75)/75))
 p("Schliessungsdefekt: laufen alle Wellen gleich herum, bleiben die Anteile gleich; mit Gegenlauf hoechstens 75 Lagen, Abweichung mindestens 1/150", np.ptp(gl0) < 1e-9 and np.ptp(gl1) > .05 and d >= 1/150, f"Spanne {np.ptp(gl0):.0e} und {np.ptp(gl1):.2f}, Abweichung {d:.2f}")
+rn2 = np.random.default_rng(4261); dq = {}
+for a, b, c in itertools.product(range(12), repeat=3):
+    if a >= b >= c and a*a+b*b+c*c: dq.setdefault(a*a+b*b+c*c, (a, b, c))
+nn = np.array(sorted(dq)[:100], float); kk = np.array([dq[int(n)] for n in nn], float)          # je eine Welle zu den kleinsten hundert Summen dreier Quadrate
+def uhr(N, al, mu2=math.pi, X=np.array([[.7, 1.9, 4.1], [3.3, .4, 5.2], [5.9, 2.8, 1.1], [2.2, 4.7, 3.6]])):    # Staerke des Rauschens an vier Zeigern, zwei bei A und zwei bei B; Zeit in l/(2 pi c)
+    P = np.exp(1j*(X@kk.T+al))/10; w = np.sqrt(nn+mu2); return np.concatenate([np.abs(np.exp(-1j*np.outer(np.arange(i, i+5000), w))@P.T)**2 for i in range(0, N, 5000)])
+def tafel(q):                                                                              # Tafelregel am voll verschraenkten Paar, A zuerst, Richtungen reihum
+    E, m = [], []
+    for i, (a, b) in enumerate(((0, 45), (0, 135), (90, 45), (90, 135))):
+        u = q[i::4]; A = np.where(u[:, 0] < u[:, 1], 1, -1); pB = (1-A*math.cos(gr(a-b)))/2; B = np.where(u[:, 2]*(1-pB) < u[:, 3]*pB, 1, -1); E.append(np.mean(A*B)); m.append(np.mean(B > 0))
+    return abs(E[0]-E[1]+E[2]+E[3]), max(abs(m[0]-m[2]), abs(m[1]-m[3]))
+q = uhr(100000, 0.); an_ = [np.mean(q[:, 0]*(1-a) < q[:, 1]*a) for a in (.2, .5, .7)]; Su, si = tafel(q)
+p("Uhrwerk aus hundert Wellen, alle Phasen am Anfang null, keine Zufallszahl: Anteile 0,2 / 0,5 / 0,7", max(abs(np.array(an_)-(.201, .5, .7))) < 6e-4, ", ".join(f"{x:.4f}" for x in an_))
+p("dasselbe Uhrwerk an zwei Orten, Tafelregel: S = 2,83, und B merkt nichts", abs(Su-2.83) < .005 and si < .005, f"S = {Su:.3f}, groesster Unterschied bei B {si:.4f}")
+o = [(lambda q: (*tafel(q), abs(np.mean(q[:, 0]*.3 < q[:, 1]*.7)-.7)))(uhr(100000, 2*math.pi*rn2.random(100))) for _ in range(6)]
+p("bei jedem Anfang: sechs andere Anfangsstellungen geben dasselbe", all(abs(x-2*W2) < .025 and y < .015 and z_ < .008 for x, y, z_ in o), f"S von {min(x for x, _, _ in o):.3f} bis {max(x for x, _, _ in o):.3f}")
+tt = np.arange(400000.); zm = lambda k, n, mu2: abs(np.mean(np.exp(1j*tt*sum(a*math.sqrt(b+mu2) for a, b in zip(k, n)))))
+p("Satz von Weyl: ohne Beziehung zwischen den Frequenzen geht der zeitliche Mittelwert gegen null; Wurzel 8 = 2 Wurzel 2 laeuft im Takt", max(zm(k, n, math.pi) for k, n in (((2, -1), (2, 8)), ((1, 1, -1), (1, 2, 3)), ((3, -2, 1, -1), (1, 5, 6, 9)))) < 1e-3 and zm((2, -1), (2, 8), 0.) > 1-1e-6 and zm((1, 1, -1), (1, 2, 3), 0.) < 1e-3)
+u = []
+for _ in range(60):                                                                        # Produkt aller Vorzeichen: Polynom in X vom Grad 4 mit ganzen Vorfaktoren, nicht null
+    n3 = sorted(rn2.choice(6, 3, replace=False)); b3 = rn2.integers(1, 3, 3); w = np.array([math.prod(sum(e*b*math.sqrt(n+X) for e, b, n in zip(es, b3, n3)) for es in itertools.product((1, -1), repeat=3)) for X in range(7)]); u.append((np.max(np.abs(w-np.rint(w))), np.max(np.abs(np.diff(np.rint(w), 5))), np.max(np.abs(np.rint(w)))))
+p("Frequenzen mit Masse: das Produkt ueber alle Vorzeichen ist ein ganzzahliges Polynom in X und nie das Nullpolynom", max(x[0] for x in u) < 1e-4 and max(x[1] for x in u) == 0 and min(x[2] for x in u) >= 1, "60 Faelle")
+M_, g_ = 60, 6; z = np.exp(2j*math.pi*rn2.random((20000, M_//g_, g_))).sum(2); C_ = (np.abs(z)**2).sum(1)/M_
+p("je g Wellen im selben Takt: die Staerke weicht im quadratischen Mittel um Wurzel((g-1)/M) ab", abs(C_.std()-math.sqrt((g_-1)/M_)) < .006 and abs(C_.mean()-1) < .01, f"{C_.std():.3f} gegen {math.sqrt((g_-1)/M_):.3f}")
 
 print("== Teil 8: Was sich messen laesst")
 def zufall(m): w = rng.gamma(.5, size=(m, m)); return w/w.sum()

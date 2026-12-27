@@ -77,12 +77,13 @@ approximation and not an exact law; why precisely these quarks belong together i
 that lies on the nine fixed points (Doc. 423).
 
 Quarks and charged leptons can have mass only if the vacuum distinguishes a direction. This direction is the Higgs field, and that is
-why it is not zero in the vacuum (Doc. 424). On the rolled-up carrier it may be the same everywhere (Doc. 427). The size of the field is
-matched by v/E_P = ξ⁴/(5π) to 0.23 %; a derivation is still missing.
+why it is not zero in the vacuum (Doc. 424). On the rolled-up carrier it may be the same everywhere. The triad rotates every place there by
+a third, but a rotated place is another place; only in this way does a wave keep its four winding numbers (Doc. 427). The size of the
+field is matched by v/E_P = ξ⁴/(5π) to 0.23 %; a derivation is still missing.
 
 In a measurement it is not the particle that decides; the measuring device tips over, depending on its inner position. If every
 position occurs equally often, every outcome has the frequency |ψ|², and only then. Two entangled particles each have a device of
-their own and share a table of shares (Doc. 426). What remains open is the process that distributes the positions evenly.
+their own and share a table of shares (Doc. 426). Which process distributes the positions evenly remains open; it does not need chance.
 
 English PDF: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)\
 German PDF: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)
@@ -335,7 +336,7 @@ what is input, what follows, is always clearly declared.
 | Down quarks and charged leptons couple generation by generation, neutrinos and charged leptons with 1/√2; cycle of three of the Frobenius [B] | [Doc. 348](2/pdf/348_Generationen_Orbits_En.pdf) |
 | All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/pdf/423_Neutrino_Orbit_En.pdf) |
 | Why the Higgs field is not zero in the vacuum: the mass of a quark or charged lepton connects left-handed pairs with single right-handed states, so the vacuum must distinguish a direction; light stays massless [B], structure of the modes set | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) |
-| The Higgs field on the rolled-up carrier: it may point in the same direction everywhere [B]; whether the triad identifies places there or only carries them into one another is open [S]. That the weak force acts only on the left is posited, and the size v/E_P = ξ⁴/(5π) agrees to 0.23 %, although the process behind it is not known | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
+| The Higgs field on the rolled-up carrier: it may point in the same direction everywhere [B], because the triad only carries places into one another: a rotated place is another place [SETZUNG]. That the weak force acts only on the left is posited, and the size v/E_P = ξ⁴/(5π) agrees to 0.23 %, although the process behind it is not known | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
 | Mass gap of the strong force: size from ξ and m_τ [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], in which all other states together may weigh at most one tenth of the vacuum [B]; for a strong force it is proved [B], for the weak force at the smallest length it is still open [S] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) / [428](2/pdf/428_Ein_Zehntel_En.pdf) |
 | Where the frequency \|ψ\|² comes from: the measuring device yields it exactly when each of its inner positions occurs equally often [B]. Entangled particles each have a device of their own and share a table of shares; evenly distributed, independent positions are equivalent to nothing being transmitted [B], one of the two statements is set | [Doc. 230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) / [426](2/pdf/426_Zwei_Geraete_En.pdf) |
 | SI bridge: all constants from ξ | [Dok. 013](2/pdf/013_T0_SI_En.pdf) |

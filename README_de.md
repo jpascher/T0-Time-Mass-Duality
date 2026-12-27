@@ -79,12 +79,13 @@ eine Näherung und kein genaues Gesetz; warum gerade diese Quarks zusammengehör
 Orbit, der auf den neun Fixpunkten liegt (Dok. 423).
 
 Quarks und geladene Leptonen können nur Masse haben, wenn das Vakuum eine Richtung auszeichnet. Diese Richtung ist das Higgs-Feld,
-und deshalb ist es im Vakuum nicht null (Dok. 424). Auf dem eingerollten Träger darf sie überall dieselbe sein (Dok. 427). Wie groß das
-Feld ist, trifft v/E_P = ξ⁴/(5π) auf 0,23 %, eine Herleitung fehlt noch.
+und deshalb ist es im Vakuum nicht null (Dok. 424). Auf dem eingerollten Träger darf sie überall dieselbe sein. Die Dreiheit dreht dort
+jeden Ort um ein Drittel, aber ein gedrehter Ort ist ein anderer Ort; nur so behält eine Welle ihre vier Windungszahlen (Dok. 427).
+Wie groß das Feld ist, trifft v/E_P = ξ⁴/(5π) auf 0,23 %, eine Herleitung fehlt noch.
 
 Bei einer Messung entscheidet nicht das Teilchen, sondern das Messgerät kippt, je nach seiner inneren Lage. Kommt jede Lage gleich
 oft vor, so hat jeder Ausgang die Häufigkeit |ψ|², und nur dann. Zwei verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen
-eine Tafel der Anteile (Dok. 426). Offen ist, durch welchen Vorgang die Lagen gleichmäßig verteilt werden.
+eine Tafel der Anteile (Dok. 426). Durch welchen Vorgang die Lagen gleichmäßig verteilt werden, ist offen; Zufall braucht er nicht.
 
 PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)\
 PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)
@@ -342,7 +343,7 @@ was Eingabe ist, was folgt, ist immer klar deklariert.
 | Down-Quarks und geladene Leptonen koppeln Generation für Generation, Neutrinos und geladene Leptonen mit 1/√2; Dreierzyklus des Frobenius [B] | [Dok. 348](2/pdf/348_Generationen_Orbits_De.pdf) |
 | Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/pdf/423_Neutrino_Orbit_De.pdf) |
 | Warum das Higgs-Feld im Vakuum nicht null ist: Die Masse eines Quarks oder geladenen Leptons verbindet linke Paare mit einzelnen rechten Zuständen, dafür muss das Vakuum eine Richtung auszeichnen; Licht bleibt masselos [B], Bau der Moden gesetzt | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) |
-| Das Higgs-Feld auf dem eingerollten Träger: Es darf überall in dieselbe Richtung zeigen [B]; ob die Dreiheit dabei Orte gleichsetzt oder nur ineinander überführt, ist offen [S]. Dass die schwache Kraft nur links wirkt, ist gesetzt, und seine Größe v/E_P = ξ⁴/(5π) trifft auf 0,23 %, ohne dass der Vorgang dahinter bekannt ist | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
+| Das Higgs-Feld auf dem eingerollten Träger: Es darf überall in dieselbe Richtung zeigen [B], denn die Dreiheit führt Orte nur ineinander über, ein gedrehter Ort ist ein anderer Ort [SETZUNG]. Dass die schwache Kraft nur links wirkt, ist gesetzt, und seine Größe v/E_P = ξ⁴/(5π) trifft auf 0,23 %, ohne dass der Vorgang dahinter bekannt ist | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
 | Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], in dem alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums wiegen dürfen [B]; für eine starke Kraft ist sie bewiesen [B], für die schwache Kraft an der kleinsten Länge noch offen [S] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) / [428](2/pdf/428_Ein_Zehntel_De.pdf) |
 | Woher die Häufigkeit \|ψ\|² kommt: Das Messgerät liefert sie genau dann, wenn jede seiner inneren Lagen gleich oft vorkommt [B]. Verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen eine Tafel der Anteile; gleichmäßig verteilte, unabhängige Lagen sind gleichwertig damit, dass nichts übertragen wird [B], eine der beiden Aussagen ist gesetzt | [Dok. 230](2/pdf/230_Hilbertraum_Uebersetzung_De.pdf) / [426](2/pdf/426_Zwei_Geraete_De.pdf) |
 | SI-Brücke: alle Konstanten aus ξ | [Dok. 013](2/pdf/013_T0_SI_De.pdf) |

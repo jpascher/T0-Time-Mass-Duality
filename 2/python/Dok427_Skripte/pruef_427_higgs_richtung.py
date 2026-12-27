@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pruefskript zu Dok. 427: Das Higgs-Feld auf dem Traeger.
 1 Traeger, Dreiheit A, Partner B, Fixpunkte   2 drei Lesarten der Dreiheit, beide Indizes voll ausgeschrieben
-3 Beweisschritte zu den Saetzen 1 bis 3        4 B-L modulo 3 und Majorana (Satz 4)   5 welche Drehungen Kraefte sein koennen
+3 Beweisschritte zu den Saetzen 1 bis 3, Windungszahlen   4 B-L modulo 3 und Majorana (Satz 4)   5 welche Drehungen Kraefte sein koennen
 6 rechte Drehung, zweites Vakuumfeld, Lauf der Kopplungen (zwei Schleifen oberhalb, drei unterhalb der Schwelle)
 7 Groesse von v: oertliches Potential (Satz 5), Zaehlung der Formeln, Streuung   8 Masse des Higgs-Teilchens (Satz 6)
 Einheiten: hbar = c = 1, Energien in GeV, auf dem Traeger L_T = 1. Phasen in Umlaeufen. Messwerte: PDG 2024, CODATA 2022.
@@ -121,6 +121,18 @@ fx = [v for v in np.linalg.eigh((AB-E4).T@(AB-E4))[1].T[:2]]
 check('Satz 3 (c): fest bleiben nur Richtungen aus x4 und der Achse (1,1,1), und jede davon ist bis auf eine Hyperladungsdrehung x4',
       fest(AB) == 2 and all(abs(v[1]-v[2])+abs(v[2]-v[3]) < 1e-9 for v in fx) and all(np.allclose(drehT3(x4, -t), M2(np.cos(t)*x4+np.sin(t)*u1)) for t in (.3, 1.1, 2.5)))
 
+wv = [k for k in ks if np.allclose(A@k, k)], [k for k in ks if np.allclose(AB@k, k)]
+check('Windungszahlen: als Symmetrie alle vier; unter A geht nur die Welle ohne Windung in sich ueber, unter A B die einer Ebene, also zwei',
+      np.linalg.matrix_rank(np.array(ks)) == 4 and [len(wv[0]), np.linalg.matrix_rank(np.array(wv[1]))] == [1, 2] and fest(A) == 0 and fest(AB) == 2)
+bew = [(t, np.linalg.solve(E4-A, t)) for t in G.T]
+check('Wege: jede Bewegung x -> x q + t hat einen Fixpunkt, und die Verschiebung um t ist das Produkt zweier Drehungen um Fixpunkte',
+      all(np.allclose(A@p+t, p) for t, p in bew) and all(np.allclose(A@(np.linalg.inv(A)@x_)+t, x_+t) for (t, p), x_ in zip(bew, rng.normal(size=(4, 4)))))
+PB = raeume('AB, beide Indizes', ks)[0]; TO = np.zeros((len(ks),)*2); TO[[ix[schl(AB@k)] for k in ks], range(len(ks))] = 1; om = np.exp(2j*pi/3); IX = np.kron(qB, qB.conj())
+Po = lambda m: np.kron(sum(om**(-m*j)*np.linalg.matrix_power(TO, j) for j in range(3))/3, E4); Pi_ = lambda m: np.kron(np.eye(len(ks)), sum(om**(-m*j)*np.linalg.matrix_power(IX, j) for j in range(3))/3)
+gew = np.array([[np.linalg.norm(Po(a)@Pi_(b)@PB) for b in range(3)] for a in range(3)])
+check('Sektoren: setzen A und B Orte gleich, so liegt die Sorte des Ortsteils durch die Phase der Indizes fest; als Symmetrie sind alle Verbindungen moeglich',
+      all((g > 1e-9).sum() <= 1 for g in gew.T) and (gew > 1e-9).any(0).all() and all(np.linalg.norm(Po(a)@Pi_(b)) > 1 for a in range(3) for b in range(3)))
+
 print('--- 4 B-L modulo 3 und Majorana')
 h, d = F(1, 2), F(1, 3); mod = lambda x: x-(x.numerator//x.denominator)
 TE = {'nu_L': (h, 0, -1), 'e_L': (-h, 0, -1), 'u_L': (h, 0, d), 'd_L': (-h, 0, d), 'nu_R': (0, h, -1), 'e_R': (0, -h, -1), 'u_R': (0, h, d), 'd_R': (0, -h, d),
@@ -210,6 +222,23 @@ for k, z in TR.items(): print('     %-24s M_R = %.2e  M_U = %.2e GeV  1/alpha = 
 print('     mit einer Schleife:', ', '.join('%s %.1e/%.1e' % (k, *treff(k, nl=1, nsm=1)[:2]) for k in list(SKA)[:3]))
 check('M_R = 1,1e11 ohne, 6,5e10 mit rechtem Dublett, 3,0e9 GeV mit rechtem Triplett', all(abs(TR[k][0]/z-1) < .03 for k, z in zip(SKA, (1.1e11, 6.5e10, 3.0e9))))
 check('M_U = 1,5 bis 1,8e16 GeV, ueber der Protonengrenze 5e15', all(1.45e16 < TR[k][1] < 1.80e16 for k in list(SKA)[:3]))
+TB = [(TR_, bl_) for TR_ in (h, F(1), F(3, 2), F(2), F(5, 2)) for bl_ in range(1, 7) for m_ in [-F(bl_)/2] if abs(m_) <= TR_ and (TR_-m_).denominator == 1]
+check('kleinstes Vakuumfeld mit Y = 0 und durch drei teilbarem B-L: vier rechte Zustaende, B-L = 3', min(x for x in TB if x[1] % 3 == 0) == (F(3, 2), 3) and TB[:2] == [(h, 1), (F(1), 2)])
+SK4 = {**SKA, 'rechtes Viererfeld': [PAAR, (1, 1, 4, 3)]}; bv = {k: koeff(GEN, x, lambda z: 3/8*z*z)[0] for k, x in SK4.items()}; sm4 = lauf(3e18, dicht=True)
+def spanne(MR, Emin, gitter, nl=2):                                              # kleinster Abstand (+-) der vier Werte 1/alpha fuer ein festes M_R, Treffpunkt ueber Emin
+    bb, MM = koeff(GEN, SK4['rechtes Viererfeld'], lambda z: 3/8*z*z); x = sm4.sol(log(MR)); a1, a2, a3 = [4*pi/z for z in (5/3*x[0]**2, x[1]**2, x[2]**2)]; best = 9.
+    for aR in gitter:
+        so_ = solve_ivp(lambda t, u: -(bb/(2*pi)+(nl > 1)*(MM@(1/u))/(8*pi*pi)), (log(MR), log(3e17)), [a3, a2, aR, (a1-.6*aR)/.4], rtol=1e-8, atol=1e-8, dense_output=True)
+        U = so_.sol(np.linspace(log(Emin), log(3e17), 1500)); best = min(best, ((U.max(0)-U.min(0))/2).min())
+    return best
+def einfach(k):                                                                  # eine Schleife oberhalb M_R: linear, M_R aus der Bedingung fuer die Hyperladung
+    b_ = bv[k]/(2*pi)
+    def f(l): x = sm4.sol(l); a1, a2, a3 = [4*pi/z for z in (5/3*x[0]**2, x[1]**2, x[2]**2)]; L = (a3-a2)/(b_[0]-b_[1]); U = a2-b_[1]*L; return a1-U-(.6*b_[2]+.4*b_[3])*L
+    return np.exp(brentq(f, log(5), log(1e14)))
+m4 = einfach('rechtes Viererfeld'); s1, s2 = spanne(MZ, 1e13, np.arange(38.6, 39, .02)), spanne(6000, 5e15, np.arange(38.3, 38.8, .02))
+check('Viererfeld: 3/5 b_R + 2/5 b_BL = -0,2, 0, 0,8 und 2,6; in erster Ordnung M_R = 52 GeV; in zweiter bleiben ab M_Z mindestens +-0,2, bei 6 TeV +-0,77',
+      np.allclose([.6*bv[k][2]+.4*bv[k][3] for k in ('ohne zweites Vakuumfeld', 'rechtes Dublett', 'rechtes Triplett', 'rechtes Viererfeld')], [-.2, 0, .8, 2.6]) and np.allclose(bv['rechtes Viererfeld'], [-7, -3, -4/3, 8.5])
+      and abs(m4/52-1) < .03 and abs(s1-.208) < .003 and abs(s2-.766) < .003 and spanne(150, 1e13, [38.8]) > s1, '%.1f GeV, %.3f, %.3f' % (m4, s1, s2))
 ver = [treff('rechtes Dublett', dU=x)[0] for x in ((1.6, 0, 0), (-1.6, 0, 0), (0, 0, 1.6), (0, 0, -1.6))]; vert = [treff('rechtes Triplett', dU=x)[0] for x in ((1.6, 0, 0), (-1.6, 0, 0))]
 check('Schwellen am Treffpunkt von 1,6 in 1/alpha verschieben M_R um bis zum Sechsfachen (Dublett) und um mehr als das Zehnfache (Triplett)',
       5 < max(ver)/TR['rechtes Dublett'][0] < 6 and 5 < TR['rechtes Dublett'][0]/min(ver) < 6 and max(vert)/TR['rechtes Triplett'][0] > 10, ' '.join('%.1e' % z for z in ver+vert))
