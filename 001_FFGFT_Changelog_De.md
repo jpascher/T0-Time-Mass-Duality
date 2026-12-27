@@ -2496,3 +2496,26 @@ Im Satzspiegel 6 × 9 Zoll liefen einzelne Formeln und Tabellen über den Rand; 
 Alle Einzel-PDFs, deren Quellen neuer waren als das PDF (673 der Hauptreihe, 104 der A-Serie, dazu Dok. 423). Gesamtserie Teil 1 bis 9 in allen Formaten, mit neuen Druckumschlägen. A-Serie-Gesamtbuch (Druck und Kindle). Quantengravitation (160/151 Seiten, mit Umschlägen). Narrativ De/En/Ja, Dunkle Materie, Kein Anfang, QM/Bell/QC, Hyperbits, Felder in der FFGFT En, Ikosaeder, Das Kosmische Gehirn (266/255 Seiten, mit neuen Umschlägen), Gott würfelt nicht, Sieben Rätsel, Von α=1. Ränder der Druckausgaben geprüft. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`. Die KPF-Dateien der eBooks sind noch aus den alten PDFs.
 
 Register: kein Eintrag.
+
+
+## 27. Dezember 2026 — Umbruch und Sprache aller Dokumente geprüft
+
+### Einzeldokumente (De/En)
+
+Alle Einzeldokumente und die A-Serie sind Seite für Seite auf Umbruchfehler durchgesehen und neu gebaut. Drei Fehler kamen vielfach vor und sind im Vorspann (`T0_preamble_standalone_A4_De/En`) behoben: Ohne nummeriertes Kapitel hießen Abschnitte und Gleichungen .1, .2 statt 1, 2. Der Abstract bekam eine eigene Seite, sodass der Titel allein stand. Jedes weitere Kapitel und das Literaturverzeichnis begannen auf einer neuen Seite. Anhänge zählen jetzt A, B, C, und in den deutschen Dokumenten heißt der Abstract „Kurzfassung“.
+
+Einzeln behoben sind Überschriften, die allein am Seitenende standen, doppelte Überschriften und Verzeichnisse, Tabellen, Formeln und Skriptpfade über dem Rand, Box-Titel und Sternchen, die als Quelltext gedruckt wurden (Dok. 049, 052, 074, 095, 127, 145, 248 bis 250, 254, 270 und weitere), sowie Titelblätter mit dem Dateinamen statt des Titels (Dok. 203 bis 207).
+
+**Dok. 091.** Abbildung 2 hatte nur eine Bildunterschrift. Das Bild ist aus der Gleichung im Text berechnet: `2/python/Dok091_Skripte/abb_091_xi_beta.py`. Für β < −0,413 gibt es keine Lösung, knapp darüber zwei. Abbildung 1 fehlt weiterhin.
+
+**Dok. 122.** Zwei Dialogfloskeln sind durch sachliche Sätze ersetzt. **Dok. 354 De.** Der Titel nennt jetzt zwölf Erkenntnisse wie der Text. **A260 bis A264 De.** Die Titel trugen alte Nummern; der Titel von A264 passt jetzt zum Inhalt.
+
+### Sprache
+
+Alle LaTeX-Quellen sind Absatz für Absatz auf fremdsprachige Reste geprüft. In englischen Dokumenten standen noch „Dok.“, eine deutsche Tabellenzeile (Dok. 027) und ein deutscher PDF-Titel (Dok. 184), im Rahmen von Dok. 173 De englischer Text. Das ist behoben. Der Marker heißt in den englischen Fassungen einheitlich [SETZUNG]. Fremdsprachig bleiben Zitate und Buchtitel.
+
+### Bücher
+
+Alle Bücher sind mit diesen Quellen neu gebaut, Ränder und KDP-Seitengrenzen geprüft. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`.
+
+Register: kein Eintrag.

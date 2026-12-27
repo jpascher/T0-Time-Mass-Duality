@@ -1052,3 +1052,45 @@ Language=German
 \newenvironment{quantum}{\begin{quote}}{\end{quote}}
 
 % ============================================================================
+
+% ==============================================================================
+% EINZELDOKUMENT: Nummerierung und Abstract (27. Dezember 2026)
+% Ohne nummeriertes Kapitel heißen Abschnitte, Gleichungen, Bilder und Tabellen
+% 1, 2, 3 und nicht .1, .2, .3. Der Abstract steht im Text und bekommt keine
+% eigene Seite; sonst stünde die Kapitelüberschrift allein auf einer Seite.
+% Ein \renewcommand{\thesection} im Dokument selbst hat weiterhin Vorrang.
+% ==============================================================================
+\makeatletter
+\renewcommand{\cftsubsubsecfont}{\tiny\color{blue}}\renewcommand{\cftsubsubsecpagefont}{\tiny\color{blue}}% sonst größer als alle anderen Einträge
+\newcommand{\FFGFTleer}{}
+\usepackage{needspace}
+\newcommand{\FFGFTkapitelstil}{}\newif\ifFFGFTerstes \FFGFTerstestrue
+\newcommand{\FFGFTkapitelseite}{\ifFFGFTerstes\clearpage\global\FFGFTerstesfalse\gdef\FFGFTkapitelstil{\thispagestyle{plain}}%
+  \else\gdef\FFGFTkapitelstil{}\par\Needspace{16\baselineskip}\fi}
+\newcommand{\FFGFTkapitelpunkt}{\ifnum\value{chapter}>0 \ifx\thechapter\FFGFTleer\else\thechapter.\fi\fi}
+\AtBeginDocument{%
+  \@ifundefined{c@chapter}{}{%
+    \renewcommand{\thesection}{\FFGFTkapitelpunkt\arabic{section}}%
+    \renewcommand{\theequation}{\FFGFTkapitelpunkt\arabic{equation}}%
+    \renewcommand{\thefigure}{\FFGFTkapitelpunkt\arabic{figure}}%
+    \renewcommand{\thetable}{\FFGFTkapitelpunkt\arabic{table}}%
+  }%
+  % Nur das erste Kapitel beginnt auf neuer Seite, weitere folgen im Text
+  \@ifundefined{c@chapter}{}{%
+    \patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}{\FFGFTkapitelseite}{}{}%
+    \patchcmd{\chapter}{\thispagestyle{plain}}{\FFGFTkapitelstil}{}{}}%
+  % Anhang ohne Kapitel: Abschnitte A, B, C statt wieder 1, 2, 3
+  \@ifundefined{c@chapter}{}{%
+    \let\FFGFTappendix\appendix
+    \renewcommand{\appendix}{\ifnum\value{chapter}=0 \par\setcounter{section}{0}%
+      \renewcommand{\thesection}{\ifnum\value{chapter}>0 \FFGFTkapitelpunkt\arabic{section}\else\Alph{section}\fi}%
+      \else\FFGFTappendix\fi}}%
+  % Literaturverzeichnis als Abschnitt, nicht als neues Kapitel auf eigener Seite
+  \@ifundefined{c@chapter}{}{\patchcmd{\thebibliography}{\chapter*}{\section*}{}{}}%
+  \let\abstract\relax\let\endabstract\relax
+  \renewcommand{\abstractname}{Kurzfassung}%
+  \newenvironment{abstract}%
+    {\par\bigskip\begin{center}\bfseries\abstractname\end{center}\begin{quote}\small}%
+    {\end{quote}\bigskip}%
+}
+\makeatother

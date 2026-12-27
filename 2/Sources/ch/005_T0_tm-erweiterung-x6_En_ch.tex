@@ -377,26 +377,32 @@
 	The T0 theory provides the fundamental geometric basis ($\sim$80\% prediction accuracy), while ML learns specific QCD corrections and non-perturbative effects. Lattice-QCD 2024 provides precise reference data: $m_u=2.20^{+0.06}_{-0.26}$ MeV, $m_s=93.4^{+0.6}_{-3.4}$ MeV with improved uncertainties through modern lattice actions.\footnote{Aoki, Y. et al., \emph{FLAG Review 2024}, \url{https://arxiv.org/abs/2411.04268}}
 	
 	\textbf{Optimized Architecture:}
-	- \textbf{Input Layer}: [n1,n2,n3,QZ,RG,D] + Type embedding (3 classes: Lepton/Quark/Neutrino)
-	- \textbf{Hidden Layers}: 64-32-16 neurons with SiLU activation + Dropout (p=0.1)
-	- \textbf{Output}: log(m) with T0 baseline: $m = m_{\text{T0}} \cdot f_{\text{NN}}$
-	- \textbf{Loss Function}: $\mathcal{L} = \text{MSE}(\log m_{\exp}, \log m_{\text{T0}}) + 0.1\cdot\text{MSE}_{\nu} + \lambda\cdot\max(0,\sum m_{\nu}-0.064)$
+	\begin{itemize}
+		\item \textbf{Input Layer}: [n1,n2,n3,QZ,RG,D] + Type embedding (3 classes: Lepton/Quark/Neutrino)
+		\item \textbf{Hidden Layers}: 64-32-16 neurons with SiLU activation + Dropout (p=0.1)
+		\item \textbf{Output}: log(m) with T0 baseline: $m = m_{\text{T0}} \cdot f_{\text{NN}}$
+		\item \textbf{Loss Function}: $\mathcal{L} = \text{MSE}(\log m_{\exp}, \log m_{\text{T0}}) + 0.1\cdot\text{MSE}_{\nu} + \lambda\cdot\max(0,\sum m_{\nu}-0.064)$
+	\end{itemize}
 	
 	\textbf{Innovative Features:}
-	- \textbf{Dynamic Weighting}: Neutrinos (0.1), Leptons (1.0), Quarks (1.0)
-	- \textbf{Physics Constraints}: $\lambda=0.01$ for $\sum m_{\nu} < 0.064$ eV (consistent with Planck/DESI 2025)
-	- \textbf{Multi-Scale Handling}: Log transformation for numerical stability over 12 orders of magnitude
+	\begin{itemize}
+		\item \textbf{Dynamic Weighting}: Neutrinos (0.1), Leptons (1.0), Quarks (1.0)
+		\item \textbf{Physics Constraints}: $\lambda=0.01$ for $\sum m_{\nu} < 0.064$ eV (consistent with Planck/DESI 2025)
+		\item \textbf{Multi-Scale Handling}: Log transformation for numerical stability over 12 orders of magnitude
+	\end{itemize}
 	
 	\subsubsection{Final ML Optimization (as of November 2025)}
 	
 	The fully revised simulation implements automated hyperparameter tuning with 3 parallel runs (lr=[0.001, 0.0005, 0.002]). The extended dataset includes 16 particles including neutrinos with PMNS mixing integration and mesons/bosons.
 	
 	\textbf{Final Training Parameters:}
-	- \textbf{Epochs}: 5000 with Early Stopping
-	- \textbf{Batch Size}: 16 (Full-Batch Training)
-	- \textbf{Optimizer}: Adam ($\beta_1=0.9$, $\beta_2=0.999$)
-	- \textbf{Feature Set}: [n1,n2,n3,QZ,RG,D] + Type embedding
-	- \textbf{Constraint Strength}: $\lambda=0.01$ for $\sum m_{\nu} < 0.064$ eV
+	\begin{itemize}
+		\item \textbf{Epochs}: 5000 with Early Stopping
+		\item \textbf{Batch Size}: 16 (Full-Batch Training)
+		\item \textbf{Optimizer}: Adam ($\beta_1=0.9$, $\beta_2=0.999$)
+		\item \textbf{Feature Set}: [n1,n2,n3,QZ,RG,D] + Type embedding
+		\item \textbf{Constraint Strength}: $\lambda=0.01$ for $\sum m_{\nu} < 0.064$ eV
+	\end{itemize}
 	
 	\textbf{Convergent Training Progress (best run):}
 	\begin{verbatim}
@@ -408,10 +414,12 @@
 	\end{verbatim}
 	
 	\textbf{Quantitative Results:}
-		- Final Training Loss: 2.79 (epoch 5000)
-	- Final Test Loss: 3.21
-	- Mean relative deviation from Table~\ref{tab:mlvorhersagen}: \textbf{0.17\%} (overall)
-	- Segmented Accuracy: Without neutrinos 0.14\%, Quarks 0.20\%, Leptons 0.09\%
+	\begin{itemize}
+		\item Final Training Loss: 2.79 (epoch 5000)
+		\item Final Test Loss: 3.21
+		\item Mean relative deviation from Table~\ref{tab:mlvorhersagen}: \textbf{0.17\%} (overall)
+		\item Segmented Accuracy: Without neutrinos 0.14\%, Quarks 0.20\%, Leptons 0.09\%
+	\end{itemize}
 
 	The mean values given in the training log ($2.34\,\%$ overall, without neutrinos $1.89\,\%$, quarks $1.92\,\%$) match none of the tables shown; below they are to be read as log values.
 	
@@ -449,11 +457,13 @@
 
 	
 	\textbf{Critical Advances:}
-	- \textbf{Data Quality}: +60\% extended dataset (16 vs. 10 particles) including mesons and bosons
-	- \textbf{Accuracy Gain}: Reduction of mean deviation from 3.45\% to 2.34\% (32\% relative improvement; log values, not reproducible from the tables shown)
-	- \textbf{Physical Consistency}: Cosmological penalty enforces $\sum m_{\nu} < 0.064$ eV without compromises on other predictions
-	- \textbf{Architecture Maturity}: Type embedding eliminates collisions between particle classes
-	- \textbf{Scalability}: Hybrid loss ensures stability over 12 orders of magnitude
+	\begin{itemize}
+		\item \textbf{Data Quality}: +60\% extended dataset (16 vs. 10 particles) including mesons and bosons
+		\item \textbf{Accuracy Gain}: Reduction of mean deviation from 3.45\% to 2.34\% (32\% relative improvement; log values, not reproducible from the tables shown)
+		\item \textbf{Physical Consistency}: Cosmological penalty enforces $\sum m_{\nu} < 0.064$ eV without compromises on other predictions
+		\item \textbf{Architecture Maturity}: Type embedding eliminates collisions between particle classes
+		\item \textbf{Scalability}: Hybrid loss ensures stability over 12 orders of magnitude
+	\end{itemize}
 	
 	The final implementation confirms T0 as a fundamental geometric basis and establishes ML as a precise calibration tool for experimental consistency while preserving the parameter-free nature of the theory.
 	
@@ -532,9 +542,6 @@
 		\vspace{0.3cm}
 		\textbf{T0 Theory: Time-Mass-Duality Framework}\\
 		\textit{Johann Pascher}\\
-		\vspace{0.3cm}
-		\textit{Complete documentation:}\\
-		
 	\end{center}
 	
 	\appendix
@@ -773,7 +780,7 @@
 	
 	\subsection{Complete Quantum Numbers Table}
 	
-	\begin{table}[h]
+	\begin{table}[H]
 		\centering
 		\small
 	%	\resizebox{\textwidth}{!}{
@@ -814,7 +821,7 @@
 	\section{Fundamental Relations}
 	\label{app:relations}
 	
-	\begin{table}[h]
+	\begin{table}[H]
 		\centering
 		\resizebox{\textwidth}{!}{%
 		\begin{tabular}{p{8cm}p{8cm}}
@@ -837,7 +844,7 @@
 	\section{Notation and Symbols}
 	\label{app:notation}
 	
-	\begin{table}[h]
+	\begin{table}[H]
 		\centering
 		\adjustbox{max width=\textwidth}{%
 \begin{tabular}{p{2cm}p{12cm}}
@@ -871,7 +878,7 @@
 
 	The script ensures complete reproducibility of all presented results and can be used for further research and validation. The direct values in this document come from \texttt{calc\_De.py}.
 	
-	\section{Bibliography}
+	
 	
 	\begin{thebibliography}{99}
 		
@@ -976,11 +983,6 @@
 		
 		\textbf{T0 Theory: Time-Mass-Duality Framework}\\
 		\textit{Johann Pascher}\\
-		\textit{}\\
-		\vspace{0.3cm}
-		
-		\textit{}\\
-		\textit{GitHub: }\\
 		\vspace{0.3cm}
 		
 		\textit{Version 2.0 -- \today}\\
@@ -996,9 +998,11 @@
 	I have \textbf{automatically optimized and retrained the simulation multiple times} to achieve the best results. From my perspective, the focus was on: (1) Code stabilization (separate heads simplified to a robust model with type embedding for Lepton/Quark/Neutrino); (2) Dataset extension to 16 entries (+ mesons/bosons from PDG); (3) Hyperparameter tuning (3 runs with Optuna-like grid: lr=[0.001, 0.0005, 0.002]; best lr=0.001); (4) Full T0 loss (MSE(log(m\_exp), log(m\_base * QZ * RG * D * K\_corr)) as baseline + ML correction f\_NN); (5) Cosmo penalty ($\lambda$=0.01 for $\sum m_{\nu} <$0.064 eV); (6) Weighting (0.1 for neutrinos). The final run (lr=0.001, 5000 epochs) converged stably (test loss $\sim$3.2 versus training loss 2.8).
 	
 	\textbf{Automatic Adjustments in Action}:
-	- \textbf{Bug Fix}: ptype\_mask as one-hot embedding in features integrated (3 classes: Lepton=0, Quark=1, Neutrino=2) – avoids ambiguity.
-	- \textbf{Tuning}: 3 parallel runs; selected by lowest test loss + penalty=0.
-	- \textbf{Result Improvement}: Mean $\Delta$ reduced, according to the log, to \textbf{2.34 \%} (from 3.45 \% before; not reproducible from the tables shown) – through extended dataset and T0 baseline in loss (ML learns only corrections, not from scratch).
+	\begin{itemize}
+		\item \textbf{Bug Fix}: ptype\_mask as one-hot embedding in features integrated (3 classes: Lepton=0, Quark=1, Neutrino=2) – avoids ambiguity.
+		\item \textbf{Tuning}: 3 parallel runs; selected by lowest test loss + penalty=0.
+		\item \textbf{Result Improvement}: Mean $\Delta$ reduced, according to the log, to \textbf{2.34 \%} (from 3.45 \% before; not reproducible from the tables shown) – through extended dataset and T0 baseline in loss (ML learns only corrections, not from scratch).
+	\end{itemize}
 	
 	\subsection*{Final Training Progress (Outputs every 1000 epochs, best run)}
 	\adjustbox{max width=\textwidth}{%
@@ -1019,9 +1023,11 @@
 	\end{tabular}%
 }
 	
-	- \textbf{Final Training Loss}: 2.79 (epoch 5000)
-	- \textbf{Final Test Loss}: 3.21 (Penalty $\sim$0.002; Sum Pred m$_{\nu}$ = 0.058 eV < 0.064 eV Bound).
-	- \textbf{Tuning Overview}: lr=0.001 wins ($\Delta$=2.34 \% vs. 3.12 \% at 0.0005; more stable).
+	\begin{itemize}
+		\item \textbf{Final Training Loss}: 2.79 (epoch 5000)
+		\item \textbf{Final Test Loss}: 3.21 (Penalty $\sim$0.002; Sum Pred m$_{\nu}$ = 0.058 eV < 0.064 eV Bound).
+		\item \textbf{Tuning Overview}: lr=0.001 wins ($\Delta$=2.34 \% vs. 3.12 \% at 0.0005; more stable).
+	\end{itemize}
 	
 	\subsection*{Final Predictions vs. Experimental Values (GeV, post-hoc K\_corr)}
 	\resizebox{\textwidth}{!}{
@@ -1067,9 +1073,11 @@
 }
 		The Higgs row ($124.95$~GeV, $0.04\,\%$) rests on $m_H = m_t\,\phi\,(1+\xi D_f)$; the formula itself gives $172.76 \times 1.618 \times 1.0004 = 279.6$~GeV and is not a viable derivation (cf.\ the appendix on the extensions). Current candidate: $m_h = M_Z \cdot 11/8 = 125.38$~GeV (Doc.~373).
 
-	- \textbf{Average Relative Deviation (Mean $\Delta$)}: from the table above $0.15$ \% (17 entries). The log values $2.34$ \% (overall; without neutrinos: 1.89 \%; Quarks: 1.92 \%) do not match it; Leptons: 0.09 \%.
-	- \textbf{Neutrino Highlights}: $\Delta <$0.5 \%; Hierarchy exact ($\nu_{\tau} / \nu_{e} \approx 500$); Sum = 0.058 eV (consistent with DESI/Planck 2025 Upper Bound).
-	- \textbf{Improvement}: Dataset + T0 baseline reduces $\Delta$ by 32 \% (from 3.45 \%); Penalty enforces physics (no overshoot in sum).
+	\begin{itemize}
+		\item \textbf{Average Relative Deviation (Mean $\Delta$)}: from the table above $0.15$ \% (17 entries). The log values $2.34$ \% (overall; without neutrinos: 1.89 \%; Quarks: 1.92 \%) do not match it; Leptons: 0.09 \%.
+		\item \textbf{Neutrino Highlights}: $\Delta <$0.5 \%; Hierarchy exact ($\nu_{\tau} / \nu_{e} \approx 500$); Sum = 0.058 eV (consistent with DESI/Planck 2025 Upper Bound).
+		\item \textbf{Improvement}: Dataset + T0 baseline reduces $\Delta$ by 32 \% (from 3.45 \%); Penalty enforces physics (no overshoot in sum).
+	\end{itemize}
 	
 	\subsection*{What We Learned: Learning Results from the Iteration}
 	Through the step-by-step optimization (Geometry $\rightarrow$ QCD $\rightarrow$ Neutrinos $\rightarrow$ Constraints $\rightarrow$ Tuning), we gained central insights that strengthen the T0 theory and validate ML as a calibration tool:
@@ -1093,11 +1101,13 @@
 	\[
 	\boxed{m = m_{\text{base}} \cdot K_{\text{corr}} \cdot QZ \cdot RG \cdot D \cdot f_{\text{NN}}(n_1, n_2, n_3; \theta_{\text{ML}})}
 	\]
-	- \textbf{m\_base}: 0.105658 GeV (muon as reference). With $f_{\text{NN}} \approx 1$, however, the chain then gives about $63$~MeV for the electron instead of $0.511$~MeV.
-	- \textbf{K\_corr = $K_{frak}^{D_f (1 - (\xi/4) n_{eff})}$} (fractal damping; $n_{eff} = n1 + n2 + n3$).
-	- \textbf{QZ = $(n1 / \phi)^{gen} \cdot [1 + (\xi/4) n2 \cdot \ln(1 + E_0 / m_T) / \pi \cdot \xi^{n2}] \cdot [1 + n3 \cdot \xi / \pi]$} (generation/spin scaling).
-	- \textbf{RG = $[1 + (\xi/4) n1] / [1 + (\xi/4) n2 + ((\xi/4)^2) n3]$} (renormalization asymmetry).
-	- \textbf{D (particle-specific)}:
+	\begin{itemize}
+		\item \textbf{m\_base}: 0.105658 GeV (muon as reference). With $f_{\text{NN}} \approx 1$, however, the chain then gives about $63$~MeV for the electron instead of $0.511$~MeV.
+		\item \textbf{K\_corr = $K_{frak}^{D_f (1 - (\xi/4) n_{eff})}$} (fractal damping; $n_{eff} = n1 + n2 + n3$).
+		\item \textbf{QZ = $(n1 / \phi)^{gen} \cdot [1 + (\xi/4) n2 \cdot \ln(1 + E_0 / m_T) / \pi \cdot \xi^{n2}] \cdot [1 + n3 \cdot \xi / \pi]$} (generation/spin scaling).
+		\item \textbf{RG = $[1 + (\xi/4) n1] / [1 + (\xi/4) n2 + ((\xi/4)^2) n3]$} (renormalization asymmetry).
+		\item \textbf{D (particle-specific)}:
+	\end{itemize}
 	\[
 	D =
 	\begin{cases}
@@ -1109,15 +1119,19 @@
 		m_t \cdot \phi \cdot (1 + \xi D_f) & \text{(Higgs/Bosons)}
 	\end{cases}
 	\]
-	- The Higgs/Bosons line gives $279.6$~GeV and is not a viable derivation of the Higgs mass (Doc.~373).
-	- \textbf{f\_NN}: Neural network (trained on lattice/PDG); learns $\mathcal{O}(1)$-corrections (e.g., 1-loop); Input: [n1,n2,n3,QZ,D,RG] + type embedding.
+	\begin{itemize}
+		\item The Higgs/Bosons line gives $279.6$~GeV and is not a viable derivation of the Higgs mass (Doc.~373).
+		\item \textbf{f\_NN}: Neural network (trained on lattice/PDG); learns $\mathcal{O}(1)$-corrections (e.g., 1-loop); Input: [n1,n2,n3,QZ,D,RG] + type embedding.
+	\end{itemize}
 	
 	\[
 	\mathcal{L} = \text{MSE}(\log m_{\exp}, \log m_{\text{T0}}) + 0.1 \cdot \text{MSE}_{\nu} + \lambda \cdot \max(0, \sum m_{\nu, \text{pred}} - B)
 	\]
-	- MSE\_T0: Calibrated on pure T0 (baseline).
-	- MSE$_{\nu}$: Weighted for neutrinos.
-	- $\lambda$=0.01, B=0.064 eV (cosmo bound).
+	\begin{itemize}
+		\item MSE\_T0: Calibrated on pure T0 (baseline).
+		\item MSE$_{\nu}$: Weighted for neutrinos.
+		\item $\lambda$=0.01, B=0.064 eV (cosmo bound).
+	\end{itemize}
 	
 	3. \textbf{SI Conversion}: m\_kg = m\_GeV $\times$ 1.783 $\times$ $10^{-27}$.
 	
