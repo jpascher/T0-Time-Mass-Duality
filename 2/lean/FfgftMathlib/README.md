@@ -135,7 +135,8 @@ deshalb ausdrücklich fest, was aus einer Rechnung nicht folgt.
   - aus T·m = 1: m ≠ 0, T = 1/m, Zeitverhältnisse = umgekehrte Massenverhältnisse,
     T ≥ T₀ ⇒ m ≤ 1/T₀
   - gilt die Relation für jede Mode, ist auch das Photon nicht masselos; für ⟨Φ⟩ ≠ 0 braucht man
-    zusätzlich, dass das Vakuum eine endliche Eigenzeit hat
+    auf diesem Weg zusätzlich, dass das Vakuum eine endliche Eigenzeit hat (Dok. 424 kommt ohne
+    diese Setzung aus: Die Masse eines einzigen Quarks oder geladenen Leptons genügt; dort mit Python geprüft)
   - Higgs-Potential: Minimum bei |Φ|² > 0 genau für μ² < 0; Restgruppe von Q
   - sin²θ_W = 2/9 gibt 80,41 < M_W < 80,43 GeV
 - `Massenlauf.lean` – Dok. 408, 415, 417, 418, 419

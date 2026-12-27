@@ -19,11 +19,11 @@ SRC = os.path.join(ROOT, '2', 'Sources', 'ch')
 META = {
     'De': dict(title='FFGFT in Kurzfassung',
                subtitle='Grundlagen, Ergebnisse und Status nach der Rechenprüfung',
-               date='26. Dezember 2026',
+               date='27. Dezember 2026',
                lang='de-DE', abstract='Zusammenfassung', toc='Inhalt'),
     'En': dict(title='FFGFT in Brief',
                subtitle='Foundations, results and status after the calculation review',
-               date='26 December 2026',
+               date='27 December 2026',
                lang='en-GB', abstract='Abstract', toc='Contents'),
 }
 AUTHOR = 'Johann Pascher, ORCID 0009-0000-6518-4064'
@@ -113,6 +113,8 @@ def prepare(tex, lang):
     tex = tex.replace('\\end{ffkern}', '\\end{quote}')
     tex = re.sub(r'\\begin\{ffkasten\}\{(.*?)\}\n', lambda m: '\\begin{quote}\n\\textbf{KASTEN: ' + m.group(1) + '}\n\n', tex)
     tex = tex.replace('\\end{ffkasten}', '\\end{quote}')
+    # \\path kennt pandoc nicht
+    tex = re.sub(r'\\path\{([^}]*)\}', lambda m: '\\texttt{' + m.group(1).replace('_', '\\_') + '}', tex)
     # Tabellen-/Listenoptionen, die pandoc nicht kennt
     tex = re.sub(r'\\rowcolors\{[^}]*\}\{[^}]*\}\{[^}]*\}\n', '', tex)
     tex = re.sub(r'\\rowcolor\{[^}]*\}', '', tex)

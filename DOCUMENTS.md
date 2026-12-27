@@ -359,4 +359,6 @@
 | 420 | Gas and Galaxies — The passage in the Bullet Cluster with gas, and one rule for all disc galaxies | [PDF](2/pdf/420_Gas_Galaxien_En.pdf) |
 | 421 | The Mass Gap of the Strong Force — What the view of FFGFT changes about the question | [PDF](2/pdf/421_Massenluecke_En.pdf) |
 | 422 | From Quark to Proton — What follows from the threefoldness and what remains open | [PDF](2/pdf/422_Quark_Proton_En.pdf) |
-| 423 | Where the Neutrinos Sit — Four orbits, four kinds of particle | [LaTeX](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_En.tex) |
+| 423 | Where the Neutrinos Sit — Four orbits, four kinds of particle | [PDF](2/pdf/423_Neutrino_Orbit_En.pdf) |
+| 424 | Why the Vacuum Is Not Empty — The Higgs field as a distinguished direction | [PDF](2/pdf/424_Vakuum_Richtung_En.pdf) |
+| 425 | One Box Is Enough — The mass gap, reduced to a single inequality | [PDF](2/pdf/425_Ein_Kasten_En.pdf) |

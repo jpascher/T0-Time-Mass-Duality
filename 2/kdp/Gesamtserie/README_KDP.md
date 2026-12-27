@@ -86,9 +86,10 @@ in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 ×
 Grenze liegen Teil 1 Hardcover De (506) und das A-Serie-Gesamtbuch De (527). Wächst Teil 1 weiter, muss er geteilt
 oder gekürzt werden.
 
-**27. Dezember 2026:** Alle neun Teile nach der Umbruchprüfung neu gebaut, mit neuen Druckumschlägen. Diese Zahlen
-ersetzen die vom 26. Dezember. Seiten De/En:
-eBook 499/485, 457/445, 459/446, 371/359, 438/417, 370/355, 375/367, 448/429, 235/228;
-Paperback 499/485, 459/447, 459/446, 375/363, 453/432, 375/360, 379/371, 454/435, 240/233;
-Hardcover 506/491, 467/452, 464/454, 378/370, 459/439, 381/368, 385/375, 464/448, 247/237.
+**27. Dezember 2026:** Alle neun Teile nach der Umbruchprüfung neu gebaut, mit neuen Druckumschlägen. Teil 4 bis 9
+sind am selben Nachmittag noch einmal neu gebaut, weil Kapitel an Dok. 424 und 425 angepasst wurden; neue Umschläge
+haben dabei Teil 5 bis 8. Diese Zahlen ersetzen die vom 26. Dezember. Seiten De/En:
+eBook 499/485, 457/445, 459/446, 371/359, 439/418, 371/355, 374/367, 448/430, 235/228;
+Paperback 499/485, 459/447, 459/446, 375/363, 454/433, 376/360, 378/371, 454/436, 240/233;
+Hardcover 506/491, 467/452, 464/454, 378/370, 461/440, 382/369, 384/375, 464/448, 247/237.
 Quantengravitation bleibt bei 160/151 Seiten. KPF-Dateien und KDP-Upload stehen weiter aus.

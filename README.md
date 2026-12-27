@@ -310,7 +310,9 @@ what is input, what follows, is always clearly declared.
 | Charge from trace and step of the four orbits; Q∈{0,±1/3,±2/3,±1} forced [B] | [Doc. 346](2/pdf/346_Ladungsquantisierung_Galois_En.pdf) |
 | Gell-Mann–Nishijima Q=I₃+Y/2 from the step of the orbit [B]; Y also from anomaly freedom | [Doc. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_En.pdf) / [400](2/pdf/400_Hyperladung_Anomalie_En.pdf) |
 | Down quarks and charged leptons couple generation by generation, neutrinos and charged leptons with 1/√2; cycle of three of the Frobenius [B] | [Doc. 348](2/pdf/348_Generationen_Orbits_En.pdf) |
-| All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_En.tex) |
+| All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/pdf/423_Neutrino_Orbit_En.pdf) |
+| Why the Higgs field is not zero in the vacuum: the mass of a quark or charged lepton connects left-handed pairs with single right-handed states, so the vacuum must distinguish a direction; light stays massless [B], structure of the modes set | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) |
+| Mass gap of the strong force: size from ξ and m_τ [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], which is still open [S] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) |
 | SI bridge: all constants from ξ | [Dok. 013](2/pdf/013_T0_SI_En.pdf) |
 | E = mc² = E = m: unit identity | [Dok. 077](2/pdf/077_E-mc2_En.pdf) |
 | Natural units, static and correction-free | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_En.pdf) |

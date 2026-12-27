@@ -317,7 +317,9 @@ was Eingabe ist, was folgt, ist immer klar deklariert.
 | Ladung aus Spur und Stufe der vier Orbits; Q∈{0,±1/3,±2/3,±1} erzwungen [B] | [Dok. 346](2/pdf/346_Ladungsquantisierung_Galois_De.pdf) |
 | Gell-Mann-Nishijima Q=I₃+Y/2 aus der Stufe des Orbits [B]; Y auch aus Anomaliefreiheit | [Dok. 347](2/pdf/347_Gell_Mann_Nishijima_Galois_De.pdf) / [400](2/pdf/400_Hyperladung_Anomalie_De.pdf) |
 | Down-Quarks und geladene Leptonen koppeln Generation für Generation, Neutrinos und geladene Leptonen mit 1/√2; Dreierzyklus des Frobenius [B] | [Dok. 348](2/pdf/348_Generationen_Orbits_De.pdf) |
-| Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/Sources/wr_standalone_A4/423_Neutrino_Orbit_De.tex) |
+| Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/pdf/423_Neutrino_Orbit_De.pdf) |
+| Warum das Higgs-Feld im Vakuum nicht null ist: Die Masse eines Quarks oder geladenen Leptons verbindet linke Paare mit einzelnen rechten Zuständen, dafür muss das Vakuum eine Richtung auszeichnen; Licht bleibt masselos [B], Bau der Moden gesetzt | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) |
+| Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], die noch offen ist [S] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) |
 | SI-Brücke: alle Konstanten aus ξ | [Dok. 013](2/pdf/013_T0_SI_De.pdf) |
 | E = mc² = E = m: Einheiten-Identität | [Dok. 077](2/pdf/077_E-mc2_De.pdf) |
 | Natürliche Einheiten, statisch und korrekturfrei | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_De.pdf) |

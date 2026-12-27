@@ -55,4 +55,34 @@ lam = rng.uniform(-1, 1, 400000); z0 = 0.37
 A = np.sign(z0 - lam)
 check("Einzelausgang deterministisch, Mittel <A> = z", abs(A.mean() - z0) < 0.006
       and np.array_equal(np.sign(z0 - lam[:5]), np.sign(z0 - lam[:5])))
+
+# 8 Grat zwischen zwei Taelern: dz/dt = (z-lam)(1-z^2) endet immer am Pol sgn(z-lam)
+z = rng.uniform(-1, 1, 5000); lam = rng.uniform(-1, 1, 5000); ziel = np.sign(z-lam)
+for _ in range(400000):
+    z += 0.02*(z-lam)*(1-z*z)
+    if np.all(np.abs(z) > 1-1e-4): break
+check("Grat bei lam: jeder Lauf endet am Pol auf seiner Seite", np.all(np.abs(z) > 1-1e-3) and np.array_equal(np.sign(z), ziel))
+
+# 9 Beliebig viele Ausgaenge: es gewinnt der kleinste Quotient q_i/p_i, Apparatzustand ohne bevorzugte Richtung
+def anteile(d, N, reell=False):
+    x = rng.normal(size=(N, d)) + (0 if reell else 1j*rng.normal(size=(N, d)))
+    q = np.abs(x)**2; return q/q.sum(1, keepdims=True)
+N = 1000000; abw = []
+for d in (2, 3, 5, 8):
+    p = anteile(d, 1)[0]; h = np.bincount(np.argmin(anteile(d, N)/p, axis=1), minlength=d)/N
+    abw.append(np.max(np.abs(h-p)))
+check("2, 3, 5 und 8 Ausgaenge: Haeufigkeit = |psi_i|^2", max(abw) < 0.003)
+p = np.array([0.3, 0.7]); q = anteile(2, 1000); lam = 2*q[:, 0]-1
+check("fuer zwei Ausgaenge ist das die Regel lam < z", np.array_equal(q[:, 0]/p[0] < q[:, 1]/p[1], lam < 2*p[0]-1))
+h = np.mean(np.argmin(anteile(2, N, True)/p, axis=1) == 0)
+check("reelle Zustaende geben (2/pi) arcsin(sqrt p) statt p", abs(h-2/np.pi*np.arcsin(np.sqrt(.3))) < 0.003 and abs(h-.3) > 0.05)
+
+# 10 Schwaechere Annahme: jeder Lauf hat eine starke Vorliebe, aber jedes Mal fuer eine andere Richtung
+d = 3; p = np.array([.5, .3, .2]); M = 400000
+v = rng.normal(size=(M, d))+1j*rng.normal(size=(M, d)); v /= np.linalg.norm(v, axis=1)[:, None]       # Vorliebe, wechselt ohne Regel
+x = v+0.15*(rng.normal(size=(M, d))+1j*rng.normal(size=(M, d))); q = np.abs(x)**2; q /= q.sum(1, keepdims=True)
+h = np.bincount(np.argmin(q/p, axis=1), minlength=d)/M
+x = np.array([1, 0, 0])+0.15*(rng.normal(size=(M, d))+1j*rng.normal(size=(M, d))); q = np.abs(x)**2; q /= q.sum(1, keepdims=True)
+h2 = np.bincount(np.argmin(q/p, axis=1), minlength=d)/M
+check("wechselt die Vorliebe ohne Regel, bleibt |psi_i|^2; mit fester Vorliebe nicht", np.max(np.abs(h-p)) < 0.004 and np.max(np.abs(h2-p)) > 0.1)
 print(f"{ok}/{n}")

@@ -2563,3 +2563,52 @@ Der Satz, die Modenstruktur des Torus sei „die Natur selbst“, ist angepasst:
 Gelöscht sind die vier Rahmendateien von Dok. 018 in den Fassungen g2-11 und Rev10, deren Kapiteldateien es nicht mehr gibt. Neu gebaut sind die Bücher Teil 5, 7 und 8, dazu die Umschläge von Teil 5.
 
 Register: kein Eintrag.
+
+## 27. Dezember 2026 — Dok. 424: Warum das Vakuum nicht leer ist
+
+### Dok. 424 — Das Higgs-Feld als ausgezeichnete Richtung (De/En, je 8 S.)
+
+Dok. 354 und 355 setzten eine endliche Eigenzeit des Vakuums und schlossen daraus, dass das Higgs-Feld nicht null ist. Diese Setzung entfällt. Linke Zustände treten als Paar auf, rechte einzeln (Dok. 409, 410 [SETZUNG]). Die Masse eines Quarks oder geladenen Leptons verbindet beide, und dafür muss das Vakuum eine Richtung auszeichnen; diese Richtung ist das Higgs-Feld. Hat auch nur eines dieser Teilchen eine Masse, so ist es nicht null [B]. Von den vier elektroschwachen Drehungen lässt jede Richtung genau eine übrig, deshalb bleibt das Licht masselos [B]. Aus der Geschlossenheit des Torus oder dem Defekt je Umlauf folgt das Higgs-Feld nicht [X]. Offen bleiben seine Größe, die Form des Potentials und wie die Richtung auf dem eingerollten Träger verteilt ist [S].
+
+Prüfskript: `2/python/Dok424_Skripte/pruef_424_vakuum_richtung.py` (23/23). Angepasst sind Dok. 320, 354, 355, 356, 357, 384, A190, A192, „Jenseits der Matrix“ (De/En/Ja) und das README des Lean-Pakets. Register: R207.
+
+### Dok. 165 und 387 — Woher die Zehn kommt (De/En)
+
+Der Exponent 10 bei H₀ zählt, wie oft ξ vorkommt; in einem anderen Zahlensystem verschwindet er nicht [B]. Auf die Planck-Energie bezogen fällt das π weg: ħH₀/E_P = (2/15)·ξ^(31/2). Das Ikosaeder, aus dem die 60 in 1/ξ kommt, hat zehn dreizählige Achsen; das ist ein Kandidat, mehr nicht [S]. Bei v/E_P in Dok. 387 ist die Zehn keine Zehnerpotenz: 10·π/2 = 5π [B].
+
+Prüfskript: `2/python/Dok165_Skripte/pruef_165_zehn.py` (9/9). Register: kein Eintrag.
+
+### Dok. 230 — Der Messvorgang, einfach erklärt, und beliebig viele Ausgänge (De/En)
+
+Zwei neue Unterabschnitte. Der erste erklärt die Messung als Grat zwischen zwei Tälern: Auf welcher Seite der Zustand liegt, entscheidet, wohin er rollt. Der zweite gibt die Regel für beliebig viele Ausgänge und beweist: Bevorzugt der Messapparat innen keine Richtung [SETZUNG], so kommt jeder Ausgang genau im Anteil |ψ|² [B]. Dok. 270, 285, 401, A090, A230 und A284 sind angeglichen.
+
+Prüfskript: `2/python/Dok230_Skripte/pruef_230_zylinder_born.py` (14/14). Register: R208.
+
+### Dok. 357 En
+
+Der Rahmen enthielt eine alte eigene Tabelle und bindet jetzt das Kapitel ein. De und En sind gleich.
+
+
+## 27. Dezember 2026 — Dok. 425: Ein Kasten genügt
+
+### Dok. 425 — Die Massenlücke, zurückgeführt auf eine einzige Ungleichung (De/En, 13/12 S.)
+
+Dok. 421 führte als offen, warum die Massenlücke bestehen bleibt, wenn der Raum wächst. Dafür genügt ein einziger Kasten: Wiegen darin alle übrigen Zustände zusammen höchstens 1,1 % des Vakuums, so bleibt die Lücke in jedem größeren Raum stehen [B], Gitterfeld [SETZUNG]. Der Beweis benutzt nur, dass ein eingerolltes Feld in allen vier Richtungen derselben Regel folgt; in dieser kurzen Form steht er in einem Vorabdruck vom Herbst 2026 [Q] und ist hier vollständig ausgeführt. Aus derselben Bedingung folgt das Flächengesetz: In reinem Gluonfeld wächst die Energie zwischen zwei Quarks mit dem Abstand immer weiter [B]. Licht erfüllt die Bedingung in keinem Kasten [B], reines Gluonfeld nach einer Abschätzung mit Zahlen aus Gitterrechnungen in einem Kasten, dessen Raum knapp 2 fm weit ist [S]. Bewiesen ist diese eine Ungleichung noch nicht.
+
+Die Fixpunkte der Dreiheit sind die Plätze eines feineren Gitters derselben Gestalt [B]. Das gibt einen immer gleichen Schritt, der alle Längen um √3 vergrößert: 99 Schritte bis zu dem Kasten, 272 bis zur Größe unseres Raums [K]. Folgt jeder Schritt der einfachsten Regel [SETZUNG], so dringt vom Gluonfeld nach höchstens 98 Schritten fast nichts mehr durch, vom Licht auf allen 272 gleich viel [B].
+
+Prüfskripte: `2/python/Dok425_Skripte/pruef_425_ein_kasten.py` (48/48), `beweis_425_schritte.py` (abgesicherte Rechnung zu Satz 4, Ausgabe in `beweis_425_schritte.txt`). Register: R209.
+
+### Dok. 421, 422 und Folgestellen (De/En)
+
+Berichtigt ist die Phase nach dem Ausrollen: Sie lässt sich wegdrehen, der Unterschied zwischen „sechs“ und „zwei“ Gluonen entfällt. Der Beleg zur Konstruktion vom Herbst 2026 ist auf die Bewertung vom 10. November umgestellt. Dok. 422 braucht für das Flächengesetz nicht mehr, dass der Einfluss des Rands immer abklingt; diese Forderung ist bei schwacher Kraft für flache Bereiche falsch und für Würfel offen. Nachgezogen sind Dok. 319, 321, 324, 372, 373, 384, A230, A250, A270, „Jenseits der Matrix“ (De/En/Ja) und die Übersichtsseite der fünf Säulen.
+
+### Dok. 339, 306, 332, A283 — Masselos heißt masselos (De/En)
+
+Die Ruhemasse des Lichts ist genau null [B] (Dok. 424). Die 1,4·10⁻³³ eV sind die kleinste Energie einer Welle in unserem Raum und keine Ruhemasse. Register: R209.
+
+### Kleinere Unstimmigkeiten zwischen Dokumenten (De/En)
+
+Dok. 180: Der Wert von L₀ folgt aus ξ; dass es keine kürzere Länge gibt, ist eine eigene Voraussetzung. Dok. 182: Die Formel für den eigenen Torus gilt je Anregung; Wasserstoff und Galaxie in der Tabelle sind Ausdehnungen. Dok. 202 und A075: Compton-Wellenlänge und eigener Torus sind dieselbe Länge, der Torus ist eine Struktur. Dok. 285 und 333: Die Periode ln 7500 zeigt sich in der Zeitwindung nicht (Dok. 295). Dok. 286: Das Anheben der Nullmode beruht auf einem Ansatz. Dok. 301: Die Leiter der Längen endet bei L₀. Dok. 320: Das Gitter ist keine Körnung des Raums (A030). Dok. 410: Gleich ist die Regel des Schritts, die Gewichte laufen.
+
+Register: kein Eintrag.
