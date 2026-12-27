@@ -80,3 +80,8 @@ Hardcover 506/491, 468/451, 462/451, 396/390, 460/441, 380/368, 385/375, 462/446
 Alle 36 Druckumschläge sind neu erzeugt. Die KPF-Dateien müssen aus den neuen eBook-PDFs
 in Kindle Create neu erzeugt werden; der Upload auf KDP steht aus. Quantengravitation ist
 ebenfalls neu gebaut (160/151 Seiten, Umschläge in `2/kdp/QG_Quantengravitation/`).
+
+**Höchste Seitenzahl bei KDP (schwarz-weiß, weißes Papier; KDP-Hilfe, nachgesehen am 26. Dezember 2026):** Hardcover
+in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 × 9 Zoll 828 Seiten. Am nächsten an der
+Grenze liegen Teil 1 Hardcover De (506) und das A-Serie-Gesamtbuch De (527). Wächst Teil 1 weiter, muss er geteilt
+oder gekürzt werden.
