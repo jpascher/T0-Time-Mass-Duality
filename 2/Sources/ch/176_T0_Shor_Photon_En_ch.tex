@@ -33,7 +33,7 @@ Input & numbers $a$, $N$ & prepared signal \\
 Output & signal with $f(x) = a^x \bmod N$ & frequency representation \\
 Nature & arithmetic problem & wave operation \\
 Technology & classical circuit & interference / modulation \\
-Effort & \textbf{expensive} ($O(n^3)$ gates) & \textbf{cheap} ($O(n^2)$) \\
+Effort & \textbf{expensive} ($O(n^3)$ gates) & \textbf{cheap} ($O(n^2)$ gates) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -94,18 +94,27 @@ Preparation is the \textbf{bottleneck} of Shor's algorithm~\cite{BSI2023, Padho2
 It accounts for about \textbf{95\,\% of the total gate cost}, while the QFT
 accounts for only about 5\,\%~\cite{Padho2026}.
 
+\begin{keyresult}[Preparation is an arithmetic problem]
+It is expensive because modular exponentiation is expensive -- and that
+holds in every technology. A method promising to bypass it shifts the
+effort rather than removing it. Preparation is a classical process, specified
+as $(a,1) \rightarrow (a, x^a \bmod N)$~\cite{Shor1997, IACR2014}.
+Modular exponentiation is the \textbf{bottleneck} of the algorithm and
+accounts for about 95\,\% of the gate cost~\cite{BSI2023, Padho2026}.
+\textbf{Preparation does not depend on quantum-mechanical properties.}
+\end{keyresult}
+
+\subsection{The cost of preparation}
+
 \textbf{[K]} Modular exponentiation is a \emph{classical,
 deterministic} function. Its evaluation contains no quantum-mechanical
 component: on a quantum computer it is executed as a reversible
 classical circuit, in an optical setup it is imprinted as a spatial or
 spectral structure.
 
-\subsection{The cost}
-
 \textbf{[K]} The effort depends on the arithmetic, not on the chosen
-technology:
-
-Implementing it in quantum circuits is, because of the required
+technology: modular exponentiation is equally costly in \emph{every
+technology}. Implementing it in quantum circuits is, because of the required
 reversibility and uncomputation, even \textbf{more expensive} than the
 classical implementation~\cite{TrappedIon2021, UoA2024}.
 
@@ -115,27 +124,23 @@ classical implementation~\cite{TrappedIon2021, UoA2024}.
 Realisation & Effort & for RSA-2048 \\
 \midrule
 Classical binary system & $O(n^3)$ & standard square \& multiply~\cite{Shor1997} \\
+Quantum circuit & $O(n^3)$ gates &
+  $8.6\cdot10^{9}$ gates; additional overhead from reversibility,
+  uncomputation, Toffoli gates~\cite{TrappedIon2021} \\
 Hybrid (classical precomputation) & reduced &
   quantum multiplications reduced by a factor $\omega$~\cite{Ekera2016} \\
-Quantum circuit & $O(n^3)$ gates & $8.6\cdot10^{9}$ gates \\
 Optical mask & $2^n$ elements & $10^{617}$ elements \\
 Classical table & $2^n$ values & $10^{617}$ values \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The quantum circuit is the cheapest known variant: it encodes the
-computational rule rather than the values and therefore requires only
-polynomial effort. An optical mask would have to carry every function
-value individually -- for RSA-2048 more elements than the observable
+Among the variants that do not carry every function value individually, the
+quantum circuit is the cheapest known: it encodes the computational rule rather
+than the values and therefore requires only polynomial effort
+($8.6\cdot10^{9}$ gates for RSA-2048). An optical mask would have to carry every
+function value individually -- for RSA-2048 more elements than the observable
 universe has atoms ($10^{80}$).
-
-\begin{keyresult}[Preparation is an arithmetic problem]
-It is expensive because modular exponentiation is expensive -- and that
-holds in every technology. A method promising to bypass it shifts the
-effort rather than removing it. \textbf{Preparation does not depend on
-quantum-mechanical properties.}
-\end{keyresult}
 
 \subsection{What superposition contributes here}
 
@@ -148,58 +153,82 @@ the same circuit across all inputs.
 \section{The Hybrid Preparation: Binary Control Meets Analogue Wave}
 \label{sec:hybrid}
 
-Pure binary implementation of modular exponentiation drowns in $O(n^3)$
-gates. Purely analogue implementation fails at thermal noise and the
-modulo problem. A hybrid approach exploits the strengths of both:
+The purely binary implementation of modular exponentiation drowns in a gate
+count of $O(n^3)$. The purely analogue implementation fails at thermal noise
+and at the modulo problem.
+
+A hybrid approach -- consisting of discrete binary control and analogue wave
+multiplication -- exploits the strengths of both worlds:
 
 \begin{itemize}
-  \item \textbf{The binary part (the control):} Exact, noise-free
-    discretisation of the modulo logic -- governs which phase paths are
-    enabled.
-  \item \textbf{The analogue part (the wave):} Continuous, parallel
-    phase accumulation via interference and mixer structures in real time.
+  \item \textbf{The binary part (the control):} takes over the exact,
+    noise-free discretisation of the modulo logic. It governs which phase
+    paths are enabled.
+  \item \textbf{The analogue part (the wave):} takes over the continuous,
+    parallel phase accumulation and multiplication via interference and
+    mixer structures in real time.
 \end{itemize}
 
 \subsection{What happens physically}
 
-The analogue wave performs multiplication via \emph{coherent phase
-superposition}. Mixing two waves with phases $\phi_1$ and $\phi_2$
-produces:
+In such a hybrid system the analogue wave performs the multiplication not via
+voltage levels but via \emph{coherent phase superposition}.
+
+When two analogue light waves or RF signals with the phases $\phi_1$ and
+$\phi_2$ are mixed, their interaction produces a state whose total wave
+carries both pieces of phase information at the same time:
 \[
   \Psi_{\text{total}} \propto e^{i\phi_1} + e^{i\phi_2}
 \]
-or for coupled systems $\ket{\phi_1} \otimes \ket{\phi_2}$. In classical
-engineering this is coherent summation or frequency mixing; in quantum
-physics the same mathematical structure is called superposition.
+or, if the two stay separate:
+\[
+  \ket{\phi_1} \otimes \ket{\phi_2}.
+\]
+
+In classical electrical engineering and signal processing this is called
+\emph{coherent summation}, \emph{frequency mixing} or
+\emph{phase multiplexing}.
+
+In the language of quantum physics the same mathematical superposition of
+phase states in Hilbert space is called \emph{superposition}.
+\emph{Entanglement} is more: an entangled state cannot be written as a
+single product $\ket{\phi_1}\otimes\ket{\phi_2}$.
 
 \subsection{Why physics introduces new terms here}
 
+Quantum physics uses the term superposition at this point for two reasons that
+are decisive for hardware development:
+
 \begin{enumerate}
-  \item \textbf{Discretisation by single quanta:} At the single-photon
-    level the analogue wave becomes a probability distribution --
-    analogue superposition becomes quantum superposition.
-  \item \textbf{Escaping the noise problem:} Classical analogue mixers
-    suffer from thermal noise ($k \cdot T \cdot B$). Operating in the
-    single-photon regime enables noise-free switching via quantum error
-    correction.
+  \item \textbf{Discretisation by single quanta (photons):}
+    As soon as the analogue signal level is lowered so far that one works
+    with single photons, the analogue wave is no longer a continuous voltage
+    but a probability distribution. The ``analogue superposition'' becomes
+    quantum superposition.
+  \item \textbf{Escaping the noise problem:}
+    Classical analogue mixers suffer from thermal noise
+    ($k \cdot T \cdot B$), which makes the signal unreadable after a few
+    cascades. A photonic/quantum-mechanical system uses the discreteness of
+    the photons to enable noise-free switching via quantum error correction
+    in spite of analogue superposition.
 \end{enumerate}
-
-\subsection{Conclusion on hybrid preparation}
-
-\begin{keyresult}[Hybrid preparation = binary-controlled interference network]
-The hybrid preparation is a \emph{phased-array-type interference
-network} that is binary-conditioned. The ``superposition'' here is the
-physical description of analogue wave superposition -- not a quantum-
-mechanical magic.
-\end{keyresult}
 
 \subsection{Conclusion on hybrid preparation}
 
 The ``superposition'' in the preparation is at bottom the attempt to stabilise
 an analogue, parallel phase multiplication by a binary control corset so that it
-does not drown in analogue noise. That theoretical physics calls this hybrid
-state of binary control and analogue wave superposition a superposition of
-computational paths does not change the circuit-engineering reality.
+does not drown in analogue noise.
+
+That theoretical physics calls this hybrid state of binary control and analogue
+wave superposition a superposition of computational paths does not change the
+circuit-engineering reality:
+
+\begin{keyresult}[Hybrid preparation = binary-controlled interference network]
+The hybrid preparation is a \emph{phased-array-type interference
+network} that is binary-conditioned. The ``superposition'' here is the
+physical description of analogue wave superposition -- not
+quantum-mechanical magic.
+\end{keyresult}
 
 \subsection{Cost of hybrid preparation}
 
@@ -210,7 +239,7 @@ Implementation & Gate count & Characteristic \\
 \midrule
 Purely binary & $O(n^3)$ & Drowns for large $n$ \\
 Purely analogue & --- & Fails at noise \\
-Hybrid & Reduced & Phased-array interference \\
+Hybrid (binary-controlled, analogue wave) & Reduced & Phased-array interference \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -225,7 +254,7 @@ by operating in the single-photon regime.
 \textbf{Input:} the prepared signal.
 \textbf{Output:} its frequency representation.
 
-\subsection{What happens here}
+\subsection{The Fourier transform is a wave operation}
 
 \textbf{[K]} The Fourier transform is a \emph{wave operation}. It is independent
 of the preparation and cheap in every technology~\cite{Optica2021}. It takes
@@ -241,6 +270,7 @@ only at values that are multiples of $2^n/r$~\cite{GitHub2026}.
 
 The optical Fourier transform (OFT) offers massive
 advantages~\cite{Optica2021, Wang2022}:
+
 \begin{itemize}
   \item \textbf{Speed:} latencies in the picosecond range, set by the
     optical transit time~\cite{Optica2021}.
@@ -249,13 +279,20 @@ advantages~\cite{Optica2021, Wang2022}:
   \item \textbf{Implementation:} dispersive Fourier transform, integrated
     photonic chips or surface-plasmon-polariton-based FT~\cite{Optica2021}.
 \end{itemize}
+
 The OFT is a \textbf{wave operation}, realised by interference and phase
 modulation. It is \textbf{not a compute-intensive process}~\cite{Wang2022}.
-It is extremely fast, energy-efficient and needs no qubits~\cite{Optica2021, Wang2022}.
+
+\begin{keyresult}[The OFT is the fast operation]
+The optical Fourier transform is extremely fast, energy-efficient and needs
+no qubits~\cite{Optica2021, Wang2022}.
+\end{keyresult}
 
 \subsection{The cost}
 
-\textbf{[K]} It is cheap in every realisation:
+\textbf{[K]} As a wave operation it is cheap, in the quantum register as in
+optics. It is expensive only when a classical computer goes through all
+$2^n$ values one by one:
 
 \begin{center}
 \begin{tabular}{lll}
@@ -269,10 +306,6 @@ Classical FFT & $O(2^n \cdot n)$ & on explicit values \\
 \end{tabular}
 \end{center}
 
-A quantum register delivers one probabilistic result per measurement -- the
-period appears only by averaging over many runs; an optical interference system
-displays the complete intensity pattern in a single run as a physical quantity.
-
 In the quantum register and in the optical network the effort is small.
 The difference between the two lies in operating temperature and
 coupling mechanism (Section~\ref{sec:photonik}), not in the transform
@@ -282,10 +315,19 @@ itself.
 
 The Fourier transform -- whether realised optically or quantum-mechanically --
 is \emph{not the problem}. It is a \textbf{fast, efficient operation} realised by
-interference and modulation. The \emph{actual problem} is the
-\textbf{preparation} -- the modular exponentiation, an arithmetic problem of
-the same cost in every technology. The two are \emph{completely separate
-processes} and have nothing to do with each other.
+interference and modulation.
+
+The \emph{actual problem} is the \textbf{preparation} -- the modular
+exponentiation. It is an arithmetic problem of the same cost in every
+technology.
+
+\begin{keyresult}[Two completely separate processes]
+Preparation and the Fourier transform are \emph{two completely separate
+processes}. They have nothing to do with each other.
+
+The Fourier transform is the \textbf{fast operation}.
+Preparation is the \textbf{real problem}.
+\end{keyresult}
 
 \subsection{What it is for}
 
@@ -295,6 +337,9 @@ several values. The Fourier transform performs this comparison
 physically -- interference cancels everything except the frequencies
 $k/r$, and from a few measurements $r$ follows by continued-fraction
 expansion.
+A qubit register delivers a single probabilistic result per measurement -- the
+period appears only by averaging over many runs; an optical interference system
+displays the complete intensity pattern in a single run as a physical quantity.
 
 \begin{keyresult}[Two separate processes]
 \emph{Preparation:} arithmetic, expensive, difficult independently of
@@ -318,7 +363,6 @@ A Mach-Zehnder interferometer realises phase rotations
 which correspond exactly to the twiddle factors of the discrete Fourier
 transform. A network of such interferometers performs the Fourier transform as
 a direct wave operation.
-
 The twiddle factors $e^{2\pi i jk/n}$ appear as phase relations between the paths,
 the beam splitters mix pairs of waves like the butterfly operations of the
 fast Fourier transform (Cooley--Tukey): two input waves are mixed, multiplied by
@@ -380,10 +424,8 @@ photon loss as the dominant error channel).
 
 \subsection{Where the exponential dimension comes from}
 
-\textbf{[K]} An opposition of \enquote{optics versus quantum computer}
-would be inaccurate -- it would set a technology against a computational
-model. Photonic quantum computers exist (KLM scheme, measurement-based
-approaches). What matters is solely the structure of the state space:
+\textbf{[K]} What matters is the structure of the state space, not the
+carrier medium:
 
 \begin{center}
 \begin{tabular}{lr}
@@ -398,18 +440,22 @@ $m$ indistinguishable photons in $n$ modes & $\binom{n+m-1}{m}$ \\
 \end{tabular}
 \end{center}
 
+25 photons in 50 modes give $3.5\cdot10^{19}$. The jump comes from the
+\emph{tensor product structure}, not from the carrier medium.
 A single photon in an MZI network realises the same $n$-dimensional unitary
-as a classical wave -- classically simulable. With several indistinguishable
-photons the dimension grows exponentially: 25 photons in 50 modes give
-$3.5\cdot10^{19}$. The jump comes from the \emph{tensor product structure},
-not from the carrier medium.
+as a classical wave -- classically simulable. Only with several
+indistinguishable photons does the dimension grow exponentially. Photonic
+quantum computers exist (KLM scheme, measurement-based approaches); an
+opposition of \enquote{optics versus quantum computer} would be inaccurate, as
+it would set a technology against a computational model.
 
 \subsection{What carries the computational advantage -- an open question}
 
 \textbf{[K]} It would be natural to attribute the advantage to entanglement.
 The Gottesman-Knill theorem (1998) refutes this: any circuit consisting
 solely of Clifford gates ($H$, $S$, CNOT) is classically simulable in
-polynomial time, regardless of the entanglement produced. The GHZ state
+polynomial time, regardless of the entanglement produced. Entanglement alone
+does not carry the computational advantage. The GHZ state
 $(\ket{0\cdots0} + \ket{1\cdots1})/\sqrt2$ is maximally entangled and arises
 from $H$ and $n-1$ CNOTs -- at $1000$ qubits some $2\cdot10^{6}$ bits
 suffice for the complete classical description.
@@ -420,22 +466,22 @@ Jozsa and Linden (2003) show entanglement to be \emph{necessary} for
 exponential advantage with pure states -- about sufficiency the theorem says
 nothing.
 
-\textbf{[X]} Which quantity carries the computational advantage is not
-settled. Contextuality, non-stabiliserness (\enquote{magic}) and the
+Which quantity carries the computational advantage is not settled.
+Contextuality, non-stabiliserness (\enquote{magic}) and the
 interference structure itself are discussed; none of these candidates is
 established as the sole carrier. This document names the question as open
 rather than answering it.
 
 \textbf{What follows for factorisation.} The optical realisation does not
-solve the problem: the limiting step is state preparation -- the evaluation
+solve the problem: the limiting step is the preparation -- the evaluation
 of $a^x \bmod N$ over all $x$ -- and that is arithmetic. A network can
 transform a prepared superposition; it cannot create one.
 
 \subsection{Topological constraint}
 
-\textbf{[K]} For a wave in phase space to form a closed resonance, the
-\emph{logarithmic winding number} $W = \log_2(r)$ must be rational -- not the
-frequency ratio $r$ itself:
+\textbf{[K]} For closed trajectories the \emph{logarithmic winding number}
+$W = \log_2(r)$ decides, not the frequency ratio $r$: for a wave in phase
+space to form a closed resonance, $W$ must be rational.
 
 \begin{center}
 \begin{tabular}{llll}
@@ -454,11 +500,13 @@ discrete, rationalised phase grid to achieve sharp resonance points -- closure
 is an artefact of discretisation.
 
 \section{Structural Limits}
+\label{sec:weyl}
 
 \subsection{The Weyl obstruction}
 
 \textbf{[K]} A quantum computer with $n$ qubits spans a compact, finite state
-space. By Weyl's law its eigenvalue density grows by a power law:
+space. By Weyl's law the Laplace spectrum of every compact manifold grows by a
+power law:
 \begin{equation}
   N(\lambda) \sim C_d \cdot \lambda^{d/2}.
 \end{equation}
@@ -476,16 +524,16 @@ not a compact resonance space.
 \begin{keyresult}[Important delimitation]
 This obstruction does \textbf{not} apply to Shor's algorithm. Shor seeks
 \emph{one} period of \emph{one concrete} number $N$ -- a finite task for which
-a register of $2n+3$ qubits suffices. The Weyl obstruction concerns the
-complete representation of \emph{infinite} arithmetic spectra. Invoking it
-against Shor overextends it.
+a register of $2n+3$ qubits suffices.
 
-What actually limits Shor at large $N$ is the gate count of modular
-exponentiation (growing as $n^3$) and the error-correction overhead (roughly
+What actually limits Shor at large $N$: the gate count of modular
+exponentiation ($\sim n^3$) and the error-correction overhead (roughly
 $10^3$ physical per logical qubit). For RSA-2048: about $4099$ logical qubits,
-$8.6\times10^9$ gates, $4.1\times10^6$ physical qubits. That is a
-\emph{resource limit} -- in principle surmountable by better hardware, unlike
-a structural one.
+$8.6\times10^9$ gates, $4.1\times10^6$ physical qubits.
+That is a \emph{resource limit}, in principle surmountable by better hardware,
+unlike a structural one. The Weyl obstruction concerns the complete
+representation of \emph{infinite} arithmetic spectra; invoking it against Shor
+overextends it.
 \end{keyresult}
 
 \subsection{Primes as generators}
@@ -510,8 +558,10 @@ follow that:
     advantage.} This is not established for the vast majority of problems.
     Shor is a single case, not evidence of a general advantage.
   \item \textbf{[X]} \emph{The advantage lies in the Fourier transform
-    itself.} That is a wave operation and optically realisable. The bottleneck
-    is state preparation.
+    itself.} That is a wave operation, realisable even faster in optics. The
+    bottleneck is the preparation.
+  \item \textbf{[X]} \emph{Weyl limits Shor.} Shor solves a finite task; Weyl
+    applies to infinite spectra.
   \item \textbf{[X]} \emph{Quantum computers contribute to structural
     questions of number theory.} The Weyl obstruction applies to finite state
     spaces without qualification.
@@ -550,23 +600,24 @@ With $\hbar=c=k_B=\varepsilon_0=1$, $h\nu=2\pi\nu$ is an energy and $T$ is an en
 \toprule
 Statement & Status \\
 \midrule
+QFT is an interference operation & \textbf{[K]} \\
+QFT generates no new information & \textbf{[K]} measured \\
+Winding number decides whether the orbit closes & \textbf{[K]} \\
+Primes carry the resonance structure & \textbf{[K]} measured by bicoherence \\
 Preparation is an arithmetic problem & \textbf{[K]} \\
 Preparation is the bottleneck (95\,\% of the gate cost) & \textbf{[K]} \\
 Quantum preparation is more expensive than classical & \textbf{[K]} \\
+Preparation and FT are independent & \textbf{[K]} \\
+Preparation is arithmetic, not quantum-mechanical & \textbf{[K]} \\
+FT is cheap as a wave operation, in the register as in optics & \textbf{[K]} \\
+FT is optically realisable & \textbf{[B]} \\
 Optical FT is extremely fast (picoseconds, Tbit/s) & \textbf{[K]} \\
-QFT is an interference operation & \textbf{[K]} \\
-QFT generates no new information & \textbf{[K]} measured \\
-Winding number decides closure & \textbf{[K]} \\
-Primes carry the resonance structure & \textbf{[K]} measured by bicoherence \\
-Fourier transform optically realisable & \textbf{[B]} \\
 Optics thermodynamically privileged & \textbf{[K]} $h\nu/k_BT$ \\
 Exponential dimension from the medium & \textbf{[X]} tensor structure \\
-Entanglement carries the advantage & \textbf{[X]} Gottesman-Knill \\
-Preparation is arithmetic, not quantum-mechanical & \textbf{[K]} \\
-Preparation and transformation are independent & \textbf{[K]} \\
-General quantum advantage & \textbf{[X]} not established \\
+Entanglement carries the computational advantage & \textbf{[X]} Gottesman-Knill \\
 Finite space carries infinite $T\ln T$ spectrum & \textbf{[X]} Weyl \\
 Weyl obstruction limits Shor & \textbf{[X]} resource limit \\
+General quantum advantage & \textbf{[X]} not established \\
 $\xi$ has a function in $\mathbb{Z}/N\mathbb{Z}$ & \textbf{[X]} separate spaces \\
 \bottomrule
 \end{tabular}

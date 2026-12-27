@@ -66,6 +66,29 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Starke Kraft, Higgs-Feld und Messung (Dok. 421–428) · 27. Dezember 2026
+
+Reines Gluonfeld ist schwer, obwohl Gluonen keine Masse haben. Wie schwer, folgt aus ξ und der Tau-Masse: 1,70 ± 0,05 GeV, nahe an
+den Gitterrechnungen (Dok. 421). Ob diese Massenlücke in jedem größeren Raum bestehen bleibt, entscheidet ein einziger Kasten
+(Dok. 425). Wiegen darin alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums, so bleibt sie (Dok. 428). Für eine starke
+Kraft ist diese Bedingung bewiesen, für die schwache Kraft an der kleinsten Länge noch nicht.
+
+Ein Quark ist ein Drittel eines Umlaufs, und erst drei zusammen schließen sich zum Proton (Dok. 422). Allein aus den Massen von
+Elektron, Myon und Tau kommen strange, bottom, das Top und das Proton auf weniger als ein Prozent heraus, charm auf sieben. Das ist
+eine Näherung und kein genaues Gesetz; warum gerade diese Quarks zusammengehören, ist offen. Die drei Neutrinos gehören zu dem einen
+Orbit, der auf den neun Fixpunkten liegt (Dok. 423).
+
+Quarks und geladene Leptonen können nur Masse haben, wenn das Vakuum eine Richtung auszeichnet. Diese Richtung ist das Higgs-Feld,
+und deshalb ist es im Vakuum nicht null (Dok. 424). Auf dem eingerollten Träger darf sie überall dieselbe sein (Dok. 427). Wie groß das
+Feld ist, trifft v/E_P = ξ⁴/(5π) auf 0,23 %, eine Herleitung fehlt noch.
+
+Bei einer Messung entscheidet nicht das Teilchen, sondern das Messgerät kippt, je nach seiner inneren Lage. Kommt jede Lage gleich
+oft vor, so hat jeder Ausgang die Häufigkeit |ψ|², und nur dann. Zwei verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen
+eine Tafel der Anteile (Dok. 426). Offen ist, durch welchen Vorgang die Lagen gleichmäßig verteilt werden.
+
+PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)\
+PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)
+
 ## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
 
 Im Bullet Cluster sind zwei Galaxienhaufen durcheinander geflogen. In der Rechnung fliegt auch das Gas mit, und es bleibt von selbst zurück, denn Gas
@@ -319,7 +342,9 @@ was Eingabe ist, was folgt, ist immer klar deklariert.
 | Down-Quarks und geladene Leptonen koppeln Generation für Generation, Neutrinos und geladene Leptonen mit 1/√2; Dreierzyklus des Frobenius [B] | [Dok. 348](2/pdf/348_Generationen_Orbits_De.pdf) |
 | Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/pdf/423_Neutrino_Orbit_De.pdf) |
 | Warum das Higgs-Feld im Vakuum nicht null ist: Die Masse eines Quarks oder geladenen Leptons verbindet linke Paare mit einzelnen rechten Zuständen, dafür muss das Vakuum eine Richtung auszeichnen; Licht bleibt masselos [B], Bau der Moden gesetzt | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) |
-| Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], die noch offen ist [S] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) |
+| Das Higgs-Feld auf dem eingerollten Träger: Es darf überall in dieselbe Richtung zeigen [B]; ob die Dreiheit dabei Orte gleichsetzt oder nur ineinander überführt, ist offen [S]. Dass die schwache Kraft nur links wirkt, ist gesetzt, und seine Größe v/E_P = ξ⁴/(5π) trifft auf 0,23 %, ohne dass der Vorgang dahinter bekannt ist | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
+| Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], in dem alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums wiegen dürfen [B]; für eine starke Kraft ist sie bewiesen [B], für die schwache Kraft an der kleinsten Länge noch offen [S] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) / [428](2/pdf/428_Ein_Zehntel_De.pdf) |
+| Woher die Häufigkeit \|ψ\|² kommt: Das Messgerät liefert sie genau dann, wenn jede seiner inneren Lagen gleich oft vorkommt [B]. Verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen eine Tafel der Anteile; gleichmäßig verteilte, unabhängige Lagen sind gleichwertig damit, dass nichts übertragen wird [B], eine der beiden Aussagen ist gesetzt | [Dok. 230](2/pdf/230_Hilbertraum_Uebersetzung_De.pdf) / [426](2/pdf/426_Zwei_Geraete_De.pdf) |
 | SI-Brücke: alle Konstanten aus ξ | [Dok. 013](2/pdf/013_T0_SI_De.pdf) |
 | E = mc² = E = m: Einheiten-Identität | [Dok. 077](2/pdf/077_E-mc2_De.pdf) |
 | Natürliche Einheiten, statisch und korrekturfrei | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_De.pdf) |
@@ -731,7 +756,7 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
 | Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
-| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–420) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–428) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht

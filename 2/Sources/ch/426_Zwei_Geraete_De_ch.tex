@@ -1,0 +1,441 @@
+% 426_Zwei_Geraete_De_ch.tex
+% Johann Pascher, 27. Dez. 2026
+% Woher |psi|^2 kommt und wie verschränkte Teilchen zusammenhängen
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+
+\chapter*{Zwei Geräte, eine Tafel}
+\addcontentsline{toc}{chapter}{Zwei Geräte, eine Tafel}
+
+\begin{abstract}
+Misst man an gleich vorbereiteten Teilchen, so kommt jeder Ausgang mit der Häufigkeit $|\psi|^2$, und zwei verschränkte Teilchen geben Ergebnisse, die auch über große Entfernung zueinander passen. Dok.~230 und~401 führen beides auf das Messgerät zurück: Nicht das Teilchen entscheidet, sondern das Gerät kippt, und wohin, hängt an seiner inneren Lage. Hier geht es um die beiden Fragen, die dabei offen waren. Die erste ist, wann das Gerät $|\psi|^2$ liefert. Es tut das genau dann, wenn jede innere Lage gleich oft vorkommt, gleich wie viele Ausgänge es gibt. Die zweite ist, wie verschränkte Teilchen verbunden sind. Jedes hat sein eigenes Gerät, gemeinsam ist ihnen nur eine Tafel mit Anteilen. Der erste Abschluss legt darin eine Zeile fest, und das zweite Gerät entscheidet innerhalb dieser Zeile. Damit kommen alle Häufigkeiten der Quantenmechanik heraus, für jede Zahl von Teilchen. Der Hauptsatz verbindet beides: Am zweiten Teilchen ist genau dann nie zu merken, ob am ersten gemessen wurde, wenn die Lagen der Geräte gleichmäßig verteilt und voneinander unabhängig sind. Eine der beiden Aussagen ist gesetzt, die andere folgt. Wer zuerst kommt, ist an den Häufigkeiten nicht abzulesen, im einzelnen Lauf zählt es. Eine Laufzeit hat die Verbindung in dieser Regel nicht. Dass ihre Stärke bei $2\sqrt2$ endet, liegt an der runden Kugel, auf der die Zustände eines Teilchens liegen. Offen ist, durch welchen Vorgang die Lagen der Geräte gleichmäßig verteilt werden.
+\end{abstract}
+
+\section*{Statusmarkierungen}
+\input{../ch/000_Statusmarker_Legende_De_ch}
+\medskip\noindent\textbf{Wo die Rechnungen stehen.} Ein Programm prüft alle Zahlen dieses Dokuments und die Beweisschritte an Beispielen (55/55):\\
+\skript{Dok426_Skripte/pruef_426_zwei_geraete.py}
+
+\section*{Begriffe und Formelzeichen}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+Lauf, Ausgang & eine einzelne Messung; das, was sie anzeigt, oft $+$ oder $-$ \\
+$\psi_i$, $p_i$ & Zahl der Quantenmechanik zum Ausgang $i$; Anteil des Teilchens an ihm, $p_i=|\psi_i|^2$, zusammen $1$ \\
+$\phi_i$, $q_i$ & dasselbe innen im Messgerät, $q_i=|\phi_i|^2$, zusammen $1$; von Lauf zu Lauf anders \\
+$z$, $\lambda$ & Lage der Kugel (Teilchen) und des Grats (Gerät) bei zwei Ausgängen, beide von $-1$ bis $+1$ \\
+gleichmäßig verteilt & jede Lage kommt über viele Läufe gleich oft vor (Gleichverteilung) \\
+Abschluss & der Augenblick, in dem die Kugel im Tal liegt und der Ausgang feststeht (Polübergang, Dok.~230, 401) \\
+Tafel, $p_{ij}$ & Anteile eines Paars; Zeile $i$ für den Ausgang bei A, Spalte $j$ für den Ausgang bei B \\
+verschränkt & die Tafel ist nicht für alle Messrichtungen das Produkt ihrer Zeilen- und Spaltensummen \\
+voll verschränkt & jedes der beiden Teilchen zeigt für sich allein in jeder Richtung halb und halb \\
+$s$ & Abstand von der vollen Verschränkung, $0$ voll, $1$ gar nicht verschränkt \\
+Signal, $\varepsilon$ & Änderung der Häufigkeiten bei B durch das, was bei A getan wird; die größte, die vorkommt \\
+$a$, $a'$, $b$, $b'$; $\theta$ & Messrichtungen bei A und bei B, als Pfeile der Länge~$1$; Winkel zwischen zwei Richtungen \\
+$E(a,b)$, $S$ & Anteil gleicher minus Anteil verschiedener Ausgänge; Verbindung aus vier solchen Zahlen, Gleichung~\eqref{eq:426S} \\
+$v$, $\gamma$, $\ell$ & Geschwindigkeit eines Bezugssystems, $\gamma=1/\sqrt{1-v^2/c^2}$; ein Umlauf durch den geschlossenen Raum \\
+$d$, $\xi$ & Abstand der beiden Messungen; der Parameter der FFGFT, $\xi=\frac4{30000}$ \\
+$T^4$ & der geschlossene Träger der FFGFT mit vier eingerollten Richtungen \\
+$M$ & Zahl der Wellen, aus denen das Rauschen an einem Zeiger besteht \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Die Frage}
+
+Man misst an einem Teilchen und bekommt ein Ergebnis. Am nächsten, genau gleich vorbereiteten Teilchen bekommt man vielleicht ein anderes. Fest stehen nur die Häufigkeiten. Die Quantenmechanik gibt für jeden möglichen Ausgang $i$ eine Zahl $\psi_i$ an, und der Ausgang kommt im Anteil $|\psi_i|^2$ der Fälle \EM. Sie sagt nicht, was im einzelnen Fall den Ausschlag gibt und warum die Häufigkeit gerade dieses Quadrat ist.
+
+Noch auffälliger ist es bei zwei Teilchen, die gemeinsam entstanden sind. Misst man beide, so passen die Ergebnisse zueinander, auch über viele Kilometer. Sie passen besser, als es möglich wäre, wenn jedes Teilchen seine Antworten von Anfang an bei sich trüge \EM. Solche Teilchen heißen verschränkt.
+
+Für den einzelnen Fall gibt Dok.~230 eine Regel an, und Dok.~401 wendet sie auf zwei Teilchen an. Zwei Fragen blieben dort offen: wann genau das Messgerät die Häufigkeit $|\psi|^2$ liefert, und auf welche Weise verschränkte Teilchen verbunden sind. Beide hängen zusammen, und davon handelt dieses Dokument. Vorkenntnisse braucht man für den Haupttext nicht. Gerechnet wird darin mit Anteilen, die zusammen eins ergeben; die Beweise stehen im Anhang.
+
+\section{Ein Gerät kippt}
+
+Eine Messung lässt sich als Bergrücken zwischen zwei Tälern vorstellen (Dok.~230). Die Täler sind die beiden Anzeigen des Geräts, $+$ und $-$. Zwischen ihnen liegt ein Grat, und wo er liegt, gehört zum Gerät. Auf dem Hang liegt eine Kugel, und wo sie liegt, gehört zum Teilchen. Beide Lagen zählt man von $-1$ im Tal $-$ bis $+1$ im Tal $+$. Die Kugel liegt bei $z$, der Grat bei $\lambda$. Liegt die Kugel rechts vom Grat, so rollt sie ins Tal $+$, sonst ins Tal $-$. Dort bleibt sie liegen. Deshalb zeigt dieselbe Messung gleich danach dasselbe noch einmal.
+
+Das Teilchen entscheidet dabei nichts. Es gibt nur vor, wo die Kugel liegt. Was kippt, ist das Gerät, und wohin es kippt, steht in jedem einzelnen Fall fest. Wir kennen den Ausgang nur deshalb nicht im Voraus, weil wir nicht wissen, wo der Grat gerade liegt.
+
+Als Gleichung lautet das Bild
+\begin{equation}
+\dot z=k\,(z-\lambda)\,(1-z^2),\qquad k>0 . \label{eq:426grat}
+\end{equation}
+In Ruhe ist die Kugel nur in den beiden Tälern und genau auf dem Grat, und vom Grat rollt sie beim kleinsten Stoß ab \BM. Die Gleichung ist ein Modell \SetzM. Jede andere mit denselben Ruhelagen führt in dasselbe Tal, solange der Grat beim Abrollen steht \BM. Ist die Kugel im Tal angekommen, so steht der Ausgang fest. Dieser Augenblick heißt hier \emph{Abschluss}.
+
+Hat eine Messung mehr als zwei Ausgänge, so zählt man in Anteilen. Das Teilchen hat an jedem Ausgang $i$ einen Anteil $p_i$, alle zusammen sind~$1$. In der Quantenmechanik ist das $p_i=|\psi_i|^2$ \EM. Das Gerät hat ebenso innere Anteile $q_i$, auch sie sind zusammen~$1$, und sie sind von Lauf zu Lauf andere. Die Regel lautet:
+\begin{equation}
+\text{Es kommt der Ausgang $i$, bei dem }\ \frac{q_i}{p_i}\ \text{ am kleinsten ist.}\qquad\SetzM \label{eq:426regel}
+\end{equation}
+Es gewinnt also der Ausgang, an dem das Teilchen im Vergleich zum Gerät am meisten Anteil hat. Ein Ausgang mit $p_i=0$ kommt nie. Bei zwei Ausgängen ist das wieder das Bild mit dem Grat: Mit $z=2p_1-1$ und $\lambda=2q_1-1$ kommt der erste Ausgang genau dann, wenn $\lambda<z$ ist \BM.
+
+\section{\texorpdfstring{Warum gerade $|\psi|^2$}{Warum gerade |psi|\textasciicircum2}}
+
+Wie oft ein Ausgang kommt, hängt jetzt allein daran, wie oft das Gerät welche Lage hat. Bei zwei Ausgängen sieht man es am Bild. Jeder Grat links von der Kugel führt ins Tal $+$. Kommt jede Lage zwischen $-1$ und $+1$ gleich oft vor, so ist der Anteil dieser Läufe die Strecke von $-1$ bis $z$, geteilt durch die ganze Strecke, also $(1+z)/2=p_1$. Die Häufigkeit ist dann genau der Anteil.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_ein_geraet_De.pdf}
+
+\small Links zwei Ausgänge: Der Grat liegt links von der Kugel, also rollt sie ins Tal $+$. Der Balken zeigt, welche Lagen des Grats zu welcher Anzeige führen, hier $70$ zu $30\,\%$. Rechts drei Ausgänge mit den Anteilen $50$, $30$ und $20\,\%$. Das Kreuz ist die Lage des Geräts in einem Lauf. Es liegt im Stück des Ausgangs~1, also kommt dieser.
+\end{minipage}
+\end{center}
+
+Dasselbe gilt für beliebig viele Ausgänge, und es gilt auch umgekehrt:
+\begin{quote}
+\textbf{Satz 1} \BM. Es gelte die Regel~\eqref{eq:426regel}. Jeder Ausgang kommt bei jedem Zustand genau im Anteil $p_i=|\psi_i|^2$ der Läufe dann und nur dann, wenn die inneren Anteile des Geräts gleichmäßig verteilt sind, wenn also über viele Läufe jede Aufteilung der Eins gleich oft vorkommt.
+\end{quote}
+
+Bei drei Ausgängen zeigt es ein Dreieck (Abbildung, rechts). Jeder Punkt darin ist eine Aufteilung der Eins in drei Anteile. Der Punkt des Teilchens teilt das Dreieck in drei Stücke, und es kommt der Ausgang, in dessen Stück der Punkt des Geräts liegt. Das Stück des Ausgangs $i$ hat gerade den Anteil $p_i$ an der Fläche. Kommt jeder Punkt gleich oft vor, so stimmt deshalb jede Häufigkeit. Sollen umgekehrt die Häufigkeiten bei jeder Lage des Teilchens stimmen, so darf das Gerät keinen Bereich des Dreiecks öfter treffen als einen gleich großen anderen. Der Beweis für beliebig viele Ausgänge steht im Anhang.
+
+\textbf{Woher das Quadrat kommt.} Dass die Anteile Quadrate sind, liegt nicht an der Messung. Der Zustand $\psi$ verhält sich wie ein Pfeil, den man nach den Richtungen der Messung zerlegt. Misst man in anderen Richtungen, so werden die Teile andere, aber die Summe ihrer Quadrate bleibt~$1$, wie beim Satz des Pythagoras \EM. Deshalb sind die Quadrate die Anteile. Das Gerät macht aus Anteilen Häufigkeiten, und Satz~1 sagt, wann es das unverfälscht tut.
+
+\textbf{Auf Phasen kommt es nicht an.} In die Regel gehen nur die Anteile $q_i=|\phi_i|^2$ ein. Jede der Zahlen $\phi_i$ hat neben ihrer Länge noch einen Winkel, die Phase. Die Winkel dürfen beliebig sein, auch alle gleich. Das Gerät hat dann innen eine Vorzugsrichtung und gibt trotzdem $|\psi|^2$, solange die Anteile gleichmäßig verteilt sind \BM. Dass es innen gar keine Richtung bevorzugt, ist der einfachste Fall, nicht der einzige.
+
+\textbf{Regellos genügt nicht.} Angenommen, der Grat springt von Lauf zu Lauf ohne jede Ordnung zwischen den beiden Lagen $-\frac12$ und $+\frac12$. Bei einem Ausgang mit dem Anteil $0{,}7$ liegt die Kugel bei $z=0{,}4$, also zwischen den beiden Graten, und der Ausgang kommt nur in der Hälfte der Läufe statt in $70\,\%$ \BM. Eine Vorliebe, die nur regellos wechselt, reicht also nicht. Jede Lage muss gleich oft vorkommen. Dok.~230 ist an dieser Stelle berichtigt.
+
+\textbf{Was davon bekannt ist.} Die Regel~\eqref{eq:426regel} entspricht dem Modell von Aerts und Sassoli de Bianchi, in dem eine gespannte Membran an einer zufälligen Stelle reißt. Dass gleichmäßig verteilte Lagen genügen, haben sie 2014 bewiesen \cite{Aerts} \QM. Dass sie auch nötig sind, steht in einem Vorabdruck von Sassoli de Bianchi vom Dezember 2026 \cite{Sassoli} \QM. Der Anhang führt beide Richtungen vollständig aus.
+
+\section{Zwei Teilchen, eine Tafel}
+
+Jetzt geht es um zwei Teilchen. Das eine wird bei A gemessen, das andere bei B. Jedes hat sein eigenes Gerät mit seinem eigenen Grat. Die Geräte wissen nichts davon, in welchem Zustand das Paar ist \SetzM.
+
+Gemeinsam ist den beiden Teilchen nur eine Tafel. Sie hat eine Zeile für jeden Ausgang bei A und eine Spalte für jeden Ausgang bei B. In jedem Feld steht, welcher Anteil $p_{ij}$ des Paars zum Ausgang $i$ bei A und zugleich zum Ausgang $j$ bei B gehört. Alle Felder zusammen ergeben~$1$. Die Zahlen darin folgen aus dem gemeinsamen Zustand des Paars und aus den beiden Messrichtungen, so wie die Quantenmechanik sie ausrechnet \EM. Ein Teilchen für sich hat die Summen der Tafel als Anteile, A die Zeilensummen und B die Spaltensummen \SetzM.
+
+\textbf{Die Regel.} Wer zuerst abschließt, das sei hier A, entscheidet nach seinen Summen. As Gerät tut das mit seinem eigenen Grat nach~\eqref{eq:426regel}. Damit steht eine Zeile fest. Für B zählt von da an nur noch diese Zeile, auf~$1$ hochgerechnet, und Bs Gerät entscheidet in ihr mit seinem eigenen Grat, wieder nach~\eqref{eq:426regel} \SetzM. Schließt B zuerst ab, so ist es umgekehrt: B entscheidet nach den Spaltensummen, und A danach in der Spalte, die feststeht. An der Tafel selbst ändert sich dabei nichts. Es steht nur fest, welcher Teil von ihr noch zählt. Diese Vorschrift heißt im Folgenden \emph{Tafelregel}.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_tafel_De.pdf}
+
+\small Das Rechenbeispiel. A schließt zuerst ab und zeigt $+$, damit zählt nur noch die umrandete Zeile. Bs Grat steht still. Bs Kugel lag vorher links von ihm (Kreis) und liegt jetzt rechts von ihm (Punkt).
+\end{minipage}
+\end{center}
+
+\textbf{Ein Beispiel.} Die Tafel in der Abbildung hat die Felder $40$, $10$, $5$ und $45\,\%$. In einem bestimmten Lauf habe das Gerät bei A die inneren Anteile $0{,}3$ für $+$ und $0{,}7$ für $-$, das Gerät bei B umgekehrt $0{,}7$ und $0{,}3$. A schließt zuerst ab. Die Zeilensummen sind $50$ und $50\,\%$, die Quotienten also $0{,}3/0{,}5=0{,}6$ und $0{,}7/0{,}5=1{,}4$. Der kleinere gewinnt, A zeigt $+$. Jetzt zählt nur noch die obere Zeile, $40$ zu $10$, hochgerechnet $0{,}8$ und $0{,}2$. Bei B sind die Quotienten $0{,}7/0{,}8=0{,}875$ und $0{,}3/0{,}2=1{,}5$. Auch B zeigt $+$.
+
+Im Bild mit dem Grat ist es derselbe Lauf. Bei A liegt die Kugel bei $0$ und der Grat bei $-0{,}4$, sie rollt nach rechts. Bei B liegt der Grat bei $+0{,}4$. Bevor A abschließt, liegt Bs Kugel bei $-0{,}1$ und würde nach links rollen. Nach As Abschluss liegt sie bei $+0{,}6$ und rollt nach rechts.
+
+\textbf{Die Häufigkeiten.} Kommt jede Lage jedes Geräts gleich oft vor und hängen die beiden Geräte nicht zusammen, so zeigt A in der Hälfte aller Läufe $+$, und in vier Fünfteln davon zeigt auch B $+$. Das sind $0{,}5\cdot0{,}8=40\,\%$, das erste Feld der Tafel. Mit den drei anderen Feldern geht es ebenso, und das gilt allgemein:
+\begin{quote}\begin{minipage}{\linewidth}
+\textbf{Satz 2} \BM. Beliebig viele Teilchen mit beliebig vielen Ausgängen schließen nacheinander ab, jedes mit seinem eigenen Gerät und in dem Teil der Tafel, der nach den früheren Abschlüssen noch zählt. Sind die Lagen der Geräte gleichmäßig verteilt und voneinander unabhängig, so kommt jede Zusammenstellung von Ausgängen genau so oft, wie es ihr Feld in der Tafel sagt, gleich in welcher Reihenfolge. Das sind alle Häufigkeiten der Quantenmechanik.
+\end{minipage}\end{quote}
+Der Grund ist eine Kürzung. Ist $p(k_1,\dots,k_m)$ der Anteil, der zu den ersten $m$ Ausgängen zusammen gehört, so gilt
+\begin{equation}
+p(k_1)\cdot\frac{p(k_1,k_2)}{p(k_1)}\cdot\frac{p(k_1,k_2,k_3)}{p(k_1,k_2)}\cdots=p(k_1,k_2,\dots,k_n) . \label{eq:426kette}
+\end{equation}
+Jeder Faktor links ist die Häufigkeit, mit der ein Teilchen in der noch zählenden Zeile seinen Ausgang trifft. Im Produkt kürzt sich alles bis auf das eine Feld.
+
+\textbf{Was A bei B bewirkt.} Im Beispiel hat As Abschluss den Ausgang bei B geändert. Das geschieht dort in $35\,\%$ aller Läufe. Allgemein ist es bei zwei Ausgängen für B die halbe Summe der Abstände $|p_{ij}-p^A_i\,p^B_j|$ zwischen der Tafel und dem Produkt ihrer Zeilen- und Spaltensummen. Mit zwei eigenen, voneinander unabhängigen Geräten geht es nicht mit weniger \BM. Sind die Teilchen nicht verschränkt, so ist die Tafel dieses Produkt, und A bewirkt bei B nichts.
+
+\textbf{Was daran gesetzt ist.} Dass der erste Abschluss die Zeile festlegt, folgt nicht aus den Häufigkeiten. Man könnte sich auch denken, dass Bs Kugel nach As Abschluss schon in einem der beiden Täler liegt, je nach As Grat im einen oder im anderen und im richtigen Verhältnis. Die Häufigkeiten wären dieselben, im einzelnen Lauf käme aber oft ein anderer Ausgang \BM. Die Zeile ist die einfachere Annahme \SetzM. Die Quantenmechanik setzt an derselben Stelle die Zustandsreduktion \EM.
+
+\textbf{Ein Maß für die Verbindung.} Wie fest die Ausgänge zusammenhängen, misst man so. A misst in einer von zwei Richtungen $a$ oder $a'$, B in einer von zwei Richtungen $b$ oder $b'$. $E(a,b)$ ist der Anteil der Läufe mit gleichen Ausgängen minus der Anteil mit verschiedenen. Daraus bildet man
+\begin{equation}
+S=E(a,b)-E(a,b')+E(a',b)+E(a',b') . \label{eq:426S}
+\end{equation}
+Trüge jedes Teilchen seine Antworten bei sich, so stünden in jedem Lauf vier Zahlen $A$, $A'$, $B$, $B'$ fest, jede $+1$ oder $-1$. Dann ist $A(B-B')+A'(B+B')$ immer $+2$ oder $-2$, denn eine der beiden Klammern ist null. Also wäre $S$ höchstens~$2$ \BM. Das ist der Satz von Bell in seiner einfachsten Form. Die Tafeln der Quantenmechanik geben bis zu $2\sqrt2=2{,}83$ \EM, und denkbar wäre bis zu~$4$. Die Tafelregel überschreitet die~$2$, weil sie nicht örtlich ist: Was für B zählt, hängt davon ab, was bei A gemessen wurde und herauskam (Dok.~401).
+
+\section{Was am zweiten Teilchen nicht zu merken ist}
+
+Bei B sieht man nur Bs eigene Ausgänge. Könnte man an ihrer Häufigkeit erkennen, ob bei A schon gemessen wurde oder in welcher Richtung, so ließe sich damit eine Nachricht schicken. Das heißt hier ein \emph{Signal}.
+
+Wann es kein Signal gibt, zeigt eine Spalte der Tafel. Bs Anteil für $+$ ist im Beispiel $40+5=45\,\%$, ein Stück aus jeder Zeile. Hat A nicht gemessen, so entscheidet Bs Gerät über die $45\,\%$ auf einmal. Hat A gemessen, so entscheidet es über jedes Stück für sich. Damit B keinen Unterschied merkt, müssen sich die Häufigkeiten der Stücke zur Häufigkeit des Ganzen addieren. Die Anteile tun das von selbst. Häufigkeiten tun es nur dann bei jeder Tafel, wenn sie gleich den Anteilen sind.
+
+\begin{quote}\begin{minipage}{\linewidth}
+\textbf{Satz 3 (Hauptsatz)} \BM. Es gelten die Regel~\eqref{eq:426regel} und die Festlegung der Zeile \SetzM, und die Geräte wissen nichts vom Zustand des Paars \SetzM. Dann sind zwei Aussagen gleichwertig:
+
+\smallskip (N) Am zweiten Teilchen ist bei keinem Zustand zu merken, ob am ersten schon gemessen wurde.
+
+\smallskip (G) Die Lagen der beiden Geräte sind gleichmäßig verteilt und voneinander unabhängig.
+
+\smallskip Gilt eine von ihnen, so kommen alle Häufigkeiten der Quantenmechanik heraus, für jede Zahl von Ausgängen und von Teilchen.
+\end{minipage}\end{quote}
+Der Satz sagt mehr, als dass die Häufigkeiten stimmen. Er legt die Lagen der Geräte selbst fest. Der Beweis steht im Anhang.
+
+\textbf{Auch unabhängig müssen die Geräte sein.} Läge der Grat in beiden Geräten in jedem Lauf an derselben Stelle, so wäre jedes für sich gleichmäßig verteilt, und trotzdem gäbe es ein Signal. Im Beispiel zeigte B nach As Messung in $50\,\%$ der Läufe $+$ statt in $45\,\%$ \BM.
+
+\textbf{Weder einstellbar noch ablesbar.} Gilt (N), so kann niemand die Lage eines Grats einstellen oder ablesen \BM. Angenommen, man könnte bei B die Läufe heraussuchen, in denen der Grat weit rechts liegt, über $+\frac12$. In dieser Auswahl wären die Lagen nicht mehr gleichmäßig verteilt, und nach dem Hauptsatz gäbe es darin ein Signal. Bei einem voll verschränkten Paar wäre es groß: B zeigte in dieser Auswahl in der Hälfte der Läufe $+$, wenn A in derselben Richtung misst, und nie, wenn A quer dazu misst. Ebenso gäbe es ein Signal, wenn A seinen Grat vor der Messung einstellen oder ablesen könnte, denn dann könnte A sein Ergebnis selbst wählen.
+
+\textbf{Das voll verschränkte Paar genügt als Prüfung nicht.} Der Hauptsatz verlangt (N) für alle Zustände. Am bekanntesten ist das voll verschränkte Paar, bei dem jedes Teilchen für sich in jeder Richtung halb und halb zeigt. Dieser Zustand allein reicht nicht. Man stelle sich vor, Bs Grat läge in jedem Lauf fast genau in der Mitte, regellos ein Tausendstel links oder rechts davon. An diesem Paar merkt B dann bei keinem Winkel etwas. Die Tafel stimmt trotzdem nicht: $S$ stiege auf~$4$ \BM.
+
+Ein teilweise verschränktes Paar deckt dasselbe Gerät auf. Zeigt das Paar längs einer Achse zu $75\,\%$ $+{+}$ und zu $25\,\%$ $-{-}$, und misst B quer zu dieser Achse, so macht B mit einem solchen Grat einfach nach, was A zeigt. Dreht A seine Richtung, so läuft Bs Häufigkeit zwischen $75$ und $25\,\%$ hin und her \BM. Es genügt sogar ein einziges solches Paar:
+\begin{quote}
+\textbf{Satz 4} \BM. Längs einer Achse zeigen beide Teilchen im Anteil $(1+s)/2$ zusammen $+$ und sonst zusammen $-$, mit $0<s<1$; der Zustand ist $\sqrt{(1+s)/2}\,|{+}{+}\rangle+\sqrt{(1-s)/2}\,|{-}{-}\rangle$. Gemessen wird in allen Richtungen einer Ebene durch diese Achse, und die Verteilung der Lagen hängt nicht von den Richtungen ab. Ist an Bs Häufigkeiten nie zu merken, in welcher Richtung A misst, so ist Bs Grat gleichmäßig verteilt, und alle Häufigkeiten dieses Paars sind die der Quantenmechanik. As Grat ist dabei für Lagen zwischen $-s$ und $+s$ mitgeprüft.
+\end{quote}
+Versuche mit teilweise verschränkten Paaren sagen über die Geräte also mehr als solche mit voll verschränkten.
+
+\textbf{Was gesetzt bleibt.} Der Hauptsatz tauscht eine Aussage gegen eine andere, er schafft keine von beiden ab. Eine von ihnen ist gesetzt \SetzM. Man kann (G) setzen, also gleichmäßig verteilte und unabhängige Lagen, oder (N), dass am zweiten Teilchen nie etwas zu merken ist. Für (N) spricht der geschlossene Raum. Er zeichnet ein Bezugssystem aus, aber keine örtliche Messung findet es (Dok.~312). Soll das auch für die Ausgänge verschränkter Teilchen gelten, so darf an ihnen nicht abzulesen sein, wer zuerst gemessen hat.
+
+Ohne die Festlegung der Zeile wäre (N) leer: Jedes Teilchen entschiede für sich, B merkte bei keiner Verteilung etwas, und $S$ käme nie über~$2$ \BM.
+
+\textbf{Was davon bekannt ist.} Dass ohne Signale die Häufigkeit gleich dem Anteil sein muss, ist in anderen Fassungen bekannt \QM. Valentini hat 2002 für deterministische Theorien mit verborgenen Größen gezeigt, dass andere Verteilungen im Allgemeinen Signale geben \cite{Valentini}. Torres Alegre leitet die Gleichheit in einem Vorabdruck für allgemeine Theorien her \cite{Torres}. Die Aussage über die Lagen der Geräte selbst, ihre Unabhängigkeit, Satz~4 und die Schranke in Satz~7 stehen in den gelesenen Arbeiten nicht.
+
+\section{Wer zuerst kommt}
+
+An den Häufigkeiten ist nicht zu sehen, wer zuerst abschließt (Satz~2). Der einzelne Lauf hängt daran. Im Beispiel seien die Lagen der Geräte dieselben, aber B schließe zuerst ab. Bs Spaltensummen sind $45$ und $55\,\%$, die Quotienten $0{,}7/0{,}45=1{,}56$ und $0{,}3/0{,}55=0{,}55$. Also zeigt B $-$, und es zählt die rechte Spalte, $10$ zu $45$, hochgerechnet $0{,}18$ und $0{,}82$. Bei A sind die Quotienten $0{,}3/0{,}18=1{,}65$ und $0{,}7/0{,}82=0{,}86$. Auch A zeigt $-$. Dieselben Geräte in denselben Lagen zeigen also $+{+}$, wenn A zuerst kommt, und $-{-}$, wenn B zuerst kommt \BM.
+
+Im Beispiel hängt der Ausgang in $45\,\%$ der Läufe an der Reihenfolge. Bei einem voll verschränkten Paar, dessen Messrichtungen um den Winkel $\theta$ gegeneinander verdreht sind, ist es der Anteil $|\cos\theta|-\frac12\cos^2\theta$: die Hälfte der Läufe bei gleichen Richtungen, $45{,}7\,\%$ bei $45^\circ$ und keiner bei $90^\circ$ \BM.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_reihenfolge_De.pdf}
+
+\small Alle Läufe des Beispiels auf einen Blick. Jeder Punkt ist ein Lauf. Nach rechts ist aufgetragen, welchen Anteil das Gerät bei A innen für $+$ hat, nach oben dasselbe für B. Das erste Zeichen in einem Feld ist der Ausgang bei A, das zweite der bei B. Die Flächen sind links und rechts gleich groß, sie liegen aber an anderen Stellen. Der orange Punkt ist der Lauf aus dem Text.
+\end{minipage}
+\end{center}
+
+\textbf{Zugleich geht es nicht.} Man könnte die Reihenfolge vermeiden wollen, indem beide Geräte zugleich entscheiden.
+\begin{quote}
+\textbf{Satz 5} \BM. Entscheiden zwei Geräte mit eigenen inneren Anteilen $q_i$ und $q'_j$ zugleich, kommt also das Feld mit dem kleinsten $q_iq'_j/p_{ij}$, so gibt es keine Verteilung ihrer Lagen, bei der jede Tafel richtig herauskommt.
+\end{quote}
+Mit gleichmäßig verteilten, unabhängigen Lagen käme beim voll verschränkten Paar $S=4\sqrt2-2=3{,}66$ heraus \BM; gemessen sind $2{,}83$ \cite{Poh} \QM. Hätten beide Geräte zusammen nur einen einzigen inneren Zustand, so ginge es ohne Reihenfolge \cite{Kadri} \QM. Dann hinge aber auch bei unverschränkten Teilchen As Ausgang in einem Teil der Läufe daran, in welcher Richtung B misst \BM.
+
+\textbf{Die Reihenfolge ist keine Frage der Uhr.} Sind zwei Abschlüsse weit voneinander entfernt und liegen zeitlich dicht beisammen, so ist nach der Relativitätstheorie in einem Bezugssystem der eine früher, in einem anderen der andere \EM. Gälte in jedem System die dortige Reihenfolge, und kämen trotzdem überall dieselben Ausgänge heraus, so dürfte A nur an seiner eigenen Richtung hängen und B nur an seiner. Dann wäre $S$ wieder höchstens~$2$ \cite{Gisin} \BM. Es muss also für alle gemeinsam feststehen, wer zuerst kommt.
+
+\textbf{Der geschlossene Raum hat eine durchgehende Zeit.} Man denke sich Uhren rund um einen geschlossenen Raum, jede nach der vorigen gestellt. Im ruhenden System stimmt nach einem Umlauf die letzte Uhr mit der ersten überein. In jedem gleichförmig bewegten System tut sie das nicht. Dort springt die Zeit $t'=\gamma\,(t-v\cdot x/c^2)$ bei einem Umlauf $\ell$ um $\gamma\,v\cdot\ell/c^2$, und für jede Geschwindigkeit $v$ außer null gibt es einen Umlauf, bei dem das nicht null ist \BM. Unter diesen Systemen hat also genau eines eine durchgehende Zeit. Es ist das Ruhesystem des Trägers aus Dok.~312. Gesetzt wird: Die Abschlüsse folgen in seiner Zeit aufeinander \SetzM. Eine neue Größe braucht die Regel dafür nicht.
+
+Ablesen lässt sich diese Reihenfolge nicht, denn die Häufigkeiten sind in beiden Fällen dieselben \BM. Sie ist der Preis dafür, dass jeder einzelne Lauf einen festen Ausgang hat. Wer nur nach Häufigkeiten fragt, braucht sie nicht.
+
+\section{Laufzeit}
+
+In der Tafelregel kommt kein Abstand vor. Eine Laufzeit hat die Verbindung nach ihr also nicht. Man kann trotzdem fragen, was geschähe, wenn erst nach einer Weile beim anderen Teilchen ankäme, welche Zeile zählt. Die Antwort hängt an der Geschwindigkeit.
+
+\textbf{Mit Lichtgeschwindigkeit.} Man kann die beiden Messungen so kurz nacheinander ausführen, dass Licht nicht rechtzeitig vom einen Gerät zum anderen käme. Dann entschiede jedes für sich, und $S$ bliebe bei höchstens~$2$. In solchen Versuchen ist diese Grenze überschritten \cite{Bierhorst} \QM. Mit Lichtgeschwindigkeit geht es also nicht \XM.
+
+\textbf{Mit Lichtgeschwindigkeit und einem Zuschlag.} Dok.~147 betrachtet den Ansatz, dass die Korrelation über den Abstand $d$ mit $c$ läuft und dazu noch $\xi\,d/c$ braucht, mit $\xi=\frac4{30000}$. Das ist sogar etwas langsamer als Licht, $c/(1+\xi)=0{,}99987\,c$. Es wäre ein örtlicher Vorgang, und es gilt dasselbe wie eben \XM. Dok.~147 führt diese Verzögerung deshalb zu Recht nicht als Vorhersage.
+
+\textbf{Mit dem Zuschlag als ganzer Laufzeit.} Liest man $\xi\,d/c$ als die ganze Laufzeit, so ist es etwas anderes. Die Verbindung liefe dann mit $c/\xi=7500\,c$, weit schneller als Licht. Ein örtlicher Vorgang ist das nicht. Versuche haben für solche Einflüsse Untergrenzen von rund $10^4\,c$ ergeben. Sie gelten für ein ausgezeichnetes Bezugssystem, in dem sich die Erde höchstens mit $10^{-3}\,c$ bewegt (Dok.~131, A284) \QM. Der Wert $7500\,c$ liegt darunter und ist damit ausgeschlossen \XM.
+
+\textbf{Schneller, aber endlich.} Bei jeder endlichen Geschwindigkeit bleibt ein kurzes Zeitfenster, in dem zwei Teilchen ohne einander entscheiden. Bei dreien fällt das auf. Drei Teilchen seien so verschränkt, dass sie längs einer Achse immer alle dasselbe zeigen. A und B schließen im Fenster ab, jedes für sich. C misst quer zur Achse und liest danach die Zeile, die zu beiden gehört. Messen A und B beide $15^\circ$ neben der Achse, so zeigt C in $26\,\%$ der Läufe $+$. Dreht A auf $165^\circ$, so sind es $74\,\%$. Ohne Laufzeit wären es immer $50\,\%$ \BM. An C wäre also abzulesen, was A eingestellt hat, und zwar bevor Licht von A dort ankommt.
+
+Diese Rechnung gilt für die Tafelregel, wenn man sonst nichts an ihr ändert. Allgemein haben Bancal und Mitarbeiter gezeigt: Läuft der Einfluss in einem ausgezeichneten Bezugssystem mit irgendeiner endlichen Geschwindigkeit und kommen die Werte der Quantenmechanik heraus, sobald er alle Teilchen verbunden hat, so lassen sich mit vier Teilchen Signale schicken \cite{Bancal} \QM.
+
+\textbf{Was daraus folgt.} Ein Signal wäre noch keine Widerlegung, denn dass es keines gibt, ist hier gesetzt. Es folgt nur: Soll am zweiten Teilchen genau nichts zu merken sein \SetzM, so darf die Verbindung keine Laufzeit haben, auch keine noch so kleine \XM. In diesem Sinn ist Dok.~055 berichtigt. Dort war von einer Verzögerung der Korrelation um höchstens $5\cdot10^{-47}\,$s die Rede; gemeint sein kann nur der verschiedene Takt der beiden Teilchen \SM.
+
+\section{\texorpdfstring{Warum bei $2\sqrt2$ Schluss ist}{Warum bei 2 Wurzel 2 Schluss ist}}
+
+Denkbar wäre für $S$ jeder Wert bis~$4$. In der Quantenmechanik endet es bei $2\sqrt2=2{,}82843$, und gemessen sind $2{,}82759\pm0{,}00051$ \cite{Poh} \QM. Mit der Tafelregel lässt sich sagen, woran das liegt.
+
+Die Zustände eines Teilchens mit zwei Ausgängen bilden eine Kugel (Dok.~230). Sie heißt hier \emph{Zustandskugel} und hat mit der Kugel auf dem Hang nichts zu tun. Jede Messrichtung ist eine Achse durch ihren Mittelpunkt. Die Lage $z$ ist die Höhe des Zustands längs dieser Achse.
+\begin{quote}
+\textbf{Satz 6} \BM. Es gelte die Tafelregel, und Bs Grat sei gleichmäßig verteilt und von As Gerät unabhängig. Ist das zweite Teilchen nach dem ersten Abschluss wieder ein Punkt der Zustandskugel, auf ihr oder in ihr, und hängt dieser Punkt nicht davon ab, in welcher Richtung B messen wird, so ist $|S|\le2\sqrt2$.
+\end{quote}
+Der Beweis ist kurz. Liegt das zweite Teilchen beim Punkt $r$, so zeigt B in der Richtung $b$ im Mittel gerade die Höhe $b\cdot r$, weil der Grat gleichmäßig verteilt ist. Nimmt man As Ausgang hinzu und mittelt, so wird daraus $E(a,b)=b\cdot v$ mit einem Pfeil $v$, der nur von $a$ abhängt und höchstens die Länge~$1$ hat. Zur Richtung $a'$ gehört ein zweiter solcher Pfeil $v'$. Damit ist
+\begin{equation}
+S=b\cdot(v+v')+b'\cdot(v'-v)\ \le\ |v+v'|+|v-v'| . \label{eq:426tsir}
+\end{equation}
+Rechts stehen die beiden Diagonalen eines Parallelogramms mit den Seiten $v$ und $v'$. Ihre Quadrate geben zusammen $2\,(|v|^2+|v'|^2)$, also höchstens~$4$. Zwei Strecken, deren Quadrate zusammen höchstens~$4$ geben, sind zusammen höchstens $2\sqrt2$ lang. Erreicht wird das, wenn $v$ und $v'$ die Länge~$1$ haben und senkrecht aufeinander stehen.
+
+Für das voll verschränkte Paar folgt sogar die ganze Kurve. Bevorzugt das Paar keine Richtung und zeigen beide Teilchen bei gleicher Richtung immer Entgegengesetztes, so liegt das zweite nach As Abschluss genau gegenüber, und es ist $E(a,b)=-\cos\theta$ mit dem Winkel $\theta$ zwischen $a$ und $b$ \BM.
+
+\textbf{Wie weit das trägt.} Vorausgesetzt ist die runde Zustandskugel. Sie ist schon der Zustandsraum eines einzelnen Teilchens mit zwei Ausgängen in der Quantenmechanik. Dass dieser zusammen mit (N) die Grenze festlegt, ist im Kern bekannt \cite{Barnum} \QM. Wäre der Zustandsraum eckig, etwa ein Quadrat, so gäbe dieselbe Regel Werte bis~$4$ \BM. Der Träger $T^4$ kommt im Beweis nicht vor. Warum die Verbindung auf $T^4$ gerade auf die runde Kugel führt, ist offen \SM\ (Dok.~397). Der kleine Rest der Ordnung $\xi$, um den $S$ nach Dok.~147 unter $2\sqrt2$ bleibt, sitzt in der Tafel und nicht in den Geräten \SM. An den Sätzen hier ändert er nichts.
+
+\section{Ein möglicher Vorgang}
+
+Bisher ist gesagt, wie die Lagen der Geräte verteilt sein müssen, aber nicht, was sie so verteilt. Ein möglicher Vorgang ist Rauschen. Er ist eine Lesart und keine Herleitung \SM, denn er braucht Bedingungen, die nicht bewiesen sind.
+
+Ein Gerät hat für jeden Ausgang eine Stelle, an der es ihn anzeigen kann, einen Zeiger. An jedem Zeiger liege ein Feld aus vielen Wellen, und die Zahl $\phi_i$ sei die Summe dieser Wellen am Zeiger~$i$. Ihre Phasen kennt niemand. Sind es sehr viele Wellen, an jedem Zeiger gleich stark und von Zeiger zu Zeiger unabhängig, so sind die Anteile $q_i$ gleichmäßig verteilt, bis auf einen Rest, der mit der Zahl der Wellen verschwindet \BM. Bei zwei Ausgängen und $M$ gleich starken Wellen kommt ein Ausgang vom Anteil $p$ in führender Ordnung um
+\begin{equation}
+\frac{p\,(1-p)\,(1-2p)}{2M}\ \le\ \frac{0{,}048}{M} \label{eq:426rest}
+\end{equation}
+zu oft \BM. Die Regel~\eqref{eq:426regel} bekäme so einen anschaulichen Inhalt: In jedem Lauf spräche der Zeiger an, an dem das Teilchen im Verhältnis zum Rauschen am stärksten ist.
+
+Damit das der wirkliche Vorgang ist, müsste einiges stimmen, was hier nicht hergeleitet ist. Es müssen sehr viele Wellen sein, und keine darf einen festen Teil des Ganzen behalten. Die Zeiger müssen so weit auseinander liegen, dass das Rauschen am einen mit dem am anderen nicht mehr zusammenhängt, innerhalb eines Geräts und zwischen den beiden Geräten. Drei weitere Bedingungen wiegen schwerer.
+
+Das Rauschen muss an jedem Zeiger gleich stark sein. Im leeren, flachen Träger ist es das, denn eine ebene Welle ist überall gleich stark \BM. In Materie hängt die Feldstärke an der Brechzahl und ist nicht überall gleich \EM. Schon $10\,\%$ Unterschied zwischen den beiden Zeigern gäbe beim voll verschränkten Paar ein Signal von rund $0{,}05$ \BM.
+
+Der Grat muss stehen, solange die Kugel rollt. Wechselt er währenddessen schnell, so mittelt er sich weg, und es gewinnt immer der größere Anteil \BM. Wärmerauschen bei Zimmertemperatur wechselt nach etwa $25\,$fs, viel schneller, als ein wirkliches Messgerät anspricht. Mit der Planck-Zeit, die Dok.~131 für den Vorgang nennt, stünde der Grat \SM.
+
+Schließlich darf niemand das Rauschen einstellen oder mitlesen. Ein Feld am Zeiger lässt sich aber grundsätzlich zusetzen. Setzte A an einem Zeiger ein Feld von der Stärke des Rauschens zu, so stiege beim voll verschränkten Paar Bs Häufigkeit in derselben Messrichtung von $50$ auf $70\,\%$ \BM. Das wäre ein Signal.
+
+Der kleine Schließungsdefekt des Trägers, der bei jedem Umlauf $\frac1{75}$ fehlen lässt (Dok.~408), reicht allein nicht \BM. Laufen alle Wellen in derselben Richtung um, so ändert er die Anteile gar nicht. Laufen auch welche in der Gegenrichtung um, so ändern sich die Anteile von Umlauf zu Umlauf, es kommen aber höchstens $75$ verschiedene Lagen vor. Die Häufigkeit weicht dann bei manchen Anteilen um mindestens $\frac1{150}$ ab.
+
+\section{Was sich messen lässt}
+
+Ob die Lagen genau gleichmäßig verteilt sind, zeigt sich an Signalen. Wie genau, sagt der folgende Satz.
+\begin{quote}
+\textbf{Satz 7} \BM. Beide Messungen haben je zwei Ausgänge, die Lagen der Geräte hängen nicht davon ab, ob am anderen Ende gemessen wird, und das größte Signal über alle Zustände sei $\varepsilon$. Dann weicht die Häufigkeit eines Ausgangs um höchstens $4\varepsilon$ von $|\psi|^2$ ab, und die Häufigkeit eines Paars von Ausgängen um höchstens $5\varepsilon$ von der Tafel.
+\end{quote}
+Umgekehrt verrät sich auch eine kleine Vorliebe. Angenommen, die Häufigkeit der Lagen steigt von einem Tal zum anderen gleichmäßig an, und der Grat liegt im Mittel bei $\bar\lambda$ statt bei null. Das gibt beim voll verschränkten Paar ein Signal von $1{,}5\,|\bar\lambda|$, wenn es As Gerät ist, und von $0{,}75\,|\bar\lambda|$, wenn es Bs Gerät ist \BM. Abweichung und Signal haben also dieselbe Größenordnung.
+
+Solche Signale sind gesucht worden. In einem Versuch am NIST wurden Lichtteilchen im Zustand $0{,}982\,|HH\rangle+0{,}191\,|VV\rangle$ gemessen, also mit $s=0{,}93$, der Art von Paar, die nach Satz~4 die Geräte prüft. Zwanzig Tests auf Signale blieben ohne Befund. Ihre p-Werte liegen zwischen $0{,}07$ und $0{,}97$; ein Signal hätte sich an Werten nahe null gezeigt \cite{Bierhorst} \QM. Aus einem früheren Versuch dort hat Kadri in einem Vorabdruck Grenzen für ein Rauschen mit einer festen Vorliebe berechnet \cite{Kadri} \QM. Im dortigen Modell dürfte ihr Anteil im Median über viele Richtungen höchstens $5$ bis $7\,\%$ betragen, und das Rauschen aufeinanderfolgender Läufe höchstens zu $12\,\%$ zusammenhängen. Dieses Modell hat einen gemeinsamen inneren Zustand statt zweier Geräte, deshalb geben die Zahlen hier nur die Größenordnung.
+
+Auch dass die Abschlüsse nacheinander kommen, hat eine messbare Seite. Rollten beide Kugeln zugleich, so gäbe die einfachste Gleichung dafür $S=2{,}6$ \KM\ (Anhang). Der gemessene Wert liegt so nahe an $2\sqrt2$, dass sich höchstens rund $1\,\%$ der Paare überlappen darf. Diese Zahl hängt an der gewählten Gleichung \SM.
+
+Nicht messbar ist, wer zuerst kam. Von der Quantenmechanik unterscheidet sich die Regel in keiner Häufigkeit, solange die Lagen gleichmäßig verteilt und unabhängig sind.
+
+\section{Einheitenprüfung}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Formel & natürliche Einheiten & SI \\
+\midrule
+$p_i$, $q_i$, $p_{ij}$, $z=2p_1-1$, $\lambda=2q_1-1$ & $1$ & reine Zahlen \\
+$\dot z=k\,(z-\lambda)(1-z^2)$, $\dot x=k\,(z_A-\lambda_A)$ & $k$: $E$ & $k$: $1/\text{s}$ \\
+$E(a,b)$, $S$, $b\cdot r$, $P(C{=}+)$, $\varepsilon$, $\bar\lambda$ & $1$ & reine Zahlen \\
+$|\cos\theta|-\frac12\cos^2\theta$ & $1$ & Winkel rein \\
+$\gamma\,(t-v\cdot x/c^2)$, $\gamma\,v\cdot\ell/c^2$ & $E^{-1}$ & $(\text{m}/\text{s})\,\text{m}/(\text{m}^2/\text{s}^2)=\text{s}$ \\
+$d/c+\xi\,d/c$ & $E^{-1}$ & $\text{m}/(\text{m}/\text{s})=\text{s}$ \\
+$c/(1+\xi)$, $c/\xi$ & $1$ & $\text{m}/\text{s}$ \\
+Phase einer Welle, $\kappa\cdot x$ & $E\cdot E^{-1}=1$ & $\text{m}^{-1}\cdot\text{m}=1$ \\
+$p(1-p)(1-2p)/(2M)$ & $1$ & reine Zahlen \\
+Wechselzeit des Wärmerauschens, $\hbar/(k_BT)$ & $1/T$: $E^{-1}$ & $\text{J\,s}/\text{J}=\text{s}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Alle Zeilen gehen auf. Bei $300\,$K ist $\hbar/(k_BT)=25\,$fs.
+
+\section{Ergebnis}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Frage & Antwort & Status \\
+\midrule
+Wann kommt $|\psi|^2$ heraus? & genau dann, wenn die inneren Anteile des Geräts gleichmäßig verteilt sind, für jede Zahl von Ausgängen & \BM, Regel \SetzM \\
+Genügt eine Vorliebe, die regellos wechselt? & nein, jede Lage muss gleich oft vorkommen & \BM \\
+Wie sind verschränkte Teilchen verbunden? & durch eine gemeinsame Tafel; jedes hat sein eigenes Gerät, der erste Abschluss legt die Zeile fest & \SetzM \\
+Welche Häufigkeiten gibt das? & alle der Quantenmechanik, für jede Zahl von Teilchen und in jeder Reihenfolge & \BM \\
+Woran hängt das? & gleichwertig damit, dass am zweiten Teilchen nie etwas zu merken ist; eine der beiden Aussagen ist gesetzt & \BM; eine \SetzM \\
+Welches Paar prüft die Geräte? & das voll verschränkte nicht, jedes teilweise verschränkte schon & \BM \\
+Zählt, wer zuerst kommt? & für die Häufigkeiten nicht, für den einzelnen Lauf ja; es gilt die durchgehende Zeit des geschlossenen Raums, ablesbar ist sie nicht & \BM; Zeit \SetzM \\
+Hat die Verbindung eine Laufzeit? & nach der Tafelregel keine; mit $c$ bliebe $S\le2$, schneller gäbe es Signale & mit $c$ \XM; schneller \XM, wenn (N) genau gilt \SetzM \\
+Warum endet $S$ bei $2\sqrt2$? & weil das zweite Teilchen wieder ein Punkt der Zustandskugel ist & \BM; woher die Kugel kommt \SM \\
+Was verteilt die Lagen gleichmäßig? & vielleicht Rauschen an den Zeigern & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Was offen bleibt}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Der Vorgang, der die Lagen der Geräte gleichmäßig verteilt. Beim Rauschen an den Zeigern ist nicht hergeleitet, dass es auch in Materie überall gleich stark ist, dass der Grat beim Abrollen steht und dass niemand es einstellen oder mitlesen kann \SM.
+\item Warum die Verbindung auf $T^4$ auf die runde Zustandskugel und auf diese Tafeln führt \SM\ (Dok.~397).
+\item Gesetzt und nicht hergeleitet sind die Regel~\eqref{eq:426regel}, die Festlegung der Zeile, eine der beiden Aussagen (N) und (G) und die Zeit, in der die Abschlüsse aufeinander folgen \SetzM.
+\item Wie lange ein Abschluss dauert und was geschieht, wenn sich zwei überlappen \SM.
+\end{itemize}
+
+\section*{Anhang: Die Beweise}
+\addcontentsline{toc}{section}{Anhang: Die Beweise}
+
+\textbf{Zu Satz 1.} Es gebe $n\ge2$ Ausgänge. $e_j$ sei die Aufteilung, die ganz auf dem Ausgang $j$ liegt. Alle Aufteilungen der Eins bilden den Körper mit den Ecken $e_1,\dots,e_n$, für $n=3$ ein Dreieck.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Gleichmäßig genügt.} Der Ausgang $i$ habe den kleinsten Quotienten, $t=q_i/p_i$. Dann ist
+\begin{equation}
+q=t\,p+\sum_{j\ne i}(q_j-t\,p_j)\,e_j .
+\end{equation}
+Kein Vorfaktor ist negativ, und zusammen sind sie~$1$. Also liegt $q$ in dem Teilkörper, bei dem die Ecke $e_i$ durch $p$ ersetzt ist. Umgekehrt hat jeder Punkt dieses Teilkörpers den kleinsten Quotienten bei~$i$. Sein Rauminhalt ist das $p_i$-Fache des Ganzen, denn das ist die Determinante, in der die Spalte $e_i$ durch $p$ ersetzt ist. Sind die $q$ gleichmäßig verteilt, so kommt der Ausgang $i$ also im Anteil~$p_i$. Gleichstände liegen auf den Rändern und haben den Anteil null.
+\item \emph{Gleichmäßig ist nötig.} Es genügt, die richtige Häufigkeit für einen einzigen Ausgang zu verlangen, etwa für $n$, aber für alle $p$. Der Ausgang $n$ gewinnt, wenn $q_j/q_n\ge a_j=p_j/p_n$ für alle $j<n$ ist. Verlangt ist dafür der Anteil $p_n=1/(1+a_1+\dots+a_{n-1})$, und die $a_j$ dürfen beliebige positive Zahlen sein. Diese Anteile für alle $a_j$ sind die gemeinsame Verteilungsfunktion der Quotienten $q_j/q_n$ und legen damit die Verteilung von $q$ fest. Weil sie stetig sind, haben Gleichstände den Anteil null. Die gleichmäßige Verteilung hat nach Schritt~1 dieselben Anteile, also ist sie es. \hfill$\square$
+\end{enumerate}
+Für das Beispiel mit festen Phasen setzt man $\phi_i=\sqrt{q_i}$. Die Anteile sind gleichmäßig verteilt, aber der Mittelwert von $\phi_1\phi_2$ ist $\pi/8=0{,}39$ statt null; das Gerät hat innen also eine Vorzugsrichtung.
+
+\textbf{Zu Satz 2.} Im Schritt $m$ gewinnt der Ausgang $j$ mit dem kleinsten $q^{(m)}_j/p(k_1,\dots,k_{m-1},j)$. Im Zähler steht das eigene Gerät, im Nenner die gemeinsame Tafel. Das Hochrechnen der Zeile ändert alle Quotienten um denselben Faktor und damit nicht, welcher der kleinste ist. Weil die Geräte unabhängig sind, sind die Lagen des $m$-ten Geräts auch in der Auswahl der Läufe mit den Ausgängen $k_1,\dots,k_{m-1}$ gleichmäßig verteilt. Nach Satz~1 kommt $j$ in ihr im Anteil $p(k_1,\dots,k_{m-1},j)/p(k_1,\dots,k_{m-1})$, und~\eqref{eq:426kette} gibt das Feld. Die Tafel selbst hängt nicht von der Reihenfolge ab. \hfill$\square$
+
+\textbf{Was A bei B mindestens bewirkt.} $B_0$ sei der Ausgang, den Bs Gerät mit den Spaltensummen gezeigt hätte, $B$ der wirkliche. $(A,B)$ folgt der Tafel $p_{ij}$. $(A,B_0)$ folgt dem Produkt $p^A_ip^B_j$, weil die Geräte unabhängig sind. Zwei Größen mit verschiedenen Verteilungen müssen mindestens in der halben Summe der Abstände auseinandergehen, hier in $\frac12\sum_{ij}|p_{ij}-p^A_ip^B_j|$ der Läufe. Hat B zwei Ausgänge, so ist in der Zeile $i$ genau der Bereich zwischen den Schwellen $p^B_1$ und $p_{i1}/p^A_i$ betroffen, und die Summe über die Zeilen gibt gerade diesen Wert. \hfill$\square$
+
+\textbf{Zu Satz 3.} Die Messrichtungen seien fest. A hat mindestens zwei Ausgänge $i$, B mindestens zwei Ausgänge $j$. Jeder Zustand des Paars lässt sich als $\sum_i\sqrt{p_i}\,|a_i\rangle|\beta_i\rangle$ schreiben. Die Tafel ist dann $p_{ij}=p_i\,r^{(i)}_j$ mit $r^{(i)}_j=|\langle b_j|\beta_i\rangle|^2$, und die Anteile $p$ und jede einzelne Zeile $r^{(i)}$ sind frei wählbar. $K_{ij}(p;r)$ sei der Anteil der Läufe, in denen bei A mit den Anteilen $p$ der Ausgang $i$ gewinnt und bei B mit den Anteilen $r$ der Ausgang $j$. $G_j(r)$ sei der Anteil, mit dem $j$ gewinnt, wenn A nicht misst. Weil die Geräte den Zustand nicht kennen, hängen $K$ und $G$ nur an den angegebenen Zahlen. (N) lautet
+\begin{equation}
+\sum_iK_{ij}(p;r^{(i)})=G_j\Bigl(\sum_ip_i\,r^{(i)}\Bigr) . \label{eq:426N}
+\end{equation}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Nur der eigene Anteil zählt.} Man wählt alle Zeilen außer $m$ so, dass sie bei $j$ null haben. Links bleibt nur $K_{mj}(p;r^{(m)})$. Hat die Zeile $m$ ihren ganzen Anteil bei $j$, so ist das die Häufigkeit, mit der bei A der Ausgang $m$ kommt. Rechts steht $G_j$ für eine Aufteilung mit dem Eintrag $p_m$ an der Stelle $j$, und der Rest $1-p_m$ lässt sich beliebig auf die anderen Spalten legen, ohne dass sich links etwas ändert. $G_j$ hängt also nur vom eigenen Eintrag ab. Die linke Seite enthält $j$ nicht und die rechte $m$ nur über $p_m$. Deshalb ist es für alle $m$ und $j$ dieselbe Funktion $g$, und für eine beliebige Zeile $r$ gilt $K_{mj}(p;r)=g(p_mr_j)$.
+\item \emph{Häufigkeit gleich Anteil.} Eingesetzt in~\eqref{eq:426N} mit zwei Zeilen gibt das $g(x)+g(y)=g(x+y)$ für alle $x,y\ge0$ mit $x+y\le1$. Außerdem ist $0\le g\le1$ und $g(1)=1$. Eine solche Funktion wächst, und bei Brüchen $x=k/n$ hat sie den Wert $k/n$. Also ist $g(x)=x$ überall. Stetigkeit muss man dafür nicht voraussetzen.
+\item \emph{Die Lagen.} Also ist $K_{ij}(p;r)=p_i\,r_j$ für alle $p$ und $r$. Wie in Satz~1, Schritt~2 sind das für die jeweils letzten Ausgänge die Anteile, in denen alle Quotienten $q_k/q_n$ und $q'_l/q'_{n'}$ über beliebigen Schranken liegen. Sie legen die gemeinsame Verteilung der Lagen $q$ bei A und $q'$ bei B fest. Gleichmäßig verteilte und unabhängige Lagen haben dieselben Anteile, also sind sie es. Aus $G_j(r)=r_j$ folgt mit Satz~1, dass Bs Lagen auch dann gleichmäßig verteilt sind, wenn A nicht misst. Das ist (G).
+\item \emph{Umgekehrt.} Gilt (G), so ist nach Satz~2 $K_{ij}(p;r)=p_ir_j$ und nach Satz~1 $G_j(r)=r_j$. Damit ist~\eqref{eq:426N} erfüllt.
+\item \emph{Mehr Teilchen.} (N) heißt dann, dass am nächsten Teilchen nie zu merken ist, ob an den früheren gemessen wurde. Die früheren zählen zusammen als ein Teilchen, dessen Ausgang $i=(k_1,\dots,k_m)$ zusammengesetzt ist. Schritt 1 und~2 bleiben gültig und geben für jeden zusammengesetzten Ausgang die Häufigkeit gleich dem Anteil, also alle Häufigkeiten der Quantenmechanik. An Tafeln, die ein Produkt sind, liest man wie in Schritt~3 ab, dass alle Geräte gemeinsam unabhängig und gleichmäßig verteilt sind. Unabhängigkeit nur zu zweit genügt nicht. \hfill$\square$
+\end{enumerate}
+
+\textbf{Zu Satz 4.} Die Ebene sei die, in der sich alle Zustände mit reellen Zahlen schreiben lassen. Winkel werden von der Achse des Paars aus gezählt. A misst unter dem Winkel $\alpha$, B unter $\beta$, und es sei $w=\sqrt{1-s^2}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Die Sehne.} Bei A liegt die Kugel bei $z_A=s\cos\alpha$. Zeigt A $\pm$, so liegt das zweite Teilchen beim Punkt
+\begin{equation}
+r_\pm=\frac{(\pm w\sin\alpha,\ s\pm\cos\alpha)}{1\pm s\cos\alpha}
+\end{equation}
+auf dem Einheitskreis; die zweite Koordinate zeigt längs der Achse. $\gamma_\pm$ seien seine Winkel, Bs Lage ist dann $\cos(\beta-\gamma_\pm)$. Mit den Gewichten $(1\pm z_A)/2$ gemittelt geben beide Punkte immer $(0,s)$. Sie sind also die Enden einer Sehne durch diesen festen Punkt, und mit $\alpha$ dreht sich die Sehne durch alle Richtungen. Mit $\sigma=(\gamma_++\gamma_-)/2$ und $\delta=(\gamma_+-\gamma_-)/2$ ist
+\begin{equation}
+\cos\delta=s\cos\sigma,\qquad z_A=-\,s\,\frac{\sin\sigma}{\sin\delta} . \label{eq:426sehne}
+\end{equation}
+\item \emph{Die Bedingung.} $g(\vartheta)$ sei der Anteil der Läufe mit $\lambda_B<\cos\vartheta$ und $h(\vartheta)$ der Anteil der Läufe mit $\lambda_A<z_A$ und $\lambda_B<\cos\vartheta$. Beide sind gerade in $\vartheta$. Bs Häufigkeit für $+$ ist
+\begin{equation}
+F(\beta)=h(\beta-\gamma_+)+(g-h)(\beta-\gamma_-) ,
+\end{equation}
+und sie soll für jede Sehne dieselbe Funktion von $\beta$ sein. Für die Sehne längs der Achse ist $F$ gerade, also immer. $f_n$, $g_n$, $h_n$ seien die Anteile von $\cos n\vartheta$ in $F$, $g$ und $h$. Der Vergleich gibt
+\begin{equation}
+f_n\cos n\sigma=g_n\cos n\delta,\qquad f_n\sin n\sigma=(g_n-2h_n)\sin n\delta . \label{eq:426fourier}
+\end{equation}
+\item \emph{Nur $n\le1$ bleibt.} $\cos nx$ ist ein Polynom $T_n$ in $\cos x$ (Tschebyschow). Mit $c=\cos\sigma$ und~\eqref{eq:426sehne} lautet die erste Gleichung $f_nT_n(c)=g_nT_n(sc)$ für alle $c$. Bei $c=1$ ist $f_n=g_nT_n(s)$, also
+\begin{equation}
+g_n\,\bigl[T_n(sc)-T_n(s)\,T_n(c)\bigr]=0 .
+\end{equation}
+Für $n\ge2$ verlangt der Vergleich der Glieder mit $c^n$ und $c^{n-2}$, dass $T_n(s)=s^n$ und zugleich $T_n(s)=s^{n-2}$ ist. Für $0<s<1$ ist das unmöglich. Also ist $g_n=0$ für $n\ge2$, und der Anteil der Läufe mit $\lambda_B<y$ ist zwischen den Polen eine Gerade in~$y$.
+\item \emph{Keine Häufung auf den Polen.} Läge Bs Grat in einem Teil der Läufe genau bei $+1$ oder $-1$, so zeigte es sich, wenn B genau längs $r_+$ oder $r_-$ oder entgegengesetzt dazu misst. Dort ist Bs Ausgang nach As Abschluss sicher, denn ein Ausgang mit dem Anteil null kommt nie. In den Richtungen daneben fehlte dieser Teil. $F$ wäre bei demselben $\beta$ für verschiedene Sehnen verschieden. Die Gerade läuft also von $0$ bei $y=-1$ bis $1$ bei $y=1$: Bs Grat ist gleichmäßig verteilt, und $g_0=g_1=\frac12$.
+\item \emph{Die gemeinsame Verteilung.} Aus~\eqref{eq:426fourier} folgt $h_n=0$ für $n\ge2$, außer bei abzählbar vielen Winkeln, und mit $f_1=s/2$ und~\eqref{eq:426sehne} ist $h_1=(1+z_A)/4$. Ohne Häufung auf den Polen ist $h_0=h_1$. Der Anteil der Läufe mit $\lambda_A<x$ und $\lambda_B<y$ ist also $(1+x)(1+y)/4$ für jedes $x=z_A$ zwischen $-s$ und $s$. Die ausgenommenen Winkel fallen weg, weil der Anteil mit $x$ nur wachsen kann. Das sind unabhängige, gleichmäßig verteilte Lagen, soweit dieses Paar sie prüft. \hfill$\square$
+\end{enumerate}
+Beim voll verschränkten Paar ist $s=0$. Dann ist die Klammer in Schritt~3 für jedes ungerade $n$ null, und diese Anteile bleiben frei. Daher das Gegenbeispiel mit $S=4$.
+
+\textbf{Zur Reihenfolge beim voll verschränkten Paar.} Das Paar zeige in gleicher Richtung immer Entgegengesetztes, und es sei $c=\cos\theta>0$. Bei A und bei B liegt die Kugel vor der Messung bei $0$, nach dem Abschluss des anderen bei $-c$ oder $+c$. Kommt A zuerst, so zeigt A genau bei $\lambda_A<0$ den Ausgang $+$, und B danach $+$ bei $\lambda_B<-c$. Zeigt A $-$, so zeigt B $+$ bei $\lambda_B<c$. Kommt B zuerst, so sind die Rollen vertauscht. Haben $\lambda_A$ und $\lambda_B$ verschiedenes Vorzeichen, so kommt in beiden Fällen dasselbe heraus. Haben sie das gleiche, so nur dann, wenn beide dem Betrag nach über $c$ liegen, und das ist der Anteil $(1-c)^2$ dieser Läufe. Verschieden sind also $\frac12\bigl(1-(1-c)^2\bigr)=c-\frac12c^2$ aller Läufe. Für $c<0$ geht es ebenso mit $|c|$. \hfill$\square$
+
+\textbf{Zu Satz 5.} Die Produkte $Q_{ij}=q_iq'_j$ sind zusammen~$1$, sind also selbst innere Anteile für alle Felder. Bei festen Richtungen kommt jede Tafel bei einem geeigneten Zustand vor. Soll jedes Feld bei jeder Tafel den Anteil $p_{ij}$ haben, so müssen die $Q_{ij}$ nach Satz~1 gleichmäßig über alle Aufteilungen der Eins in so viele Felder verteilt sein. Dann nimmt $Q_{11}Q_{22}/(Q_{12}Q_{21})$ alle positiven Werte an. Bei einem Produkt ist es immer~$1$. \hfill$\square$
+
+Mit einem einzigen inneren Zustand für beide Geräte sind die $Q_{ij}$ frei, und Satz~1 gibt für jede Tafel die richtigen Anteile. Die Kopplung unverschränkter Teilchen sieht man so: Ist bei B der Ausgang $+$ sicher, so entscheidet bei A der Vergleich von $Q_{++}$ mit $Q_{-+}$. Misst B quer dazu, so entscheiden alle vier $Q_{ij}$. Bei einem Teil der Lagen kommt dann ein anderer Ausgang heraus.
+
+\textbf{Drei Teilchen mit Laufzeit.} Der Zustand ist $(|{+}{+}{+}\rangle+|{-}{-}{-}\rangle)/\sqrt2$. A und B messen unter den Winkeln $\alpha$ und $\beta$ zur Achse, C quer dazu in derselben Ebene. Mit $\mu=\cos\alpha\cos\beta$ und $\nu=\sin\alpha\sin\beta$ ist das Feld der Tafel für die Ausgänge $A,B,C=\pm1$ gleich $\frac18(1+AB\mu+ABC\nu)$. Entscheiden A und B ohne einander, so kommt jedes Paar $(A,B)$ in einem Viertel der Läufe. Liest C danach die Zeile, so zeigt es $+$ im Anteil $\frac12+\frac12AB\nu/(1+AB\mu)$. Gemittelt ist das
+\begin{equation}
+P(C=+)=\frac12-\frac12\,\frac{\mu\,\nu}{1-\mu^2} ,
+\end{equation}
+für $\alpha=\beta=15^\circ$ also $0{,}259$ und für $\alpha=165^\circ$, $\beta=15^\circ$ gleich $0{,}741$. \hfill$\square$
+
+\textbf{Zu Satz 6.} A schließe zuerst ab und zeige $A=\pm1$ im Anteil $p_A$. Das zweite Teilchen liegt dann bei $r_A$, und beides hängt nur an $a$. Also ist $E(a,b)=\sum_Ap_A\,A\,(b\cdot r_A)=b\cdot v$ mit $v=\sum_Ap_A\,A\,r_A$ und $|v|\le1$. Der Rest steht im Text. Schließt B zuerst ab, so vertauscht man die Rollen. Beim voll verschränkten Paar ändert eine Drehung um $a$ nichts, also liegt $r_A$ auf der Achse $a$. Zeigt B in derselben Richtung immer das Gegenteil, so ist $a\cdot r_A=-A$, also $r_A=-A\,a$ und $E(a,b)=-a\cdot b$. \hfill$\square$
+
+\textbf{Zum Rauschen.} Die Welle $k$ habe die Stärke $a_k$, den Wellenvektor $\kappa_k$ und die Phase $\alpha_k$, mit $\sum_ka_k^2=1$. Am Zeiger $x_i$ ist dann $\phi_i=\sum_ka_k\,e^{i(\kappa_k\cdot x_i+\alpha_k)}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Sind die Phasen unabhängig und gleichmäßig verteilt, so ist der Mittelwert von $\exp(i\,\mathrm{Re}\sum_it_i^*\phi_i)$ für beliebige Zahlen $t_i$ gleich $\prod_kJ_0(a_k|\sum_it_i^*e^{i\kappa_k\cdot x_i}|)$, wobei $J_0$ die Besselfunktion ist. Aus $\ln J_0(x)=-x^2/4+O(x^4)$ folgt: Wird die größte Stärke $a_k$ beliebig klein, so geht das Produkt gegen $\exp(-\frac14\sum_{ij}t_i^*C_{ij}t_j)$ mit $C_{ij}=\sum_ka_k^2e^{i\kappa_k\cdot(x_i-x_j)}$. Das gehört zu normalverteilten $\phi_i$. Die Stärke am Zeiger ist $C_{ii}=\sum_ka_k^2$, also überall gleich. Hängen die Zeiger nicht zusammen, so ist $C_{ij}=0$ für $i\ne j$. Dann ist $\phi$ in keiner Richtung bevorzugt, und die Anteile sind gleichmäßig verteilt (Dok.~230).
+\item Der Rest bei zwei Zeigern und $M$ gleich starken Wellen: Für $x=|\phi_1|^2$ und $y=|\phi_2|^2$ ist im Mittel $x=y=1$, $x^2=y^2=2-\frac1M$ und $xy=1-\frac1M$. Entwickelt man die gemeinsame Verteilung um $e^{-x-y}$ nach Laguerre-Polynomen, so haben die ersten Zusatzglieder $L_2(x)$, $L_2(y)$ und $L_1(x)L_1(y)$ die Vorfaktoren $-\frac1{2M}$, $-\frac1{2M}$ und $-\frac1M$. Was sie zur Häufigkeit des ersten Ausgangs beitragen, steht in der erzeugenden Funktion
+\begin{equation}
+\sum_{m,n}s^mt^n\!\!\int\limits_{x/p<y/(1-p)}\!\!e^{-x-y}L_m(x)L_n(y)\,dx\,dy=\frac{p\,(1-t)}{1-p\,t-(1-p)\,s}
+\end{equation}
+bei $s^2$, $t^2$ und $st$, nämlich $p(1-p)^2$, $-p^2(1-p)$ und $-p(1-p)(1-2p)$. Zusammen gibt das~\eqref{eq:426rest}. Am größten ist es bei $p=\frac12(1-\frac1{\sqrt3})$ mit $\sqrt3/(36M)$.
+\item Schwankt der Grat schnell um die Mitte, so bleibt von~\eqref{eq:426grat} im Mittel $\dot z=k\,z\,(1-z^2)$. Die Kugel rollt dann immer auf die Seite, auf der sie schon liegt.
+\item Setzt A an einem Zeiger ein Feld zu, dessen Stärke der des Rauschens gleicht, so gewinnt beim Anteil $\frac12$ der andere Ausgang im Anteil $1-\frac12e^{-1/2}=0{,}70$. Beim voll verschränkten Paar überträgt sich das auf B.
+\item Mit höchstens $N$ verschiedenen Lagen des Grats steigt die Häufigkeit in höchstens $N$ Stufen, während sie gleichmäßig steigen sollte. Irgendwo ist die Abweichung dann mindestens $1/(2N)$, für $N=75$ also $\frac1{150}$. \hfill$\square$
+\end{enumerate}
+
+\textbf{Zu Satz 7.} Lagen werden hier als Anteile $x$ von $0$ bis $1$ gezählt. $G(x)$ sei der Anteil der Läufe, in denen B mit dem Anteil $x$ für $+$ auch $+$ zeigt, und $H(p,u)$ der Anteil, in denen A mit $p$ und B mit $u$ beide $+$ zeigen. A zeigt $+$ im Anteil $p$, und Bs Ausgang $+$ habe in den beiden Zeilen die Anteile $u$ und $v$. Dass das Signal nie größer ist als $\varepsilon$, heißt dann für alle $p$, $u$, $v$
+\begin{equation}
+|H(p,u)+G(v)-H(p,v)-G(pu+(1-p)v)|\le\varepsilon .
+\end{equation}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Mit $v=0$ ist $|H(p,u)-G(pu)|\le\varepsilon$. Mit $u=0$ ist $|G(v)-H(p,v)-G((1-p)v)|\le\varepsilon$. Beides zusammen gibt $|G(x+y)-G(x)-G(y)|\le2\varepsilon$ für $x+y\le1$.
+\item $D(x)=G(x)-x$ erfüllt dieselbe Ungleichung, und es ist $D(0)=D(1)=0$. Setzt man $D$ mit der Periode~$1$ fort, so gilt sie für alle $x$ und $y$ mit $4\varepsilon$ statt $2\varepsilon$. Für $x+y=1+w$ benutzt man sie nämlich einmal für $(1-x)+w=y$ und einmal für $x+(1-x)=1$.
+\item Daraus folgt $|D(nx)-n\,D(x)|\le4(n-1)\varepsilon$. Weil $|D|\le1$ ist, muss $n\,|D(x)|\le1+4(n-1)\varepsilon$ für jedes $n$ gelten, also $|D(x)|\le4\varepsilon$. Mit Schritt~1 ist $|H(p,u)-pu|\le5\varepsilon$. Für die anderen Ausgänge vertauscht man die Zeichen. \hfill$\square$
+\end{enumerate}
+
+\textbf{Zugleich rollende Kugeln.} Während beide rollen, verschiebt jede die Tafel. Die einfachste Gleichung, die für eine Kugel allein in~\eqref{eq:426grat} übergeht, ist: Die Felder sind zu jeder Zeit proportional zu $p_{ij}\,e^{ix+jy}$ mit $i,j=\pm1$, und es ist $\dot x=k(z_A-\lambda_A)$, $\dot y=k(z_B-\lambda_B)$, wobei $z_A$ und $z_B$ die Lagen aus der augenblicklichen Tafel sind. Durchgerechnet über alle Lagen der beiden Geräte gibt das beim voll verschränkten Paar $S=2{,}6$ \KM.
+
+\section*{Werkzeug und Methode}
+\addcontentsline{toc}{section}{Werkzeug und Methode}
+
+Claude (Anthropic) wurde als Werkzeug eingesetzt für: Durchsuchen des Korpus, Literatursuche, Rechnungen, Beweise, Schreiben und Ausführen des Prüfskripts, Gegenprüfung in getrennten Durchgängen, die Abbildungen und Ausarbeiten der \LaTeX-Quellen. Vom Autor stammen der Auftrag, die beiden offenen Fragen zum Messvorgang zu klären, die Lesart, dass jeder einzelne Lauf einen festen Ausgang hat (Dok.~230, 401), und das Bild des geschlossenen Raums mit seiner durchgehenden Zeit (Dok.~312).
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{Aerts} D.~Aerts, M.~Sassoli de Bianchi, \textit{The extended Bloch representation of quantum mechanics and the hidden-measurement solution to the measurement problem}, Ann.\ Phys.\ \textbf{351} (2014) 975, arXiv:1404.2429.
+\bibitem{Sassoli} M.~Sassoli de Bianchi, \textit{Quantum probabilities as a race of burning fuses}, Vorabdruck, arXiv:2612.07917 (2026).
+\bibitem{Valentini} A.~Valentini, \textit{Signal-locality in hidden-variables theories}, Phys.\ Lett.\ A \textbf{297} (2002) 273, arXiv:quant-ph/0106098.
+\bibitem{Torres} E.~O.~Torres Alegre, \textit{Causal consistency selects the Born rule: a derivation from steering in generalized probabilistic theories}, Vorabdruck, arXiv:2512.12636 (2025).
+\bibitem{Poh} H.~S.~Poh et al., \textit{Approaching Tsirelson's bound in a photon pair experiment}, Phys.\ Rev.\ Lett.\ \textbf{115} (2015) 180408, arXiv:1506.01865.
+\bibitem{Kadri} U.~Kadri, \textit{Fixing quantum measurement outcomes with a future boundary}, Vorabdruck, arXiv:2612.10051 (2026).
+\bibitem{Gisin} N.~Gisin, \textit{On the impossibility of covariant nonlocal ``hidden'' variables in quantum physics}, arXiv:1002.1390, Phys.\ Rev.\ A \textbf{83} (2011) 020102.
+\bibitem{Bancal} J.-D.~Bancal et al., \textit{Quantum nonlocality based on finite-speed causal influences leads to superluminal signaling}, arXiv:1110.3795, Nature Phys.\ \textbf{8} (2012) 867.
+\bibitem{Barnum} H.~Barnum, S.~Beigi, S.~Boixo, M.~B.~Elliott, S.~Wehner, \textit{Local quantum measurement and no-signaling imply quantum correlations}, Phys.\ Rev.\ Lett.\ \textbf{104} (2010) 140401, arXiv:0910.3952.
+\bibitem{Bierhorst} P.~Bierhorst et al., \textit{Experimentally generated randomness certified by the impossibility of superluminal signals}, Nature \textbf{556} (2018) 223, arXiv:1803.06219.
+\end{thebibliography}

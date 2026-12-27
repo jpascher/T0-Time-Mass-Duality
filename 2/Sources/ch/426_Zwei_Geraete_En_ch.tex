@@ -1,0 +1,441 @@
+% 426_Zwei_Geraete_En_ch.tex
+% Johann Pascher, 27 Dec. 2026
+% Where |psi|^2 comes from and how entangled particles are connected
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+
+\chapter*{Two Devices, One Table}
+\addcontentsline{toc}{chapter}{Two Devices, One Table}
+
+\begin{abstract}
+When particles prepared in the same way are measured, every outcome occurs with the frequency $|\psi|^2$, and two entangled particles give results that fit together even over large distances. Docs.~230 and~401 trace both back to the measuring device: it is not the particle that decides, it is the device that tips over, and which way depends on its inner position. Here the two questions are treated that were still open. The first is when the device yields $|\psi|^2$. It does so exactly when every inner position occurs equally often, no matter how many outcomes there are. The second is how entangled particles are connected. Each has a device of its own; all they share is a table of shares. The first closing fixes a row in it, and the second device decides within this row. This gives all the frequencies of quantum mechanics, for any number of particles. The main theorem ties the two together: at the second particle it can never be noticed whether the first has been measured, exactly if the positions of the devices are evenly distributed and independent of each other. One of the two statements is postulated, the other follows. Who comes first cannot be read off from the frequencies; for the single run it matters. In this rule the connection has no travel time. That its strength ends at $2\sqrt2$ is due to the round sphere on which the states of a particle lie. What remains open is the process that distributes the positions of the devices evenly.
+\end{abstract}
+
+\section*{Status Markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+\medskip\noindent\textbf{Where the calculations are.} One program checks all numbers of this document and the steps of the proofs on examples (55/55):\\
+\skript{Dok426_Skripte/pruef_426_zwei_geraete.py}
+
+\section*{Terms and Symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.4cm}p{11.0cm}@{}}
+\toprule
+run, outcome & a single measurement; what it shows, often $+$ or $-$ \\
+$\psi_i$, $p_i$ & number that quantum mechanics assigns to outcome $i$; share of the particle in it, $p_i=|\psi_i|^2$, together $1$ \\
+$\phi_i$, $q_i$ & the same inside the measuring device, $q_i=|\phi_i|^2$, together $1$; different from run to run \\
+$z$, $\lambda$ & position of the ball (particle) and of the ridge (device) for two outcomes, both from $-1$ to $+1$ \\
+evenly distributed & every position occurs equally often over many runs (uniform distribution) \\
+closing & the moment when the ball lies in the valley and the outcome is settled (pole transition, Docs.~230, 401) \\
+table, $p_{ij}$ & shares of a pair; row $i$ for the outcome at A, column $j$ for the outcome at B \\
+entangled & the table is not the product of its row and column sums for all measuring directions \\
+fully entangled & each of the two particles on its own shows half and half in every direction \\
+$s$ & distance from full entanglement, $0$ fully, $1$ not entangled at all \\
+signal, $\varepsilon$ & change of the frequencies at B caused by what is done at A; the largest one that occurs \\
+$a$, $a'$, $b$, $b'$; $\theta$ & measuring directions at A and at B, as arrows of length~$1$; angle between two directions \\
+$E(a,b)$, $S$ & share of equal minus share of different outcomes; combination of four such numbers, equation~\eqref{eq:426S} \\
+$v$, $\gamma$, $\ell$ & velocity of a frame of reference, $\gamma=1/\sqrt{1-v^2/c^2}$; one circuit through closed space \\
+$d$, $\xi$ & distance between the two measurements; the parameter of FFGFT, $\xi=\frac4{30000}$ \\
+$T^4$ & the closed carrier of FFGFT with four rolled-up directions \\
+$M$ & number of waves that make up the noise at a pointer \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The Question}
+
+One measures a particle and gets a result. With the next particle, prepared in exactly the same way, one may get a different one. Only the frequencies are fixed. For every possible outcome $i$ quantum mechanics gives a number $\psi_i$, and the outcome occurs in the share $|\psi_i|^2$ of the cases \EM. It does not say what tips the scales in the single case, nor why the frequency is just this square.
+
+It is even more striking with two particles that were created together. If both are measured, the results fit together, even across many kilometres. They fit better than would be possible if each particle carried its answers with it from the start \EM. Such particles are called entangled.
+
+For the single case Doc.~230 gives a rule, and Doc.~401 applies it to two particles. Two questions remained open there: when exactly the measuring device yields the frequency $|\psi|^2$, and in what way entangled particles are connected. The two belong together, and they are the subject of this document. The main text needs no previous knowledge. It works with shares that add up to one; the proofs are in the appendix.
+
+\section{A Device Tips Over}
+
+A measurement can be pictured as a mountain ridge between two valleys (Doc.~230). The valleys are the two readings of the device, $+$ and $-$. Between them lies a ridge, and where it lies belongs to the device. On the slope lies a ball, and where it lies belongs to the particle. Both positions are counted from $-1$ in the valley $-$ to $+1$ in the valley $+$. The ball lies at $z$, the ridge at $\lambda$. If the ball lies to the right of the ridge, it rolls into the valley $+$, otherwise into the valley $-$. There it stays. This is why the same measurement, made again right away, shows the same once more.
+
+The particle decides nothing in this. It only sets where the ball lies. What tips over is the device, and in every single case it is settled which way. The only reason why we do not know the outcome in advance is that we do not know where the ridge happens to lie.
+
+As an equation the picture reads
+\begin{equation}
+\dot z=k\,(z-\lambda)\,(1-z^2),\qquad k>0 . \label{eq:426grat}
+\end{equation}
+The ball is at rest only in the two valleys and exactly on the ridge, and from the ridge it rolls off at the slightest push \BM. The equation is a model \SetzM. Any other with the same rest positions leads into the same valley, as long as the ridge stands still while the ball rolls \BM. Once the ball has arrived in the valley, the outcome is settled. This moment is called the \emph{closing} here.
+
+If a measurement has more than two outcomes, one counts in shares. The particle has a share $p_i$ in every outcome $i$, all of them together are~$1$. In quantum mechanics this is $p_i=|\psi_i|^2$ \EM. The device likewise has inner shares $q_i$; they too are together~$1$, and they differ from run to run. The rule reads:
+\begin{equation}
+\text{The outcome $i$ that occurs is the one for which }\ \frac{q_i}{p_i}\ \text{ is smallest.}\qquad\SetzM \label{eq:426regel}
+\end{equation}
+So the winner is the outcome in which the particle has the largest share compared with the device. An outcome with $p_i=0$ never occurs. For two outcomes this is the picture with the ridge again: with $z=2p_1-1$ and $\lambda=2q_1-1$ the first outcome occurs exactly when $\lambda<z$ \BM.
+
+\section{\texorpdfstring{Why Just $|\psi|^2$}{Why Just |psi|\textasciicircum2}}
+
+How often an outcome occurs now depends only on how often the device has which position. With two outcomes it can be seen in the picture. Every ridge to the left of the ball leads into the valley $+$. If every position between $-1$ and $+1$ occurs equally often, the share of these runs is the distance from $-1$ to $z$ divided by the whole distance, that is $(1+z)/2=p_1$. The frequency is then exactly the share.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_ein_geraet_En.pdf}
+
+\small Left, two outcomes: the ridge lies to the left of the ball, so the ball rolls into the valley $+$. The bar shows which positions of the ridge lead to which reading, here $70$ to $30\,\%$. Right, three outcomes with the shares $50$, $30$ and $20\,\%$. The cross is the position of the device in one run. It lies in the piece of outcome~1, so this is the one that occurs.
+\end{minipage}
+\end{center}
+
+The same holds for any number of outcomes, and it also holds the other way round:
+\begin{quote}
+\textbf{Theorem 1} \BM. Let rule~\eqref{eq:426regel} hold. Every outcome occurs, for every state, in exactly the share $p_i=|\psi_i|^2$ of the runs if and only if the inner shares of the device are evenly distributed, that is, if over many runs every division of the one occurs equally often.
+\end{quote}
+
+For three outcomes a triangle shows it (figure, right). Every point in it is a division of the one into three shares. The point of the particle divides the triangle into three pieces, and the outcome that occurs is the one in whose piece the point of the device lies. The piece of outcome $i$ has just the share $p_i$ of the area. If every point occurs equally often, every frequency is therefore right. Conversely, if the frequencies are to be right for every position of the particle, the device must not hit any region of the triangle more often than another of the same size. The proof for any number of outcomes is in the appendix.
+
+\textbf{Where the square comes from.} That the shares are squares is not due to the measurement. The state $\psi$ behaves like an arrow that is broken down into parts along the directions of the measurement. If one measures in other directions, the parts change, but the sum of their squares remains~$1$, as in the theorem of Pythagoras \EM. This is why the squares are the shares. The device turns shares into frequencies, and Theorem~1 says when it does so without distortion.
+
+\textbf{Phases do not matter.} Only the shares $q_i=|\phi_i|^2$ enter the rule. Besides its length, each of the numbers $\phi_i$ also has an angle, the phase. The angles may be anything, even all the same. The device then has a preferred direction inside and still gives $|\psi|^2$, as long as the shares are evenly distributed \BM. That it prefers no direction at all inside is the simplest case, not the only one.
+
+\textbf{Being irregular is not enough.} Suppose the ridge jumps from run to run, without any order, between the two positions $-\frac12$ and $+\frac12$. For an outcome with the share $0.7$ the ball lies at $z=0.4$, that is, between the two ridges, and the outcome occurs in only half of the runs instead of $70\,\%$ \BM. A preference that merely changes irregularly is therefore not enough. Every position must occur equally often. Doc.~230 has been corrected at this point.
+
+\textbf{What of this is known.} Rule~\eqref{eq:426regel} corresponds to the model of Aerts and Sassoli de Bianchi, in which a stretched membrane tears at a random place. That evenly distributed positions are sufficient was proved by them in 2014 \cite{Aerts} \QM. That they are also necessary is stated in a preprint by Sassoli de Bianchi of December 2026 \cite{Sassoli} \QM. The appendix carries out both directions in full.
+
+\section{Two Particles, One Table}
+
+Now there are two particles. One is measured at A, the other at B. Each has its own device with its own ridge. The devices know nothing about the state the pair is in \SetzM.
+
+All that the two particles share is a table. It has a row for every outcome at A and a column for every outcome at B. Each cell says which share $p_{ij}$ of the pair belongs to outcome $i$ at A and at the same time to outcome $j$ at B. All cells together add up to~$1$. The numbers in it follow from the joint state of the pair and from the two measuring directions, as quantum mechanics calculates them \EM. A particle on its own has the sums of the table as its shares, A the row sums and B the column sums \SetzM.
+
+\textbf{The rule.} Whoever closes first, let it be A here, decides according to its sums. A's device does this with its own ridge according to~\eqref{eq:426regel}. This fixes a row. For B, from then on, only this row counts, scaled up to~$1$, and B's device decides within it with its own ridge, again according to~\eqref{eq:426regel} \SetzM. If B closes first, it is the other way round: B decides according to the column sums, and A afterwards in the column that is fixed. The table itself does not change. All that is settled is which part of it still counts. In what follows this prescription is called the \emph{table rule}.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_tafel_En.pdf}
+
+\small The worked example. A closes first and shows $+$, so only the framed row still counts. B's ridge stands still. B's ball lay to the left of it before (circle) and now lies to the right of it (dot).
+\end{minipage}
+\end{center}
+
+\textbf{An example.} The table in the figure has the cells $40$, $10$, $5$ and $45\,\%$. In a particular run let the device at A have the inner shares $0.3$ for $+$ and $0.7$ for $-$, and the device at B, the other way round, $0.7$ and $0.3$. A closes first. The row sums are $50$ and $50\,\%$, so the quotients are $0.3/0.5=0.6$ and $0.7/0.5=1.4$. The smaller one wins, A shows $+$. Now only the upper row counts, $40$ to $10$, scaled up $0.8$ and $0.2$. At B the quotients are $0.7/0.8=0.875$ and $0.3/0.2=1.5$. B shows $+$ as well.
+
+In the picture with the ridge it is the same run. At A the ball lies at $0$ and the ridge at $-0.4$, so it rolls to the right. At B the ridge lies at $+0.4$. Before A closes, B's ball lies at $-0.1$ and would roll to the left. After A's closing it lies at $+0.6$ and rolls to the right.
+
+\textbf{The frequencies.} If every position of each device occurs equally often and the two devices have no connection with each other, A shows $+$ in half of all runs, and in four fifths of these B shows $+$ too. That is $0.5\cdot0.8=40\,\%$, the first cell of the table. The three other cells work out in the same way, and this holds in general:
+\begin{quote}\begin{minipage}{\linewidth}
+\textbf{Theorem 2} \BM. Any number of particles with any number of outcomes close one after the other, each with its own device and in the part of the table that still counts after the earlier closings. If the positions of the devices are evenly distributed and independent of each other, every combination of outcomes occurs exactly as often as its cell in the table says, no matter in what order. These are all the frequencies of quantum mechanics.
+\end{minipage}\end{quote}
+The reason is a cancellation. If $p(k_1,\dots,k_m)$ is the share that belongs to the first $m$ outcomes together, then
+\begin{equation}
+p(k_1)\cdot\frac{p(k_1,k_2)}{p(k_1)}\cdot\frac{p(k_1,k_2,k_3)}{p(k_1,k_2)}\cdots=p(k_1,k_2,\dots,k_n) . \label{eq:426kette}
+\end{equation}
+Each factor on the left is the frequency with which a particle hits its outcome in the row that still counts. In the product everything cancels except the one cell.
+
+\textbf{What A brings about at B.} In the example, A's closing changed the outcome at B. There this happens in $35\,\%$ of all runs. In general, for two outcomes at B, it is half the sum of the distances $|p_{ij}-p^A_i\,p^B_j|$ between the table and the product of its row and column sums. With two separate devices that are independent of each other it cannot be less \BM. If the particles are not entangled, the table is this product, and A brings about nothing at B.
+
+\textbf{What is postulated here.} That the first closing fixes the row does not follow from the frequencies. One could also imagine that after A's closing B's ball already lies in one of the two valleys, in one or the other depending on A's ridge and in the right proportion. The frequencies would be the same, but in the single run the outcome would often be a different one \BM. The row is the simpler assumption \SetzM. At the same place quantum mechanics postulates the reduction of the state \EM.
+
+\textbf{A measure of the connection.} How firmly the outcomes hang together is measured as follows. A measures in one of two directions $a$ or $a'$, B in one of two directions $b$ or $b'$. $E(a,b)$ is the share of the runs with equal outcomes minus the share with different ones. From this one forms
+\begin{equation}
+S=E(a,b)-E(a,b')+E(a',b)+E(a',b') . \label{eq:426S}
+\end{equation}
+If each particle carried its answers with it, four numbers $A$, $A'$, $B$, $B'$ would be settled in every run, each $+1$ or $-1$. Then $A(B-B')+A'(B+B')$ is always $+2$ or $-2$, because one of the two brackets is zero. So $S$ would be at most~$2$ \BM. This is Bell's theorem in its simplest form. The tables of quantum mechanics give up to $2\sqrt2=2.83$ \EM, and up to~$4$ would be conceivable. The table rule exceeds the~$2$ because it is not local: what counts for B depends on what was measured at A and what came out there (Doc.~401).
+
+\section{What Cannot Be Noticed at the Second Particle}
+
+At B one sees only B's own outcomes. If one could tell from their frequency whether a measurement has already been made at A, or in which direction, a message could be sent in this way. This is what is called a \emph{signal} here.
+
+When there is no signal is shown by a column of the table. In the example B's share for $+$ is $40+5=45\,\%$, one piece from each row. If A has not measured, B's device decides on the $45\,\%$ in one go. If A has measured, it decides on each piece separately. For B to notice no difference, the frequencies of the pieces must add up to the frequency of the whole. The shares do so by themselves. Frequencies do so for every table only if they are equal to the shares.
+
+\begin{quote}\begin{minipage}{\linewidth}
+\textbf{Theorem 3 (main theorem)} \BM. Let rule~\eqref{eq:426regel} and the fixing of the row hold \mbox{\SetzM}, and let the devices know nothing about the state of the pair \mbox{\SetzM}. Then two statements are equivalent:
+
+\smallskip (N) At the second particle it cannot be noticed, for any state, whether the first has already been measured.
+
+\smallskip (G) The positions of the two devices are evenly distributed and independent of each other.
+
+\smallskip If one of them holds, all the frequencies of quantum mechanics result, for any number of outcomes and of particles.
+\end{minipage}\end{quote}
+The theorem says more than that the frequencies are right. It fixes the positions of the devices themselves. The proof is in the appendix.
+
+\textbf{The devices must also be independent.} If the ridge lay at the same place in both devices in every run, each would be evenly distributed on its own, and there would still be a signal. In the example B would show $+$ in $50\,\%$ of the runs after A's measurement instead of $45\,\%$ \BM.
+
+\textbf{Neither adjustable nor readable.} If (N) holds, nobody can adjust or read the position of a ridge \BM. Suppose that at B one could pick out the runs in which the ridge lies far to the right, above $+\frac12$. In this selection the positions would no longer be evenly distributed, and by the main theorem there would be a signal in it. For a fully entangled pair it would be large: in this selection B would show $+$ in half of the runs if A measures in the same direction, and never if A measures at right angles to it. There would likewise be a signal if A could adjust or read its ridge before the measurement, because A could then choose its result.
+
+\textbf{The fully entangled pair is not enough as a test.} The main theorem requires (N) for all states. The best known one is the fully entangled pair, in which each particle on its own shows half and half in every direction. This state alone is not sufficient. Imagine that B's ridge lay almost exactly in the middle in every run, irregularly one thousandth to the left or to the right of it. With this pair B then notices nothing at any angle. The table is wrong all the same: $S$ would rise to~$4$ \BM.
+
+A partially entangled pair exposes the same device. If along one axis the pair shows $+{+}$ in $75\,\%$ and $-{-}$ in $25\,\%$ of the runs, and B measures at right angles to this axis, then B with such a ridge simply copies what A shows. If A turns its direction, B's frequency moves back and forth between $75$ and $25\,\%$ \BM. A single pair of this kind is even enough:
+\begin{quote}
+\textbf{Theorem 4} \BM. Along one axis both particles together show $+$ in the share $(1+s)/2$ and otherwise together $-$, with $0<s<1$; the state is $\sqrt{(1+s)/2}\,|{+}{+}\rangle+\sqrt{(1-s)/2}\,|{-}{-}\rangle$. Measurements are made in all directions of a plane through this axis, and the distribution of the positions does not depend on the directions. If B's frequencies never reveal in which direction A measures, then B's ridge is evenly distributed, and all frequencies of this pair are those of quantum mechanics. A's ridge is tested along with it for positions between $-s$ and $+s$.
+\end{quote}
+Experiments with partially entangled pairs therefore say more about the devices than those with fully entangled ones.
+
+\textbf{What remains postulated.} The main theorem exchanges one statement for another; it does away with neither. One of them is postulated \SetzM. One can postulate (G), that is, evenly distributed and independent positions, or (N), that nothing can ever be noticed at the second particle. What speaks for (N) is the closed space. It singles out a frame of reference, but no local measurement finds it (Doc.~312). If this is to hold for the outcomes of entangled particles as well, they must not reveal who measured first.
+
+Without the fixing of the row (N) would be empty: each particle would decide for itself, B would notice nothing for any distribution, and $S$ would never get above~$2$ \BM.
+
+\textbf{What of this is known.} That without signals the frequency must equal the share is known in other versions \QM. In 2002 Valentini showed for deterministic theories with hidden quantities that other distributions in general give signals \cite{Valentini}. Torres Alegre derives the equality for general theories in a preprint \cite{Torres}. The statement about the positions of the devices themselves, their independence, Theorem~4 and the bound in Theorem~7 are not found in the papers that were read.
+
+\section{Who Comes First}
+
+The frequencies do not show who closes first (Theorem~2). The single run depends on it. In the example let the positions of the devices be the same, but let B close first. B's column sums are $45$ and $55\,\%$, the quotients $0.7/0.45=1.56$ and $0.3/0.55=0.55$. So B shows $-$, and the right column counts, $10$ to $45$, scaled up $0.18$ and $0.82$. At A the quotients are $0.3/0.18=1.65$ and $0.7/0.82=0.86$. A shows $-$ as well. The same devices in the same positions thus show $+{+}$ if A comes first and $-{-}$ if B comes first \BM.
+
+In the example the outcome depends on the order in $45\,\%$ of the runs. For a fully entangled pair whose measuring directions are turned against each other by the angle $\theta$ the share is $|\cos\theta|-\frac12\cos^2\theta$: half of the runs for equal directions, $45.7\,\%$ at $45^\circ$ and none at $90^\circ$ \BM.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/426_reihenfolge_En.pdf}
+
+\small All runs of the example at a glance. Every point is a run. The horizontal axis shows which share the device at A has inside for $+$, the vertical axis the same for B. The first sign in a region is the outcome at A, the second the one at B. The areas are equally large on the left and on the right, but they lie in different places. The orange dot is the run from the text.
+\end{minipage}
+\end{center}
+
+\textbf{At the same time does not work.} One might want to avoid the order by letting both devices decide at the same time.
+\begin{quote}
+\textbf{Theorem 5} \BM. If two devices with inner shares $q_i$ and $q'_j$ of their own decide at the same time, so that the cell with the smallest $q_iq'_j/p_{ij}$ occurs, there is no distribution of their positions for which every table comes out right.
+\end{quote}
+With evenly distributed, independent positions the fully entangled pair would give $S=4\sqrt2-2=3.66$ \BM; the measured value is $2.83$ \cite{Poh} \QM. If the two devices together had only one single inner state, it would work without an order \cite{Kadri} \QM. But then, even for particles that are not entangled, A's outcome would depend in some of the runs on the direction in which B measures \BM.
+
+\textbf{The order is not a matter of the clock.} If two closings are far apart in space and close together in time, then according to the theory of relativity one of them is earlier in one frame of reference and the other in another \EM. If in every frame the order of that frame held, and if the outcomes were nevertheless the same everywhere, A could depend only on its own direction and B only on its own. Then $S$ would again be at most~$2$ \cite{Gisin} \BM. So it must be settled for everyone together who comes first.
+
+\textbf{Closed space has a continuous time.} Imagine clocks all the way around a closed space, each set by the one before. In the frame at rest the last clock agrees with the first after one circuit. In every uniformly moving frame it does not. There the time $t'=\gamma\,(t-v\cdot x/c^2)$ jumps on a circuit $\ell$ by $\gamma\,v\cdot\ell/c^2$, and for every velocity $v$ except zero there is a circuit for which this is not zero \BM. Among these frames there is thus exactly one with a continuous time. It is the rest frame of the carrier from Doc.~312. The postulate is: the closings follow one another in its time \SetzM. The rule needs no new quantity for this.
+
+This order cannot be read off, because the frequencies are the same in both cases \BM. It is the price for every single run having a fixed outcome. Whoever asks only about frequencies does not need it.
+
+\section{Travel Time}
+
+No distance appears in the table rule. According to it, then, the connection has no travel time. One can still ask what would happen if the information about which row counts reached the other particle only after a while. The answer depends on the speed.
+
+\textbf{At the speed of light.} The two measurements can be made so shortly after one another that light could not get from one device to the other in time. Each would then decide for itself, and $S$ would stay at~$2$ or below. In such experiments this limit has been exceeded \cite{Bierhorst} \QM. So it does not work at the speed of light \XM.
+
+\textbf{At the speed of light with an addition.} Doc.~147 considers the approach that over the distance $d$ the correlation travels with $c$ and needs a further $\xi\,d/c$, with $\xi=\frac4{30000}$. This is even a little slower than light, $c/(1+\xi)=0.99987\,c$. It would be a local process, and the same holds as before \XM. Doc.~147 is therefore right not to list this delay as a prediction.
+
+\textbf{With the addition as the whole travel time.} If $\xi\,d/c$ is read as the whole travel time, it is something else. The connection would then run with $c/\xi=7500\,c$, far faster than light. That is not a local process. For such influences experiments have found lower limits of about $10^4\,c$. They hold for a distinguished frame of reference in which the Earth moves with at most $10^{-3}\,c$ (Doc.~131, A284) \QM. The value $7500\,c$ lies below this and is thus excluded \XM.
+
+\textbf{Faster, but finite.} At any finite speed there remains a short time window in which two particles decide without each other. With three this shows. Let three particles be entangled in such a way that along one axis all of them always show the same. A and B close within the window, each for itself. C measures at right angles to the axis and afterwards reads the row that belongs to both. If A and B both measure $15^\circ$ away from the axis, C shows $+$ in $26\,\%$ of the runs. If A turns to $165^\circ$, it is $74\,\%$. Without a travel time it would always be $50\,\%$ \BM. C would thus reveal what A has set, and it would do so before light from A arrives there.
+
+This calculation holds for the table rule if nothing else about it is changed. In general, Bancal and co-workers have shown this: if the influence runs with any finite speed in a distinguished frame of reference, and if the values of quantum mechanics result as soon as it has connected all particles, then signals can be sent with four particles \cite{Bancal} \QM.
+
+\textbf{What follows from this.} A signal would not yet be a refutation, because that there is none is postulated here. All that follows is this: if exactly nothing is to be noticed at the second particle \SetzM, the connection must not have a travel time, not even the smallest one \XM. In this sense Doc.~055 has been corrected. It spoke of a delay of the correlation by at most $5\cdot10^{-47}\,$s; all that can be meant is the different clock rate of the two particles \SM.
+
+\section{\texorpdfstring{Why It Ends at $2\sqrt2$}{Why It Ends at 2 Root 2}}
+
+For $S$ every value up to~$4$ would be conceivable. In quantum mechanics it ends at $2\sqrt2=2.82843$, and the measured value is $2.82759\pm0.00051$ \cite{Poh} \QM. The table rule allows one to say what this is due to.
+
+The states of a particle with two outcomes form a sphere (Doc.~230). It is called the \emph{state sphere} here and has nothing to do with the ball on the slope. Every measuring direction is an axis through its centre. The position $z$ is the height of the state along this axis.
+\begin{quote}
+\textbf{Theorem 6} \BM. Let the table rule hold, and let B's ridge be evenly distributed and independent of A's device. If after the first closing the second particle is again a point of the state sphere, on it or inside it, and if this point does not depend on the direction in which B is going to measure, then $|S|\le2\sqrt2$.
+\end{quote}
+The proof is short. If the second particle lies at the point $r$, then B in the direction $b$ shows on average just the height $b\cdot r$, because the ridge is evenly distributed. If A's outcome is included and the average is taken, this becomes $E(a,b)=b\cdot v$ with an arrow $v$ that depends only on $a$ and has at most length~$1$. To the direction $a'$ belongs a second arrow $v'$ of this kind. Hence
+\begin{equation}
+S=b\cdot(v+v')+b'\cdot(v'-v)\ \le\ |v+v'|+|v-v'| . \label{eq:426tsir}
+\end{equation}
+On the right stand the two diagonals of a parallelogram with the sides $v$ and $v'$. Their squares together give $2\,(|v|^2+|v'|^2)$, so at most~$4$. Two lengths whose squares together give at most~$4$ are together at most $2\sqrt2$. This is reached when $v$ and $v'$ have length~$1$ and stand at right angles to each other.
+
+For the fully entangled pair even the whole curve follows. If the pair prefers no direction and both particles always show opposite outcomes in the same direction, the second lies exactly opposite after A's closing, and $E(a,b)=-\cos\theta$ with the angle $\theta$ between $a$ and $b$ \BM.
+
+\textbf{How far this carries.} What is assumed is the round state sphere. It already is the state space of a single particle with two outcomes in quantum mechanics. That this space together with (N) fixes the limit is known in essence \cite{Barnum} \QM. If the state space had corners, for instance if it were a square, the same rule would give values up to~$4$ \BM. The carrier $T^4$ does not appear in the proof. Why the connection on $T^4$ leads to just the round sphere is open \SM\ (Doc.~397). The small remainder of order $\xi$ by which, according to Doc.~147, $S$ stays below $2\sqrt2$ sits in the table and not in the devices \SM. It changes nothing in the theorems here.
+
+\section{A Possible Process}
+
+So far it has been said how the positions of the devices must be distributed, but not what distributes them in this way. One possible process is noise. It is a reading and not a derivation \SM, because it needs conditions that have not been proved.
+
+For every outcome a device has a place where it can show it, a pointer. At each pointer let there be a field made of many waves, and let the number $\phi_i$ be the sum of these waves at pointer~$i$. Nobody knows their phases. If there are very many waves, equally strong at every pointer and independent from pointer to pointer, the shares $q_i$ are evenly distributed, up to a remainder that vanishes with the number of waves \BM. For two outcomes and $M$ equally strong waves, an outcome with the share $p$ occurs too often, to leading order, by
+\begin{equation}
+\frac{p\,(1-p)\,(1-2p)}{2M}\ \le\ \frac{0.048}{M} .\qquad\BM \label{eq:426rest}
+\end{equation}
+Rule~\eqref{eq:426regel} would thus get a vivid content: in every run the pointer that responds would be the one at which the particle is strongest in relation to the noise.
+
+For this to be the real process, several things would have to be true that are not derived here. There must be very many waves, and none may keep a fixed part of the whole. The pointers must be so far apart that the noise at one is no longer connected with that at the other, within one device and between the two devices. Three further conditions weigh more heavily.
+
+The noise must be equally strong at every pointer. In the empty, flat carrier it is, because a plane wave is equally strong everywhere \BM. In matter the field strength depends on the refractive index and is not the same everywhere \EM. A difference of only $10\,\%$ between the two pointers would give a signal of about $0.05$ for the fully entangled pair \BM.
+
+The ridge must stand still as long as the ball is rolling. If it changes quickly in the meantime, it averages out, and the larger share always wins \BM. Thermal noise at room temperature changes after about $25\,$fs, much faster than a real measuring device responds. With the Planck time, which Doc.~131 names for the process, the ridge would stand still \SM.
+
+Finally, nobody may be able to adjust the noise or read it. In principle, however, a field can be added at a pointer. If A added a field as strong as the noise at one pointer, B's frequency for the fully entangled pair would rise from $50$ to $70\,\%$ in the same measuring direction \BM. That would be a signal.
+
+The small closure defect of the carrier, by which $\frac1{75}$ is missing on every circuit (Doc.~408), is not sufficient by itself \BM. If all waves run around in the same direction, it does not change the shares at all. If some run around in the opposite direction, the shares change from circuit to circuit, but at most $75$ different positions occur. For some shares the frequency is then off by at least $\frac1{150}$.
+
+\section{What Can Be Measured}
+
+Whether the positions are exactly evenly distributed shows in signals. How exactly, the following theorem says.
+\begin{quote}
+\textbf{Theorem 7} \BM. Let both measurements have two outcomes each, let the positions of the devices not depend on whether a measurement is made at the other end, and let the largest signal over all states be $\varepsilon$. Then the frequency of an outcome deviates from $|\psi|^2$ by at most $4\varepsilon$, and the frequency of a pair of outcomes from the table by at most $5\varepsilon$.
+\end{quote}
+Conversely, even a small preference gives itself away. Suppose the frequency of the positions rises evenly from one valley to the other, and the ridge lies on average at $\bar\lambda$ instead of at zero. For the fully entangled pair this gives a signal of $1.5\,|\bar\lambda|$ if it is A's device and of $0.75\,|\bar\lambda|$ if it is B's device \BM. Deviation and signal thus have the same order of magnitude.
+
+Such signals have been looked for. In an experiment at NIST, particles of light were measured in the state $0.982\,|HH\rangle+0.191\,|VV\rangle$, that is, with $s=0.93$, the kind of pair that tests the devices according to Theorem~4. Twenty tests for signals found nothing. Their p-values lie between $0.07$ and $0.97$; a signal would have shown in values close to zero \cite{Bierhorst} \QM. From an earlier experiment there Kadri, in a preprint, has calculated limits for a noise with a fixed preference \cite{Kadri} \QM. In the model used there its share, in the median over many directions, could be at most $5$ to $7\,\%$, and the noise of successive runs could be correlated by at most $12\,\%$. That model has one joint inner state instead of two devices, so for the case here the numbers only give the order of magnitude.
+
+That the closings come one after the other also has a measurable side. If both balls rolled at the same time, the simplest equation for this would give $S=2.6$ \KM\ (appendix). The measured value lies so close to $2\sqrt2$ that at most about $1\,\%$ of the pairs may overlap. This number depends on the chosen equation \SM.
+
+What cannot be measured is who came first. The rule does not differ from quantum mechanics in any frequency, as long as the positions are evenly distributed and independent.
+
+\section{Unit Check}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$p_i$, $q_i$, $p_{ij}$, $z=2p_1-1$, $\lambda=2q_1-1$ & $1$ & pure numbers \\
+$\dot z=k\,(z-\lambda)(1-z^2)$, $\dot x=k\,(z_A-\lambda_A)$ & $k$: $E$ & $k$: $1/\text{s}$ \\
+$E(a,b)$, $S$, $b\cdot r$, $P(C{=}+)$, $\varepsilon$, $\bar\lambda$ & $1$ & pure numbers \\
+$|\cos\theta|-\frac12\cos^2\theta$ & $1$ & pure angle \\
+$\gamma\,(t-v\cdot x/c^2)$, $\gamma\,v\cdot\ell/c^2$ & $E^{-1}$ & $(\text{m}/\text{s})\,\text{m}/(\text{m}^2/\text{s}^2)=\text{s}$ \\
+$d/c+\xi\,d/c$ & $E^{-1}$ & $\text{m}/(\text{m}/\text{s})=\text{s}$ \\
+$c/(1+\xi)$, $c/\xi$ & $1$ & $\text{m}/\text{s}$ \\
+phase of a wave, $\kappa\cdot x$ & $E\cdot E^{-1}=1$ & $\text{m}^{-1}\cdot\text{m}=1$ \\
+$p(1-p)(1-2p)/(2M)$ & $1$ & pure numbers \\
+time after which thermal noise changes, $\hbar/(k_BT)$ & $1/T$: $E^{-1}$ & $\text{J\,s}/\text{J}=\text{s}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows check out. At $300\,$K, $\hbar/(k_BT)=25\,$fs.
+
+\section{Result}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Question & Answer & Status \\
+\midrule
+When does $|\psi|^2$ result? & exactly when the inner shares of the device are evenly distributed, for any number of outcomes & \BM, rule \SetzM \\
+Is a preference that changes irregularly enough? & no, every position must occur equally often & \BM \\
+How are entangled particles connected? & through a common table; each has its own device, the first closing fixes the row & \SetzM \\
+Which frequencies does this give? & all those of quantum mechanics, for any number of particles and in any order & \BM \\
+What does this depend on? & it is equivalent to nothing ever being noticed at the second particle; one of the two statements is postulated & \BM; one \SetzM \\
+Which pair tests the devices? & not the fully entangled one, but every partially entangled one & \BM \\
+Does it matter who comes first? & not for the frequencies, but for the single run; what counts is the continuous time of closed space, and it cannot be read off & \BM; time \SetzM \\
+Does the connection have a travel time? & none according to the table rule; with $c$ one would have $S\le2$, faster there would be signals & with $c$ \XM; faster \XM, if (N) holds exactly \SetzM \\
+Why does $S$ end at $2\sqrt2$? & because the second particle is again a point of the state sphere & \BM; origin of the sphere \SM \\
+What distributes the positions evenly? & perhaps noise at the pointers & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What Remains Open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The process that distributes the positions of the devices evenly. For the noise at the pointers it has not been derived that it is equally strong everywhere in matter too, that the ridge stands still while the ball rolls and that nobody can adjust or read it \SM.
+\item Why the connection on $T^4$ leads to the round state sphere and to these tables \SM\ (Doc.~397).
+\item Postulated and not derived are rule~\eqref{eq:426regel}, the fixing of the row, one of the two statements (N) and (G), and the time in which the closings follow one another \SetzM.
+\item How long a closing takes and what happens when two of them overlap \SM.
+\end{itemize}
+
+\section*{Appendix: The Proofs}
+\addcontentsline{toc}{section}{Appendix: The Proofs}
+
+\textbf{On Theorem 1.} Let there be $n\ge2$ outcomes. Let $e_j$ be the division that lies entirely on outcome $j$. All divisions of the one form the body with the corners $e_1,\dots,e_n$, for $n=3$ a triangle.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Even is sufficient.} Let outcome $i$ have the smallest quotient, $t=q_i/p_i$. Then
+\begin{equation}
+q=t\,p+\sum_{j\ne i}(q_j-t\,p_j)\,e_j .
+\end{equation}
+No coefficient is negative, and together they are~$1$. So $q$ lies in the partial body in which the corner $e_i$ is replaced by $p$. Conversely every point of this partial body has its smallest quotient at~$i$. Its volume is $p_i$ times the whole, because this is the determinant in which the column $e_i$ is replaced by $p$. If the $q$ are evenly distributed, outcome $i$ thus occurs in the share~$p_i$. Ties lie on the boundaries and have the share zero.
+\item \emph{Even is necessary.} It is enough to demand the right frequency for a single outcome, say for $n$, but for all $p$. Outcome $n$ wins if $q_j/q_n\ge a_j=p_j/p_n$ for all $j<n$. What is demanded for this is the share $p_n=1/(1+a_1+\dots+a_{n-1})$, and the $a_j$ may be any positive numbers. These shares for all $a_j$ are the joint distribution function of the quotients $q_j/q_n$ and thereby fix the distribution of $q$. Because they are continuous, ties have the share zero. By step~1 the even distribution has the same shares, so it is the one. \hfill$\square$
+\end{enumerate}
+For the example with fixed phases one puts $\phi_i=\sqrt{q_i}$. The shares are evenly distributed, but the mean value of $\phi_1\phi_2$ is $\pi/8=0.39$ instead of zero; so the device has a preferred direction inside.
+
+\textbf{On Theorem 2.} In step $m$ the outcome $j$ with the smallest $q^{(m)}_j/p(k_1,\dots,k_{m-1},j)$ wins. The numerator is the device of its own, the denominator the common table. Scaling up the row changes all quotients by the same factor and hence does not change which is smallest. Because the devices are independent, the positions of the $m$-th device are evenly distributed also in the selection of the runs with the outcomes $k_1,\dots,k_{m-1}$. By Theorem~1, $j$ occurs in it in the share $p(k_1,\dots,k_{m-1},j)/p(k_1,\dots,k_{m-1})$, and~\eqref{eq:426kette} gives the cell. The table itself does not depend on the order. \hfill$\square$
+
+\textbf{What A at least brings about at B.} Let $B_0$ be the outcome that B's device would have shown with the column sums, and $B$ the actual one. $(A,B)$ follows the table $p_{ij}$. $(A,B_0)$ follows the product $p^A_ip^B_j$, because the devices are independent. Two quantities with different distributions must differ at least in half the sum of the distances, here in $\frac12\sum_{ij}|p_{ij}-p^A_ip^B_j|$ of the runs. If B has two outcomes, exactly the range between the thresholds $p^B_1$ and $p_{i1}/p^A_i$ is affected in row $i$, and the sum over the rows gives just this value. \hfill$\square$
+
+\textbf{On Theorem 3.} Let the measuring directions be fixed. A has at least two outcomes $i$, B at least two outcomes $j$. Every state of the pair can be written as $\sum_i\sqrt{p_i}\,|a_i\rangle|\beta_i\rangle$. The table is then $p_{ij}=p_i\,r^{(i)}_j$ with $r^{(i)}_j=|\langle b_j|\beta_i\rangle|^2$, and the shares $p$ and every single row $r^{(i)}$ can be chosen freely. Let $K_{ij}(p;r)$ be the share of the runs in which outcome $i$ wins at A with the shares $p$ and outcome $j$ at B with the shares $r$. Let $G_j(r)$ be the share with which $j$ wins if A does not measure. Because the devices do not know the state, $K$ and $G$ depend only on the numbers given. (N) reads
+\begin{equation}
+\sum_iK_{ij}(p;r^{(i)})=G_j\Bigl(\sum_ip_i\,r^{(i)}\Bigr) . \label{eq:426N}
+\end{equation}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Only the own share counts.} Choose all rows except $m$ such that they have zero at $j$. On the left only $K_{mj}(p;r^{(m)})$ remains. If row $m$ has its entire share at $j$, this is the frequency with which outcome $m$ occurs at A. On the right stands $G_j$ for a division with the entry $p_m$ at place $j$, and the rest $1-p_m$ can be put on the other columns in any way without changing anything on the left. So $G_j$ depends only on its own entry. The left-hand side does not contain $j$, and the right-hand side contains $m$ only through $p_m$. Hence it is the same function $g$ for all $m$ and $j$, and for an arbitrary row $r$ we have $K_{mj}(p;r)=g(p_mr_j)$.
+\item \emph{Frequency equals share.} Inserted into~\eqref{eq:426N} with two rows, this gives $g(x)+g(y)=g(x+y)$ for all $x,y\ge0$ with $x+y\le1$. Moreover $0\le g\le1$ and $g(1)=1$. Such a function increases, and for fractions $x=k/n$ it has the value $k/n$. So $g(x)=x$ everywhere. Continuity need not be assumed for this.
+\item \emph{The positions.} Hence $K_{ij}(p;r)=p_i\,r_j$ for all $p$ and $r$. As in Theorem~1, step~2, for the last outcome on each side these are the shares in which all quotients $q_k/q_n$ and $q'_l/q'_{n'}$ lie above arbitrary bounds. They fix the joint distribution of the positions $q$ at A and $q'$ at B. Evenly distributed and independent positions have the same shares, so they are the ones. From $G_j(r)=r_j$ it follows with Theorem~1 that B's positions are evenly distributed also when A does not measure. This is (G).
+\item \emph{Conversely.} If (G) holds, then $K_{ij}(p;r)=p_ir_j$ by Theorem~2 and $G_j(r)=r_j$ by Theorem~1. Thus~\eqref{eq:426N} is satisfied.
+\item \emph{More particles.} (N) then means that at the next particle it can never be noticed whether the earlier ones have been measured. The earlier ones together count as one particle whose outcome $i=(k_1,\dots,k_m)$ is composite. Steps 1 and~2 remain valid and give, for every composite outcome, a frequency equal to the share, that is, all the frequencies of quantum mechanics. From tables that are a product one reads off, as in step~3, that all devices are jointly independent and evenly distributed. Independence only in pairs is not enough. \hfill$\square$
+\end{enumerate}
+
+\textbf{On Theorem 4.} Let the plane be the one in which all states can be written with real numbers. Angles are counted from the axis of the pair. A measures at the angle $\alpha$, B at $\beta$, and let $w=\sqrt{1-s^2}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{The chord.} At A the ball lies at $z_A=s\cos\alpha$. If A shows $\pm$, the second particle lies at the point
+\begin{equation}
+r_\pm=\frac{(\pm w\sin\alpha,\ s\pm\cos\alpha)}{1\pm s\cos\alpha}
+\end{equation}
+on the unit circle; the second coordinate points along the axis. Let $\gamma_\pm$ be its angles; B's position is then $\cos(\beta-\gamma_\pm)$. Averaged with the weights $(1\pm z_A)/2$, the two points always give $(0,s)$. So they are the ends of a chord through this fixed point, and as $\alpha$ changes, the chord turns through all directions. With $\sigma=(\gamma_++\gamma_-)/2$ and $\delta=(\gamma_+-\gamma_-)/2$ we have
+\begin{equation}
+\cos\delta=s\cos\sigma,\qquad z_A=-\,s\,\frac{\sin\sigma}{\sin\delta} . \label{eq:426sehne}
+\end{equation}
+\item \emph{The condition.} Let $g(\vartheta)$ be the share of the runs with $\lambda_B<\cos\vartheta$ and $h(\vartheta)$ the share of the runs with $\lambda_A<z_A$ and $\lambda_B<\cos\vartheta$. Both are even in $\vartheta$. B's frequency for $+$ is
+\begin{equation}
+F(\beta)=h(\beta-\gamma_+)+(g-h)(\beta-\gamma_-) ,
+\end{equation}
+and it is to be the same function of $\beta$ for every chord. For the chord along the axis $F$ is even, hence always. Let $f_n$, $g_n$, $h_n$ be the parts of $\cos n\vartheta$ in $F$, $g$ and $h$. Comparison gives
+\begin{equation}
+f_n\cos n\sigma=g_n\cos n\delta,\qquad f_n\sin n\sigma=(g_n-2h_n)\sin n\delta . \label{eq:426fourier}
+\end{equation}
+\item \emph{Only $n\le1$ remains.} $\cos nx$ is a polynomial $T_n$ in $\cos x$ (Chebyshev). With $c=\cos\sigma$ and~\eqref{eq:426sehne} the first equation reads $f_nT_n(c)=g_nT_n(sc)$ for all $c$. At $c=1$ we have $f_n=g_nT_n(s)$, so
+\begin{equation}
+g_n\,\bigl[T_n(sc)-T_n(s)\,T_n(c)\bigr]=0 .
+\end{equation}
+For $n\ge2$ the comparison of the terms with $c^n$ and $c^{n-2}$ demands $T_n(s)=s^n$ and at the same time $T_n(s)=s^{n-2}$. For $0<s<1$ this is impossible. So $g_n=0$ for $n\ge2$, and between the poles the share of the runs with $\lambda_B<y$ is a straight line in~$y$.
+\item \emph{No accumulation at the poles.} If B's ridge lay exactly at $+1$ or $-1$ in some of the runs, this would show when B measures exactly along $r_+$ or $r_-$ or opposite to them. There B's outcome is certain after A's closing, because an outcome with the share zero never occurs. In the neighbouring directions this part would be missing. $F$ would then differ between chords at the same $\beta$. So the straight line runs from $0$ at $y=-1$ to $1$ at $y=1$: B's ridge is evenly distributed, and $g_0=g_1=\frac12$.
+\item \emph{The joint distribution.} From~\eqref{eq:426fourier} it follows that $h_n=0$ for $n\ge2$, except at countably many angles, and with $f_1=s/2$ and~\eqref{eq:426sehne} we have $h_1=(1+z_A)/4$. Without accumulation at the poles $h_0=h_1$. The share of the runs with $\lambda_A<x$ and $\lambda_B<y$ is thus $(1+x)(1+y)/4$ for every $x=z_A$ between $-s$ and $s$. The excepted angles drop out, because the share can only increase with $x$. These are independent, evenly distributed positions, as far as this pair tests them. \hfill$\square$
+\end{enumerate}
+For the fully entangled pair $s=0$. Then the bracket in step~3 is zero for every odd $n$, and these parts remain free. Hence the counterexample with $S=4$.
+
+\textbf{On the order for the fully entangled pair.} Let the pair always show opposite outcomes in the same direction, and let $c=\cos\theta>0$. At A and at B the ball lies at $0$ before the measurement and at $-c$ or $+c$ after the closing of the other. If A comes first, A shows the outcome $+$ exactly for $\lambda_A<0$, and B then $+$ for $\lambda_B<-c$. If A shows $-$, B shows $+$ for $\lambda_B<c$. If B comes first, the roles are exchanged. If $\lambda_A$ and $\lambda_B$ have different signs, the same comes out in both cases. If they have the same sign, this is so only if both are larger than $c$ in absolute value, which is the share $(1-c)^2$ of these runs. So $\frac12\bigl(1-(1-c)^2\bigr)=c-\frac12c^2$ of all runs are different. For $c<0$ it works in the same way with $|c|$. \hfill$\square$
+
+\textbf{On Theorem 5.} The products $Q_{ij}=q_iq'_j$ are together~$1$, so they are themselves inner shares for all cells. For fixed directions every table occurs for a suitable state. If every cell is to have the share $p_{ij}$ for every table, then by Theorem~1 the $Q_{ij}$ must be evenly distributed over all divisions of the one into that many cells. Then $Q_{11}Q_{22}/(Q_{12}Q_{21})$ takes all positive values. For a product it is always~$1$. \hfill$\square$
+
+With one single inner state for both devices the $Q_{ij}$ are free, and Theorem~1 gives the right shares for every table. The coupling of particles that are not entangled can be seen as follows: if the outcome $+$ is certain at B, the comparison of $Q_{++}$ with $Q_{-+}$ decides at A. If B measures at right angles to this, all four $Q_{ij}$ decide. For some of the positions a different outcome then results.
+
+\textbf{Three particles with a travel time.} The state is $(|{+}{+}{+}\rangle+|{-}{-}{-}\rangle)/\sqrt2$. A and B measure at the angles $\alpha$ and $\beta$ to the axis, C at right angles to it in the same plane. With $\mu=\cos\alpha\cos\beta$ and $\nu=\sin\alpha\sin\beta$ the cell of the table for the outcomes $A,B,C=\pm1$ is $\frac18(1+AB\mu+ABC\nu)$. If A and B decide without each other, every pair $(A,B)$ occurs in a quarter of the runs. If C then reads the row, it shows $+$ in the share $\frac12+\frac12AB\nu/(1+AB\mu)$. On average this is
+\begin{equation}
+P(C=+)=\frac12-\frac12\,\frac{\mu\,\nu}{1-\mu^2} ,
+\end{equation}
+that is $0.259$ for $\alpha=\beta=15^\circ$ and $0.741$ for $\alpha=165^\circ$, $\beta=15^\circ$. \hfill$\square$
+
+\textbf{On Theorem 6.} Let A close first and show $A=\pm1$ in the share $p_A$. The second particle then lies at $r_A$, and both depend only on $a$. So $E(a,b)=\sum_Ap_A\,A\,(b\cdot r_A)=b\cdot v$ with $v=\sum_Ap_A\,A\,r_A$ and $|v|\le1$. The rest is in the text. If B closes first, the roles are exchanged. For the fully entangled pair a rotation about $a$ changes nothing, so $r_A$ lies on the axis $a$. If B always shows the opposite in the same direction, then $a\cdot r_A=-A$, hence $r_A=-A\,a$ and $E(a,b)=-a\cdot b$. \hfill$\square$
+
+\textbf{On the noise.} Let the wave $k$ have the strength $a_k$, the wave vector $\kappa_k$ and the phase $\alpha_k$, with $\sum_ka_k^2=1$. At the pointer $x_i$ we then have $\phi_i=\sum_ka_k\,e^{i(\kappa_k\cdot x_i+\alpha_k)}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item If the phases are independent and evenly distributed, the mean value of $\exp(i\,\mathrm{Re}\sum_it_i^*\phi_i)$ for arbitrary numbers $t_i$ equals $\prod_kJ_0(a_k|\sum_it_i^*e^{i\kappa_k\cdot x_i}|)$, where $J_0$ is the Bessel function. From $\ln J_0(x)=-x^2/4+O(x^4)$ it follows that when the largest strength $a_k$ becomes arbitrarily small, the product goes to $\exp(-\frac14\sum_{ij}t_i^*C_{ij}t_j)$ with $C_{ij}=\sum_ka_k^2e^{i\kappa_k\cdot(x_i-x_j)}$. This belongs to normally distributed $\phi_i$. The strength at the pointer is $C_{ii}=\sum_ka_k^2$, so it is the same everywhere. If the pointers are not connected, $C_{ij}=0$ for $i\ne j$. Then $\phi$ prefers no direction, and the shares are evenly distributed (Doc.~230).
+\item The remainder for two pointers and $M$ equally strong waves: for $x=|\phi_1|^2$ and $y=|\phi_2|^2$ the mean values are $x=y=1$, $x^2=y^2=2-\frac1M$ and $xy=1-\frac1M$. If the joint distribution is expanded around $e^{-x-y}$ in Laguerre polynomials, the first additional terms $L_2(x)$, $L_2(y)$ and $L_1(x)L_1(y)$ have the coefficients $-\frac1{2M}$, $-\frac1{2M}$ and $-\frac1M$. What they contribute to the frequency of the first outcome is found in the generating function
+\begin{equation}
+\sum_{m,n}s^mt^n\!\!\int\limits_{x/p<y/(1-p)}\!\!e^{-x-y}L_m(x)L_n(y)\,dx\,dy=\frac{p\,(1-t)}{1-p\,t-(1-p)\,s}
+\end{equation}
+at $s^2$, $t^2$ and $st$, namely $p(1-p)^2$, $-p^2(1-p)$ and $-p(1-p)(1-2p)$. Together this gives~\eqref{eq:426rest}. It is largest at $p=\frac12(1-\frac1{\sqrt3})$, with $\sqrt3/(36M)$.
+\item If the ridge fluctuates quickly about the middle, what is left of~\eqref{eq:426grat} on average is $\dot z=k\,z\,(1-z^2)$. The ball then always rolls to the side on which it already lies.
+\item If A adds a field at one pointer whose strength equals that of the noise, then for the share $\frac12$ the other outcome wins in the share $1-\frac12e^{-1/2}=0.70$. For the fully entangled pair this carries over to B.
+\item With at most $N$ different positions of the ridge the frequency rises in at most $N$ steps, whereas it should rise evenly. Somewhere the deviation is then at least $1/(2N)$, that is $\frac1{150}$ for $N=75$. \hfill$\square$
+\end{enumerate}
+
+\textbf{On Theorem 7.} Here positions are counted as shares $x$ from $0$ to $1$. Let $G(x)$ be the share of the runs in which B with the share $x$ for $+$ also shows $+$, and $H(p,u)$ the share in which A with $p$ and B with $u$ both show $+$. Let A show $+$ in the share $p$, and let B's outcome $+$ have the shares $u$ and $v$ in the two rows. That the signal is never larger than $\varepsilon$ then means, for all $p$, $u$, $v$,
+\begin{equation}
+|H(p,u)+G(v)-H(p,v)-G(pu+(1-p)v)|\le\varepsilon .
+\end{equation}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item With $v=0$ we have $|H(p,u)-G(pu)|\le\varepsilon$. With $u=0$ we have $|G(v)-H(p,v)-G((1-p)v)|\le\varepsilon$. Both together give $|G(x+y)-G(x)-G(y)|\le2\varepsilon$ for $x+y\le1$.
+\item $D(x)=G(x)-x$ satisfies the same inequality, and $D(0)=D(1)=0$. If $D$ is continued with the period~$1$, it holds for all $x$ and $y$ with $4\varepsilon$ instead of $2\varepsilon$. For $x+y=1+w$ one uses it once for $(1-x)+w=y$ and once for $x+(1-x)=1$.
+\item It follows that $|D(nx)-n\,D(x)|\le4(n-1)\varepsilon$. Because $|D|\le1$, we must have $n\,|D(x)|\le1+4(n-1)\varepsilon$ for every $n$, hence $|D(x)|\le4\varepsilon$. With step~1, $|H(p,u)-pu|\le5\varepsilon$. For the other outcomes the signs are exchanged. \hfill$\square$
+\end{enumerate}
+
+\textbf{Balls rolling at the same time.} While both are rolling, each of them shifts the table. The simplest equation that turns into~\eqref{eq:426grat} for one ball alone is this: at every moment the cells are proportional to $p_{ij}\,e^{ix+jy}$ with $i,j=\pm1$, and $\dot x=k(z_A-\lambda_A)$, $\dot y=k(z_B-\lambda_B)$, where $z_A$ and $z_B$ are the positions from the table of that moment. Calculated over all positions of the two devices, this gives $S=2.6$ for the fully entangled pair \KM.
+
+\section*{Tools and Method}
+\addcontentsline{toc}{section}{Tools and Method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus, literature search, calculations, proofs, writing and running the check script, cross-checking in separate passes, the figures and preparing the \LaTeX\ sources. From the author come the task of settling the two open questions about the measuring process, the reading that every single run has a fixed outcome (Docs.~230, 401), and the picture of the closed space with its continuous time (Doc.~312).
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{Aerts} D.~Aerts, M.~Sassoli de Bianchi, \textit{The extended Bloch representation of quantum mechanics and the hidden-measurement solution to the measurement problem}, Ann.\ Phys.\ \textbf{351} (2014) 975, arXiv:1404.2429.
+\bibitem{Sassoli} M.~Sassoli de Bianchi, \textit{Quantum probabilities as a race of burning fuses}, preprint, arXiv:2612.07917 (2026).
+\bibitem{Valentini} A.~Valentini, \textit{Signal-locality in hidden-variables theories}, Phys.\ Lett.\ A \textbf{297} (2002) 273, arXiv:quant-ph/0106098.
+\bibitem{Torres} E.~O.~Torres Alegre, \textit{Causal consistency selects the Born rule: a derivation from steering in generalized probabilistic theories}, preprint, arXiv:2512.12636 (2025).
+\bibitem{Poh} H.~S.~Poh et al., \textit{Approaching Tsirelson's bound in a photon pair experiment}, Phys.\ Rev.\ Lett.\ \textbf{115} (2015) 180408, arXiv:1506.01865.
+\bibitem{Kadri} U.~Kadri, \textit{Fixing quantum measurement outcomes with a future boundary}, preprint, arXiv:2612.10051 (2026).
+\bibitem{Gisin} N.~Gisin, \textit{On the impossibility of covariant nonlocal ``hidden'' variables in quantum physics}, arXiv:1002.1390, Phys.\ Rev.\ A \textbf{83} (2011) 020102.
+\bibitem{Bancal} J.-D.~Bancal et al., \textit{Quantum nonlocality based on finite-speed causal influences leads to superluminal signaling}, arXiv:1110.3795, Nature Phys.\ \textbf{8} (2012) 867.
+\bibitem{Barnum} H.~Barnum, S.~Beigi, S.~Boixo, M.~B.~Elliott, S.~Wehner, \textit{Local quantum measurement and no-signaling imply quantum correlations}, Phys.\ Rev.\ Lett.\ \textbf{104} (2010) 140401, arXiv:0910.3952.
+\bibitem{Bierhorst} P.~Bierhorst et al., \textit{Experimentally generated randomness certified by the impossibility of superluminal signals}, Nature \textbf{556} (2018) 223, arXiv:1803.06219.
+\end{thebibliography}

@@ -4,8 +4,9 @@ Reproduzierbare numpy-only-Skripte zu Dok. 289, Seed 20780458. `python3 <datei>.
 
 - `koide_q_sektoren.py` — Koide Q und r=√(6Q−2) für die drei bildbaren Triplette:
   geladene Leptonen (Q=2/3, r=√2, speziell), up-Quarks (Q≈0,85, r≈1,76), down-Quarks
-  (Q≈0,73, r≈1,54); Neutrinos nicht bildbar (nur Δm² gemessen). Quarkwerte MS-bar,
-  skalenabhängig — nur Illustration.
+  (Q≈0,73, r≈1,54); Neutrinos nicht bildbar (nur Δm² gemessen). Quarkwerte mit den
+  üblichen Angaben, die Massen bei verschiedenen Energien; bei gemeinsamer Energie liegen
+  Q≈0,89 und 0,75, r≈1,82 und 1,58 fest (Dok. 422).
 - `neutrino_allpass.py` — Neutrinos als reiner Allpass-Sektor: entartete Massen =
   flaches Betragsspektrum (trägt keine Oszillation); die benötigten Δm²-Oszillations-
   phasen bei Benchmark-L/E (T2K-artig: Δφ31≈1,557 rad) als konkrete, falsifizierbare
@@ -16,8 +17,7 @@ Reproduzierbare numpy-only-Skripte zu Dok. 289, Seed 20780458. `python3 <datei>.
 
 ## Befund
 Die Magnitude/Phase-Zerlegung gibt eine gemeinsame Karte: nur die geladenen Leptonen
-sitzen am speziellen Punkt r=√2; Quarks betrags-dominiert daneben (nicht speziell,
-skalenabhängig); Neutrinos als phasen-dominierter Allpass-Sektor. FFGFTs eigene
+sitzen am speziellen Punkt r=√2; Quarks betrags-dominiert daneben (nicht speziell); Neutrinos als phasen-dominierter Allpass-Sektor. FFGFTs eigene
 Neutrino-Hypothese (Entartung + geometrische Phasen-Oszillation) erhält damit eine
 falsifizierbare Form. Ehrlich: Diagnose und Test, keine Massenherleitung (P35); der
 Neutrino-Sektor bleibt spekulativ (Dok 007).

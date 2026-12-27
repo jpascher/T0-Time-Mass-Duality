@@ -292,7 +292,7 @@
 | 353 | Koide Amplitude d/c = 2 and the T^4/Z_3 Geometry — Z_3 Equal-Distribution Condition, Galois Coupling Matrix (Doc. 348) and the Open Assignment to the Amplitude | [PDF](2/pdf/353_Koide_Amplitude_En.pdf) |
 | 354 | H^0 and T m=1: Twelve Insights into Higgs Geometry — The Higgs Mechanism as Projection of T^4/Z_3 Topology | [PDF](2/pdf/354_Higgs_TM_Dualitaet_En.pdf) |
 | 355 | SSB SU(2)_L U(1)_Y U(1)_EM from T^4/Z_3 Geometry — Spontaneous Symmetry Breaking as Topological Consequence | [PDF](2/pdf/355_SSB_Torus_En.pdf) |
-| 356 | Standard Model Particles from GF(27)^* — All Quantum Numbers Algebraically Forced (Docs. 346 / 347 / 348 / 349) | [PDF](2/pdf/356_SM_Teilchen_GF27_En.pdf) |
+| 356 | Standard Model Particles from GF(27)^* — Quantum Numbers from the Algebra, Assignment Posited (Docs. 346 / 347 / 348 / 349) | [PDF](2/pdf/356_SM_Teilchen_GF27_En.pdf) |
 | 357 | Status markers | [PDF](2/pdf/357_SM_Teilchen_GF27_Zusatz_En.pdf) |
 | 358 | Harmonics and Algebraic Structure — Why the Same Mathematics — and What It Yields | [PDF](2/pdf/358_Harmonik_Algebra_En.pdf) |
 | 359 | AI-Based Pattern Recognition — and Algebraic Limits of Frequency Analysis — What Is Learnable — and What Is Not | [PDF](2/pdf/359_KI_Grenzen_Frequenzanalyse_En.pdf) |
@@ -362,3 +362,6 @@
 | 423 | Where the Neutrinos Sit — Four orbits, four kinds of particle | [PDF](2/pdf/423_Neutrino_Orbit_En.pdf) |
 | 424 | Why the Vacuum Is Not Empty — The Higgs field as a distinguished direction | [PDF](2/pdf/424_Vakuum_Richtung_En.pdf) |
 | 425 | One Box Is Enough — The mass gap, reduced to a single inequality | [PDF](2/pdf/425_Ein_Kasten_En.pdf) |
+| 426 | Two Devices, One Table — Where \|ψ\|² comes from and how entangled particles are connected | [PDF](2/pdf/426_Zwei_Geraete_En.pdf) |
+| 427 | The Same Direction Everywhere — The Higgs field on the carrier: what the triad leaves it, and what is certain about its size and mass | [PDF](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
+| 428 | One Tenth Is Enough — A weaker condition for the mass gap, and where it is already proved | [PDF](2/pdf/428_Ein_Zehntel_En.pdf) |

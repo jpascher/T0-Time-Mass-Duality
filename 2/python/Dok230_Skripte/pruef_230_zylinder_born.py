@@ -77,12 +77,14 @@ check("fuer zwei Ausgaenge ist das die Regel lam < z", np.array_equal(q[:, 0]/p[
 h = np.mean(np.argmin(anteile(2, N, True)/p, axis=1) == 0)
 check("reelle Zustaende geben (2/pi) arcsin(sqrt p) statt p", abs(h-2/np.pi*np.arcsin(np.sqrt(.3))) < 0.003 and abs(h-.3) > 0.05)
 
-# 10 Schwaechere Annahme: jeder Lauf hat eine starke Vorliebe, aber jedes Mal fuer eine andere Richtung
+# 10 Vorlieben: kommt jede gleich oft vor, bleibt |psi_i|^2; wechselt sie nur regellos zwischen zwei Lagen, nicht (Dok. 426, Satz 1)
 d = 3; p = np.array([.5, .3, .2]); M = 400000
-v = rng.normal(size=(M, d))+1j*rng.normal(size=(M, d)); v /= np.linalg.norm(v, axis=1)[:, None]       # Vorliebe, wechselt ohne Regel
+v = rng.normal(size=(M, d))+1j*rng.normal(size=(M, d)); v /= np.linalg.norm(v, axis=1)[:, None]       # Vorliebe, jede Richtung gleich oft
 x = v+0.15*(rng.normal(size=(M, d))+1j*rng.normal(size=(M, d))); q = np.abs(x)**2; q /= q.sum(1, keepdims=True)
 h = np.bincount(np.argmin(q/p, axis=1), minlength=d)/M
 x = np.array([1, 0, 0])+0.15*(rng.normal(size=(M, d))+1j*rng.normal(size=(M, d))); q = np.abs(x)**2; q /= q.sum(1, keepdims=True)
 h2 = np.bincount(np.argmin(q/p, axis=1), minlength=d)/M
-check("wechselt die Vorliebe ohne Regel, bleibt |psi_i|^2; mit fester Vorliebe nicht", np.max(np.abs(h-p)) < 0.004 and np.max(np.abs(h2-p)) > 0.1)
+h3 = np.mean(rng.choice([-.5, .5], M) < 2*.7-1)                                                      # Grat springt regellos zwischen -1/2 und +1/2, Anteil 0,7
+check("kommt jede Vorliebe gleich oft vor, bleibt |psi_i|^2; feste und nur regellos wechselnde Vorliebe geben es nicht",
+      np.max(np.abs(h-p)) < 0.004 and np.max(np.abs(h2-p)) > 0.1 and abs(h3-.5) < 0.004)
 print(f"{ok}/{n}")

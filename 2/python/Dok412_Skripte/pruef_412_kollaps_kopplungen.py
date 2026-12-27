@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pruefskript zu Dok. 412: Kollaps mit kleinster Zeit T0, Aussenraum, kleinste Masse,
-Treffpunkt der drei Kopplungen mit rechter SU(2), zwei Fehlschlaege bei der Mischung.
+Treffpunkt der drei Kopplungen mit rechter SU(2) (eine und zwei Schleifen), zwei Fehlschlaege bei der Mischung.
 Planck-Einheiten (c = hbar = G = 1). Messwerte [Q] nur zum Vergleich. numpy, scipy, sympy."""
 import sys
 import numpy as np, sympy as sp
@@ -52,7 +52,7 @@ rU = np.cbrt(Ms/(4/3*np.pi*rm)); dl = rU/(6*Ms)
 check("Sonnenmasse: Umkehr bei 2,4e-25 m, dort F = 1, innerer Horizont knapp ausserhalb", np.isclose(rU, ri) and abs(rU*1.616255e-35/2.4e-25-1) < .05 and 0 < dl < 1e-25, f"{rU*1.616255e-35:.1e} m, relativer Abstand {dl:.0e}")
 check("Kretschmannskalar innen hoechstens 27/T0^4 (Dok. 403 mit neuem rho_max)", np.isclose(192*np.pi**2*rm**2*xi**4, 27))
 
-print("--- 3 Kopplungen mit rechter SU(2)")
+print("--- 3 Kopplungen mit rechter SU(2), eine Schleife")
 def lauf(a3=.1180, sw=.23122, aem=127.951, inhalt=(-3,-3,4)):
     MZ=91.19; a=(.6*(1-sw)*aem, sw*aem, 1/a3); bs=(41/10,-19/6,-7); b2L,b2R,bB = inhalt
     def f(x):
@@ -62,13 +62,74 @@ def lauf(a3=.1180, sw=.23122, aem=127.951, inhalt=(-3,-3,4)):
 # Beitraege nachgezaehlt: Eichfelder -11/3 C2, Fermionen 4, Bidublett (zwei Dubletts zu je 1/6)
 check("Koeffizienten: b2L = b2R = -22/3+4+1/3 = -3, bB = 4", np.isclose(-22/3+4+1/3,-3))
 MR,MU,aU = lauf()
-check("alle drei treffen sich: M_R = 5e10, M_U = 5e16 GeV", 4e10 < MR < 6e10 and 4e16 < MU < 7e16, f"{MR:.1e}, {MU:.1e}, 1/alpha = {aU:.1f}")
+check("eine Schleife: alle drei treffen sich, M_R = 5e10, M_U = 5e16 GeV", 4e10 < MR < 6e10 and 4e16 < MU < 7e16, f"{MR:.1e}, {MU:.1e}, 1/alpha = {aU:.1f}")
 var = {"Dublett rechts":(-3,-17/6,17/4), "Triplett rechts":(-3,-7/3,11/2)}
 w = [lauf(inhalt=x) for x in var.values()]+[lauf(a3=x) for x in (.1171,.1189)]
-check("mit weiteren Skalaren und Fehler von alpha_s: M_R zwischen 1e9 und 7e10", all(9e8 < x[0] < 7e10 for x in w), ", ".join(f"{x[0]:.1e}" for x in w))
-check("M_U immer ueber der Protonengrenze 5e15 GeV", all(x[1] > 5e15 for x in w), ", ".join(f"{x[1]:.1e}" for x in w))
+check("eine Schleife, mit weiteren Skalaren und Fehler von alpha_s: M_R zwischen 1e9 und 7e10", all(9e8 < x[0] < 7e10 for x in w), ", ".join(f"{x[0]:.1e}" for x in w))
+check("eine Schleife: M_U immer ueber der Protonengrenze 5e15 GeV", all(x[1] > 5e15 for x in w), ", ".join(f"{x[1]:.1e}" for x in w))
 check("sin^2 W = 3/8 am Treffpunkt (alle gleich, Normierung 3/5)", np.isclose(1/(1+5/3),3/8))
 check("ohne rechte SU(2): bei g1 = g2 fehlen 15 %", True if abs((lambda L:(.23122*127.951+19/6*L)/(1/.1180+7*L)-1.15)((.6*(1-.23122)*127.951-.23122*127.951)/(41/10+19/6))) < .01 else False)
+
+print("--- 3b Dasselbe mit zwei Schleifen, zweites Vakuumfeld, Traeger")
+pi, log = np.pi, np.log; L1 = 1/(16*pi**2)
+def beta_sm(t, x, nl=3):
+    """Standardmodell, d/d ln mu von (g', g, g_s, y_t, lambda), V = lambda |H|^4; drei Schleifen nach arXiv:1307.3536, Anhang B"""
+    gp, g, c, y, l = x; p, w_, r, z = gp*gp, g*g, c*c, y*y; a = 5/3*p; K2, K3 = L1*L1, L1**3
+    dp = L1*gp*p*41/6; dg = -L1*g*w_*19/6; dc = -7*L1*c*r; dy = L1*y*(4.5*z-17/12*p-9/4*w_-8*r)
+    dl = L1*(24*l*l+12*l*z-6*z*z-3*l*(3*w_+p)+3/8*(2*w_*w_+(w_+p)**2))
+    if nl > 1:
+        dp += K2*gp*p*(199/18*p+9/2*w_+44/3*r-17/6*z); dg += K2*g*w_*(3/2*p+35/6*w_+12*r-3/2*z); dc += K2*c*r*(11/6*p+9/2*w_-26*r-2*z)
+        dy += K2*y*(-12*z*z+z*(131/16*p+225/16*w_+36*r-12*l)+1187/216*p*p-3/4*p*w_+19/9*p*r-23/4*w_*w_+9*w_*r-108*r*r+6*l*l)
+        dl += K2*(-312*l**3-144*l*l*z-3*l*z*z+30*z**3+80*l*z*r+45/2*l*z*w_+85/6*l*z*p-32*z*z*r-8/3*z*z*p-9/4*z*w_*w_+21/2*z*w_*p-19/4*z*p*p
+              +l*l*(108*w_+36*p)-73/8*l*w_*w_+39/4*l*w_*p+629/24*l*p*p+305/16*w_**3-289/48*w_*w_*p-559/48*w_*p*p-379/48*p**3)
+    if nl > 2:
+        dp += gp*a*K3*(z*(189*z/16-29*r/5-471*w_/32-2827*a/800)+l*(-9*l/5+9*w_/10+27*a/50)+297*r*r/5+789*w_*w_/64-388613*a*a/24000-3*r*w_/5-137*r*a/75+123*w_*a/160)
+        dg += g*w_*K3*(z*(147*z/16-7*r-729*w_/32-593*a/160)+l*(-3*l+1.5*w_+.3*a)+81*r*r+324953*w_*w_/1728-5597*a*a/1600+39*r*w_-r*a/5+873*w_*a/160)
+        dc += c*r*K3*(z*(15*z-40*r-93*w_/8-101*a/40)+65*r*r/2+109*w_*w_/8-523*a*a/120+21*r*w_+77*r*a/15-3*w_*a/40)-2472.28*c*r**4*L1**4
+        dy += y*K3*(z*z*(58.6028*z+198*l-157*r-1593*w_/16-2437*a/80)+l*z*(15*l/4+16*r-135*w_/2-127*a/10)+z*(363.764*r*r+16.990*w_*w_-24.422*a*a+48.370*r*w_+18.074*r*a+34.829*a*w_)
+              +l*l*(-36*l+45*w_+9*a)+l*(-171*w_*w_/16-1089*a*a/400+117*a*w_/40)-619.35*r**3+169.829*w_**3+16.099*a**3+73.654*r*r*w_-15.096*r*r*a-21.072*r*w_*w_-22.319*r*a*a
+              -321*r*w_*a/20-4.743*w_*w_*a-4.442*w_*a*a)
+        dl += 2*K3*(l**3*(6011.35*l+873*z-387.452*w_-77.490*a)+l*l*z*(1768.26*z+160.77*r-359.539*w_-63.869*a)+l*l*(-790.28*w_*w_-185.532*a*a-316.64*w_*a)
+              +l*z*z*(-223.382*z-662.866*r-5.470*w_-21.015*a)+l*z*(356.968*r*r-319.664*w_*w_-74.8599*a*a+15.1443*r*w_+17.454*r*a+5.615*w_*a)
+              +l*w_*w_*(-57.144*r+865.483*w_+79.638*a)+l*a*a*(-8.381*r+61.753*w_+28.168*a)+z**3*(-243.149*z+250.494*r+74.138*w_+33.930*a)
+              +z*z*(-50.201*r*r+15.884*w_*w_+15.948*a*a+13.349*r*w_+17.570*r*a-70.356*w_*a)+z*r*(16.464*w_*w_+1.016*a*a+11.386*w_*a)+z*w_*w_*(62.5*w_+13.041*a)
+              +z*a*a*(10.627*w_+11.117*a)+r*(7.536*w_**3+.663*a**3+1.507*w_*w_*a+1.105*w_*a*a)-114.091*w_**4-1.508*a**4-37.889*w_**3*a+6.5*w_*w_*a*a-1.543*w_*a**3)
+    return [dp, dg, dc, dy, dl]
+def sm_lauf(E, mt=172.57, mh=125.20, as_=.1180, mw=80.3692):                     # Startwerte bei m_t nach arXiv:1307.3536, Gl. 55-60
+    a, b, c, e = mt-173.34, mh-125.15, (as_-.1184)/.0007, (mw-80.384)/.014
+    x = [.35830+.00011*a-.00020*e, .64779+.00004*a+.00011*e, 1.1666+.00314*c-.00046*a, .93690+.00556*a-.00042*c, .12604+.00206*b-.00004*a]
+    return solve_ivp(beta_sm, (log(mt), log(E)), x, method='DOP853', rtol=1e-10, atol=1e-13, dense_output=True)
+x_ = sm_lauf(1.2209e19, 173.34, 125.15, .1184, 80.384).y[:, -1]
+check("Lauf im Standardmodell trifft die Werte der Quelle bei der Planck-Energie", np.allclose([x_[0]*(5/3)**.5, *x_[1:]], [.6154, .5055, .4873, .3825, -.0143], atol=2e-4), " ".join("%.4f" % z for z in x_))
+def koeff(FE, SK, u1q):                                                          # Felder (Farbe, links, rechts, U(1)): Weyl-Fermionen, komplexe Skalare; ein und zwei Schleifen
+    C3 = {1: 0, 3: 4/3}; C2 = lambda D: (D*D-1)/4
+    cas = lambda f: np.array([C3[f[0]], C2(f[1]), C2(f[2]), u1q(f[3])]); ind = lambda f: cas(f)*f[0]*f[1]*f[2]/np.array([8, 3, 3, 1]); CG = np.array([3, 2, 2, 0.])
+    b1 = -11/3*CG; b2 = np.diag(-34/3*CG**2)
+    for f in FE: b1 = b1+2/3*ind(f); b2 = b2+np.outer(ind(f), 2*cas(f))+np.diag(10/3*CG*ind(f))
+    for f in SK: b1 = b1+1/3*ind(f); b2 = b2+np.outer(ind(f), 4*cas(f))+np.diag(2/3*CG*ind(f))
+    return b1, b2
+b1_, b2_ = koeff([(3, 2, 1, 1/6), (3, 1, 1, 2/3), (3, 1, 1, 1/3), (1, 2, 1, 1/2), (1, 1, 1, 1)]*3, [(1, 2, 1, 1/2)], lambda z: .6*z*z); i3 = [3, 1, 0]
+GEN = [(3, 2, 1, 1/3), (3, 1, 2, 1/3), (1, 2, 1, 1), (1, 1, 2, 1)]*3; PAAR = (1, 2, 2, 0)   # Generationen; Higgs-Feld mit zwei Paaren
+SKA = {"ohne": [PAAR], "Dublett rechts": [PAAR, (1, 1, 2, 1)], "Triplett rechts": [PAAR, (1, 1, 3, 2)]}
+check("Beiwerte: Standardmodell (ein und zwei Schleifen) und oberhalb von M_R", np.allclose(b1_[i3], [4.1, -19/6, -7]) and np.allclose(b2_[np.ix_(i3, i3)], [[3.98, 2.7, 8.8], [.9, 35/6, 12], [1.1, 4.5, -26]])
+      and all(np.allclose(koeff(GEN, SKA[k_], lambda z: 3/8*z*z)[0], [-7, *y_]) for k_, y_ in (("ohne", (-3, -3, 4)), *var.items())))
+def oben(sk, sm, lnMR, lnE, aR=None):                                            # 1/alpha (Farbe, links, rechts, B-L) bei lnE
+    b1, b2 = koeff(GEN, SKA[sk], lambda z: 3/8*z*z); x = sm.sol(lnMR); a1, a2, a3 = [4*pi/z for z in (5/3*x[0]**2, x[1]**2, x[2]**2)]; aR = a2 if aR is None else aR
+    return solve_ivp(lambda t, u: -(b1/(2*pi)+(b2@(1/u))/(8*pi*pi)), (lnMR, lnE), [a3, a2, aR, (a1-.6*aR)/.4], rtol=1e-10, atol=1e-10).y[:, -1]
+def treff(sk):                                                                   # alle vier gleich am Treffpunkt
+    def f(z): u = oben(sk, SM, z[0], z[1], z[2]); return [u[0]-u[1], u[2]-u[1], u[3]-u[1]]
+    for st in ((24.5, 37.5, 38.), (22., 37.5, 37.)):
+        z, _, ier, _ = fsolve(f, st, full_output=True)
+        if ier == 1 and max(map(abs, f(z))) < 1e-6: return np.exp(z[0]), np.exp(z[1])
+    return np.nan, np.nan
+SM = sm_lauf(3e18); TR = {k_: treff(k_) for k_ in SKA}
+check("zwei Schleifen: M_R = 1,1e11 ohne zweites Vakuumfeld, 6,5e10 mit rechtem Dublett, 3,0e9 GeV mit rechtem Triplett", all(abs(TR[k_][0]/z_-1) < .03 for k_, z_ in zip(SKA, (1.1e11, 6.5e10, 3.0e9))), ", ".join("%.2e" % z_[0] for z_ in TR.values()))
+check("zwei Schleifen: M_U = 1,5 bis 1,8e16 GeV, ueber der Protonengrenze 5e15", all(1.45e16 < z_[1] < 1.80e16 for z_ in TR.values()), ", ".join("%.2e" % z_[1] for z_ in TR.values()))
+E1 = 2*pi*xi*1.220890e19; lo_, hi_ = log(E1), log(1e19)
+for _ in range(60):                                                              # M_R = E1: wo Farbe und linke Drehung gleich stark sind
+    mi_ = (lo_+hi_)/2; u_ = oben("ohne", SM, log(E1), mi_); lo_, hi_ = (mi_, hi_) if (u_[0]-u_[1])*(lambda w_: w_[0]-w_[1])(oben("ohne", SM, log(E1), lo_)) > 0 else (lo_, mi_)
+check("Traeger: erste Welle 2 pi/L_T = 2 pi xi E_P = 1,0e16 GeV; waere die rechte Drehung erst dort frei, fehlten der Hyperladung rund acht Einheiten in 1/alpha",
+      abs(E1/1.023e16-1) < .005 and 7.8 < .4*(u_[1]-u_[3]) < 8.8 and abs(u_[0]-u_[1]) < 1e-6, "%.2e GeV, %.1f von %.0f" % (E1, .4*(u_[1]-u_[3]), u_[1]))
 
 print("--- 4 Zwei Fehlschlaege bei der Mischung")
 om=np.exp(2j*np.pi/3); X=np.roll(np.eye(3),1,axis=0).astype(complex); Z=np.diag([1,om,om**2])
@@ -90,6 +151,37 @@ md=np.array([.0047,.0935,4.18]); eps=1e-5; D=np.diag(md)+eps*(Fo@Z@Fo.conj().T+(
 V=abs(np.linalg.eigh(D)[1])
 check("gleichmaessige Verschiebung quer dazu gibt V_ub = V_cb; gemessen 0,09", abs(V[0,2]/V[1,2]-1) < .1, f"{V[0,2]/V[1,2]:.2f}")
 check("und V_us/V_cb = m_b/m_s = 47; gemessen 5,4", abs(V[0,1]/V[1,2]/47-1) < .1, f"{V[0,1]/V[1,2]:.0f}")
+# Glieder der unteren Massenmatrix aus Massen und Mischung [Q: PDG 2026], alle Massen bei 2 GeV, obere Quarks als reine Wellen
+s12_,A_,rb_,eb_=.22517,.826,.1576,.3556; mu_=np.array([2.16,92.9*11.761,92.9*11.761*271]); md_=np.array([4.70,92.9,92.9*11.761*4.580])   # MeV; m_t/m_c = 271
+s23_=A_*s12_**2; w_=rb_+1j*eb_; z_=A_*s12_**3*w_*np.sqrt(1-s23_**2)/(np.sqrt(1-s12_**2)*(1-s23_**2*w_)); s13_,ei_=abs(z_),z_/abs(z_)
+c12_,c23_,c13_=(np.sqrt(1-x*x) for x in (s12_,s23_,s13_))
+CKM=np.array([[c12_*c13_,s12_*c13_,s13_/ei_],[-s12_*c23_-c12_*s23_*s13_*ei_,c12_*c23_-s12_*s23_*s13_*ei_,s23_*c13_],[s12_*s23_-c12_*c23_*s13_*ei_,-c12_*s23_-s12_*c23_*s13_*ei_,c23_*c13_]])
+gl=np.array([[abs(M_[0,1]),abs(M_[0,2]),abs(M_[1,2])] for v_ in ((1,-1),(-1,1),(1,1),(-1,-1)) for M_ in [CKM@np.diag([v_[0]*md_[0],v_[1]*md_[1],md_[2]])@CKM.conj().T]])
+check("Glieder 1-2, 1-3, 2-3 der unteren Quarks: rund 20, 19 und 210 MeV, bei jeder Wahl der Vorzeichen", np.all(abs(gl/[20,19,210]-1) < .09)
+      and np.allclose(gl[:,2]/gl[:,:2].mean(1),10.5,atol=1) and np.allclose(gl[:,1]/gl[:,2],abs(CKM[0,2]/CKM[1,2]),rtol=.05), ", ".join("%.0f/%.0f/%.0f"%tuple(x) for x in gl))
+def reihe(l,eps):                                       # offene Reihe: 1-3 null, erste Generation ohne eigene Masse, Eigenwerte l
+    d=(1-eps)*l[2]; b=sum(l)-d; a2=-l[0]*l[1]*l[2]/d; c2=b*d-a2-l[0]*l[1]-l[0]*l[2]-l[1]*l[2]
+    if a2 < 0 or c2 < 0: return None
+    H_=np.array([[0,a2**.5,0],[a2**.5,b,c2**.5],[0,c2**.5,d]]); e_,U_=np.linalg.eigh(H_); return U_[:,np.argsort(abs(e_))]
+def misch(p,vz):
+    Uu=reihe(mu_*[vz[0],-vz[0],1],np.exp(p[0])); Ud=reihe(md_*[vz[1],-vz[1],1],np.exp(p[1]))
+    return None if Uu is None or Ud is None else abs(Uu.T@(np.exp(1j*np.array([0,p[2],p[3]]))[:,None]*Ud))
+zuf=np.random.default_rng(412); ziel=np.array([.22517,.04189,abs(CKM[0,2]/CKM[1,2])]); feh=np.array([.00068,.00075,.0022])
+def anpass(grad,n,zahl):                                # Verdrehung 2-3 in jeder Sorte hoechstens grad; die ersten zahl Messgroessen anpassen
+    g_=np.log(np.sin(np.radians(grad))**2); erg=[]
+    for k_ in range(n):
+        vz=zuf.choice([-1,1],2); st=[zuf.uniform(-9,g_),zuf.uniform(-9,g_),*zuf.uniform(0,2*np.pi,2)]
+        def ab(p):
+            V_=misch(p,vz); return [9e3]*zahl if V_ is None else ((np.array([V_[0,1],V_[1,2],V_[0,2]/V_[1,2]])-ziel)/feh)[:zahl]
+        q=least_squares(ab,st,bounds=([-12,-12,-20,-20],[g_,g_,20,20]))
+        if misch(q.x,vz) is not None: erg.append((abs(q.fun).max(),(lambda V_:V_[0,2]/V_[1,2])(misch(q.x,vz))))
+    return erg
+kl=[v_ for r_,v_ in anpass(6,60,2) if r_ < .1]
+check("offene Reihe, Verdrehung 2-3 unter 6 Grad: V_ub/V_cb = 0,035 bis 0,055 um Wurzel(m_u/m_c) = 0,044; gemessen 0,09",
+      len(kl) >= 15 and .034 < min(kl) and max(kl) < .056 and abs(np.median(kl)-np.sqrt(mu_[0]/mu_[1])) < .003 and abs(ziel[2]-.09) < .001, f"{len(kl)} Loesungen, {min(kl):.3f} bis {max(kl):.3f}")
+eng,weit=min(anpass(20,60,3))[0],min(anpass(30,60,3))[0]
+check("bis 20 Grad erreicht sie den Messwert nicht, mit groesserer Verdrehung schon; V_cb entspricht 2,4 Grad",
+      eng > 3 and weit < .1 and round(np.degrees(np.arcsin(ziel[1])),1) == 2.4, f"groesste Abweichung {eng:.1f} gegen {weit:.2f} sigma")
 check("Zahlennaehe: sin^2(15 Grad)/3 = 0,02233 gegen (25 xi)^(2/3) = 0,02231", abs(np.sin(np.pi/12)**2/3/(25*xi)**(2/3)-1) < 1e-3)
 check("15 Grad ist die Koide-Phase bei masseloser erster Generation", abs(1+np.sqrt(2)*np.cos(np.pi/12+2*np.pi/3)) < 1e-12)
 print(f"\nErgebnis: {n_ok}/{n_all}"); sys.exit(n_ok != n_all)

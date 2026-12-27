@@ -169,6 +169,14 @@ L = [np.kron(t, np.eye(3)) for t in T3]; Rr = [np.kron(np.eye(3), t.T) for t in 
 cL = np.vstack([np.kron(np.eye(9), t)-np.kron(t.T, np.eye(9)) for t in L])
 check("neun Funktionswerte = Triplett in genau drei Kopien; Kopien getrennt drehbar",
       81-np.linalg.matrix_rank(cL, tol=1e-8) == 9 and max(abs(a@b-b@a).max() for a in L for b in Rr) < 1e-9)
+# Verschiebung einer Funktion: f <-> Summe f(a) V(a) mit V(m,n) = w^(2mn) X^m Z^n; links wirkt die Farbe, rechts die Kopien
+V9 = lambda b: w**(2*b[0]*b[1])*np.linalg.matrix_power(X,b[0]%3)@np.linalg.matrix_power(Z,b[1]%3)
+P9 = list(itertools.product(range(3),repeat=2)); B9 = np.array([V9(a).ravel() for a in P9]).T; neg = lambda b: (-b[0],-b[1])
+Fs = lambda b: np.linalg.solve(B9, np.kron(V9(b),np.eye(3))@B9); Ks = lambda b: np.linalg.solve(B9, np.kron(np.eye(3),V9(b).T)@B9)
+Vs = lambda b: np.array([[float((c[0]-a[0]-b[0])%3 == 0 == (c[1]-a[1]-b[1])%3) for a in P9] for c in P9])
+check("Verschiebung um einen Fixpunkt = Farbschritt mal Kopienschritt; beide vertauschen, der Farbschritt fehlt nur bei der Null",
+      all(np.allclose(Fs(neg(b))@Ks(neg(b)), Vs(b)) and np.allclose(Fs(b)@Ks(c), Ks(c)@Fs(b)) for b in P9 for c in P9)
+      and [b for b in P9 if np.allclose(Fs(b), Fs(b)[0,0]*np.eye(9))] == [(0,0)])
 
 print("--- 5 Spinordrehung neben der Raumdrehung")
 s = g; I2 = np.eye(2)

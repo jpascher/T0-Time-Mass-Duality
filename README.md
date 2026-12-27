@@ -64,6 +64,29 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Strong force, Higgs field and measurement (Docs. 421–428) · 27 December 2026
+
+Pure gluon field is heavy, although gluons have no mass. How heavy follows from ξ and the tau mass: 1.70 ± 0.05 GeV, close to the
+lattice calculations (Doc. 421). Whether this mass gap remains in every larger space is decided by a single box (Doc. 425). If all
+other states in it together weigh at most one tenth of the vacuum, the gap remains (Doc. 428). For a strong force this condition is
+proved, for the weak force at the smallest length not yet.
+
+A quark is a third of a circuit, and only three together close to form the proton (Doc. 422). From the masses of electron, muon and
+tau alone, strange, bottom, the top and the proton come out to within less than one per cent, charm to within seven. This is an
+approximation and not an exact law; why precisely these quarks belong together is open. The three neutrinos belong to the one orbit
+that lies on the nine fixed points (Doc. 423).
+
+Quarks and charged leptons can have mass only if the vacuum distinguishes a direction. This direction is the Higgs field, and that is
+why it is not zero in the vacuum (Doc. 424). On the rolled-up carrier it may be the same everywhere (Doc. 427). The size of the field is
+matched by v/E_P = ξ⁴/(5π) to 0.23 %; a derivation is still missing.
+
+In a measurement it is not the particle that decides; the measuring device tips over, depending on its inner position. If every
+position occurs equally often, every outcome has the frequency |ψ|², and only then. Two entangled particles each have a device of
+their own and share a table of shares (Doc. 426). What remains open is the process that distributes the positions evenly.
+
+English PDF: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)\
+German PDF: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)
+
 ## Gas and galaxies (Doc. 420) · 23 December 2026
 
 In the Bullet Cluster two clusters of galaxies have flown through each other. In the calculation the gas takes part in the flight, and it stays behind by
@@ -312,7 +335,9 @@ what is input, what follows, is always clearly declared.
 | Down quarks and charged leptons couple generation by generation, neutrinos and charged leptons with 1/√2; cycle of three of the Frobenius [B] | [Doc. 348](2/pdf/348_Generationen_Orbits_En.pdf) |
 | All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/pdf/423_Neutrino_Orbit_En.pdf) |
 | Why the Higgs field is not zero in the vacuum: the mass of a quark or charged lepton connects left-handed pairs with single right-handed states, so the vacuum must distinguish a direction; light stays massless [B], structure of the modes set | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) |
-| Mass gap of the strong force: size from ξ and m_τ [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], which is still open [S] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) |
+| The Higgs field on the rolled-up carrier: it may point in the same direction everywhere [B]; whether the triad identifies places there or only carries them into one another is open [S]. That the weak force acts only on the left is posited, and the size v/E_P = ξ⁴/(5π) agrees to 0.23 %, although the process behind it is not known | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
+| Mass gap of the strong force: size from ξ and m_τ [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], in which all other states together may weigh at most one tenth of the vacuum [B]; for a strong force it is proved [B], for the weak force at the smallest length it is still open [S] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) / [428](2/pdf/428_Ein_Zehntel_En.pdf) |
+| Where the frequency \|ψ\|² comes from: the measuring device yields it exactly when each of its inner positions occurs equally often [B]. Entangled particles each have a device of their own and share a table of shares; evenly distributed, independent positions are equivalent to nothing being transmitted [B], one of the two statements is set | [Doc. 230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) / [426](2/pdf/426_Zwei_Geraete_En.pdf) |
 | SI bridge: all constants from ξ | [Dok. 013](2/pdf/013_T0_SI_En.pdf) |
 | E = mc² = E = m: unit identity | [Dok. 077](2/pdf/077_E-mc2_En.pdf) |
 | Natural units, static and correction-free | [Dok. 261](2/pdf/261_NatEinheiten_Statisch_En.pdf) |
@@ -709,7 +734,7 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
 | Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
-| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–420) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–428) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained

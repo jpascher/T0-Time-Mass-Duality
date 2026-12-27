@@ -155,6 +155,12 @@ M23 = np.array([[tr(P[(i+j) % 26]) for j in F['f3']] for i in F['f2']]); w3 = np
 W = np.array([[w3**(k*n) for n in range(3)] for k in range(3)])/sqrt(3)      # Wellen ueber die drei Elemente
 check("Kopplung Up mal Down (Dok. 348) ist I - J und zwischen Wellen diagonal: Grundform ohne Mischung",
       (M23 == np.eye(3)-1).all() and np.allclose(W@M23@W.conj().T, np.diag([-2, 1, 1])))
+dop = {n: [pow(2, s+4*j, 13) for j in range(3)] for s, n in enumerate(('f1', 'f3', 'f2', 'f4'))}      # Generationen nach der Reihe der Verdopplungen
+vor = {n: [e % 13 for e in v] for n, v in F.items()}; dreh = lambda v: list(v[1:])+list(v[:1])         # Zaehlweise Dok. 348
+D23 = W@np.array([[tr(P[(i+j) % 26]) for j in dreh(F['f3'])] for i in F['f2']])@W.conj().T
+check("Reihe der Verdopplungen: 2, 6, 5 und 8, 11, 7; Dok. 348 beginnt bei O2 und O4 ein Element frueher, die Grundform bleibt ohne Mischung",
+      dop == {'f1': [1, 3, 9], 'f3': [2, 6, 5], 'f2': [4, 12, 10], 'f4': [8, 11, 7]} and [dop[n] == vor[n] for n in ('f1', 'f2', 'f3', 'f4')] == [True, True, False, False]
+      and all(dreh(vor[n]) == dop[n] for n in ('f3', 'f4')) and np.allclose(D23, np.diag(np.diag(D23))) and np.allclose(sorted(abs(np.diag(D23))), [1, 1, 2]))
 
 print("--- 7 Drei Plaetze, drei Massen (Einheit m_nu = xi^2 m_e/2)")
 xi = 4/30000; me = 510998.95; mnu = xi**2/2*me*1e3                      # meV

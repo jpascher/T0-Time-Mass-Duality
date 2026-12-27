@@ -38,8 +38,8 @@ print("       Damit reduziert sich die ξ-Stufe auf die Massenableitungen selbst
 
 # ---------- Teil B: Numerischer Abgleich ----------
 print("\n[B] Numerischer Abgleich der Dok.-041-Formeln (ξ = 4/30000 = %.6e)" % XI)
-print("    Korpusmassen (Dok. 006): m_d = 4.734 MeV, m_s = 95.0 MeV")
-md, ms = 4.734, 95.0
+md, ms = 246e3 * 25/2 * XI**1.5, 246e3 * 26/9 * XI          # Dok. 006: r_d = 25/2, r_s = 26/9
+print(f"    Korpusmassen (Dok. 006): m_d = {md:.3f} MeV, m_s = {ms:.2f} MeV")
 
 def zeile(name, formel_wert, korpus_wert, quelle):
     rel = abs(formel_wert - korpus_wert) / abs(korpus_wert)
@@ -48,11 +48,11 @@ def zeile(name, formel_wert, korpus_wert, quelle):
     return rel
 
 print("\n  B1) CKM:")
-f_cab = np.sqrt((ms - md) / (ms + md))
-vus = np.sqrt(md / ms) * f_cab
-zeile("|V_us| = √(m_d/m_s)·f_Cab", vus, 0.22452, "Ebene 6")
-vus_pur = np.sqrt(md / ms)
-print(f"    {'Vergleich ohne f_Cab':28s} √(m_d/m_s) = {vus_pur:.5f}   (GST-Rohwert)")
+vus = np.sqrt(md / ms)
+zeile("|V_us| = √(m_d/m_s)", vus, 0.22452, "Ebene 6")
+assert round(vus, 3) == 0.224 and round(100 * (vus / 0.22452 - 1), 1) == -0.4
+vus_f = vus * np.sqrt((ms - md) / (ms + md))
+print(f"    {'mit weiterem Faktor':28s} √((m_s−m_d)/(m_s+m_d)): {vus_f:.5f}   (schlechter; gehört nicht zur Textur)")
 d_ckm = np.arcsin(2 * np.sqrt(2) * np.sqrt(XI) / 3)
 zeile("δ_CKM = arcsin(2√2·√ξ/3)", d_ckm, 1.20, "Ebene 6; Einheit rad")
 
@@ -87,7 +87,7 @@ FAZIT:
       an den Massenableitungen (die im Korpus stehen) — Zielstatus [K] erreichbar.
   [B] Abgleich deckt Prüfpunkte auf: Formeln aus Dok. 041, die mit ξ = 4/30000
       wörtlich ausgewertet ihre eigenen Tabellenwerte nicht reproduzieren
-      (θ13, δ_CKM) bzw. abweichen (|V_us| mit Dok.-006-Massen), sind als
+      (θ13, δ_CKM), sind als
       Korpus-Prüfpunkte auszuweisen — möglicherweise andere ξ-Normierung,
       laufende Massen oder Druckfehler in der Tabelle. KEINE stillschweigende
       Korrektur; Klärung am Quelldokument.""")

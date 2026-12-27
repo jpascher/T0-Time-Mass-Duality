@@ -76,9 +76,10 @@ PARTS_DE = {
    'Harmonik und Algebra erweisen sich als dieselbe Mathematik; die Schnittstellen zu anderen Rahmen sind vollständig dokumentiert. Für den Überblick: Dok. 384 (Kurzfassung), für offene Abweichungen Dok. 387.']),
  9: dict(teil='Teil 9', sub='Quantengravitation, Zeitzyklus<br>und Dunkle Materie',
   head='Ein Kreis, der sich nicht ganz schließt.',
-  paras=['Band 9 umfasst die Dokumente 396 bis 420 aus der Zeit von Oktober bis Dezember 2026. Die FFGFT quantisiert die Gravitation nicht. Sie führt Quantenmechanik und Gravitation auf denselben Träger zurück und folgt dem Kollaps eines Körpers bis zum Ende Schwarzer Löcher.',
+  paras=['Band 9 umfasst die Dokumente 396 bis 428 aus der Zeit von Oktober bis Dezember 2026. Die FFGFT quantisiert die Gravitation nicht. Sie führt Quantenmechanik und Gravitation auf denselben Träger zurück und folgt dem Kollaps eines Körpers bis zum Ende Schwarzer Löcher.',
    'Aus dem Gitter D₄ allein folgen eine Dreiheit in zwei Händigkeiten und die Algebra <b>su(3)</b>, dazu ein umkehrbarer Weg vom eingerollten Zeitzyklus zur ausgerollten Zeit.',
-   'Der Zeitzyklus hat eine Erhaltungsgröße, die Zyklusladung. Sie verhält sich wie Dunkle Materie, ohne ein Teilchen zu sein. Geprüft wird sie an Galaxien, an der Hintergrundstrahlung, am Bullet Cluster und an schwachen Linsen.']),
+   'Der Zeitzyklus hat eine Erhaltungsgröße, die Zyklusladung. Sie verhält sich wie Dunkle Materie, ohne ein Teilchen zu sein. Geprüft wird sie an Galaxien, an der Hintergrundstrahlung, am Bullet Cluster und an schwachen Linsen.',
+   'Zum Schluss geht es ins Innere der Teilchen: um die Massenlücke der starken Kraft, das Proton als Umlauf aus drei Dritteln, den Platz der Neutrinos, das Higgs-Feld als Richtung des Vakuums und die Frage, was bei einer Messung den Ausschlag gibt.']),
 }
 
 PARTS_EN = {
@@ -119,9 +120,10 @@ PARTS_EN = {
    'Harmonics and algebra turn out to be the same mathematics; the interfaces with other frameworks are fully documented. For an overview: Doc. 384 (summary); for remaining deviations: Doc. 387.']),
  9: dict(teil='Part 9', sub='Quantum Gravity, the Time Cycle<br>and Dark Matter',
   head='A circle that does not quite close.',
-  paras=['Volume 9 covers Docs. 396 to 420 from October to December 2026. FFGFT does not quantise gravity. It traces quantum mechanics and gravity back to the same carrier and follows the collapse of a body to the end of black holes.',
+  paras=['Volume 9 covers Docs. 396 to 428 from October to December 2026. FFGFT does not quantise gravity. It traces quantum mechanics and gravity back to the same carrier and follows the collapse of a body to the end of black holes.',
    'The D₄ lattice alone yields a triad in two handednesses and the algebra <b>su(3)</b>, together with a reversible route from the rolled-up time cycle to unrolled time.',
-   'The time cycle has a conserved quantity, the cycle charge. It behaves like dark matter without being a particle. It is tested on galaxies, on the background radiation, on the Bullet Cluster and on weak lensing.']),
+   'The time cycle has a conserved quantity, the cycle charge. It behaves like dark matter without being a particle. It is tested on galaxies, on the background radiation, on the Bullet Cluster and on weak lensing.',
+   'The final part goes inside the particles: the mass gap of the strong force, the proton as a circuit of three thirds, the place of the neutrinos, the Higgs field as a direction of the vacuum, and the question what tips the scales in a measurement.']),
 }
 PARTS = {'de': PARTS_DE, 'en': PARTS_EN}
 

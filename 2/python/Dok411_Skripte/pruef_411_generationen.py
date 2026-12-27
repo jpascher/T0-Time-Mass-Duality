@@ -78,6 +78,10 @@ Mq = c*I3+d/2*(np.exp(1j*th)*X+np.exp(-1j*th)*X.conj().T)
 check("allgemeinster hermitescher Operator aus 1, X, X^2 hat Werte c + d cos(theta+2 pi k/3)",
       np.allclose(np.sort(np.linalg.eigvalsh(Mq)), np.sort([c+d*np.cos(th+2*np.pi*k/3) for k in range(3)])))
 check("er vertauscht mit B", np.allclose(Mq@quad, quad@Mq))
+ver = np.vstack([np.kron(g_, I3)-np.kron(I3, g_.T) for g_ in (X,Z)])      # Matrizen, die mit Verschiebung X und Ort Z vertauschen
+check("was sich weder bei der Verschiebung noch von Ort zu Ort aendert, ist auf allen drei Kopien gleich (gleiche Ladung)",
+      9-np.linalg.matrix_rank(ver, tol=1e-9) == 1 and np.allclose(ver@I3.ravel(), 0)
+      and np.linalg.matrix_rank(np.array([(mp(X,m)@mp(Z,n)).ravel() for m in range(3) for n in range(3)]), tol=1e-9) == 9)
 P = I3[[0,2,1]]
 check("Punktspiegelung p<->-p vertauscht X mit X^-1: Sektorpaarung k<->-k", np.allclose(P@X@P, X.conj().T))
 n0 = np.linalg.norm(c*I3)**2; n1 = np.linalg.norm(Mq-c*I3)**2

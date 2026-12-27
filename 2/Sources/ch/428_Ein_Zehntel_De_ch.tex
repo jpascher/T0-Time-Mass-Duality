@@ -1,0 +1,473 @@
+% 428_Ein_Zehntel_De_ch.tex
+% Johann Pascher, 27. Dez. 2026
+% Eine schwächere Bedingung für die Massenlücke, und wo sie schon bewiesen ist
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+
+\chapter*{Ein Zehntel genügt}
+\addcontentsline{toc}{chapter}{Ein Zehntel genügt}
+
+\begin{abstract}
+Reines Gluonfeld hat nach allen Rechnungen eine kleinste Masse. Dok.~425 führt die Frage, ob diese Lücke in jedem größeren Raum bestehen bleibt, auf einen einzigen Kasten zurück: Wiegen darin alle übrigen Zustände zusammen höchstens rund ein Hundertstel des Vakuums, so bleibt sie. Hier wird gezeigt, dass schon ein Zehntel genügt. Dafür lässt man den Kasten in kleinen Schritten wachsen, und man benutzt auch Kästen, die sich erst nach einer Verschiebung um halbe Seiten schließen. In einem solchen Kasten führen vierundzwanzig gleich lange kürzeste Wege zum Anfang zurück, er hat die Gestalt des Gitters $D_4$. Zeit und Raum zählen darin gleich, und deshalb kann ein einzelner ruhender Zustand neben dem Vakuum nicht übrig bleiben. Wie hoch eine solche Schwelle überhaupt liegen kann, wird eingegrenzt; ohne die verschobenen Kästen läge sie tiefer als hier. Der Kasten, in dem die Bedingung zu zeigen ist, wird etwas kleiner, rund $0{,}8\,$fm statt $0{,}93\,$fm in der Zeitseite. Mehr zählt der Spielraum: Die neue Schwelle liegt fast neunmal so hoch, und so viel mehr Fehler verträgt der Weg zu dem Kasten. Für eine starke Kraft ist die Bedingung schon bewiesen, auf dem gewöhnlichen Gitter bis $6/g^2=1{,}48$. An der kleinsten Länge ist die Kraft aber schwach, dort sind es $50$. Offen ist der Weg von der einen Kraft zur anderen, und zwei Abkürzungen, die sich dafür anbieten, genügen nicht.
+\end{abstract}
+
+\section*{Statusmarkierungen}
+\input{../ch/000_Statusmarker_Legende_De_ch}
+\medskip\noindent\textbf{Wo die Rechnungen stehen.} Ein Programm prüft alle Zahlen dieses Dokuments und die Beweisschritte an Beispielen (75/75):\\
+\skript{Dok428_Skripte/pruef_428_ein_zehntel.py}\\
+Im selben Ordner liegen der Rechenbeweis zu Satz~3 (Dateien \nolinkurl{beweis_*}), die Zellrechnung zu Satz~2 mit Intervallen (\nolinkurl{zelle_428.c}) und die Gitterprogramme mit ihren Ergebnissen (\nolinkurl{gitter_*}). Die Datei \nolinkurl{LIESMICH.md} nennt Reihenfolge und Laufzeiten.
+
+\section*{Begriffe und Formelzeichen}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}p{11.0cm}@{}}
+\toprule
+Kasten & ein geschlossener Raum mit drei gleichen Raumseiten $2L$; die vierte Seite wird als Zeit gelesen und ist $L$ lang (Dok.~425) \\
+Vakuum & der Zustand mit der kleinsten Energie (Dok.~424) \\
+$E_i$, $w_i$ & Energie eines Zustands über dem Vakuum; sein Rechengewicht im Kasten \\
+$R$ & Gewicht aller übrigen Zustände zusammen; das Vakuum wiegt $1$ \\
+$x(L)$ & Maß für $R$ im Kasten der Größe $L$, Gleichung~\eqref{eq:428x} \\
+$q(x)$ & Gewicht, das ein einzelner Zustand hätte, wenn er allein dieses $x$ gäbe, Gleichung~\eqref{eq:428q} \\
+Schwelle & Zahl, unter der $x$ in einem einzigen Kasten liegen muss, damit die Lücke in jedem größeren Raum bestehen bleibt \\
+verschobener Kasten & ein Kasten, der sich erst nach einer Verschiebung um halbe Raumseiten schließt \\
+$D_4$ & das Gitter des Trägers der FFGFT; jeder Punkt hat vierundzwanzig nächste Nachbarn (Dok.~407) \\
+Gitterabstand, Fläche & Länge einer Kante, auf der das Gluonfeld sitzt; kleinstes Viereck aus vier Kanten \\
+$6/g^2$ & Maß für die Kraft auf dem Gitter, $g^2=4\pi\alpha_s$; ein großer Wert heißt schwach (Dok.~421) \\
+$c_r$ & Durchlass: welchen Teil einer Ladung $r$ eine Fläche weitergibt, zwischen $0$ und $1$ (Dok.~425) \\
+$L_0$ & kleinste Länge $\xi\,\ell_P$ mit $\xi=4/30000$ (Dok.~306) \\
+$T_c$ & Temperatur, bei der sich die Stränge des Gluonfelds auflösen; $1/T_c$ ist eine Länge \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Worum es geht}
+
+Gluonen sind die Feldquanten der starken Kraft. Sie haben keine Masse, und trotzdem ist jeder Zustand schwer, der nur aus ihrem Feld besteht. Der leichteste hat nach Gitterrechnungen $1{,}65\,$GeV \cite{AT} \QM, und darunter gibt es nichts. Dieser Abstand zum Vakuum heißt Massenlücke. Dass es ihn geben muss, ist nicht bewiesen (Dok.~421).
+
+In einem geschlossenen Raum mit einer kleinsten Länge hat das Gluonfeld immer eine Lücke \BM\ (Dok.~421). Zu zeigen ist, dass sie nicht verschwindet, wenn der Raum wächst. Dok.~425 macht daraus eine Frage an einen einzigen Kasten. Er hat drei gleiche Raumseiten der Länge $2L$. Die vierte Seite ist die Zeit, und sie ist $L$ lang. Jeder Zustand zählt darin mit einem Rechengewicht, das mit seiner Energie fällt:
+\begin{equation}
+w_i=e^{-E_iL/(\hbar c)} .
+\end{equation}
+Das Vakuum wiegt~$1$ \EM. Alle übrigen Zustände zusammen wiegen $R=\sum_iw_i$. Als Maß dafür dient
+\begin{equation}
+x(L)=2\ln(1+R)-\ln\Bigl(1+\sum_iw_i^2\Bigr) , \label{eq:428x}
+\end{equation}
+und für kleines $R$ ist $x\approx2R$ \BM. Es ist dieselbe Zahl wie in Dok.~425.
+
+Satz~1 aus Dok.~425 sagt: Gibt es ein einziges $L$ mit $x(L)<0{,}0231$, so bleibt die Lücke in jedem würfelförmigen Raum mit einer Seite von mindestens $2L$ bestehen \BM. In Gewichten heißt das, dass alle übrigen Zustände zusammen höchstens $1{,}1\,\%$ des Vakuums wiegen dürfen.
+
+Für das Gluonfeld an der kleinsten Länge der FFGFT ist diese Bedingung noch nicht bewiesen. Man muss den Kasten in vielen Schritten erreichen, von der kleinsten Länge bis rund ein Femtometer, und bei jedem Schritt die Fehler beschränken. Je höher die Schwelle liegt, desto mehr Fehler verträgt der Weg. Deshalb lohnt es sich zu fragen, wie hoch sie liegen darf. Die Antwort hier ist $0{,}2$. In Gewichten ist das ein Zehntel statt eines Hundertstels.
+
+\section{Kleine Schritte statt Verdoppeln}
+
+Wächst ein Kasten, so geschieht zweierlei. Wird die Zeitseite länger, so sinken alle Gewichte. Wird eine Raumseite länger, so kann $x$ steigen, denn in einem größeren Raum haben mehr Zustände Platz. Es kommt darauf an, wer schneller ist.
+
+Dok.~425 verdoppelt alle vier Seiten. Das ist ein grober Schritt. Zuerst wachsen die drei Raumseiten, und $x$ kann dabei auf rund das Achtfache steigen. Erst danach greift die Zeitseite ein und quadriert die Gewichte. Dazwischen verschenkt die Schranke viel.
+
+Man kann den Kasten auch jedes Mal nur um einen kleinen Bruchteil $h$ wachsen lassen und das oft wiederholen. Dann greift die Zeitseite sofort ein. Es sei $q$ das Gewicht der übrigen Zustände. Die Zeitseite vergrößert $\ln\frac1q$ um den Bruchteil $h$, also um $h\,\ln\frac1q$. Jede der drei Raumseiten verkleinert es um höchstens $1{,}16\,h$, wenn $q$ bei $3\,\%$ liegt. Die Zeit gewinnt also, sobald $\ln\frac1q$ größer ist als rund $3{,}5$, und das ist gerade bei $3\,\%$ der Fall.
+
+Genau sagt man es mit der Zahl $q(x)$. Sie liegt unter~$1$ und ist durch
+\begin{equation}
+x=2\ln(1+q)-\ln(1+q^2) \label{eq:428q}
+\end{equation}
+bestimmt. Kein übriger Zustand wiegt mehr als $q(x)$, und auch alle zusammen wiegen nicht mehr \BM\ (Dok.~425).
+
+\begin{quote}
+\textbf{Satz 1} \BM. Es gelte dasselbe wie in Satz~1 von Dok.~425 \SetzM, und auf $L$ kommen mindestens $1000$ Gitterabstände. Ist $x(L)<0{,}059$, so liegt in jedem würfelförmigen Raum mit einer Seite von mindestens $2L$ jeder andere Zustand mindestens um
+\begin{equation}
+\Delta E=\frac{\hbar c}{L}\,\ln\frac{0{,}0304}{q(x(L))} \label{eq:428luecke}
+\end{equation}
+über dem Vakuum.
+\end{quote}
+Alle übrigen Zustände dürfen jetzt zusammen $2{,}9\,\%$ des Vakuums wiegen.
+
+Die Bedingung an die Zahl der Gitterabstände ist in der FFGFT erfüllt. Von der kleinsten Länge bis $0{,}8\,$fm sind es rund $4\cdot10^{23}$ \KM. Auf groben Gittern liegt die Schwelle tiefer, weil der Kasten dort nicht um kleine Bruchteile wachsen kann. Dort bleibt es bei der Zahl $0{,}0231$, denn sie gilt auf jedem Gitter.
+
+\textbf{Woher der Satz stammt.} Der Weg und die Zahl $0{,}0594$ für feine Gitter stehen bei Lanciano \cite{Lanciano}, Bemerkung~3 \QM; begutachtet ist die Arbeit noch nicht. Anhang~A führt den Beweis vollständig aus, mit der Größe der Lücke und der Bedingung an das Gitter.
+
+\section{Ein Kasten, der um halbe Seiten verschoben ist}
+
+Ein Kasten schließt sich in jeder Richtung: Wer das Ende einer Seite erreicht, ist wieder am Anfang. Man kann ihn auch anders schließen. Man lässt das Feld die Zeit $L$ laufen, schiebt es dann in jeder Raumrichtung um eine halbe Seite und schließt den Kasten erst danach. Das gibt eine zweite Zustandssumme desselben Feldes, und auch sie darf man benutzen.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/428_kasten_De.pdf}
+
+\small Zwei Arten, einen Kasten zu schließen, gezeichnet für eine einzige Raumrichtung. Alle Punkte sind derselbe Ort zur selben Zeit; wer von einem zum anderen geht, ist einmal herum. Links schließt sich der Kasten gerade. Rechts ist er vorher um eine halbe Seite verschoben, und vier kürzeste Wege sind gleich lang. Dreht man das rechte Muster um eine Vierteldrehung, so sieht es wieder gleich aus: Zeit und Raum zählen gleich. Mit drei Raumrichtungen sind es vierundzwanzig Wege.
+\end{minipage}
+\end{center}
+
+\textbf{Was die Verschiebung ändert.} Ein ruhender Zustand sieht überall gleich aus und merkt von ihr nichts. Ein bewegter Zustand ist eine Welle. Passen auf die drei Raumseiten zusammen ungerade viele Wellenlängen, so liegt nach der Verschiebung ein Tal, wo vorher ein Berg war. Ein solcher Zustand zählt im verschobenen Kasten mit umgekehrtem Vorzeichen.
+
+\textbf{Vierundzwanzig gleich lange Wege.} In diesem Kasten führen vierundzwanzig gleich lange kürzeste Wege zum Anfang zurück \BM. Sechzehn von ihnen gehen die Zeit $L$ und dabei in jeder Raumrichtung eine halbe Seite, jeweils vor oder zurück. Sechs laufen einmal um eine der drei Raumseiten. Zwei gehen nur durch die Zeit, und zwar die doppelte Strecke, denn erst nach zwei Verschiebungen ist man wieder genau am Ort. Jeder dieser Wege ist so lang wie eine Raumseite, denn $4\cdot L^2=(2L)^2$. Die Stellen, an denen man wieder am Anfang steht, bilden das Gitter $D_4$.
+
+Es ist dieselbe Gestalt, die der Träger der FFGFT hat (Dok.~407). Der Beweis setzt sie nicht voraus. Sie entsteht von selbst, sobald man einen Kasten mit drei gleichen Raumseiten auf diese Weise schließt, auch wenn das Feld auf einem gewöhnlichen Gitter sitzt. In ihr sind die Zeit und die drei Raumrichtungen gleichberechtigt. Der gerade geschlossene Kasten hat diese Eigenschaft nicht, denn seine Zeitseite ist nur halb so lang wie die Raumseiten.
+
+\textbf{Warum ein Zustand nicht allein bleiben kann.} Satz~1 muss mit dem ungünstigsten Fall rechnen, und das ist ein einziger ruhender Zustand neben dem Vakuum. Angenommen, sein Gewicht bliebe gleich, während der Kasten wächst. Dann sänke seine Energie mit der Größe des Raums, und es gäbe keine Lücke. Im gerade geschlossenen Kasten ist das denkbar: Eine Zeitseite dämpft, drei Raumseiten heben an, und beides kann sich die Waage halten. Im verschobenen Kasten heben die Raumseiten nicht an. Sie dämpfen genau wie die Zeit, denn sie zählen genau wie sie. Dort müsste das Gewicht also sinken. Es ist aber derselbe Zustand mit demselben Gewicht, und beides zugleich geht nicht.
+
+Ein einzelner ruhender Zustand kann also nicht übrig bleiben. Er braucht Partner, die im verschobenen Kasten mit umgekehrtem Vorzeichen zählen, und das sind bewegte Zustände. Die kommen nie einzeln. Zu einer Welle nach rechts gehört eine nach links, nach vorn, nach hinten, nach oben und nach unten, alle mit derselben Energie. Es sind mindestens sechs, und so viel Gewicht hat unter der Schwelle $0{,}2$ nicht Platz.
+
+\begin{quote}
+\textbf{Satz 2} \BM\ (Rechenbeweis). Es gelte dasselbe wie in Satz~1 von Dok.~425 \SetzM. Zusätzlich gelte an jedem Ort und im Spiegelbild dieselbe Regel, und auf $L$ komme eine gerade Zahl von mindestens $10^{12}$ Gitterabständen. Ist $x(L)<0{,}2$, so liegt in jedem würfelförmigen Raum mit einer Seite von mindestens $2L$ jeder andere Zustand mindestens um
+\begin{equation}
+\Delta E=0{,}15\,\frac{\hbar c}{L} \label{eq:428luecke2}
+\end{equation}
+über dem Vakuum.
+\end{quote}
+Es genügt also, dass alle übrigen Zustände zusammen höchstens $10\,\%$ des Vakuums wiegen.
+
+\textbf{Was daran gerechnet ist.} Der Beweis verfolgt vier Zahlen: das Gewicht der Zustände, bei denen auf keine, auf eine, auf zwei oder auf alle drei Raumseiten ungerade viele Wellenlängen passen. Aus ihnen bildet er eine einzige Größe, die beim Wachsen des Kastens fallen muss. Dass sie das immer tut, prüft ein Programm in $13$ Millionen Zellen dieser vier Zahlen, mit einem Abstand, der jede Rundung deckt. Eine zweite Rechnung mit Intervallen, in der jede Rundung nach außen geht, bestätigt es. Alles Übrige ist von Hand bewiesen (Anhang~A).
+
+Auf dem Gitter $D_4$ gelten beide Sätze ebenfalls. Dort zählt man die Zeit in Zweierschritten: Satz~1 braucht $2000$ Abstände auf $L$, und in Satz~2 muss ihre Zahl durch $4$ teilbar sein. In den gelesenen Arbeiten kommen die verschobenen Kästen und Satz~2 nicht vor.
+
+\section{Wie hoch eine Schwelle liegen kann}
+
+Beliebig weit hinauf geht es nicht. Drei Grenzen sind bekannt.
+
+Die oberste gilt für jedes Verfahren. Ein Feld kann zwei gleich schwere Vakua haben, so wie ein Magnet nach oben oder nach unten zeigen kann. Dann wiegt ein zweiter Zustand in jedem großen Kasten so viel wie das Vakuum, es ist $x=\ln2=0{,}69$, und eine Lücke gibt es nicht \EM. Über $0{,}69$ kann also keine Schwelle liegen.
+
+Wer nur benutzt, dass die vier Seiten des Kastens vertauschbar sind, stößt schon früher an. Es gibt eine Zustandssumme, die in allen vier Richtungen gleich gebaut und in jeder eine Summe von Gewichten ist. In jedem großen Kasten hat sie $x=0{,}166$, und trotzdem hat sie keine Lücke \BM\ (Anhang~B). Ohne verschobene Kästen ist also bei $0{,}166$ Schluss. Satz~2 darf darüber liegen, weil er mehr benutzt, nämlich dass die Regel an jedem Ort dieselbe ist. Im Gegenbeispiel ist das nicht so. Seine Zustände sind stehende Wellen, und eine Verschiebung gibt es dort nicht.
+
+Dazwischen liegt ein offener Bereich. Die Rechnung hinter Satz~2 trägt bis $x=0{,}22$ \KM. Mit denselben Ungleichungen kommt man höchstens bis $0{,}32$, denn dort gibt es eine Verteilung der Gewichte, bei der sie einen Stillstand zulassen \KM. Ob eine Schwelle zwischen $0{,}22$ und $0{,}32$ möglich ist, ist offen \SM.
+
+\section{Was es bringt}
+
+\textbf{Mehr Spielraum.} Die neue Schwelle liegt fast neunmal so hoch wie die alte. Das zählt vor allem auf dem Weg zum Kasten. Man kann ihn nicht auf einmal ausrechnen, sondern muss ihn in vielen Schritten erreichen, und jeder Schritt bringt einen Fehler mit. Am Ende muss man $x$ jetzt nicht mehr so genau kennen. In einem Kasten mit $L=1\,$fm ist $x$ nach der Abschätzung in Dok.~425 rund $0{,}011$. Die Rechnung dürfte sich dort um das Achtzehnfache irren, und der Schluss wäre immer noch richtig.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{../figures/428_schwellen_De.pdf}
+
+\small Die drei Schwellen und das Gluonfeld. Unter einer gestrichelten Linie genügt der Kasten. Die Kurve ist wie in Dok.~425 aus Zahlen von Gitterrechnungen abgeschätzt, nicht bewiesen.
+\end{minipage}
+\end{center}
+
+\textbf{Ein etwas kleinerer Kasten.} Nach derselben Abschätzung erreicht reines Gluonfeld die alte Schwelle bei $L=0{,}93\,$fm und die neue bei $0{,}78\,$fm \SM, Zahlen \QM. Als Verhältnis gelesen ist die Zeitseite dann $6{,}5$-mal so lang wie der Halbmesser, den der eigene Torus des leichtesten Gluonsystems (Dok.~421) in denselben Gitterrechnungen hat, statt $7{,}8$-mal \KM. Der Unterschied ist klein, weil $x$ so steil fällt, ungefähr mit der elften Potenz von $L$. Bei $L=0{,}8\,$fm ist $x=0{,}14$. Der Raum in diesem Kasten ist $1{,}6\,$fm weit, etwas weniger als der Durchmesser eines Protons.
+
+\textbf{Weniger zu zeigen.} Die alte Bedingung verlangt, dass schon in dem einen Kasten kein Zustand leichter ist als rund $1\,$GeV. Unter der neuen genügt rund $0{,}5\,$GeV \KM.
+
+\textbf{Das Flächengesetz.} Satz~2 aus Dok.~425 gibt für das gewöhnliche Gitter aus derselben Bedingung auch das Flächengesetz: Die Energie zwischen zwei Quarks wächst in reinem Gluonfeld mit ihrem Abstand immer weiter. Dafür braucht er $x<0{,}0231$. Ist nur $x(L)<0{,}2$, so ist diese Bedingung in einem höchstens achtmal so großen Kasten von selbst erfüllt \BM, und das Flächengesetz folgt dann aus ihm.
+
+\textbf{Das Licht.} Freies Licht hat in jedem Kasten $x=10{,}4$ (Dok.~425) \BM. Das ist das $52$-Fache der neuen Schwelle. Auch die schwächere Bedingung trifft beim Licht also in keinem Kasten zu, und so muss es sein, denn Licht hat keine Lücke.
+
+\section{Wo die Bedingung schon bewiesen ist}
+
+Bei starker Kraft lässt sich die Bedingung beweisen. Stark heißt auf dem Gitter, dass eine Fläche fast nichts durchlässt. Bei $6/g^2=1{,}48$ gibt sie von der Ladung eines Quarks nur $9\,\%$ weiter. Dann kann man alle übrigen Zustände abzählen.
+
+Jeder von ihnen ist ein Bild aus Flusslinien auf den Kanten des Raums. Eine Linie darf nicht enden, sie muss sich schließen oder verzweigen. Jede Kante, auf der eine Linie läuft, kostet einen Faktor von rund $0{,}09$ oder weniger. Das Kürzeste, was sich schließt, ist der Rand einer Fläche mit vier Kanten, und das ist zusammen schon weniger als ein Zehntausendstel. Längere und verzweigte Linien zählen noch weniger, es gibt aber sehr viele. In einem Raum mit $4\times4\times4$ Plätzen sind es $192$ Kanten, und fast jede Auswahl von ihnen kommt in Frage. Die Summe über alle ist mit dem Rechner gebildet, und jeder Rundungsfehler ist dabei eingerechnet.
+
+\begin{quote}
+\textbf{Satz 3} \BM\ (Rechenbeweis). Reines Gluonfeld sitze auf dem gewöhnlichen Gitter mit dem üblichen Gewicht \SetzM. Dann ist $x(2)\le0{,}0210$, und damit $x(2)<0{,}0231$, für jedes $6/g^2\le1{,}48$.
+\end{quote}
+In diesem Bereich bleibt die Lücke also in jedem Würfel ab vier Gitterabständen bestehen, und nach Satz~2 aus Dok.~425 gilt dort auch das Flächengesetz. Der Beweis steht im Anhang~C.
+
+\textbf{Was vorher bekannt war.} Auf demselben Weg, über einen einzelnen Kasten, hat Lanciano $6/g^2\le0{,}77$ erreicht (Satz~4 dort), noch unbegutachtet \cite{Lanciano} \QM. Im unendlichen Raum haben Shen, Zhu und Zhu eine stärkere Aussage bis $0{,}19$ bewiesen \cite{SZZ} \EM: Dort klingt der Einfluss einer Stelle auf entfernte andere exponentiell ab. Für das Flächengesetz geben Cao, Nissim und Sheffield $0{,}375$ an \cite{CNS} \QM.
+
+\textbf{Was das nicht leistet.} Die Schranke ist großzügig. Der wahre Wert von $x(2)$ liegt bei $6/g^2=1{,}48$ einige tausendmal tiefer \KM. Trotzdem ist dieser Weg damit fast ausgeschöpft: Bei $1{,}49$ gibt er nur noch $x(2)\le0{,}026$ \KM, denn bei schwächerer Kraft werden die verzweigten Linien zu viele. Auch eine fehlerfreie Rechnung mit zwei Gitterabständen in der Zeitseite käme nur bis rund $3{,}7$ und mit dreien bis $4{,}85$ (nächster Abschnitt) \KM. An der kleinsten Länge ist $6/g^2=50$. Dafür müsste derselbe Schluss in einem Kasten mit $4\cdot10^{23}$ Gitterabständen gelingen, und dorthin reicht keine Zählung. Die höhere Schwelle hilft hier nicht, denn sie gilt erst auf feinen Gittern.
+
+\section{Eine Rechnung ohne Annahme über die Zustände}
+
+Die Abschätzung aus Dok.~425 zählt die Zustände wie ein Gas, in dem sie einander nicht stören. Auf groben Gittern lässt sich $x$ auch ohne diese Annahme ausrechnen. Man würfelt viele Einstellungen des Feldes aus und bildet Mittelwerte. Alle Zustände zählen dann mit, auch was sie miteinander tun.
+
+\textbf{Zwei Wege.} Der eine rechnet beide Zustandssummen direkt. Er verfolgt, wie sich $x$ ändert, wenn man die Kraft von stark nach schwach verstellt. Diese Änderung ist die Differenz zweier Mittelwerte. Der andere Weg vergleicht Schleifen zu zwei Zeitpunkten und gibt eine untere Schranke für $x$, denn Schleifen erfassen nur einen Teil der Zustände, und keiner zählt negativ \BM\ (Anhang~D). Die endliche Zeitlänge im Rechner ändert sie an der Schwelle um weniger als ein Prozent \KM. Bei drei Gitterabständen in der Zeitseite stimmen beide Wege im Rahmen der Fehler überein, solange $x$ nicht über $0{,}1$ liegt \KM.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Gitterabstände in der Zeitseite $L$ & $2$ & $3$ & $4$ & $5$ & sehr viele \\
+\midrule
+$6/g^2$, bei dem $x=0{,}0231$ wird & $3{,}7$ & $4{,}85$ & höchstens $5{,}27$ & höchstens $5{,}4$ & -- \\
+$L\,T_c$ an dieser Stelle & $1{,}5$ & $1{,}65$ & mindestens $1{,}8$ & mindestens $2{,}0$ & $1{,}47$ (abgeschätzt) \\
+dasselbe für ein Gas freier Zustände & $1{,}64$ & $1{,}77$ & $1{,}77$ & $1{,}71$ & $1{,}45$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Der Ort ist als Verhältnis angegeben: $L\,T_c$ sagt, wie lang die Zeitseite im Vergleich zu $1/T_c$ ist. Unter $6/g^2\approx5{,}1$ ist $T_c$ auf dem Gitter nur noch formal bestimmt.
+
+\textbf{Was man daraus folgern darf.} Auf so groben Gittern zählt die alte Schwelle $0{,}0231$; die beiden schwächeren gelten erst auf feinen. Bei drei Abständen und $6/g^2=4{,}6$ ist $x=0{,}008\pm0{,}002$, wenn man einen glatten Verlauf durch die gerechneten Punkte legt. Das liegt unter der Schwelle, und nach Satz~1 aus Dok.~425 bleibt die Lücke auf diesem Gitter in jedem größeren Würfel bestehen \KM. Ein Beweis ist das nicht, denn die Zahlen haben statistische Fehler. Bei vier und fünf Abständen ist nur die Schranke gerechnet. Sie sagt, dass die Schwelle dort nicht schon bei einem kleineren $L$ erreicht wird.
+
+\textbf{Was man nicht folgern darf.} Über den stetigen Raum sagen diese Gitter wenig. Von zwei zu fünf Abständen entfernt sich der Ort der Schwelle vom abgeschätzten Wert, statt sich ihm zu nähern. Auch ein Gas freier Zustände liegt auf solchen Gittern zu weit außen und kommt erst bei rund $16$ Abständen zum stetigen Wert zurück \KM. Es rechnet mit den Massenverhältnissen des stetigen Raums, und die gelten auf so groben Gittern nicht. Eine Länge in Femtometern steht deshalb nicht in der Tabelle. Den stetigen Raum prüft erst eine Rechnung mit acht oder mehr Abständen, und die steht aus.
+
+\section{Zwei Wege, die nicht genügen}
+
+Die Schritte einzeln zu kontrollieren ist mühsam. Zwei Abkürzungen bieten sich an, und beide reichen nicht.
+
+\textbf{Schranken aus der Regel.} Dok.~425 geht den Weg mit der einfachsten Regel, der von Migdal und Kadanoff. Tomboulis hat vorgeschlagen, mit ihr nicht zu nähern, sondern zu beschränken \cite{Tomboulis} \QM. Die Regel verschiebt Flächen. Dabei ändert sich die Wirkung um einen Ausdruck mit Mittelwert null, und die Zustandssumme wird nie kleiner \BM\ (Anhang~E). Man bekommt also eine obere Schranke, und zwar auch für den Kasten, in dem ein Fluss eingeschlossen ist. Daraus soll eine Schranke für das Verhältnis der beiden Zustandssummen folgen und damit der Einschluss der Quarks. Diesen Schluss haben Ito und Seiler beanstandet \cite{ItoSeiler}, Tomboulis hat widersprochen \cite{TomboulisR} \QM.
+
+Aus den Schranken allein folgt er nicht. Das zeigt eine zweite Reihenfolge. Die Regel verschiebt zuerst alle Flächen und setzt sie dann zusammen. Man kann auch eine Richtung nach der anderen durchgehen und erhält ebenso obere Schranken \BM. Derselbe Schluss ergäbe dann aber den Einschluss schon bei $5\cdot10^{-12}\,$fm, und dort sind Gluonen noch fast frei \KM. Es fehlt, was die beiden Reihenfolgen unterscheidet: wie schnell die Kraft mit der Länge wächst \SM.
+
+\textbf{Gewichte mit einem Sprung.} Man könnte meinen, es genüge, dass Farbdrehungen nicht miteinander vertauschen. Vermutlich genügt auch das nicht \SM. Wasser hat am Siedepunkt zwei Zustände nebeneinander, und seine Energie springt. Kommt so etwas beim Gluonfeld vor, so ist die Bedingung dort nie erfüllt:
+\begin{quote}
+\textbf{Satz 4} \BM. Es gelte dasselbe wie in Satz~1 von Dok.~425 \SetzM, und das Gewicht jeder Fläche sei $e^{\beta s}$ mit einer beschränkten Größe $s$ der Fläche und einer Stärke $\beta$. Springt die mittlere Energie je Fläche im unendlichen Raum bei der Stärke $\beta_t$, so ist dort $x(L)\ge0{,}0231$ in jedem Kasten.
+\end{quote}
+Für Gewichte mit sehr schmalem Gipfel geben van Enter und Shlosman einen solchen Sprung an, auch für Drehungen, die nicht vertauschen; ausgeführt ist ihr Beweis für vertauschbare in drei Dimensionen \cite{vES} \QM. Ein Beweis für das Gluonfeld wird also vermutlich die Form des Gewichts benutzen müssen und nicht nur die Farben \SM. Der Beweis von Satz~4 steht im Anhang~E.
+
+\section{Was fehlt}
+
+Zu zeigen bleibt eine einzige Ungleichung, jetzt mit der höheren Zahl:
+\begin{equation}
+x(L)<0{,}2\quad\text{für ein }L\text{ um }0{,}8\,\text{fm, bei }6/g^2=50\text{ an der kleinsten Länge}\qquad\SM . \label{eq:428ziel}
+\end{equation}
+
+Nach der Abschätzung ist sie erfüllt, bewiesen ist sie nicht. An der kleinsten Länge ist die Kraft schwach, und $6/g^2$ sinkt mit jeder Verdopplung der Länge nur um $0{,}58$ \EM. Man muss das Gitter also Schritt für Schritt vergröbern und bei jedem Schritt wissen, wie groß der Fehler höchstens ist. Solange die Kraft schwach ist, gibt es dafür ein Verfahren \cite{Balaban} \EM; für diese Ungleichung ist es noch nicht durchgeführt. Für die letzten Schritte, etwa von $0{,}1$ bis $0{,}8\,$fm, gibt es noch keines.
+
+Gerade an diesem Ende helfen die beiden Ergebnisse. Wer bis zum Kasten durchrechnet, braucht am Schluss für $x$ nur eine fast neunmal so grobe Schranke wie bisher. Wer vorher bei einem groben Gitter ankommt, auf dem $6/g^2$ höchstens $1{,}48$ ist, braucht den Rest nicht mehr zu rechnen, denn dort schließt Satz~3. Das setzt voraus, dass auf dem groben Gitter wieder ein Gewicht je Fläche von derselben Art steht. Den Weg dazwischen ersetzt beides nicht \SM.
+
+Was die kleinste Länge der Aufgabe abnimmt, steht in Dok.~425: Es gibt nur ein Gitter und endlich viele Schritte, rund $99$, wenn man in dem Schritt der Dreiheit zählt. Das Problem des Clay-Instituts \cite{JW} ist auch mit der schwächeren Bedingung nicht gelöst. Die Frage der FFGFT ist eine kleinere, und auch sie ist noch offen.
+
+\section{Einheitenprüfung}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Formel & natürliche Einheiten & SI \\
+\midrule
+$w_i=e^{-E_iL/(\hbar c)}$ & $E\cdot E^{-1}=1$ & $\text{J}\cdot\text{m}/(\text{J\,m})=1$ \\
+$x(L)$, $q$, $R$, $Y_j$, $W$ & $1$ & $1$ \\
+$\Delta E=(\hbar c/L)\ln(0{,}0304/q)$ & $1/L$: $E$ & J \\
+$\Delta E=0{,}15\,\hbar c/L$ & $1/L$: $E$ & J \\
+$L\,T_c$ & $E^{-1}\cdot E=1$ & $L\,k_BT_c/(\hbar c)$: $\text{m}\cdot\text{J}/(\text{J\,m})=1$ \\
+$\beta=6/g^2$, $c_r$, $F$, $V$, $\mathrm{Spur}\,A$ & $1$ & $1$ \\
+$dx/d\beta=2S_n-S_{2n}$ & $1$ & $1$ \\
+$r=\mathrm{Spur}[G(0)^{-1}G(n)]$ & $1$, die Einheit von $G$ kürzt sich & $1$ \\
+$\psi_n=\ln Z(\Lambda_n)/|\Lambda_n|$ & $1$, je Gitterplatz & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Alle Zeilen gehen auf. In den Anhängen zählen Längen in Gitterabständen und Energien im Kehrwert davon.
+
+\section{Ergebnis}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Frage & Antwort & Status \\
+\midrule
+Wie viel dürfen alle übrigen Zustände in dem einen Kasten wiegen? & ein Zehntel des Vakuums statt eines Hundertstels, $x(L)<0{,}2$ statt $0{,}0231$ & \BM, Gitterfeld \SetzM \\
+Was bringen kleine Schritte allein? & $x(L)<0{,}059$, rund drei Hundertstel & \BM, Weg \QM \\
+Warum bleibt ein ruhender Zustand nicht allein übrig? & im verschobenen Kasten zählen Zeit und Raum gleich, und er wird in allen vier Richtungen gedämpft & \BM \\
+Wie hoch kann eine Schwelle liegen? & höchstens bei $0{,}69$, ohne verschobene Kästen bei $0{,}166$; zwischen $0{,}22$ und $0{,}32$ ist es offen & \EM; \BM; \SM \\
+Was bringt es? & die Schwelle liegt fast neunmal so hoch, der Weg verträgt entsprechend mehr Fehler; Zeitseite $0{,}78$ statt $0{,}93\,$fm & \BM; \SM, Zahlen \QM \\
+Wo ist die Bedingung bewiesen? & bei starker Kraft, $6/g^2\le1{,}48$ & \BM, gewöhnliches Gitter \SetzM \\
+Was sagen grobe Gitter? & bei drei Abständen und $6/g^2=4{,}6$ ist sie erfüllt, mit statistischen Fehlern; über den stetigen Raum sagt das wenig & \KM \\
+Genügen Schranken aus der einfachsten Regel? & nein; eine zweite Reihenfolge gäbe den Einschluss viel zu früh & \BM; \KM \\
+Genügt es, dass Farben nicht vertauschen? & vermutlich nicht; wo die Energie springt, ist die Bedingung nie erfüllt & \SM; \BM \\
+Ist die Massenlücke damit bewiesen? & nein, es fehlt der Weg von $6/g^2=50$ bis zu dem Kasten & \SM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Was offen bleibt}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Die Ungleichung~\eqref{eq:428ziel} für das genaue Gluonfeld. Offen sind vor allem die letzten Schritte, etwa von $0{,}1$ bis $0{,}8\,$fm \SM.
+\item Ob eine Schwelle zwischen $0{,}22$ und $0{,}32$ möglich ist \SM.
+\item Satz~3 für das Gitter $D_4$. Bewiesen ist er nur für das gewöhnliche Gitter \SM.
+\item Eine Rechnung ohne Annahme über die Zustände mit acht oder mehr Gitterabständen in der Zeitseite. Erst sie prüft die Abschätzung im stetigen Raum \SM.
+\end{itemize}
+
+\section*{Anhang A: Beweis der Sätze 1 und 2}
+\addcontentsline{toc}{section}{Anhang A: Beweis der Sätze 1 und 2}
+
+Hier ist $\hbar c=1$, und Längen zählen in Gitterabständen. $Z(T;s_1,s_2,s_3)$ ist die Zustandssumme eines Kastens mit der Zeitseite $T$ und den Raumseiten $s_1,s_2,s_3$. Drei Tatsachen aus Dok.~425, Satz~1, werden benutzt. Erstens hängt $Z$ nur von den vier Längen ab und nicht davon, welche man Zeit nennt. Zweitens ist $Z$ in jeder der vier Richtungen gelesen eine Summe von Zahlen $\lambda^s$ mit $\lambda\ge0$, wobei $s$ die Länge in dieser Richtung ist. Drittens gilt für $D(t|s)=2\ln Z(t;s)-\ln Z(2t;s)$
+\[
+D=2\ln(1+R)-\ln(1+H),\qquad R=\sum_iw_i,\qquad H=\sum_iw_i^2 ,
+\]
+wo $w_i=e^{-E_it}$ die Gewichte der übrigen Zustände zur Zeit $t$ sind, und aus $D<\ln2$ folgt $R\le q(D)$. Es ist $x(L)=D(L|2L,2L,2L)$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Satz 1: Eine Raumseite wächst.} Es sei $s_1=2t$ und $h>0$. In Richtung~1 gelesen ist $Z(t;s_1,r)$ eine Summe von Zahlen $\lambda^{s_1}$. Weil $\sum a_i^{1+h}\le(\sum a_i)^{1+h}$ ist, gilt $Z(t;(1+h)s_1,r)\le Z(t;s_1,r)^{1+h}$. In $Z(2t;(1+h)s_1,r)$ vertauscht man die beiden ersten Seiten. Dann steht dort wegen $s_1=2t$ der alte Raum mit der Zeitseite $(1+h)\,2t$. Mit $H_p=\sum_iw_i^{2p}$ ist also
+\[
+D(t|(1+h)s_1,r)\le(1+h)D+(1+h)\ln(1+H_1)-\ln(1+H_{1+h}) .
+\]
+Da $\ln(1+H_p)$ in $p$ konvex ist, wächst $D$ höchstens um $h(D+S)$ mit $S=\ln(1+H_1)+\frac2{1+H_1}\sum_iw_i^2\ln\frac1{w_i}$. Für $w<1/e$ wächst $w\ln\frac1w$ mit $w$. Wegen $\sum_iw_i\le q<1/e$ ist deshalb $\sum_iw_i^2\ln\frac1{w_i}\le q^2\ln\frac1q$ und $S\le\sigma(q)=\ln(1+q^2)+\frac{2q^2}{1+q^2}\ln\frac1q$.
+\item \emph{Die Zeitseite wächst.} Aus $w_i$ wird $w_i^{1+h}$ und aus $q$ höchstens $q^{1+h}$. Denn weil jedes $w_i\le q$ ist, gilt
+\[
+-t\,\frac{dD}{dt}=2\sum_iw_i\ln\frac1{w_i}\Bigl(\frac1{1+R}-\frac{w_i}{1+H_1}\Bigr)\ge2\ln\frac1q\,\Bigl(\frac1{1+H_1}-\frac1{1+R}\Bigr) .
+\]
+Bei festem $D$ fällt die letzte Klammer mit $R$. Sie ist also am kleinsten für $R=q$, $H_1=q^2$, den Fall eines einzigen Zustands. Das heißt $-t\,dq/dt\ge q\ln\frac1q$, und $\ln\frac1q$ wächst mindestens so schnell wie $t$.
+\item \emph{Ein Umlauf.} Der Kasten habe die Zeitseite $t$ und drei Raumseiten $2t$. Nacheinander wachsen die Raumseiten und dann die Zeitseite auf das $(1+h)$-Fache. Vor jedem Raumschritt ist die Seite, die wächst, noch $2t$ lang, Schritt~1 gilt also dreimal. Er vergrößert $\ln q$ höchstens um $h\,M(q)$ mit
+\[
+M(q)=\frac{D+\sigma}{q\,dD/dq}=\frac{1+q}{1-q}\Bigl((1+q^2)\,\frac{\ln(1+q)}q+q\ln\frac1q\Bigr) ,
+\]
+denn $q\,dD/dq$ wächst für $q<0{,}3$. Bei kleinem $h$ fällt $q$, solange $3M(q)<\ln\frac1q$ ist. Gleich sind beide bei $q=0{,}0306$, $x=0{,}0594$. Bei $x=0{,}059$, also $q_1=0{,}0304$, ist $3M=3{,}482$ und $y_1=\ln\frac1{q_1}=3{,}493$. Für $h\le1/1000$ deckt der Abstand auch die Glieder mit $h^2$. Mit $y=\ln\frac1q$ ist deshalb nach jedem Umlauf $y'-y_1\ge(1+h)(y-y_1)$.
+\item \emph{Die Lücke.} Mit $h=1/t$ wächst $t$ um einen Gitterabstand. Von $L$ bis $t$ gibt das $y(t)-y_1\ge\frac tL\,(y(L)-y_1)$. Jeder andere Zustand wiegt höchstens $q$, seine Energie ist also mindestens $y(t)/t\ge\frac1L\ln\frac{q_1}{q(x(L))}$. Einen Raum mit der ungeraden Seite $2t+1$ erreicht man vom Würfel $2t$ mit drei halb so großen Raumschritten. Sie senken $y$ um weniger als $y_1$, und die Schranke bleibt.
+\item \emph{Satz 2: Verschobene Kästen.} Alle Seiten seien durch $4$ teilbar (auf $D_4$ durch $8$), und $J$ sei eine Auswahl von Raumrichtungen. Für $Z^J(T;s_1,s_2,s_3)$ läuft das Feld die Zeit $T/2$, wird dann in jeder Richtung aus $J$ um die halbe Seite verschoben, und erst danach schließt sich der Kasten. Geht man diesen Weg zweimal, so ist man bis auf ganze Umläufe im Raum um $T$ weiter. Es ist also der Kasten mit den Seiten $T,s_1,s_2,s_3$, in dem zusätzlich der Punkt mit der Zeit $T/2$ und den halben Seiten aus $J$ mit dem Anfang zusammenfällt. Darin spielen $T$ und jede Seite aus $J$ dieselbe Rolle, und $Z^J$ ändert sich nicht, wenn man sie vertauscht. In jeder anderen Raumrichtung gelesen ist $Z^J$ wie bisher eine Summe von Zahlen $\lambda^{s_j}$ mit $\lambda\ge0$.
+\item \emph{Vorzeichen und Vielfachheit.} Der Raum sei ein Würfel mit der Seite $s=T$, $w_i$ das Gewicht zur Zeit $s/2$. Ein Zustand mit dem Impuls $2\pi(n_1,n_2,n_3)/s$ zählt in $Z^J$ mit dem Vorzeichen $(-1)^{\sum_{j\in J}n_j}$, das Vakuum hat $n=0$. Zur Klasse $k$ gehören die Zustände mit $k$ ungeraden Zahlen $n_j$, ihr gesamtes Gewicht sei $a_k$. Spiegeln und Vertauschen der Raumrichtungen ändert die Energie nicht, und für ungerades $n_j$ sind $n_j$ und $-n_j$ verschieden, weil $s/2$ gerade ist. Ein Zustand der Klasse $k$ kommt deshalb mindestens $N_k$-mal vor, $N_0,\dots,N_3=1,6,12,8$, und wiegt höchstens $a_k/N_k$. Enthält $J$ genau $j$ Richtungen, so ist $Z^J$ bis auf die Energie des Vakuums $1+r_j$ mit
+\[
+\begin{aligned}
+r_0&=a_0+a_1+a_2+a_3, & r_1&=a_0+\tfrac13(a_1-a_2)-a_3,\\
+r_2&=a_0-\tfrac13(a_1+a_2)+a_3, & r_3&=a_0-a_1+a_2-a_3 .
+\end{aligned}
+\]
+Mit $H=\sum_iw_i^2$ sei $Y_j=\ln(1+r_j)-\frac12\ln(1+H)$. Für $s=2L$ ist $x(L)=2Y_0$.
+\item \emph{Wachstum.} Alle vier Seiten wachsen im selben Verhältnis, $u=\ln s$. Es sei $E=\sum_iw_i^2\ln\frac1{w_i}$ und $A_j=\sum_i\pm w_i\ln\frac1{w_i}$ mit den Vorzeichen aus Schritt~6. Eine Seite aus $J$ wirkt wie $T$, beide tragen zu $dY_j/du$ je $-\frac{A_j}{1+r_j}+\frac E{1+H}$ bei. Jede andere Raumseite trägt nach Schritt~1 höchstens $\ln(1+r_j)+\frac E{1+H}$ bei. Zusammen ist
+\[
+\frac{dY_j}{du}\le(3-j)\ln(1+r_j)-(j+1)\frac{A_j}{1+r_j}+\frac{4E}{1+H} ,
+\]
+und für $j=3$ steht das Gleichheitszeichen. Das ist die Überlegung aus Abschnitt~3 in Zahlen: Für $j=3$ fehlt das Glied, mit dem die Raumseiten sonst anheben.
+\item \emph{Gleiche Gewichte sind der ungünstigste Fall.} Es sei $V=\sum_jc_jY_j$ mit $c_0,c_1,c_2\ge0$, $C=\sum_jc_j$ und $g_k=\sum_j(j+1)\,c_j\chi_{jk}/(1+r_j)$, wobei $\chi_{jk}$ der Faktor von $a_k$ in $r_j$ ist. Bei festen $a_k$ trägt ein Zustand der Klasse $k$ zu $dV/du$ höchstens $-w\ln\frac1w\,(g_k-4Cw)$ bei. Der Faktor $\ln\frac1w\,(g_k-4Cw)$ fällt mit $w$, solange er positiv ist. Also wächst $V$ am schnellsten, wenn alle Zustände der Klasse das größte Gewicht $a_k/N_k$ haben, und es bleiben vier Zahlen $a_0,\dots,a_3$. Bei ungleichen Gewichten ist $V$ um $C\eta$ größer, $\eta=\frac12\ln\frac{1+\sum_ka_k^2/N_k}{1+H}$. Dafür ist $dV/du$ um mindestens $2\eta\min_kg_kN_k/a_k$ kleiner, denn in jeder Klasse ist $\sum w_i\ln\frac1{w_i}\ge a_k\ln(a_k/\sum w_i^2)$.
+\item \emph{Die Rechnung.} $W$ sei die größte der drei Zahlen
+\[
+\begin{gathered}
+\frac{Y_0+0{,}22\,Y_1+0{,}11\,Y_2-0{,}04\,Y_3}{1{,}15},\qquad\frac{Y_0+0{,}04\,Y_1+0{,}02\,Y_2+0{,}11\,Y_3}{1{,}15},\\
+\frac{Y_0+0{,}14\,Y_1+0{,}57\,Y_2+0{,}02\,Y_3}{1{,}25} .
+\end{gathered}
+\]
+Ein Programm teilt den Bereich $r_0\le0{,}26$ in $13$ Millionen Zellen der vier Zahlen $a_k$, mit einem Abstand, der jede Rundung deckt. In allen gilt: Für $0{,}0055\le W\le0{,}155$ fällt $W$ mit $u$, und zwar mindestens mit dem Tempo $\mu(W)$, das zwischen diesen Werten geradlinig verläuft:
+\begin{center}\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$W$ & $0{,}0055$ & $0{,}013$ & $0{,}03$ & $0{,}05$ & $0{,}07$ & $0{,}09$ & $0{,}11$ & $0{,}13$ & $0{,}145$ & $0{,}155$ \\
+$\mu(W)$ & $0{,}020$ & $0{,}038$ & $0{,}065$ & $0{,}081$ & $0{,}086$ & $0{,}083$ & $0{,}071$ & $0{,}051$ & $0{,}032$ & $0{,}015$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bei $r_0=0{,}26$ ist $W>0{,}155$, dieser Rand wird also nie erreicht.
+\item \emph{Anfang und Ende.} Weil $|r_j|\le r_0$ ist, gilt $Y_j\le Y_0$ und für $r_0\le0{,}12$ auch $-Y_3\le1{,}3\,Y_0$. Aus $x(L)<0{,}2$ folgt damit $W<0{,}139$. Von da an fällt $W$. Aus den Zellen folgt auch, wie schnell: Nach höchstens sechsfacher Größe ist $x<0{,}059$, nach höchstens achtfacher $x<0{,}0231$, nach höchstens neunfacher $x<0{,}0137$ und damit $q<0{,}007$. Ab da gibt Satz~1 mindestens $\ln(0{,}0304/0{,}007)/(9L)>0{,}16/L$. In den kleineren Würfeln bleibt $x<0{,}37$, jeder andere Zustand wiegt also höchstens $0{,}24$ zu einer Zeit von höchstens $9L$, und auch das gibt mehr als $0{,}15/L$.
+\item \emph{Ein Umlauf auf dem Gitter.} Auf dem Gitter wachsen die Seiten nacheinander von $s$ auf $s'=(1+h)s$. Es sei $Y_J=\ln Z^J-\frac12\ln Z$ für beliebige Seiten; im Würfel ist das $Y_j$, wenn $J$ genau $j$ Richtungen enthält. Das Ergebnis hängt nicht von der Reihenfolge ab, und man darf sie für jedes $J$ eigens wählen: zuerst die Seiten aus $J$, dann $T$, dann die übrigen. Nach Schritt~1 und~5 lässt sich jeder dieser Schritte auf einen Zeitschritt zurückführen, nur haben einige Raumseiten dann schon die Länge $s'$. Was das ausmacht, ist eine gemischte Differenz
+\[
+B(h)=f(s',s')-f(s',s)-f(s,s')+f(s,s)
+\]
+in $T$ und einer Raumseite $s_j$. Dabei ist $f$ entweder $Y_J$ mit $s_j$ aus $J$ oder $\ln Z$ ohne ein Glied $\kappa\,T\,s_j$, das in Schritt~1 herausfällt und dessen Vorfaktor man deshalb frei wählen darf. In beiden Fällen darf man $T$ und $s_j$ vertauschen.
+\item \emph{Die gemischte Differenz ist klein.} Die zweiten Differenzen von $f$ in einer Seite allein seien bei jeder Schrittweite $b$ höchstens $\gamma b^2$; alle Schritte zählen als Bruchteile von $s$. Ist $\delta_m$ die zweite Differenz in $T$, wenn $s_j$ schon um $mb$ gewachsen ist, und $\varepsilon_m$ umgekehrt die in $s_j$, so ist $B(2b)-4B(b)=\delta_2-\delta_0+2\varepsilon_1-2\varepsilon_0$, also $|B(2b)-4B(b)|\le6\gamma b^2$. Nach $K$ Verdopplungen folgt $|B(h)|\le4^{-K}|B(2^Kh)|+1{,}5\,K\gamma h^2$. Die zweiten Differenzen in $s_j$ sind durch den Tausch die in der Zeit, und diese sind durch $\sum_iw_i\ln^2\frac1{w_i}$ beschränkt.
+\item \emph{Der Fehler.} Diese Summe ist höchstens $6000$: Im Würfel mit der Seite $s/1{,}005$ war $x<0{,}37$. Nach Schritt~1 wiegen dort bei gleicher Zeit alle übrigen Zustände höchstens $0{,}27$, auch wenn die Raumseiten bis $1{,}016\,s$ wachsen, und zur Zeit $s/2$ steht statt jedes Gewichts $v$ nur noch $v^{1{,}005}$. Mit $2^Kh\approx1/64$ ändert all das $W$ je Umlauf höchstens um $2\cdot10^6h^2$, der Gewinn ist mindestens $0{,}02\,h$. Ab $10^{12}$ Gitterabständen kann man $h\approx10^{-11}$ wählen, und der Fehler bleibt unter einem Prozent. Den ersten Würfel mit dieser Vorgeschichte erreicht man von $2L$ aus in einem Umlauf nach Schritt~1 bis~3 mit $h=0{,}005$; dabei steigt $x$ höchstens auf $0{,}2022$ und $W$ auf $0{,}140$. Einen Raum, dessen Seite nicht durch $4$ teilbar ist, erreicht man zuletzt wie in Schritt~4, und die Schranke ändert sich dabei um weniger als $10^{-10}/L$.
+\end{enumerate}
+
+\section*{Anhang B: Wie hoch eine Schwelle liegen kann}
+\addcontentsline{toc}{section}{Anhang B: Wie hoch eine Schwelle liegen kann}
+
+\textbf{Das Gegenbeispiel mit $x=0{,}166$.} Die vier Seiten $l_1,\dots,l_4$ seien gerade. $Z$ sei das Produkt der Zahlen
+\[
+K(p)=\sum_{\mu=1}^4 4\sin^2\frac{p_\mu}2,\qquad p_\mu=\frac{2\pi\,(n_\mu+\frac12)}{l_\mu},\qquad 0\le n_\mu<\frac{l_\mu}2 ,
+\]
+über alle $n=(n_1,\dots,n_4)$. In den vier Seiten ist $Z$ offensichtlich symmetrisch. Man liest $l_4=T$ als Zeit und hält $p_1,p_2,p_3$ fest. Mit $4\sinh^2\frac E2=\sum_{j=1}^34\sin^2\frac{p_j}2$ ist das Produkt über $n_4$
+\[
+\prod_{0\le n<T/2}\Bigl(4\sinh^2\frac E2+4\sin^2\frac{\pi(n+\frac12)}T\Bigr)=2\cosh\frac{TE}2=e^{TE/2}\,(1+e^{-TE}) .
+\]
+Also ist $Z$ bis auf die Energie des Vakuums das Produkt der Zahlen $1+e^{-TE}$ über alle Wellen $(p_1,p_2,p_3)$. Ausmultipliziert ist das eine Summe von Gewichten zwischen $0$ und $1$ mit ganzen Vielfachheiten, in der jede Welle entweder vorkommt oder nicht, und das Vakuum kommt genau einmal vor. Weil $Z$ symmetrisch ist, gilt das in allen vier Richtungen. Im Kasten mit der Zeitseite $L$ und den Raumseiten $2L$ ist für großes $L$ in guter Näherung $LE=\pi\,|n+\frac12|$ mit $n\in\{0,1,2,\dots\}^3$, und $x(L)$ geht gegen
+\[
+\sum_n\bigl(2\ln(1+u_n)-\ln(1+u_n^2)\bigr)=0{,}166,\qquad u_n=e^{-\pi|n+\frac12|} .
+\]
+Die kleinste Energie ist $\sqrt3\,\pi/(2L)$ und geht mit wachsendem Raum gegen null. Alle Eigenschaften, die Satz~1 benutzt, sind erfüllt, und trotzdem gibt es keine Lücke. Wer nur sie benutzt, kommt also nicht über $0{,}166$ \BM. Die Wellen mit $n_j\ge0$ sind stehende Wellen. Einen Impuls mit zwei Vorzeichen gibt es hier nicht, und damit fehlt, was Schritt~6 im Anhang~A braucht.
+
+\textbf{Zwei gleich schwere Vakua.} Wiegt ein zweiter Zustand in jedem großen Kasten so viel wie das Vakuum und alles andere nichts mehr, so ist $R=1$ und $x=2\ln2-\ln2=\ln2$.
+
+\textbf{Der Stillstand bei $0{,}32$.} Die Ungleichungen aus Schritt~7 im Anhang~A verbieten einen Stillstand nur, solange $x$ klein ist. Ein ruhender Zustand mit dem Gewicht $0{,}194$ und dazu sehr schwere Zustände, die zusammen $1\,\%$ wiegen, machen für $j=0,1,2$ die rechte Seite nicht negativ und für $j=3$ gleich null, und dann ist $x=0{,}335$. Im Grenzfall beliebig schwerer Partner sind es $0{,}317$ \KM. Mit diesen Ungleichungen allein kommt man also nicht höher.
+
+\section*{Anhang C: Der Beweis für die starke Kraft}
+\addcontentsline{toc}{section}{Anhang C: Der Beweis für die starke Kraft}
+
+Zu zeigen ist Satz~3: Sitzt reines Gluonfeld auf dem gewöhnlichen Gitter und zählt jede Fläche mit $f(U)=e^{\frac\beta3\mathrm{Re\,tr}\,U}$, $\beta=6/g^2$, so ist $x(2)\le0{,}0210$ für $0\le\beta\le1{,}48$. Der Raum hat $4^3$ Plätze und $192$ Kanten, und an jeder Kante liegen im Raum vier Flächen. Eine Ladung $r$ ist eine Darstellung der Farbdrehungen, $d_r$ die Zahl ihrer Farben, $\chi_r$ ihre Spur und $D^r(U)$ die Drehung, die $U$ in ihr bewirkt. $3$ und $\bar3$ stehen für Quark und Antiquark, $8$ für das Gluon, $1$ für keine Ladung. Die Schritte 1 und~2 führen $x(2)$ auf eine Summe über Flusslinien zurück, die Schritte 3 bis~9 beschränken jedes Glied, die letzten drei bilden die Summe.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Der Zeitschritt.} Es ist $f=a_0\sum_rd_rc_r\chi_r$ mit $c_r\ge0$; $u=c_3$. Integriert man die Zeitkanten aus, so wird $Z(t;4,4,4)=\mathrm{Spur}\,\mathcal T^t$ mit $\mathcal T=M^{1/2}KM^{1/2}$. $M$ ist das Produkt der $f$ über die Raumflächen, und es ist $K=a_0^{192}\sum_J\kappa_J|\psi_J\rangle\langle\psi_J|$. Ein $J$ ist ein Bild aus Flusslinien. Es gibt jeder der $192$ Raumkanten eine Ladung $r_e$ und jeder Ecke eine von $I(r_1,\dots,r_d)=\dim\mathrm{Inv}(r_1\otimes\dots\otimes r_d)$ Arten, die anliegenden Ladungen farblos zu verbinden. Die $\psi_J$ sind eine Orthonormalbasis der eichinvarianten Funktionen, und $\kappa_J=\prod_ec_{r_e}$.
+\item \emph{Das Vakuum.} $K^{1/2}MK^{1/2}$ hat dieselben Eigenwerte $\lambda_0\ge\lambda_1\ge\dots$ wie $\mathcal T$. $E_\mu$ sei das Mittel im Feld auf dem Raum allein, mit dem Gewicht $M$. Der Eintrag zu $J=0$, dem Bild ohne Linien, gibt $\lambda_0\ge a_0^{192}\int M$. Streicht man die Zeile und die Spalte dazu, so bleibt $a_0^{192}\int M\cdot A$ mit $A_{JJ'}=\sqrt{\kappa_J\kappa_{J'}}\,E_\mu[\bar\psi_J\psi_{J'}]$. $A$ ist positiv semidefinit, und der $i$-te Eigenwert der gestrichenen Matrix ist mindestens $\lambda_i$ (Cauchy). Also ist das Gewicht aller übrigen Zustände zur Zeit $2$
+\[
+R(2)=\sum_{i\ge1}\Bigl(\frac{\lambda_i}{\lambda_0}\Bigr)^2\le\mathrm{Spur}\,A^2\le(\mathrm{Spur}\,A)^2 .
+\]
+In $x(2)=2\ln(1+R(2))-\ln(1+R(4))$ wird etwas Positives abgezogen, daher ist $x(2)\le2\ln(1+(\mathrm{Spur}\,A)^2)$. Es genügt $\mathrm{Spur}\,A=\sum_{J\ne0}\kappa_J\,E_\mu|\psi_J|^2<0{,}1078$.
+\item \emph{Eine einzelne Kante.} Hält man alle anderen fest, so hat $U_e$ die Dichte $\rho\propto e^{\frac\beta3\mathrm{Re\,tr}(UE)}$, und $E$ ist eine Summe von vier Farbdrehungen, einer für jede anliegende Fläche. $F$ sei das Größte der Norm $\|\int\rho\,D^8\|$ und $V$ das Größte von $\int\rho^2$ über alle solchen $E$. Aus $U\otimes\bar U=1\oplus D^8$ und Spurnorm$(N\otimes\bar N)\le3\,|N|^2$ folgt für jede Matrix $N$
+\[
+\int\rho\,|\mathrm{tr}\,NU|^2\le m\,\frac{|N|^2}3,\qquad m=1+9F ;
+\]
+für unitäres $N$ steht $1+8F$ statt $m$. Für andere Ladungen gibt die Ungleichung von Cauchy und Schwarz $\int\rho\,|\mathrm{tr}\,ND^r|^2\le m_r\,|N|^2/d_r$ mit $m_r=\min(d_r^2,\sqrt{\eta_rV})$; $\eta_r$ ist das größte Verhältnis von $\int|\mathrm{tr}\,ND^r|^4$ zu $(\int|\mathrm{tr}\,ND^r|^2)^2$. Rechts steht jeweils $m$ oder $m_r$ mal das Mittel ohne Gewicht.
+\item \emph{$F$ und $V$ (Rechner).} Nach Drehungen ist $E=\frac6\beta\,\mathrm{diag}(t_1,t_2,t_3)$ mit $\frac{2\beta}3\ge t_1\ge t_2\ge|t_3|$; $t_3$ ist komplex, und sein Winkel $\varphi_3$ liegt zwischen $0$ und $\pi$, sonst konjugiert man. Aus $\mathrm{Re}(e^{-i\varphi}\mathrm{tr}\,U)\le3\cos\varphi$ für $|\varphi|\le\frac\pi3$ folgt $t_1+t_2+|t_3|\le2\beta\cos(\frac13\varphi_3)$. Der Exponent ist in den vier reellen Größen linear. Geht man in einem Kästchen mit den halben Breiten $h_1,\dots,h_4$ von der Mitte aus, so ändert er sich höchstens um $2s$ mit $s=h_1+h_2+\sqrt{h_3^2+h_4^2}$. Die zweite Ableitung eines Mittels ist eine dritte Kumulante, für $D^8$ also höchstens $2\,(2s)^2$. Deshalb weicht das Mittel von $D^8$ höchstens um $4s^2$ von seiner linearen Näherung um die Mitte ab, und $\ln\int\rho^2$ liegt höchstens um $8s^2$ darüber. $17\,811$ solche Kästchen überdecken das Gebiet. Sie geben $F\le0{,}163$ und $V\le8{,}9$, also $m\le2{,}467$ bei $\beta=1{,}48$.
+\item \emph{Vierte Momente.} Aus $r\otimes r=\bigoplus_sn_s\,s$ folgt $\eta_r\le\varepsilon_r+d_r^2\max_{s\ne1}n_s/d_s$, mit $\varepsilon_r=1$ für selbstkonjugiertes $r$ und sonst $0$. Für $r=8$ ist $\eta_8=8$. Es sei nämlich $N$ reell, $|N|^2=8$ und $P=N^TN=1+P_8+P_{27}$. $B_s$ seien die Blöcke von $N\otimes N$ auf $8\otimes8$; dieses zerfällt in die symmetrischen Teile $1$, $8_S$, $27$ und die antisymmetrischen $8_A$, $10$, $\overline{10}$. Dann ist
+\[
+\int(\mathrm{tr}\,ND^8)^4=1+\tfrac18|B_S+B_A|^2+\tfrac1{10}\bigl(|B_{10}|^2+|B_{\overline{10}}|^2\bigr)+\tfrac1{27}|B_{27}|^2 .
+\]
+Die symmetrischen Blöcke haben zusammen höchstens $\frac12(64+|P|^2)$, die antisymmetrischen $\frac12(64-|P|^2)$. Weiter ist $|B_S+B_A|^2\le2|B_S|^2+2|B_A|^2$, und die Kopplungen dreier Gluonen geben $|B_S|^2\le8-\frac3{10}|P_8|^2+\frac15|P_{27}|^2$ und $|B_A|^2\le8+\frac12|P_8|^2-\frac13|P_{27}|^2$. Zusammen ist das Moment höchstens $8-0{,}020\,|P_8|^2-0{,}038\,|P_{27}|^2\le8$. Für komplexes $N$ setzt man Real- und Imaginärteil mit der Ungleichung von Minkowski zusammen. Damit ist $m_6=7{,}31$ und $m_8=8{,}44$.
+\item \emph{Kanten außerhalb eines Baums.} $C$ seien die Kanten mit $r_e\ne1$. Lose Enden hat $C$ nicht, denn eine einzelne Ladung lässt sich nicht farblos schließen. Für jeden aufspannenden Wald $W$ von $C$ gilt $E_\mu|\psi_J|^2\le\prod_{e\in C\setminus W}m_{r_e}$, mit $m_3=m_{\bar3}=m$. Denn $|\psi_J|^2$ ist in jeder Kante ein $|\mathrm{tr}\,ND^r|^2$. Nach Schritt~3 darf man eine Kante nach der anderen ohne Gewicht mitteln und zahlt dafür je $m_r$. Das gilt für jedes $N$, deshalb stört es nicht, dass früher gemittelte Kanten noch in $N$ stehen. Am Ende steht eine eichinvariante Funktion der Waldkanten allein; sie ist konstant, gleich $\int|\psi_J|^2=1$.
+\item \emph{Kreise} mit der Ladung $3$ oder $\bar3$. Am Rand einer Fläche ist $E_\mu|\psi_J|^2\le1+8F$, sonst $1+8F^2$. Jeder andere Kreis hat nämlich zwei Kanten, die nicht zusammen an einer Fläche liegen, und die sind bei festem Rest unabhängig. Zwei Kanten hintereinander in gleicher Richtung sind ein solches Paar; das trifft auch die geraden Kreise um den ganzen Raum. Biegt der Weg immer ab und lägen alle Paare an einer gemeinsamen Fläche, so läge die dritte Kante der ersten gegenüber und die vierte der zweiten, und das ist der Rand einer Fläche. Für andere Ladungen genügt $|\psi_J|^2\le d_r^2$.
+\item \emph{Die Wahl des Baums.} $H$ seien die Kanten mit $r\ne3,\bar3$, $h_v$ ihre Zahl an der Ecke $v$ und $d_v$ die Zahl aller Kanten aus $C$ dort. Es sei $\nu_r=\max(1,m_r/m)$ und $\gamma(h)=\frac12-\frac3{4h}$ für $h\ge2$, sonst $0$. Für zusammenhängendes $C$ gibt es einen Baum $W$ mit
+\[
+\prod_{e\in C\setminus W}m_{r_e}\le m^b\prod_{e=vw\in H}\nu_{r_e}^{\gamma(h_v)+\gamma(h_w)},\qquad b=1+\sum_v\Bigl(\frac{d_v}2-1\Bigr) .
+\]
+Man nimmt die Kanten nach fallendem $\nu$ in $W$ auf. Dann bleiben von jeder Menge $G_s$ der Kanten mit $\ln\nu>s$ genau so viele draußen, wie sie unabhängige Schlingen hat, das sind $b(G_s)$ Stück, und die Summe von $\ln\nu$ über $C\setminus W$ ist $\int_0^\infty b(G_s)\,ds$. Es genügt also, dass für jedes zusammenhängende $G\subset H$ mit einem Kreis $b(G)\le\sum_{vw\in G}(\gamma(h_v)+\gamma(h_w))$ ist. Weil $\gamma$ mit $h$ wächst, ist die rechte Seite mindestens $\sum_vd_G(v)\,\gamma(d_G(v))$. Das ist $b(G)-1$, dazu $\frac14$ für jede Ecke mit $d_G\ge2$ und $\frac12$ für jede mit $d_G=1$. Ein Kreis hat hier mindestens vier Ecken, und damit reicht es.
+\item \emph{Ecken.} Für zusammenhängendes, verzweigtes $C$ ist die Summe über alle $J$ auf $C$ höchstens $m\,u^{|C|}\prod_{d_v\ge3}w_{d_v}$ mit $w_d=\omega_dm^{d/2-1}$. Längs eines Wegs zwischen zwei Verzweigungen ist die Ladung nämlich fest, und mit $y_r=c_r/u$ ist $y_r\nu_r^{1/4}\le1$. Jede Ecke trägt also die Größen $I(r_1,\dots,r_d)\prod_iy_{r_i}^{1/2}\nu_{r_i}^{\gamma(h)}$, mit $\nu=1$ für $3$ und $\bar3$, und nach Cauchy und Schwarz ist die Summe höchstens das Produkt der Normen dieser Größen. Läuft ein Weg zu seiner Ecke zurück, so summiert man zuerst über ihn. $\omega_d$ ist die größte Norm über alle diese Fälle, auch über den, dass zwei Teile nur durch eine einzige Kante verbunden sind; Ladungen, zu denen man mehr als acht Quarks und Antiquarks braucht, machen dabei weniger als $10^{-5}$ aus. Die eine Ausnahme sind zwei Kreise mit genau einer gemeinsamen Ecke; dort ist die Norm $\omega'\le8{,}009$. Mit allen Ladungen ist $w_3\le2{,}819$, $w_4\le15{,}27$, $w_5\le67{,}64$ und $w_6\le432{,}5$.
+\item \emph{Die Summe.} Man kann die zusammenhängenden Teile von $C$ nacheinander mitteln, die Schranken sind also Produkte über sie. Daher ist $1+\mathrm{Spur}\,A\le e^S$, wenn $S$ die Summe über alle zusammenhängenden $J$ ist. Es seien $k(u)=\sum u^{|C|}$ über alle nicht leeren Kantenmengen, in denen jede berührte Ecke genau zwei Kanten hat, und $g(u)=\sum u^{|C|}\prod_{d_v\ge3}w_{d_v}$ über alle nicht leeren ohne lose Enden. Dann ist $S\le S_1+S_2+S_3$ mit
+\[
+\begin{gathered}
+S_1=384\,u^4(1+8F)+2(1+8F^2)\,(k-192\,u^4)+0{,}0070\,k ,\\
+S_2=m\,(g-k),\qquad S_3=64\cdot\tfrac12X^2\,\omega'm^2,\qquad X=\frac{k(1{,}05\,u)-k(u)}{64\cdot0{,}05} .
+\end{gathered}
+\]
+$S_1$ gehört zu den einzelnen Kreisen. Es gibt $192$ Flächen und zwei Ladungen, und das letzte Glied deckt mit $\sum_r(c_r/u)^4d_r^2\le0{,}0070$ alle anderen Ladungen. $S_2$ gehört zu den verzweigten Bildern. $S_3$ gehört zu den Kreispaaren mit einer gemeinsamen Ecke, denn $X$ ist mindestens so groß wie die Summe von $u^{|C|}$ über alle Kreise durch eine feste der $64$ Ecken.
+\item \emph{Die Zählung (Rechner).} Schicht für Schicht gelesen ist $1+g$ die Spur der vierten Potenz einer symmetrischen Matrix über $2^{16}$ Zuständen, ebenso $1+k$. Alle Glieder sind nicht negativ. Für obere Schranken ist in jedem Schritt aufgerundet, für untere abgerundet. Bei $\beta=1{,}48$ und $u\le0{,}0920717$ ergibt sich $g\le0{,}0264700$, $0{,}0191963\le k\le0{,}0191965$ und $k(1{,}05\,u)\le0{,}0236410$. Damit ist $S\le0{,}0768070+0{,}0179443+0{,}0030093<0{,}097761$, also $\mathrm{Spur}\,A\le0{,}1027$ und $x(2)\le2\ln(1+0{,}1027^2)<0{,}0210$.
+\item \emph{Das ganze Intervall.} Die Schranke ist eine Summe über $J$, deren Glieder mit den $c_r$, mit $F$ und mit $V$ wachsen. Die Schranken für $F$ und $V$ gelten auch bei kleinerem $\beta$, denn dort ist das Gebiet in Schritt~4 kleiner, und die Dichte hängt nur von $t_1,t_2,t_3$ ab. Es sei $a_r=\int f\bar\chi_r$, also $c_r=a_r/(d_ra_0)$. Für $r\ne1$ hat die Reihe von $a_r$ in $\beta$ nur nicht negative Glieder und keines ohne $\beta$, daher ist $\beta a_r'\ge a_r$. Mit $a_0'/a_0=u(\beta)$ folgt $(\ln c_r)'\ge\frac1\beta-u(\beta)>0$, denn auch $u$ wächst, und $\beta\,u(\beta)\le1{,}48\cdot0{,}0921<1$. \hfill$\square$
+\end{enumerate}
+Die Programme zu den Schritten 4, 5, 9 und~11 liegen im Ordner \skript{Dok428_Skripte}; die Datei \nolinkurl{LIESMICH.md} dort nennt die Reihenfolge und die Laufzeiten.
+
+\section*{Anhang D: Eine untere Schranke aus Schleifen}
+\addcontentsline{toc}{section}{Anhang D: Eine untere Schranke aus Schleifen}
+
+\textbf{Die Schranke} \BM. Die Zeitseite habe $n$ Gitterabstände, jede Raumseite $2n$. $\mathcal T$ sei der Schritt von einem Zeitpunkt zum nächsten, geteilt durch seinen größten Eigenwert, und $\Omega$ das Vakuum. Dann ist $\mathcal T\ge0$ und $\mathcal T\Omega=\Omega$, und die übrigen Zustände wiegen zusammen $R=\mathrm{Spur}\,\mathcal T^n$ auf dem Raum senkrecht zu $\Omega$. Zu jeder Schleife $O_a$ in einer Zeitscheibe gehöre $v_a$, der Teil von $O_a\Omega$ senkrecht zu $\Omega$. Im Rechner erhält man die Zahlen $G_{ab}(t)=\langle v_a,\mathcal T^tv_b\rangle$ als Mittelwerte zweier Schleifen im Zeitabstand $t$, vermindert um das Produkt ihrer einzelnen Mittelwerte. Es sei $P$ die Projektion auf den Raum, den die $v_a$ aufspannen. Dann ist
+\[
+r:=\mathrm{Spur}\bigl[G(0)^{-1}G(n)\bigr]=\mathrm{Spur}\,[P\,\mathcal T^n]\le R ,
+\]
+denn $\mathcal T^n$ ist auf dem Rest nicht negativ. Wegen $\sum_iw_i^2\le R^2$ und $\sum_iw_i^2\le R$ folgt $x(n)\ge2\ln(1+r)-\ln(1+r^2)$, solange $r\le1$ ist. Das setzt eine unendlich lange Zeit voraus. Bei endlicher Zeitlänge $N$ kommen Umläufe durch die ganze Zeit dazu; bei drei Abständen und $N=8$ machen sie an der Schwelle rund $0{,}15\,\%$ aus, geschätzt mit dem Gas freier Zustände \KM.
+
+\textbf{Der direkte Weg.} Mit $\beta=6/g^2$ und dem Mittelwert $S$ der Summe von $\frac13\mathrm{Re\,tr}\,U$ über alle Flächen ist $dx/d\beta=2S_n-S_{2n}$. Dabei gehört $S_n$ zum Gitter mit der Zeitseite $n$ und $S_{2n}$ zu dem mit der Zeitseite $2n$, beide mit den Raumseiten $2n$. Für $n=3$ sind beide Mittelwerte an sechzehn Stellen zwischen $6/g^2=4{,}4$ und $5{,}55$ gerechnet, in vier unabhängigen Durchgängen. Den Anfang, $x=0{,}0032$ bei $4{,}3$, gibt eine Entwicklung für starke Kraft auf rund $40\,\%$ genau. Bis $5{,}35$ ist ein glatter Verlauf angelegt; er passt zu den Punkten \KM:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$6/g^2$ (drei Abstände in der Zeitseite) & $4{,}6$ & $4{,}8$ & $5{,}0$ & $5{,}2$ & $5{,}3$ & $5{,}4$ \\
+\midrule
+$x$, direkt & $0{,}008(2)$ & $0{,}017(4)$ & $0{,}038(7)$ & $0{,}103(12)$ & $0{,}185(15)$ & $0{,}35(2)$ \\
+$x$, untere Schranke & $0{,}010(3)$ & $0{,}022(2)$ & $0{,}043(2)$ & $0{,}103(2)$ & $0{,}162(2)$ & $0{,}250(2)$ \\
+$x$, Gas freier Zustände & $0{,}021$ & $0{,}037$ & $0{,}067$ & $0{,}140$ & $0{,}239$ & $0{,}510$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In Klammern steht der statistische Fehler der letzten Stelle. Bei $5{,}4$ erfassen die gewählten Schleifen nur noch rund $70\,\%$ von $x$. Bei fünf Abständen steigt die Schranke ab $6/g^2=5{,}6$ kaum noch, obwohl $x$ wachsen muss; für den Ort der Schwelle sind nur die Werte darunter verwendet. Der Maßstab $T_c$ stammt aus den bekannten Übergangsstellen \cite{Francis} \QM\ und ist zwischen ihnen interpoliert.
+
+\section*{Anhang E: Zwei Wege, die nicht genügen}
+\addcontentsline{toc}{section}{Anhang E: Zwei Wege, die nicht genügen}
+
+\textbf{Beweis von Satz 4.} Es sei $\Lambda_n$ der Kasten mit vier gleichen Seiten $2^{n+1}L$, $|\Lambda_n|$ die Zahl seiner Plätze und $\psi_n(\beta)=\ln Z(\Lambda_n)/|\Lambda_n|$. Angenommen, bei $\beta_t$ sei $x(L)<x^*=0{,}0231$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Weil $x(L)$ stetig von $\beta$ abhängt, gibt es ein $\theta<1$ und eine Umgebung von $\beta_t$, in der $x(L)\le\theta x^*$ ist. Nach Dok.~425 ist dort $x(2^nL)\le x^*\theta^{2^n}$.
+\item Verdoppelt man in $\Lambda_n$ eine Seite nach der anderen, so ist $16\ln Z(\Lambda_n)-\ln Z(\Lambda_{n+1})$ eine Summe von fünfzehn Zahlen $D(2t|\cdot)$ mit $t=2^nL$, deren Raumseiten $2t$ oder $4t$ lang sind. Jede ist nicht negativ und nach Dok.~425, Satz~1, Schritt~2 bis~4 höchstens $x(t)^2/x^*$. Also ist
+\[
+0\le\psi_n-\psi_{n+1}\le\frac{15}{16}\,\frac{x(2^nL)^2}{x^*\,|\Lambda_n|} ,\qquad 0\le\psi_n-\psi_\infty\le\frac{x^*\,\theta^{2^{n+1}}}{|\Lambda_n|} ,
+\]
+denn $|\Lambda_{n+1}|=16\,|\Lambda_n|$, und die Summe über alle weiteren $n$ bringt den Faktor $\frac{16}{15}$.
+\item Ist $|s|\le s_0$, so ist $\psi_n''$ die Schwankung der Summe aller $s$, geteilt durch $|\Lambda_n|$, also höchstens $K_n=36\,s_0^2\,|\Lambda_n|$; auf jeden Platz kommen sechs Flächen. Auf anderen Gittern ändert sich nur diese Zahl.
+\item Springt die mittlere Energie bei $\beta_t$, so hat $\psi_\infty$ dort einen Knick, die Steigung ändert sich um ein $\Delta>0$. $\psi_\infty$ ist konvex, deshalb ist $\psi_\infty(\beta_t+h)+\psi_\infty(\beta_t-h)-2\psi_\infty(\beta_t)\ge\Delta h$. Für $\psi_n$ ist dieselbe Verbindung höchstens $K_nh^2$. Liegt $\psi_n$ zwischen $\psi_\infty$ und $\psi_\infty+\varepsilon$, so folgt $\Delta h-2\varepsilon\le K_nh^2$ und mit $h=\Delta/(2K_n)$, das für große $n$ in der Umgebung liegt,
+\[
+\varepsilon\ge\frac{\Delta^2}{8K_n}=\frac{\Delta^2}{288\,s_0^2\,|\Lambda_n|} .
+\]
+\item Nach Schritt~2 darf man $\varepsilon=x^*\theta^{2^{n+1}}/|\Lambda_n|$ setzen. Dann wäre $x^*\theta^{2^{n+1}}\ge\Delta^2/(288\,s_0^2)$ für alle großen $n$. Die linke Seite geht aber gegen null. Also war die Annahme falsch. \hfill$\square$
+\end{enumerate}
+
+\textbf{Zwei Reihenfolgen, zwei obere Schranken} \BM. Ein Schritt in Richtung $\kappa$ mit dem Faktor $b$ verschiebt alle Flächen, die $\kappa$ nicht enthalten, auf jede $b$-te Ebene. Die Wirkung ändert sich dabei um $V=\sum_pa_p\,s(U_p)$ mit $\sum a_p=0$ längs $\kappa$. Weil alle Plätze längs $\kappa$ gleichwertig sind, hat $V$ den Mittelwert null, auch wenn ein Fluss eingeschlossen ist. Aus der Ungleichung von Jensen folgt $Z(S+V)=Z(S)\,\langle e^V\rangle\ge Z(S)\,e^{\langle V\rangle}=Z(S)$. In den Ebenen dazwischen liegt jede Kante jetzt nur noch an zwei Flächen, und man kann sie genau ausintegrieren. Dabei geht $c_r$ in $c_r^{\,b}$ über. Führt man diesen Schritt in allen vier Richtungen nacheinander aus, so ist jede der vier Zustandssummen mindestens so groß wie die vorige. Dasselbe gilt, wenn man zuerst alle Verschiebungen ausführt und dann erst integriert; das ist die Regel von Migdal und Kadanoff.
+
+Das Tempo ist verschieden. Bei schwacher Kraft und Schritten vom Faktor~$2$ läuft die Regel mit dem $0{,}97$-Fachen des richtigen Tempos, die andere Reihenfolge mit dem $2{,}1$-Fachen \KM. Beginnt man mit $6/g^2=50$, so ist die Kraft nach der zweiten schon nach $41$ Verdopplungen stark, bei $5\cdot10^{-12}\,$fm. Richtig wäre dort $6/g^2=26$ \KM.
+
+\section*{Werkzeug und Methode}
+\addcontentsline{toc}{section}{Werkzeug und Methode}
+
+Claude (Anthropic) wurde als Werkzeug eingesetzt für: Durchsuchen des Korpus, Literatursuche, Rechnungen, Beweise, Schreiben und Ausführen der Prüfskripte und der Gitterprogramme, Gegenprüfung in getrennten Durchgängen, die Abbildungen und Ausarbeiten der \LaTeX-Quellen. Vom Autor stammen der Auftrag, an der offenen Ungleichung aus Dok.~425 weiterzuarbeiten, das Gitter $D_4$ als Träger und die Gleichheit der vier eingerollten Richtungen, auf der beide Sätze über den Kasten beruhen.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AT} A.~Athenodorou, M.~Teper, \textit{The glueball spectrum of SU(3) gauge theory in 3+1 dimensions}, JHEP \textbf{11} (2020) 172.
+\bibitem{Lanciano} U.~Lanciano, \textit{The Yang--Mills Millennium problem: why the strong force has a mass gap, if space has a coarse grain}, Vorabdruck, doi:10.5281/zenodo.25680650 (2026).
+\bibitem{SZZ} H.~Shen, R.~Zhu, X.~Zhu, \textit{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023) 805.
+\bibitem{CNS} S.~Cao, R.~Nissim, S.~Sheffield, \textit{Dynamical approach to area law for lattice Yang--Mills}, Vorabdruck, arXiv:2509.04688 (2025).
+\bibitem{Tomboulis} E.~T.~Tomboulis, \textit{Confinement for all values of the coupling in four-dimensional SU(2) gauge theory}, Vorabdruck, arXiv:0707.2179 (2007).
+\bibitem{ItoSeiler} K.~R.~Ito, E.~Seiler, \textit{On the recent paper on quark confinement by Tomboulis}, Vorabdruck, arXiv:0711.4930 (2007).
+\bibitem{TomboulisR} E.~T.~Tomboulis, \textit{Reply to arXiv:0711.4930[hep-th] by Ito and Seiler}, Vorabdruck, arXiv:0712.2620 (2007).
+\bibitem{vES} A.~C.~D.~van Enter, S.~B.~Shlosman, \textit{Provable first-order transitions for liquid crystal and lattice gauge models with continuous symmetries}, Commun.\ Math.\ Phys.\ \textbf{255} (2005) 21, arXiv:cond-mat/0306362.
+\bibitem{Balaban} T.~Bałaban, \textit{Large field renormalization. II.~Localization, exponentiation, and bounds for the R operation}, Commun.\ Math.\ Phys.\ \textbf{122} (1989) 355.
+\bibitem{JW} A.~Jaffe, E.~Witten, \textit{Quantum Yang--Mills theory}, Clay Mathematics Institute (2000).
+\bibitem{Francis} A.~Francis, O.~Kaczmarek, M.~Laine, T.~Neuhaus, H.~Ohno, \textit{Critical point and scale setting in SU(3) plasma: An update}, Phys.\ Rev.\ D \textbf{91} (2015) 096002, arXiv:1503.05652.
+\end{thebibliography}

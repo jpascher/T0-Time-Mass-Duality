@@ -22,8 +22,8 @@ $P_{\mathbb{Z}_3}$ & $\mathbb{Z}_3$ projection operator & idempotent \\
 $\hat{\Delta}_{T^4}$ & Laplacian on $T^4/\mathbb{Z}_3$ & essentially self-adj. \\
 $\hat{W}$ & winding-number operator & eigenvalues $(n_\theta, n_\phi)$ \\
 $D_f$ & fractal dimension of the orbifold & $3 - \xi$ \\
-$D_f^{\mathrm{frac}}$ & approximate fractal dimension & $2.94$ (no $\xi$-derivation) \\
-$K_{\mathrm{frac}}$ & interface factor rolled $\to$ SI & $1-100\xi = 74/75$ (Doc.~133) \\
+$D_f^{\mathrm{frak}}$ & approximate fractal dimension & $2.94$ (no $\xi$-derivation) \\
+$K_{\mathrm{frak}}$ & interface factor rolled $\to$ SI & $1-100\xi = 74/75$ (Doc.~133) \\
 $\xi$ & FFGFT geometry parameter & $4/30000$ \\
 $\omega$ & $\mathbb{Z}_3$ phase factor & $e^{2\pi i/3}$ \\
 $[\text{SETZUNG}]$ & axiomatic setting & status marker \\
@@ -75,8 +75,9 @@ All statements carry FFGFT status markers:\\
 \subsection{Motivation: from matrices to operators}
 
 In linear algebra a symmetric $n\times n$ matrix $A$ possesses exactly
-$n$ real eigenvalues and an orthonormal eigenbasis, enabling the
-diagonal decomposition $A = UDU^T$.
+$n$ real eigenvalues and an orthonormal basis of eigenvectors.
+This structure enables the diagonal decomposition $A = UDU^T$ and solves
+systems of differential equations.
 
 In quantum mechanics -- and in FFGFT -- operators act on
 \emph{infinite-dimensional} Hilbert spaces. The momentum operator,
@@ -87,19 +88,21 @@ eigenvalue concept to this case.
 \subsection{The Hilbert space: definition and physical meaning}
 
 \textbf{Definition (Hilbert space).}
-A Hilbert space $\mathcal{H}$ is a complete inner-product vector space.
-Its elements have finite norm $\|\psi\| = \sqrt{\langle\psi,\psi\rangle}
-< \infty$, which in position space means
+A Hilbert space $\mathcal{H}$ is a complete vector space with an
+inner product $\langle \cdot, \cdot \rangle$. Its elements have
+finite norm $\|\psi\| = \sqrt{\langle \psi, \psi \rangle} < \infty$.
+
+In position space the finite norm means:
 \begin{equation}
   \int_{-\infty}^{\infty} |\psi(x)|^2 \, dx < \infty.
 \end{equation}
 Only such square-integrable wave functions are physically realisable --
 they describe normalisable probability densities.
 
-\textbf{Note:} Eigenstates of operators with \emph{continuous} spectrum
+\textbf{Important:} Eigenstates of operators with \emph{continuous} spectrum
 -- e.g.\ position eigenstates $|y\rangle$ with $\langle x|y\rangle =
-\delta(x-y)$ -- are not normalisable and lie outside $\mathcal{H}$
-itself, in the extended distributional space. In FFGFT this issue
+\delta(x-y)$ -- are \emph{not} normalisable. They do not lie in the Hilbert
+space itself but in the extended distributional space. In FFGFT this issue
 arises in the IR limit; the sub-Planck regime has a purely discrete
 spectrum.
 
@@ -135,9 +138,13 @@ $\lambda \mapsto E(\lambda)$ -- such that
   \label{eq:spectralthm}
 \end{equation}
 For compact operators Eq.~\eqref{eq:spectralthm} reduces to the
-familiar discrete sum $T = \sum_i \lambda_i \langle\cdot, e_i\rangle e_i$.
-Self-adjointness guarantees $\sigma(T) \subset \mathbb{R}$ -- real
-spectra, the necessary condition for measurable observable values.
+familiar discrete sum:
+\begin{equation}
+  T = \sum_i \lambda_i \langle \cdot, e_i \rangle e_i.
+\end{equation}
+Self-adjointness guarantees $\sigma(T) \subset \mathbb{R}$
+-- real spectra. This is the necessary condition for observables in
+quantum mechanics to have \emph{measurable} real values.
 
 % =========================================================
 \section{The Fundamental Fractal Operator $\hat{F}$}
@@ -146,20 +153,31 @@ spectra, the necessary condition for measurable observable values.
 \subsection{Definition and Hilbert-space structure}
 
 \textbf{[SETZUNG]} FFGFT postulates a quantum-logical fractal operator
-$\hat{F}$ acting on a separable Hilbert space $\mathcal{H}$, formally
-encoding the fractal self-similarity of the sub-Planck geometry:
+$\hat{F}$ that acts on a separable Hilbert space $\mathcal{H}$ and formally
+encodes the fractal self-similarity of the sub-Planck geometry. Its structure:
 \begin{equation}
-  \hat{F} \equiv \bigoplus_{n=1}^{\infty} S_n \circ L_n,
+  \hat{F} \equiv \bigoplus_{n=1}^{\infty} S_n \circ L_n
   \label{eq:F_def}
 \end{equation}
-with scale operators $S_n = r_n U_n$ ($r_n \in (0,1)$ contraction
-rates, $U_n$ unitary) and logical projectors $L_n$ satisfying
-$L_n^2 = L_n$, $L_n^\dagger = L_n$, $L_nL_m = L_{\min(n,m)}$.
+with:
+\begin{itemize}
+  \item $S_n = r_n U_n$: \textbf{scale operators} that implement discrete
+    scale transformations. The contraction rates
+    $r_n \in (0,1)$ encode the sub-Planck hierarchy;
+    the $U_n$ are unitary operators (phase rotations on the
+    scale sectors).
+  \item $L_n$: \textbf{logical projectors} with $L_n^2 = L_n$,
+    $L_n^\dagger = L_n$ and $L_n L_m = L_{\min(n,m)}$.
+    The last relation ensures that projections onto finer
+    scales always contain projections onto coarser scales --
+    the fractal inclusion structure.
+\end{itemize}
 
 The domain
 \begin{equation}
   \mathcal{D}(\hat{F}) = \left\{ \psi \in \mathcal{H} :
-  \sum_{n=1}^{\infty} \|S_n(L_n\psi)\|^2 < \infty \right\}
+  \sum_{n=1}^{\infty} \| S_n (L_n \psi) \|^2 < \infty \right\}
+  \label{eq:Ddef}
 \end{equation}
 is dense in $\mathcal{H}$. \textbf{[B]} On the $\mathbb{Z}_3$-invariant sector $P_0$, $\hat{F}$ is self-adjoint:
 since $L_0 = \xi\cdot\ell_P$ (Doc.~180) renders the scale ladder finite,
@@ -204,15 +222,14 @@ spectral value:
   \xi = \lambda_{\min}(\hat{F}_{D_4}) = \frac{4}{30000}.
   \label{eq:xi_eigen}
 \end{equation}
-This explains structurally why $\xi$ appears as the base of all mass
-formulae: it is not a chosen parameter but the lowest mode of the
-geometry operator.
-
-The operator $\hat{F}_{D_4}$ is the sub-operator characterising the
-$D_4$ lattice symmetry of the sub-Planck cell. Its smallest eigenvalue is
-$\xi$ -- the fundamental frequency of the fractal space. $\xi$ is grounded
-in the Higgs mechanism ($1.30\cdot10^{-4}$, Doc.~385); the exact value
-$4/30000$ is fixed by the geometry (Docs.~009, 180).
+$\hat{F}_{D_4}$ is the sub-operator characterising the $D_4$ lattice
+symmetry of the sub-Planck cell. Its smallest eigenvalue is
+$\xi$ -- the fundamental frequency of the fractal space. This explains
+structurally why $\xi$ appears as the base of all mass formulae:
+it is not a chosen parameter but the lowest mode of the
+geometry operator. $\xi$ is grounded in the Higgs mechanism
+($1.30\cdot10^{-4}$, Doc.~385); the exact value $4/30000$ is fixed by the
+geometry (Docs.~009, 180).
 
 % =========================================================
 \section{The FFGFT State Space}
@@ -220,21 +237,25 @@ $4/30000$ is fixed by the geometry (Docs.~009, 180).
 
 \subsection{Tensor-product structure}
 
-\textbf{[K]} The physical state space:
+\textbf{[K]} The physical state space of FFGFT has the structure
 \begin{equation}
   \mathcal{H}_{\mathrm{FFGFT}}
   = \mathcal{H}_{\mathrm{geom}}
   \otimes \mathcal{H}_{\mathrm{spin}}
   \otimes \mathcal{H}_{\mathrm{flavor}},
+  \label{eq:Htensor}
 \end{equation}
-with:
+with three independent sectors:
+
 \begin{enumerate}
   \item $\mathcal{H}_{\mathrm{geom}} = L^2(T^4/\mathbb{Z}_3, d\mu_f)$:
-    square-integrable functions on the fractal orbifold.
+    square-integrable functions on the fractal orbifold with
+    the fractal measure $d\mu_f$.
   \item $\mathcal{H}_{\mathrm{spin}} = \mathbb{C}^{2\lceil D_f\rceil}$:
-    spinor space; $\lceil D_f \rceil = 3$.
+    spinor space; $\lceil D_f \rceil = 3$ for $D_f = 3 - \xi \approx 3$.
   \item $\mathcal{H}_{\mathrm{flavor}} = \ell^2(\mathbb{N}^2)$:
-    flavour space with winding numbers $(n_\theta, n_\phi)$.
+    flavour space with winding numbers $(n_\theta, n_\phi) \in \mathbb{N}^2$
+    as quantum numbers.
 \end{enumerate}
 
 \subsection{The fractal measure $d\mu_f$ with 100-fold recursion}
@@ -242,27 +263,37 @@ with:
 \textbf{[K]} The fractal measure on $T^4/\mathbb{Z}_3$ is built by
 100 successive fractalisations of the Lebesgue measure:
 \begin{align}
-  d\mu_f^{(0)}(x) &= dx, \\
+  d\mu_f^{(0)}(x) &= dx,
+  \label{eq:mu0} \\
   d\mu_f^{(k+1)}(x) &= \prod_{i=1}^4
-  \!\left(\sum_{n=1}^{100} c_n^{(k)}\,
-  \delta\!\left(x_i - x_i^{(n)}\right)\right)
+  \left( \sum_{n=1}^{100} c_n^{(k)}
+  \, \delta\!\left(x_i - x_i^{(n)}\right) \right)
   d\mu_f^{(k)}(x),
+  \label{eq:mukp1}
 \end{align}
-with $c_n^{(k)} = n^{-(D_f^{(k)}-3)}$,
-$D_f^{(k)} = 3-\xi^{(k)}$,
-$\xi^{(k)} = (4/30000)(1-k/100)$.
-By this scheme $\xi^{(100)} = 0$ and hence $D_f^{(100)} = 3$. The product
-of the coefficients $c_n^{(k)} = n^{\xi^{(k)}}$ over $k = 0,\ldots,99$ gives
-$n^{\xi\sum_k(1-k/100)} = n^{50.5\,\xi}$; after 100 steps the measure reads
+with running coefficients
 \begin{equation}
-  \boxed{d\mu_f(x)
-  = \prod_{i=1}^4\!\left(\sum_{n=1}^{100} n^{50.5\,\xi}\,
-  \delta\!\left(x_i-x_i^{(n)}\right)\right)dx_i},
-  \quad \xi = \tfrac{4}{30000},
+  c_n^{(k)} = \frac{1}{n^{D_f^{(k)} - 3}},\quad
+  D_f^{(k)} = 3 - \xi^{(k)},\quad
+  \xi^{(k)} = \frac{4}{30000}\cdot\left(1 - \frac{k}{100}\right).
+  \label{eq:lauf}
 \end{equation}
-with $n^{50.5\,\xi} \approx 1 + 0.0067\,\ln n$ (about $1.031$ at $n = 100$).
-The first step $k = 0$ alone has the coefficients $n^{\xi}$.
-$D_f = 3 - \xi$ as a limit does not follow from the recursion in this form.
+By the scheme of Eq.~\eqref{eq:lauf} one has $\xi^{(100)} = 0$ and hence
+$D_f^{(100)} = 3$. The product of the coefficients $c_n^{(k)} = n^{\xi^{(k)}}$
+over $k = 0,\ldots,99$ gives $n^{\xi\sum_k(1-k/100)} = n^{50.5\,\xi}$;
+after 100 recursions the measure reads
+\begin{equation}
+  d\mu_f(x)
+  = \prod_{i=1}^4
+  \left( \sum_{n=1}^{100} n^{50.5\,\xi}\,\delta\!\left(x_i-x_i^{(n)}\right)
+  \right) dx_i,
+  \label{eq:muf}
+\end{equation}
+with $\xi = 4/30000$. One has $n^{50.5\,\xi} \approx 1 + 0.0067\,\ln n$
+(about $1.031$ at $n = 100$); the coefficients stay close to~1.
+The first step $k = 0$ alone has the coefficients
+$n^\xi \approx 1 + \xi\ln n$. $D_f = 3 - \xi$ as a limit does not follow
+from the recursion in this form.
 
 The measure ensures:
 \begin{itemize}
@@ -277,53 +308,72 @@ The measure ensures:
 
 \subsection{Fourier decomposition on $T^4$}
 
-\textbf{[B]}
+\textbf{[B]} The four-dimensional torus
+$T^4 = \mathbb{R}^4/(2\pi R\,\mathbb{Z})^4$
+possesses a canonical Fourier decomposition:
 \begin{equation}
-  L^2(T^4) \cong \bigoplus_{n\in\mathbb{Z}^4}
-  \mathbb{C}\cdot e^{in\cdot x/R},\qquad
-  \Delta_{T^4}\,e^{in\cdot x/R} = -\tfrac{|n|^2}{R^2}\,e^{in\cdot x/R}.
+  L^2(T^4) \cong \bigoplus_{n \in \mathbb{Z}^4}
+  \mathbb{C} \cdot e^{in\cdot x/R}.
+  \label{eq:FourierT4}
 \end{equation}
-Here $T^4 = \mathbb{R}^4/(2\pi R\,\mathbb{Z})^4$. The Fourier modes are
-eigenfunctions of the Laplacian; the multi-index
-$n = (n_1, n_2, n_3, n_4) \in \mathbb{Z}^4$ counts the windings in all
-four torus directions.
+The Fourier modes $e^{in\cdot x/R}$ are eigenfunctions of the
+Laplacian:
+\begin{equation}
+  \Delta_{T^4}\, e^{in\cdot x/R}
+  = -\frac{|n|^2}{R^2}\, e^{in\cdot x/R}.
+  \label{eq:Laplace}
+\end{equation}
+The multi-index $n = (n_1, n_2, n_3, n_4) \in \mathbb{Z}^4$ counts
+the windings in all four torus directions.
 
 \subsection{The $\mathbb{Z}_3$ orbifold projection}
 
-\textbf{[K]}
+\textbf{[K]} The $\mathbb{Z}_3$ symmetry group acts on $T^4$ through
+the generator $\tau$, which introduces the phase $\omega = e^{2\pi i/3}$.
+The projection operator onto the $\mathbb{Z}_3$-invariant subspace
+is:
 \begin{equation}
-  P_{\mathbb{Z}_3} = \tfrac{1}{3}\sum_{k=0}^2 \tau^k,
-  \qquad
+  P_{\mathbb{Z}_3} = \frac{1}{3}\sum_{k=0}^{2} \tau^k.
+  \label{eq:PZ3}
+\end{equation}
+The Hilbert space of the orbifold is:
+\begin{equation}
   \mathcal{H}(T^4/\mathbb{Z}_3) = \mathrm{Fix}(P_{\mathbb{Z}_3})
   \subset L^2(T^4).
+  \label{eq:Horb}
 \end{equation}
-A state lies in the orbifold space exactly when $\tau\psi = \psi$.
-Here the generator $\tau$ of the $\mathbb{Z}_3$ symmetry introduces the phase
-$\omega = e^{2\pi i/3}$, and $P_{\mathbb{Z}_3}$ projects onto the invariant
-subspace.
+A state $\psi$ lies in $\mathcal{H}(T^4/\mathbb{Z}_3)$ exactly when
+$P_{\mathbb{Z}_3}\psi = \psi$, i.e.\ $\tau\psi = \psi$.
 
-\subsection{Fixed points and neutrino localisation}
+\subsection{Fixed points of the orbifold and neutrino localisation}
 
 \textbf{[K]} The fixed points $x_0$ of the orbifold satisfy
 $\tau(x_0) = x_0$. $T^4/\mathbb{Z}_3$ has several such fixed points; those
-relevant for the neutrino sector (Doc.~320) are $F_2$, $F_5$ and $F_7$
-below.
-
-\textbf{[K]} The boundary condition at a fixed point $x_0$:
+relevant for the neutrino sector (Doc.~320) are:
 \begin{equation}
-  \psi_\chi(x_0 + y) = \chi\cdot\psi_\chi(x_0 + g_*(y)).
+  F_2 = \tfrac{2\pi R}{3}(1,1,1,0),\quad
+  F_5 = \tfrac{4\pi R}{3}(1,1,1,0),\quad
+  F_7 = \tfrac{4\pi R}{3}(1,1,1,1).
+  \label{eq:fixpunkte}
+\end{equation}
+At a fixed point $x_0$ the following boundary condition holds:
+\begin{equation}
+  \psi_\chi(x_0 + y) = \chi \cdot \psi_\chi(x_0 + g_*(y)),
   \label{eq:rbd}
 \end{equation}
+where $\chi$ is the character of the representation and $g_*$ the
+linearised $\mathbb{Z}_3$ action in the neighbourhood of $x_0$.
+
 \textbf{[SETZUNG]} In this calculation the three neutrino flavours are assigned to the fixed points
 as follows (Doc.~320):
 \begin{equation}
-  \nu_1 \leftrightarrow F_2 = \tfrac{2\pi R}{3}(1,1,1,0),\quad
-  \nu_2 \leftrightarrow F_5 = \tfrac{4\pi R}{3}(1,1,1,0),\quad
-  \nu_3 \leftrightarrow F_7 = \tfrac{4\pi R}{3}(1,1,1,1).
+  \nu_1 \leftrightarrow F_2,\quad
+  \nu_2 \leftrightarrow F_5,\quad
+  \nu_3 \leftrightarrow F_7.
+  \label{eq:nulok}
 \end{equation}
-Here $\chi$ is the character of the representation and $g_*$ the linearised
-$\mathbb{Z}_3$ action near $x_0$. The different fixed-point positions produce
-different eigenvalues of the mass operator (Doc.~320, section on the neutrino
+The different fixed-point positions produce different
+eigenvalues of the mass operator (Doc.~320, section on the neutrino
 sector). Today all three neutrinos sit in the orbit $O_1$, whose elements have trace zero like the
 nine fixed points (Doc.~423).
 
@@ -341,36 +391,52 @@ carried out in Doc.~411: $\nu_2$ at the origin, $\nu_1$ and $\nu_3$ as the even 
 \section{The Complete Spectral Operator}
 % =========================================================
 
-\subsection{Tensor-product form}
+\subsection{Tensor-product form of $\hat{F}$}
 
-\textbf{[K]}
+\textbf{[K]} The spectral operator on $\mathcal{H}_{\mathrm{FFGFT}}$
+has the tensor-product decomposition:
 \begin{equation}
-  \hat{F} = \hat{\Delta}_{T^4} \otimes \hat{S} \otimes \hat{W},
-  \qquad
-  \hat{M}_f = v\cdot\xi^{\hat{p}} \otimes \hat{r}.
+  \hat{F} = \hat{\Delta}_{T^4} \otimes \hat{S} \otimes \hat{W}
+  \label{eq:Ftensor}
 \end{equation}
-Here $\hat{\Delta}_{T^4}$ is the Laplacian on $T^4/\mathbb{Z}_3$,
-discretised by the fractal scale $t_0$; $\hat{S}$ is the spin operator on
-$\mathcal{H}_{\mathrm{spin}}$ with eigenvalues $s = \pm 1/2$; $\hat{W}$ is the
-winding-number operator on $\mathcal{H}_{\mathrm{flavor}}$ with eigenvalues
-$(n_\theta,n_\phi)$. The mass operator for fermions is the specialised
-sub-operator $\hat{M}_f$, with the exponent operator $\hat{p}$ (spectrum
-$\{3/2, 1, 2/3, 9/4, 2, 9/5\}$) and the winding-ratio operator
-$\hat{r} = \hat{n}_\phi^2/\hat{n}_\theta$.
+with:
+\begin{itemize}
+  \item $\hat{\Delta}_{T^4}$: Laplacian on $T^4/\mathbb{Z}_3$,
+    discretised by the fractal scale $t_0$.
+  \item $\hat{S}$: spin operator on $\mathcal{H}_{\mathrm{spin}}$
+    with eigenvalues $s = \pm 1/2$.
+  \item $\hat{W}$: winding-number operator on
+    $\mathcal{H}_{\mathrm{flavor}}$ with eigenvalues $(n_\theta,n_\phi)$.
+\end{itemize}
 
-\subsection{Commutator conditions and MASA}
-
-\textbf{[K]}
+\textbf{[K]} The mass operator for fermions is the specialised
+sub-operator:
 \begin{equation}
-  [\hat{F}, \hat{S}] = 0,\qquad
-  [\hat{n}_\theta, \hat{n}_\phi] = 0.
+  \hat{M}_f = v \cdot \xi^{\hat{p}} \otimes \hat{r},
+  \label{eq:Mf}
 \end{equation}
-The MASA $\mathcal{A} = \mathrm{span}\{\hat{n}_\theta, \hat{n}_\phi,
-\hat{p}\}$ yields the complete spectral labelling $(n_\theta, n_\phi, p)$.
-The first condition expresses that the spectral operator and the spin
-operator have simultaneous eigenstates -- a necessary condition for
-well-defined physical states; the second permits simultaneous
-diagonalisation.
+with the exponent operator $\hat{p}$ (spectrum
+$\{3/2, 1, 2/3, 9/4, 2, 9/5\}$) and the
+winding-ratio operator $\hat{r} = \hat{n}_\phi^2/\hat{n}_\theta$.
+
+\subsection{Spectral commutators and symmetries}
+
+\textbf{[K]} The fundamental commutator condition
+\begin{equation}
+  [\hat{F}, \hat{S}] = 0 \quad \text{on } \mathcal{H}_{\mathrm{FFGFT}}
+  \label{eq:komm}
+\end{equation}
+expresses that the spectral operator and the spin operator have
+simultaneous eigenstates -- a necessary condition for
+well-defined physical states.
+
+The MASA (maximal abelian algebra) of the winding-number operators:
+\begin{equation}
+  [\hat{n}_\theta, \hat{n}_\phi] = 0
+  \label{eq:MASA}
+\end{equation}
+permits simultaneous diagonalisation and yields the complete
+spectral labelling $(n_\theta, n_\phi, p)$ of the particle modes.
 
 % =========================================================
 \section{Generalised Fourier Transform on $T^4/\mathbb{Z}_3$}
@@ -392,22 +458,31 @@ is defined by three axioms:
 
 \subsection{Projection kernel and GFT formula}
 
-\textbf{[K]} Projection kernel and GFT:
+\textbf{[K]} The projection kernel of the GFT is:
 \begin{equation}
-  K_\lambda^{(p)}(x) = \sum_{n\in\mathbb{Z}^4}
-  \frac{\delta_{\lambda,\Lambda_n^{(p)}}}{|n|^{D_f/2}}\,e^{in\cdot x/R},
-  \qquad
-  \Lambda_n^{(p)} = \frac{|n|^2}{R^2}\cdot\xi^p.
+  K_\lambda^{(p)}(x) = \sum_{n \in \mathbb{Z}^4}
+  \frac{\delta_{\lambda,\, \Lambda_n^{(p)}}}{|n|^{D_f/2}}\,
+  e^{in\cdot x/R},
+  \label{eq:kern}
 \end{equation}
+with the generalised eigenvalues
 \begin{equation}
-  \tilde{\psi}(\lambda) = \langle K_\lambda^{(p)}, \psi\rangle_{\mathcal{H}}
-  = \int_{T^4/\mathbb{Z}_3}
-  \overline{K_\lambda^{(p)}(x)}\,\psi(x)\,d\mu_f(x).
+  \Lambda_n^{(p)} = \frac{|n|^2}{R^2}\cdot\xi^p.
+  \label{eq:lambda_n}
+\end{equation}
+The GFT of a state $|\psi\rangle \in \mathcal{H}_{\mathrm{FFGFT}}$:
+\begin{equation}
+  \tilde{\psi}(\lambda) = \langle K_\lambda^{(p)}, \psi \rangle_{\mathcal{H}}
+  = \int_{T^4/\mathbb{Z}_3} \overline{K_\lambda^{(p)}(x)}\,
+  \psi(x)\, d\mu_f(x).
+  \label{eq:gft}
 \end{equation}
 
 \subsection{MASA basis and complete spectral labelling}
 
-\textbf{[K]} The common eigenstates of the three commuting operators
+\textbf{[K]} The MASA $\mathcal{A} = \mathrm{span}\{\hat{n}_\theta,
+\hat{n}_\phi, \hat{p}\}$ is generated by three commuting operators.
+Their common eigenstates
 \begin{equation}
   |n_\theta, n_\phi, p\rangle
   = \frac{1}{2\pi R}\, e^{i(n_\theta\theta + n_\phi\phi)} \otimes |p\rangle
@@ -427,12 +502,19 @@ and form a complete basis of $\mathcal{H}_{\mathrm{flavor}}$.
 
 \subsection{Charged leptons as torus excitations}
 
-\textbf{[K]} The mass eigenvalue equation
-$\hat{M}_{e,\mu,\tau}|n_\theta,n_\phi,p\rangle = m_i|n_\theta,n_\phi,p\rangle$
-gives:
+\textbf{[K]} The eigenvalue equation of the mass operator
 \begin{equation}
-  m_i = \frac{n_\phi^2}{n_\theta}\cdot\xi^{p_i}\cdot v.
+  \hat{M}_{e,\mu,\tau}\,|n_\theta, n_\phi, p\rangle
+  = m_i\,|n_\theta, n_\phi, p\rangle
+  \label{eq:meigen}
 \end{equation}
+gives, with Eq.~\eqref{eq:Mf}:
+\begin{equation}
+  m_i = \frac{n_\phi^2}{n_\theta} \cdot \xi^{p_i} \cdot v.
+  \label{eq:masse_eigen}
+\end{equation}
+The three charged leptons correspond to three discrete
+eigenstates:
 \begin{center}
 \begin{tabular}{lcccc}
 \toprule
@@ -452,22 +534,30 @@ operator.
 
 \subsection{Neutrinos as fixed-point eigenstates}
 
-\textbf{[K]}
+\textbf{[K]} The neutrinos are fixed-point eigenstates of the
+$\mathbb{Z}_3$ projector:
 \begin{equation}
-  P_{\mathbb{Z}_3}|\nu_i\rangle = |\nu_i\rangle,\qquad
-  m_{\nu_i} = m_e\cdot\xi^{p_i}.
+  P_{\mathbb{Z}_3}\,|\nu_i\rangle = |\nu_i\rangle.
+  \label{eq:nufix}
 \end{equation}
-The neutrinos are fixed-point eigenstates of the $\mathbb{Z}_3$ projector; the
-exponents $p_i$ follow from the local fractal dimension
+The mass operator on the fixed-point states gives:
+\begin{equation}
+  m_{\nu_i} = m_e \cdot \xi^{p_i}.
+  \label{eq:nu_masse}
+\end{equation}
+The exponents $p_i$ follow from the local fractal dimension
 $\dim_{\mathrm{loc}}(F_j)$ of the respective fixed point:
 \begin{center}
 \begin{tabular}{lcccc}
 \toprule
 Neutrino & Fixed point & $\dim_{\mathrm{loc}}$ & $p_i$ & $m_{\nu_i}$ \\
 \midrule
-$\nu_1$ & $F_2$ & $2+1/4$ & $9/4$ & $0.976$~meV \\
-$\nu_2$ & $F_5$ & $2$     & $2$   & $9.084$~meV \\
-$\nu_3$ & $F_7$ & $2-1/5$ & $9/5$ & $54.11$~meV \\
+$\nu_1$ & $F_2 = \tfrac{2\pi R}{3}(1,1,1,0)$
+  & $2 + 1/4$ & $9/4$ & $0.976$~meV \\
+$\nu_2$ & $F_5 = \tfrac{4\pi R}{3}(1,1,1,0)$
+  & $2$       & $2$   & $9.084$~meV \\
+$\nu_3$ & $F_7 = \tfrac{4\pi R}{3}(1,1,1,1)$
+  & $2 - 1/5$ & $9/5$ & $54.11$~meV \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -482,17 +572,20 @@ differences. The Majorana or Dirac character also follows only there.
 \textbf{[S]} The commutator condition
 \begin{equation}
   \hat{F}\cdot\hat{\xi}^{1/3} = \hat{\xi}^{1/3}\cdot\hat{F}
+  \label{eq:scaleinv}
 \end{equation}
 makes the spectrum invariant under scaling by $\xi^{1/3}$. Exponents
 on the same orbit differ by multiples of $1/3$:
 \begin{equation}
-  \Delta p = \frac{k}{3},\quad k\in\mathbb{Z}\quad\text{(within one orbit)},
+  \Delta p = \frac{k}{3},\quad k \in \mathbb{Z}\quad\text{(within one orbit)},
+  \label{eq:leiter}
 \end{equation}
 as for $\mu \to \tau$ ($\Delta p = 1/3 = 1/D$, Doc.~158), with $\nu_2$ on
 the same orbit. The exponent ladder spans several orbits: $p_e$,
 $p_{\nu_1}$ and $p_{\nu_3}$ do not lie on the $1/3$ grid of the muon
-orbit. The rule therefore describes an \emph{orbit structure} of the
-operator $\hat{F}$; the commutator condition itself is not derived.
+orbit. Eq.~\eqref{eq:leiter} therefore describes an
+\emph{orbit structure} of the operator $\hat{F}$; the commutator condition
+Eq.~\eqref{eq:scaleinv} is not derived.
 
 % =========================================================
 \section{Gauge Symmetries from Spectral Theory}
@@ -528,57 +621,65 @@ on the electroweak bosons); here $m_W$ is an input via the measured $g$.
 Photon and gluons remain massless as zero modes.
 
 % =========================================================
-\section{Fractal Dimension and $K_{\mathrm{frac}}$}
+\section{Fractal Dimension and $K_{\mathrm{frak}}$}
 \label{sec:dim}
 % =========================================================
 
 \subsection{The fractal dimension as a spectral quantity}
 
-\textbf{[K]} The fractal dimension $D_f$ of the FFGFT space is not given a
-priori but emerges from the spectrum of $\hat{F}$ through the Minkowski
-dimension of the spectral measure:
+\textbf{[S]} The fractal dimension $D_f$ of the FFGFT space is not given a
+priori but emerges from the spectrum of $\hat{F}$. A measure of it is the
+smallest exponent for which the sum of the powers of the eigenvalues stays
+finite. For a fractal string with the lengths $\lambda_i$ this is its
+Minkowski dimension:
 \begin{equation}
-  D_f = \dim_H(\mathrm{supp}(E))
-  = \inf\!\left\{ s : \sum_i \lambda_i^s < \infty \right\}.
+  D_f = \inf\!\left\{ s : \sum_i \lambda_i^s < \infty \right\}.
   \label{eq:Df_def}
 \end{equation}
+This route has not yet been worked out for $\hat{F}$.
 
 
-\textbf{[K]} Exact FFGFT value (it does not follow from the recursion above in its present form):
+\textbf{[K]} The exact FFGFT formula:
 \begin{equation}
   \boxed{D_f = 3 - \xi = 3 - \frac{4}{30000}
-  = \frac{22499}{7500} \approx 2.9998\overline{6}}.
+  = \frac{22499}{7500} \approx 2.9998\overline{6}}
+  \label{eq:Df}
 \end{equation}
+gives the FFGFT value of the fractal dimension; from the recursion
+Eqs.~\eqref{eq:lauf}--\eqref{eq:muf} it does not follow in the present form.
 
 \textbf{Note:} Doc.~003 also quotes the approximate value
-$D_f^{\mathrm{frac}} = 2.94$ (fractal dimension of the discrete recursion).
+$D_f^{\mathrm{frak}} = 2.94$ (fractal dimension of the discrete recursion).
 This value is given without derivation from $\xi$ and denotes a different
 physical quantity -- the effective fractal dimension in the measurable
 range, not the limit $D_f \to 3$ of the sub-Planck scale.
 
-\subsection{$K_{\mathrm{frac}}$ as interface factor}
+\subsection{$K_{\mathrm{frak}}$ as interface factor}
 
-The interface factor from Doc.~133:
+\textbf{[K]} The cumulative RG running factor from Doc.~133 reads:
 \begin{equation}
-  K_{\mathrm{frac}} = 1 - 100\xi = 1 - \frac{400}{30000}
+  K_{\mathrm{frak}} = 1 - 100\xi = 1 - \frac{400}{30000}
   = \frac{74}{75} \approx 0.9866\overline{6}.
+  \label{eq:Kfrak}
 \end{equation}
 In Doc.~133 the factor~$100$ is set, not derived; the value $1-100\xi$ is
 confirmed by comparing the two $E_0$ routes with $\alpha$, the form of the
 factor is open \textbf{[S]}.
-In mass ratios $K_{\mathrm{frac}}$ cancels exactly (Doc.~012).
 This factor appears in the transition from the geometric (bare) to the
 measured (SI) description:
 \begin{equation}
-  m_i^{\mathrm{SI}} = K_{\mathrm{frac}} \cdot C_{\mathrm{conv}}
-  \cdot m_i^{\mathrm{bare}},
+  m_i^{\mathrm{SI}} = K_{\mathrm{frak}} \cdot C_{\mathrm{conv}}
+  \cdot m_i^{\mathrm{bare}}.
   \label{eq:Kumrech}
 \end{equation}
+
+\textbf{[K]} In mass ratios $K_{\mathrm{frak}}$ cancels
+completely (Doc.~012):
 \begin{equation}
   \frac{m_\mu}{m_e} = \frac{m_\mu^{\mathrm{bare}}}{m_e^{\mathrm{bare}}}.
   \label{eq:verh}
 \end{equation}
-For the mass ratios in Doc.~320, $K_{\mathrm{frac}}$ is therefore
+For the mass ratios in Doc.~320, $K_{\mathrm{frak}}$ is therefore
 irrelevant.
 
 % =========================================================
@@ -677,8 +778,9 @@ Experimental testability: KATRIN, PTOLEMY
 
 \begin{keyresult}[Overall status Doc.~322]
 The Hilbert-space embedding of FFGFT is structurally complete:
-$\hat{F}$ is defined, the state space is constructed, all mass
-formulae from Doc.~320 are identified as eigenvalue equations, and the
+$\hat{F}$ is defined, the state space Eq.~\eqref{eq:Htensor} is
+constructed, all mass formulae from Doc.~320 are identified as
+eigenvalue equations, and the
 self-adjointness of $\hat{F}$ is proved on the $\mathbb{Z}_3$-invariant sector $P_0$ (Doc.~327):
 $\xi = \lambda_{\min}(\hat{F}_{D_4})$ is thereby well-defined as a
 spectral value, provided the $D_4$ sector lies in $P_0$.

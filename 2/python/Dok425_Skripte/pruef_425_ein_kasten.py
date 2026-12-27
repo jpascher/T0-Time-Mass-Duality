@@ -2,7 +2,7 @@
 """Pruefskript zu Dok. 425 (Ein Kasten genuegt).
 Teil 1: Satz 1 (ein Kasten genuegt): Schritte des Beweises an Zufallsspektren, Schwelle x*, Gegenproben am freien Feld mit Masse und am Licht.
 Teil 2: Satz 2 (Strang und Flaechengesetz): Verdopplung an Zufallsspektren mit Ladung, Verdrehung am Licht, Zahlen fuer sigma.
-Teil 3: Licht und Gluonen im selben Test. Gluonen: Massen und Seilspannung aus Athenodorou/Teper, JHEP 11 (2020) 172 [Q], Zustaende ohne Wechselwirkung.
+Teil 3: Licht und Gluonen im selben Test. Gluonen: x als Druck, zwei Wege: Massen und Strangenergien aus Athenodorou/Teper, JHEP 11 (2020) 172 [Q], und die Energie von heissem Gluonfeld [Q]; Zustaende ohne Wechselwirkung.
 Teil 4: Satz 3, der Schritt der Dreiheit auf D4 (ganze Zahlen), und die Zahl der Schritte.
 Teil 5: Satz 4, die einfachste Regel f -> f^3, c_r -> c_r^3 mit Gleitkommazahlen; abgesichert rechnet beweis_425_schritte.py.
 Teil 6: Groessenordnungen und Einheiten.
@@ -110,7 +110,7 @@ def abzug(D0):                                                    # Summe der Ab
     return s
 p("Die Abzuege bleiben unter 0,02",max(abzug(lo*i/50) for i in range(5,51))<.02,f"hoechstens {abzug(lo):.4f}")
 sig=lambda x,L: HC/(2*L*L)*(math.log(1/dinv(x))-.02)
-p("sigma bei L = 0,92 fm und x = x*: mindestens 0,5 GeV/fm, Gitterwert 1,2",.5<sig(lo,.92)<1.19 and abs((1.160*HC/.472)**2/HC-1.19)<.01,f"{sig(lo,.92):.2f} GeV/fm")
+p("sigma bei L = 0,93 fm und x = x*: mindestens 0,5 GeV/fm, Gitterwert 1,2",.5<sig(lo,.93)<1.19 and abs((1.160*HC/.472)**2/HC-1.19)<.01,f"{sig(lo,.93):.2f} GeV/fm")
 def rek(x0,N=40):                                                 # Teil (b): ln phi_n nach phi_{n+1} <= 96 phi_n^4 + exp(-4^n ln(x*/x0)); geteilt durch 4^n
     l=math.log(x0); n0=0; aus=[]
     for n in range(N):
@@ -129,20 +129,31 @@ def licht(N=14):                                                  # zwei Schwing
 xl=licht(); p("Licht, nur die Wellen: x = 1,94 in jedem Kasten, L faellt heraus",abs(xl-1.943)<1e-3,f"{xl:.4f} = {xl/lo:.0f} mal die Schwelle")
 AL=1/137.035999; th=lambda t: sum(math.exp(-math.pi*AL*k*k*t) for k in range(-200,201))   # elektrischer Fluss um den Kasten: E R/(hbar c) = alpha k^2 je Richtung
 xf3=3*(2*math.log(th(1))-math.log(th(2))); p("Licht mit elektrischem Fluss: x = 10,4 in jedem Kasten",abs(xl+xf3-10.36)<.01,f"{xl+xf3:.2f} = {(xl+xf3)/lo:.0f} mal die Schwelle")
-WS=1.160*HC/0.472                                                 # Wurzel der Seilspannung in GeV: r0 sqrt(sigma) = 1,160, r0 = 0,472 fm
-KUG=[(3.405,1),(5.855,1),(4.894,5),(6.788,5),(5.276,1),(7.29,1),(6.32,5),(6.065,3),(7.27,7),(7.60,9),(7.71,7),(7.82,3)]   # M/sqrt(sigma), 2J+1
-def gluon(L,K=5):
-    s=2*L; e=[]; P=[(2*math.pi*HC/s)**2*(a*a+b*b+c*c) for a,b,c in itertools.product(range(-K,K+1),repeat=3)]
-    for m,k in KUG: e+=[(math.sqrt((m*WS)**2+q)*L/HC,k) for q in P]
-    E2=(WS*WS*s/HC)**2-2*math.pi*WS**2/3                          # Flussschleife einmal um den Raum, drei Richtungen, zwei Umlaufsinne
-    e+=[(math.sqrt(E2+(2*math.pi*HC/s)**2*(a*a+b*b))*L/HC,6) for a,b in itertools.product(range(-K,K+1),repeat=2)]
-    Z=lambda f: -sum(k*math.log1p(-math.exp(-f*u)) for u,k in e if u<200)
-    return 2*Z(1)-Z(2)
-T={L:gluon(L) for L in (.7,.8,.9,1.,1.2)}
-p("Gluonen: x faellt mit der Groesse",T[.7]>T[.8]>T[.9]>T[1.]>T[1.2]," ".join(f"{L} fm: {x:.4f};" for L,x in T.items()))
-a,b=.6,2.
-for _ in range(50): m=(a+b)/2; a,b=(m,b) if gluon(m)>lo else (a,m)
-LK=a; p("Gluonen: Schwelle bei rund 0,9 fm",.88<LK<.95,f"{LK:.3f} fm")
+FM=.472/1.160; TC=.7457/1.160; FT=.472/.7457                      # 1/Wurzel(sigma) in fm, Tc/Wurzel(sigma), 1/Tc in fm, aus r0 = 0,472 fm, r0 Wurzel(sigma) = 1,160, r0 Tc = 0,7457
+LEICHT=[(3.405,1),(5.855,1),(4.894,5),(6.788,5),(5.276,1),(6.32,5),(6.065,3)]     # M/Wurzel(sigma), 2J+1: alle unter der Schwelle fuer zwei leichteste Gluonsysteme
+trap=lambda y,x: float(((y[1:]+y[:-1])*np.diff(x)).sum()/2); TT=np.linspace(0,5,3001); K2=lambda z: trap(np.exp(-z*np.cosh(TT))*np.cosh(2*TT),TT); MG=np.linspace(2*3.405,45,1200); TH=math.sqrt(3/(2*math.pi))
+def druck(T,schwer=1.6):                                          # p/T^4 im grossen Raum; schwere Zustaende ueber 2 M mit wachsender Dichte
+    s=sum(k*(m/T)**2/(2*math.pi**2)*sum(K2(j*m/T)/j**2 for j in range(1,4)) for m,k in LEICHT); z=MG/T; k2=np.sqrt(math.pi/(2*z))*(1+15/(8*z)+105/(128*z*z)); return s+schwer*trap((2*math.pi/3)**3*TH**3/MG**4*z*z/(2*math.pi**2)*k2*np.exp(MG/TH-z),MG)
+VEK=np.array([math.sqrt(a*a+b*b+c*c) for a,b,c in itertools.product(range(-4,5),repeat=3) if a or b or c]); umlauf=lambda ms: float((2*ms/(4*math.pi*VEK**2)*(1+1/(ms*VEK))*np.exp(-ms*VEK)).sum())   # Straenge um den Raum; ms = Energie des kurzen Strangs mal 2L
+def strang(l): e=math.sqrt(l*l-2*math.pi/3)-2.21/l**7; return e-2.573*math.exp(-math.sqrt(3)*e*l)
+def weg_a(L,k=1.): l=L/FM; return 16*k*druck(1/l)-druck(1/(2*l))+2*umlauf(2*l*strang(l))                                                     # Massen und Strangenergien
+def weg_b(L,k=1.08): t=FT/L; return 16*k*druck(t*TC)-druck(t*TC/2)+2*umlauf(2*math.sqrt(5.90-5.62*t*t)/t**2)                               # Energie und Schirmmasse von heissem Gluonfeld
+gluon=lambda L: math.sqrt(weg_a(L)*weg_b(L))
+def stelle(f,s,a=.75,b=1.3):
+    for _ in range(45): m=(a+b)/2; a,b=(m,b) if f(m)>s else (a,m)
+    return a
+random.seed(3); w=0.
+for _ in range(200):                                              # x als Druck: beliebiges Spektrum, V = (2L)^3, p = T ln Z/V
+    e=[0.]+[random.uniform(0,5) for _ in range(6)]; L=random.uniform(.5,3); V=(2*L)**3; lz=lambda t: math.log(sum(math.exp(-a*t) for a in e)); pd=lambda T: T*lz(1/T)/V; T0=1/L; w=max(w,abs(16*(pd(T0)-pd(T0/2))/T0**4-(2*lz(L)-lz(2*L))))
+p("x ist ein Druck: x(L) = 16 [p(T)-p(T/2)]/T^4 mit T = 1/L im Raum der Weite 2L",w<1e-11,f"{w:.0e}")
+def kasten(L,Q=9): q=(math.pi/L)**2*np.array([a*a+b*b+c*c for a,b,c in itertools.product(range(-Q,Q+1),repeat=3)]); z=lambda f: -sum(k*float(np.log1p(-np.exp(-f*L*np.sqrt(m*m+q))).sum()) for m,k in LEICHT); return 2*z(1)-z(2)
+a=[kasten(l)/(16*druck(1/l,0)-druck(1/(2*l),0))-1 for l in (2.1,2.5)]; p("Wellen im Kasten einzeln gezaehlt geben denselben Druck wie der grosse Raum",max(map(abs,a))<2e-4,f"{max(map(abs,a)):.0e}")
+T={L:gluon(L) for L in (.8,.9,1.,1.2)}
+p("Gluonen, Mittel beider Wege: x = 0,14 / 0,033 / 0,011 / 0,0020 bei 0,8 / 0,9 / 1,0 / 1,2 fm",all(abs(T[L]-v)<=f for L,v,f in ((.8,.14,.005),(.9,.033,.0005),(1.,.011,.0005),(1.2,.0020,.00005))),"; ".join(f"{L} fm: {x:.4f}" for L,x in T.items()))
+OA,OB,LK=stelle(weg_a,lo),stelle(weg_b,lo),stelle(gluon,lo); p("Gluonen: Schwelle bei 0,93 fm, beide Wege",all(abs(a-.93)<.01 for a in (OA,OB,LK)),f"{OA:.3f} und {OB:.3f}, Mittel {LK:.3f} fm")
+v=[stelle(lambda L: weg_a(L,k),lo) for k in (.9,1.2)]; p("auf 0,02 fm genau: Druck um -10 bis +20 % veraendert",max(abs(a-.93) for a in v)<.02,f"{v[0]:.3f} bis {v[1]:.3f} fm")
+ex=math.log(gluon(.95)/gluon(.9))/math.log(.95/.9); L2=stelle(lambda L: 2*gluon(L),lo); p("x faellt ungefaehr mit der elften Potenz von L; doppelt so gross gaebe 0,99 fm",abs(ex+11)<.6 and abs(L2-.99)<.005,f"Potenz {ex:.1f}; {L2:.3f} fm")
+p("an der Schwelle ist T = 0,68 Tc, unter dem tiefsten gerechneten Punkt 0,7 Tc; der Raum ist 1,86 fm weit",abs(FT/LK-.68)<.005 and abs(2*LK-1.86)<.005,f"{FT/LK:.3f}; {2*LK:.2f} fm")
 p("Umfang des groessten eigenen Torus 0,73 fm liegt in derselben Gegend (Dok. 421)",.7<2*math.pi*.116<.76 and LK/(2*math.pi*.116)<1.3)
 
 print("== Teil 4: Der Schritt der Dreiheit")
@@ -176,7 +187,7 @@ p("99 Schritte von L0 bis zum Kasten, 272 bis R*",round(S1)==99 and round(S2)==2
 p("von 0,1 fm bis zum Kasten sind es vier Schritte",round(st(1e-16,LK*1e-15))==4,f"{st(1e-16,LK*1e-15):.1f}")
 
 print("== Teil 5: Die einfachste Regel, Gleitkomma")
-def su3(beta,p1,p2,N=600,steps=120,vorn=1):
+def su3(beta,p1,p2,N=600,steps=120,vorn=1,satz4=False):          # Anfang f = exp(beta (Re tr U/3 - 1)); mit satz4 der Anfang c_r = exp(-g^2 C_r/2)
     h=2*np.pi/N; t=np.arange(N)*h; u,w=.71,.33; t1,t2=np.meshgrid(t+u*h,t+w*h,indexing="ij"); z1,z2=np.exp(1j*t1),np.exp(1j*t2); z3=1/(z1*z2); De=(z1-z2)*(z1-z3)*(z2-z3)
     K=N//3; P,q=np.meshgrid(np.arange(K),np.arange(K),indexing="ij"); o=(P+q)<K-2; P,q=P[o],q[o]; l1,l2=P+q+2,q+1; dim=(P+1)*(q+1)*(P+q+2)/2
     ph=lambda a,b: np.exp(-1j*h*(a*u+b*w)); Lx=np.stack([l1,l2,0*l1])
@@ -186,7 +197,7 @@ def su3(beta,p1,p2,N=600,steps=120,vorn=1):
         for s in itertools.permutations(range(3)):
             a1=Lx[s[0]]-Lx[s[2]]; a2=Lx[s[1]]-Lx[s[2]]; np.add.at(G,(a1%N,a2%N),np.linalg.det(np.eye(3)[list(s)])*a*np.conj(ph(a1,a2)))
         return np.real(np.fft.ifft2(G)*N**2/De)
-    c=co(np.exp(beta/3*(np.real(z1+z2+z3)-3)))/dim; c/=c[0]; c=c**vorn; i=np.where((P==1)&(q==0))[0][0]; R=lambda c: float((dim**2*c)[1:].sum()); out=[(c[i],R(c))]
+    c=co(np.exp(beta/3*(np.real(z1+z2+z3)-3)))/dim; c/=c[0]; c=np.exp(-3/beta*((P*P+q*q+P*q)/3+P+q)) if satz4 else c**vorn; i=np.where((P==1)&(q==0))[0][0]; R=lambda c: float((dim**2*c)[1:].sum()); out=[(c[i],R(c))]
     for _ in range(steps):
         if out[-1][0]<1e-12: break
         f=sy(c*dim); f=np.clip(f/f.max(),0,None); c=co(f**p1)/dim; c/=c[0]; c=np.where(np.abs(c)<1e-17,0,c)**p2; out.append((c[i],R(c)))
@@ -224,11 +235,13 @@ sl=math.log10(e2*e2/(1.5*math.pi**2)/(8*math.pi**2))+1.5*math.pi**2/e2/math.log(
 p("Licht: bis zur starken Kopplung waeren es rund 10^65 Schritte, unser Raum hat 272",abs(sl-65)<.5,f"10^{sl:.1f}")
 def ort(beta,k):                                                  # Laenge, bei der die Regel mit k Flaechen (Schritt Wurzel k) unter 1,1 % kommt
     r=su3(beta,k,k,N=450,steps=160); i=next(j for j,(a,b) in enumerate(r) if b<.011); return L0*k**(i/2)*1e15
+r9=[su3(50.,9,9,N=450,steps=90,satz4=a) for a in (True,False)]; n9=[next(j for j,(a,b) in enumerate(r) if b<.011) for r in r9]; t9=(6/g2(r9[1][15][0])-6/g2(r9[1][16][0]))/(12*11/(16*math.pi**2)*math.log(3))
+p("Faktor 3 in einem Schritt, f -> f^9, c_r -> c_r^9: 73 % des richtigen Tempos, stark erst bei 0,4 bis 1,3 mm",abs(t9-.73)<.01 and abs(L0*3.**n9[0]*1000-.4)<.05 and abs(L0*3.**n9[1]*1000-1.3)<.05,f"{t9:.3f}; Schritt {n9[0]} und {n9[1]}, {L0*3.**n9[0]*1000:.2f} und {L0*3.**n9[1]*1000:.2f} mm")
 o2,o3,o4=ort(50.,2),ort(50.,3),ort(50.,4)
 ra=su3(50.,3,3,N=450,vorn=3); na=next(j for j,(a,b) in enumerate(ra) if b<.011); p("Teile der Regel vertauscht: statt 98 nur rund 30 Schritte",29<=na<=32,f"{na}")
 p("Der Ort haengt stark an der Regel: Schritt Wurzel 2, Wurzel 3, 2",o2<1e-3<o3<1<o4,f"{o2:.0e} fm, {o3:.1f} fm, {o4:.0f} fm")
 
 print("== Teil 6: Groessen")
-gq=11/(16*math.pi**2); p("6/g^2 bei L0: 50 ist gross, bewiesen ist die Luecke nur unter 0,19 (Shen/Zhu/Zhu)",9/48<.19)
+gq=11/(16*math.pi**2); p("6/g^2 bei L0: 50 ist gross; bewiesen ist die Luecke im unendlichen Raum unter 0,19 (Shen/Zhu/Zhu), ueber einen Kasten bis 1,48 (Dok. 428)",9/48<.19 and 1.48<50)
 p("Einheiten: hbar c / L in GeV",abs(HC/1.-.1973)<1e-3,f"1 fm entspricht {1000*HC:.0f} MeV")
 print(f"\n{ok}/{n} Pruefungen bestanden")

@@ -293,7 +293,7 @@
 | 353 | Koide-Amplitude d/c = 2 und die T^4/Z_3-Geometrie — Z_3-Gleichverteilungsbedingung, Galois-Kopplungsmatrix (Dok. 348) und die offene Zuordnung zur Amplitude | [PDF](2/pdf/353_Koide_Amplitude_De.pdf) |
 | 354 | H^0 und T m=1: Neun Erkenntnisse zur Higgs-Geometrie — Der Higgs-Mechanismus als Projektion der T^4/Z_3-Topologie | [PDF](2/pdf/354_Higgs_TM_Dualitaet_De.pdf) |
 | 355 | SSB SU(2)_L U(1)_Y U(1)_EM aus T^4/Z_3-Geometrie — Spontane Symmetriebrechung als topologische Konsequenz | [PDF](2/pdf/355_SSB_Torus_De.pdf) |
-| 356 | Standardmodell-Teilchen aus GF(27)^* — Alle Quantenzahlen algebraisch erzwungen (Dok. 346 / 347 / 348 / 349) | [PDF](2/pdf/356_SM_Teilchen_GF27_De.pdf) |
+| 356 | Standardmodell-Teilchen aus GF(27)^* — Quantenzahlen aus der Algebra, Zuordnung gesetzt (Dok. 346 / 347 / 348 / 349) | [PDF](2/pdf/356_SM_Teilchen_GF27_De.pdf) |
 | 357 | Standardmodell-Quantenzahlen aus GF(27)^* — Belegstatus — Dok. 346 / 347 / 348 / 349 / 353 (Übersicht Dok. 356) | [PDF](2/pdf/357_SM_Teilchen_GF27_Zusatz_De.pdf) |
 | 358 | Harmonik und algebraische Struktur — Warum dieselbe Mathematik — und was das bringt | [PDF](2/pdf/358_Harmonik_Algebra_De.pdf) |
 | 359 | KI-basierte Mustererkennung — und algebraische Grenzen der Frequenzanalyse — Was lernbar ist — und was nicht | [PDF](2/pdf/359_KI_Grenzen_Frequenzanalyse_De.pdf) |
@@ -363,3 +363,6 @@
 | 423 | Wo die Neutrinos sitzen — Vier Orbits, vier Teilchensorten | [PDF](2/pdf/423_Neutrino_Orbit_De.pdf) |
 | 424 | Warum das Vakuum nicht leer ist — Das Higgs-Feld als ausgezeichnete Richtung | [PDF](2/pdf/424_Vakuum_Richtung_De.pdf) |
 | 425 | Ein Kasten genügt — Die Massenlücke, zurückgeführt auf eine einzige Ungleichung | [PDF](2/pdf/425_Ein_Kasten_De.pdf) |
+| 426 | Zwei Geräte, eine Tafel — Woher \|ψ\|² kommt und wie verschränkte Teilchen zusammenhängen | [PDF](2/pdf/426_Zwei_Geraete_De.pdf) |
+| 427 | Überall dieselbe Richtung — Das Higgs-Feld auf dem Träger: was die Dreiheit ihm lässt, und was über seine Größe und Masse feststeht | [PDF](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
+| 428 | Ein Zehntel genügt — Eine schwächere Bedingung für die Massenlücke, und wo sie schon bewiesen ist | [PDF](2/pdf/428_Ein_Zehntel_De.pdf) |

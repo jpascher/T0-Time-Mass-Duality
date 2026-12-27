@@ -24,7 +24,7 @@ def gluon(beta=50., n=600, steps=104):
         f=sy(c*d); f=np.clip(f/f.max(),0,None); c=co(f**3)/d; c/=c[0]; c=np.where(np.abs(c)<1e-18,0,c)**3; o.append(c[i])
     return np.array(o)
 T={"De":dict(x="Schritte der Dreiheit von der kleinsten Länge aus",y="Durchlass einer Fläche",g="Gluonen",l="Licht",p="Schritt 98:\n0,5 fm",r="so groß ist\nunser Raum"),
-   "En":dict(x="steps of the threeness, starting from the smallest length",y="transmission of a surface",g="Gluons",l="Light",p="step 98:\n0.5 fm",r="size of\nour space")}
+   "En":dict(x="steps of the triad, starting from the smallest length",y="transmission of a surface",g="Gluons",l="Light",p="step 98:\n0.5 fm",r="size of\nour space")}
 STIL={"font.family":"DejaVu Sans","mathtext.fontset":"dejavusans","font.size":7.5,"axes.labelsize":8,"xtick.labelsize":7,"ytick.labelsize":7,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"axes.linewidth":.7}
 BL,OR,GR="#1f4e9c","#c8641b","#5f5f5f"
 def bild(l,c):

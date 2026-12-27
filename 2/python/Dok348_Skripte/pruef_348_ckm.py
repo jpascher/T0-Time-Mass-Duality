@@ -87,4 +87,13 @@ assert np.array_equal(M23,np.eye(3)-np.ones((3,3))) and np.array_equal(M23@S,S@M
 assert np.allclose(D,np.diag([-2,1,1])), "M23 ist zwischen Wellen nicht diagonal"
 print("  → M23 = I - J, vertauscht mit dem Dreierzyklus, zwischen Wellen diag(-2, 1, 1): Grundform ohne Mischung [B]")
 
+print("\nZaehlweise aus Dok. 423: f3 und f4 beginnen ein Element spaeter (15, 19, 5 und 21, 11, 7)")
+f3v,f4v=[15,19,5],[21,11,7]
+Kopp=lambda a,b: np.array([[{0:0,1:1,2:-1}[bilin(pows[k1],pows[k2])] for k2 in b] for k1 in a],dtype=float)
+V23=Kopp(f2F,f3v); D2=U.conj().T@V23@U
+assert np.array_equal(Kopp(f3v,f4v),-np.eye(3)), "M34 bleibt nicht -I"
+assert np.array_equal(Kopp(f1,f4v),np.roll(M4_arr,-1,axis=1)) and np.array_equal(V23,np.roll(M23,-1,axis=1)), "Spalten ruecken nicht reihum weiter"
+assert not np.array_equal(V23,M23) and np.array_equal(V23@S,S@V23) and np.allclose(D2,np.diag(np.diag(D2))) and np.allclose(sorted(abs(np.diag(D2))),[1,1,2]), "Grundform mischt"
+print("  → M34 = -I, Spalten von M14 und M23 reihum weiter, zwischen Wellen weiter diagonal: ohne Mischung [B]")
+
 print("\nAlle Assertions bestanden. [B]")

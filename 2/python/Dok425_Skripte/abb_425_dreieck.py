@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 T={"De":dict(a="Gitter",b="Fixpunkte der Dreiheit:\nein feineres Gitter",c="noch ein Schritt:\ngenau dreimal so fein",s="Abstand 1",t="$1/\\sqrt{3}$, um 30° gedreht",u="$1/3$, wieder gleich gerichtet"),
-   "En":dict(a="Lattice",b="Fixed points of the threeness:\na finer lattice",c="one more step:\nexactly three times finer",s="spacing 1",t="$1/\\sqrt{3}$, turned by 30°",u="$1/3$, same orientation again")}
+   "En":dict(a="Lattice",b="Fixed points of the triad:\na finer lattice",c="one more step:\nexactly three times finer",s="spacing 1",t="$1/\\sqrt{3}$, turned by 30°",u="$1/3$, same orientation again")}
 STIL={"font.family":"DejaVu Sans","mathtext.fontset":"dejavusans","font.size":7.5,"pdf.fonttype":42}
 BL,OR,GR,HE="#1f4e9c","#c8641b","#5f5f5f","#b9c6dd"
 W=np.exp(2j*np.pi/3)

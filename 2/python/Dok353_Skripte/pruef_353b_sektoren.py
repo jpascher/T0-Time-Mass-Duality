@@ -21,6 +21,9 @@ Prueft:
   S9  Massenart: Leptonen erfuellen Q = 2/3 mit Polmassen, nicht mit laufenden
       Massen bei M_Z; Quark-Tripletts gleicher Ladung bleiben in allen Schemata
       weit von 2/3, gemischte Tripletts haengen am Schema
+  S10 Gemeinsame Energie: Die starke Kraft aendert alle Massen um denselben Faktor, Q bleibt;
+      verschiedene Faktoren aendern Q (Dok. 422)
+  S11 Drei Farben: im freien Farbmittel verschwindet der ruhende Teil genau bei d/c = sqrt(2) (Dok. 422)
 Dokument: Dok. 402 (Koide-Amplitude als Sektor-Setzung)
 """
 import itertools
@@ -129,26 +132,54 @@ check(len(s1) == 24 and len(s2) == 24 and bild == set(s2),
       "D4 (Hurwitz): 24 Elemente Norm 1, 24 Norm 2, (1+i)-Multiplikation bildet Schale 1 auf Schale 2 ab [B]")
 
 # S9 Massenart ----------------------------------------------------------
-# Polmassen PDG 2024 [Q]; laufende Massen MS-bar: Huang & Zhou, PRD 103, 016010 (2021) [Q];
-# leichte Quarks bei 2 GeV, m_c(m_c), m_b(m_b), Top-Polmasse nach PDG [Q]
+# Polmassen der Leptonen PDG 2024, 2026 unveraendert [Q]; laufende Massen MS-bar: Huang & Zhou,
+# PRD 103, 016010 (2021) [Q]; leichte Quarks bei 2 GeV, m_c(m_c), m_b(m_b), Top direkt: PDG 2026 [Q]
 def Qf(m, sig=(1, 1, 1)):
     m = np.array(m, float)
     w = np.array(sig) * np.sqrt(m)
     return m.sum() / w.sum() ** 2
 lep_pol = Qf([0.51099895, 105.6583755, 1776.93])
 lep_mz = Qf([0.48307, 101.766, 1728.56])
-down = [Qf([4.8, 95, 4180]), Qf([2.67, 53.16, 2839]), Qf([1.24, 24.76, 1194])]
-up = [Qf([2.16, 1275, 173150]), Qf([1.23, 620, 168260]), Qf([0.56, 283, 85070])]
+down = [Qf([4.70, 92.9, 4186]), Qf([2.67, 53.16, 2839]), Qf([1.24, 24.76, 1194])]
+up = [Qf([2.16, 1272.9, 172600]), Qf([1.23, 620, 168260]), Qf([0.56, 283, 85070])]
 check(abs(lep_pol - 2/3) / xi < 0.05 and (lep_mz - 2/3) / xi > 5,
       f"Leptonen: Q(Pol) - 2/3 = {(lep_pol-2/3)/xi:+.2f} xi, Q(laufend, M_Z) - 2/3 = {(lep_mz-2/3)/xi:+.1f} xi [K]")
 spanne = max(max(down) - min(down), max(up) - min(up))
 abstand = min(min(down), min(up)) - 2/3
-check(abstand > 0.06 and spanne < abstand,
+check(round(min(down), 3) == 0.732 and round(min(up), 3) == 0.849 and round(abstand, 3) == 0.065 and round(spanne, 3) == 0.044,
       f"Quarks gleicher Ladung: Q(d,s,b) = {min(down):.3f}..{max(down):.3f}, Q(u,c,t) = {min(up):.3f}..{max(up):.3f}; "
       f"Schema-Spanne {spanne:.3f} < Abstand {abstand:.3f} [K]")
-gem = [(Qf([95, 1275, 4180], (-1, 1, 1)), Qf([53.16, 620, 2839], (-1, 1, 1))),
-       (Qf([1275, 4180, 173150]), Qf([620, 2839, 168260]))]
-check(all(abs(a - 2/3) < 0.01 and b - a > 0.02 for a, b in gem),
+gem = [(Qf([92.9, 1272.9, 4186], (-1, 1, 1)), Qf([53.16, 620, 2839], (-1, 1, 1))),
+       (Qf([1272.9, 4186, 172600]), Qf([620, 2839, 168260]))]
+check([round(x, 3) for a in gem for x in a] == [0.674, 0.699, 0.669, 0.720],
       f"gemischte Tripletts: (-s,c,b) {gem[0][0]:.3f} -> {gem[0][1]:.3f}, (c,b,t) {gem[1][0]:.3f} -> {gem[1][1]:.3f} bei M_Z: schemaabhaengig [K]")
+
+# S10 Gemeinsame Energie --------------------------------------------------
+scb = np.array([53.16, 620, 2839])                                          # strange, charm, bottom bei M_Z
+fest = [Qf(z * scb, (-1, 1, 1)) for z in np.exp(rng.uniform(-3, 3, 50))]    # ein Faktor fuer alle
+lose = [Qf(np.exp(rng.uniform(-.3, .3, 3)) * scb, (-1, 1, 1)) for _ in range(50)]
+gleich = c + math.sqrt(2) * c * np.cos(0.7 + 2 * np.pi * np.arange(3) / 3)  # eine Gleichverteilung
+check(np.ptp(fest) < 1e-12 and round(fest[0], 2) == 0.70 and np.ptp(lose) > 0.01
+      and all(abs(Qf(z * gleich**2, np.sign(gleich)) - 2/3) < 1e-12 for z in (0.5, 0.9, 2.0)),
+      f"gemeinsamer Faktor laesst Q, hier {fest[0]:.3f}, und eine Gleichverteilung unveraendert; verschiedene Faktoren nicht [B]")
+
+# S11 Drei Farben ---------------------------------------------------------
+win = 2 * np.pi * np.arange(16) / 16                                        # Mittel ueber alle Farbdrehungen: Klassen
+wa, wb = np.meshgrid(win, win)                                              # mit den Winkeln a, b, -a-b
+ph3 = np.array([wa, wb, -wa - wb])
+mass = abs((np.exp(1j*ph3[0]) - np.exp(1j*ph3[1])) * (np.exp(1j*ph3[0]) - np.exp(1j*ph3[2])) * (np.exp(1j*ph3[1]) - np.exp(1j*ph3[2])))**2 / 6
+
+
+def farbmittel(rr, th):                                                     # drei Quarks zusammen, Schritt 1 + r cos
+    return (mass * np.prod(1 + rr * np.cos(th + ph3), 0)).mean()
+
+
+def ruhend(rr):                                                             # Teil ohne die Phase
+    return np.mean([farbmittel(rr, t) for t in win])
+
+
+check(abs(mass.mean() - 1) < 1e-12 and abs(ruhend(math.sqrt(2))) < 1e-12 and all(abs(ruhend(x) - (1 - x*x/2)) < 1e-12 for x in (0.5, 1.0, 1.4, 1.42, 2.0))
+      and abs(farbmittel(math.sqrt(2), 0.4) - math.cos(1.2) / math.sqrt(2)) < 1e-12,
+      "drei Farben: ruhender Teil des Farbmittels 1 - r^2/2, null genau bei r = d/c = sqrt(2) [B]")
 
 print(f"\n=== pruef_353b_sektoren.py: {ok}/{ok} bestanden ===")

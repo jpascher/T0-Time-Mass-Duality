@@ -2612,3 +2612,74 @@ Die Ruhemasse des Lichts ist genau null [B] (Dok. 424). Die 1,4·10⁻³³ eV si
 Dok. 180: Der Wert von L₀ folgt aus ξ; dass es keine kürzere Länge gibt, ist eine eigene Voraussetzung. Dok. 182: Die Formel für den eigenen Torus gilt je Anregung; Wasserstoff und Galaxie in der Tabelle sind Ausdehnungen. Dok. 202 und A075: Compton-Wellenlänge und eigener Torus sind dieselbe Länge, der Torus ist eine Struktur. Dok. 285 und 333: Die Periode ln 7500 zeigt sich in der Zeitwindung nicht (Dok. 295). Dok. 286: Das Anheben der Nullmode beruht auf einem Ansatz. Dok. 301: Die Leiter der Längen endet bei L₀. Dok. 320: Das Gitter ist keine Körnung des Raums (A030). Dok. 410: Gleich ist die Regel des Schritts, die Gewichte laufen.
 
 Register: kein Eintrag.
+
+
+## 27. Dezember 2026 — Dok. 426: Zwei Geräte, eine Tafel
+
+### Dok. 426 — Woher |ψ|² kommt und wie verschränkte Teilchen zusammenhängen (De/En, 20/19 S.)
+
+Dok. 230 und 401 führen den Ausgang einer Messung auf das Messgerät zurück: Nicht das Teilchen entscheidet, sondern das Gerät kippt, je nach seiner inneren Lage. Dok. 426 klärt die beiden Fragen, die dabei offen waren. Die Häufigkeit |ψ|² kommt genau dann heraus, wenn jede innere Lage gleich oft vorkommt, für jede Zahl von Ausgängen [B]. Eine Vorliebe, die nur regellos wechselt, genügt nicht [B].
+
+Verschränkte Teilchen haben jedes ihr eigenes Gerät, gemeinsam ist ihnen eine Tafel der Anteile. Der erste Abschluss legt darin eine Zeile fest [SETZUNG], das zweite Gerät entscheidet innerhalb dieser Zeile. Der Hauptsatz: Am zweiten Teilchen ist genau dann nie zu merken, ob am ersten gemessen wurde, wenn die Lagen der Geräte gleichmäßig verteilt und voneinander unabhängig sind [B]. Eine der beiden Aussagen ist gesetzt [SETZUNG], und mit ihr kommen alle Häufigkeiten der Quantenmechanik heraus, für jede Zahl von Teilchen. Das voll verschränkte Paar allein genügt als Prüfung nicht, jedes teilweise verschränkte schon [B].
+
+Die Häufigkeiten hängen nicht daran, wer zuerst misst, der einzelne Lauf schon [B]. Gesetzt ist dafür die durchgehende Zeit des geschlossenen Raums [SETZUNG]. Eine Laufzeit hat die Verbindung nach dieser Regel nicht. Dass ihre Stärke bei 2√2 endet, folgt aus der runden Kugel der Zustände [B]; woher diese auf T⁴ kommt, ist offen [S]. Offen ist auch der Vorgang, der die Lagen gleichmäßig verteilt; Rauschen an den Zeigern ist eine mögliche Lesart [S].
+
+Prüfskript: `2/python/Dok426_Skripte/pruef_426_zwei_geraete.py` (55/55). Abbildungen: `2/python/Dok426_Skripte/abb_426_bilder.py`. Angepasst sind Dok. 055, 175, 230, 384 (mit HTML), 397, 401, A160, A230, A284, „Quanten, Bell und Quantenrechner“ (Kapitel Algorithmen), „Jenseits der Matrix“ (De/En/Ja), „Von α=1“ (Kap. 11, De/En) und das Prüfskript zu Dok. 230 (weiter 14/14). Register: R210.
+
+
+## 27. Dezember 2026 — Dok. 427: Überall dieselbe Richtung
+
+### Dok. 427 — Das Higgs-Feld auf dem Träger: was die Dreiheit ihm lässt, und was über seine Größe und Masse feststeht (De/En, 15/15 S.)
+
+Nach Dok. 424 ist das Higgs-Feld eine Richtung, die das Vakuum auszeichnet. Offen war, wie diese Richtung auf dem eingerollten Träger verteilt ist, wo die Dreiheit jede Richtung um 120° dreht. Sie darf dort überall gleich sein [B]. Was die Dreiheit dabei mit ihr tut, hängt von der Lesart des Trägers ab. Führt sie Orte nur ineinander über, so stört sie die Richtung nicht. Gelten Orte, die sie ineinander dreht, als derselbe Ort, so darf sie die Richtung nicht mitdrehen. Gilt das erst für die Dreiheit zusammen mit ihrem Partner, so müssen beide sie mitdrehen, und übrig bleibt die Massenrichtung. In jeder dieser Lesarten bekommt jedes Quark und Lepton seine Masse, in der dritten nur mit einer Spinrichtung [B]. Welche gilt, ist offen [S].
+
+Keine der Lesarten nimmt der rechten Seite die schwache Kraft. Bewiesen bleibt, welche Drehungen mit der Dreiheit vertauschen [B]; dass nur sie bei kleinen Energien Kräfte sind, ist gesetzt [SETZUNG]. Die Dreiheit erklärt auch nicht, warum ein rechtes W so schwer ist [X]; nötig ist ein zweites Vakuumfeld [B], seine Herkunft ist offen [S]. Mit zwei Schleifen liegt die Schwelle bei 6,5·10¹⁰ GeV (rechtes Dublett) oder 3,0·10⁹ GeV (rechtes Triplett) und der Treffpunkt der drei Kräfte bei 1,5 bis 1,8·10¹⁶ GeV [K].
+
+Zur Größe des Felds: v/E_P = ξ⁴/(5π) trifft auf 0,23 %. Die Teilung durch die Zahl der Gitterpunkte folgt nicht aus einem örtlichen Potential in geraden Potenzen des Felds [B] und bleibt gesetzt [SETZUNG]. Der Higgs-Weg zu ξ ist davon unberührt; er ist die ursprüngliche Begründung von ξ und bindet die Masse des Higgs-Teilchens an v. Mit je einem eigenen Higgs-Feld links und rechts [SETZUNG] ergibt sich diese Masse aus den gemessenen Kopplungen zu 124,2 ± 1,7 GeV [K]; das ist aus der Literatur bekannt [Q].
+
+Prüfskript: `2/python/Dok427_Skripte/pruef_427_higgs_richtung.py` (52/52). Abbildung: `2/python/Dok427_Skripte/abb_427_lesarten.py`. Angepasst sind Dok. 045, 149, 321, 323, 340, 344, 349, 354, 355, 373, 383, 384 (mit HTML), 387, 409, 410, 411, 412, 423, 424, A190, A192, A230, A264, „Jenseits der Matrix“ (De/En/Ja) und das Prüfskript zu Dok. 412 (jetzt auch mit zwei Schleifen, 33/33). Register: R212.
+
+
+## 27. Dezember 2026 — Dok. 428: Ein Zehntel genügt
+
+### Dok. 428 — Eine schwächere Bedingung für die Massenlücke, und wo sie schon bewiesen ist (De/En, 20/19 S.)
+
+Dok. 425 führt die Massenlücke auf einen einzigen Kasten zurück: Wiegen darin alle übrigen Zustände zusammen höchstens rund ein Hundertstel des Vakuums, so bleibt sie in jedem größeren Raum bestehen. Dok. 428 zeigt, dass auf einem so feinen Gitter wie dem der kleinsten Länge schon ein Zehntel genügt [B], Gitterfeld [SETZUNG]. Der Kasten wächst dafür in kleinen Schritten; dieser Weg und seine Schwelle stehen in einem Vorabdruck vom Herbst 2026 [Q] und sind hier vollständig bewiesen. Neu dazu kommen Kästen, die sich erst nach einer Verschiebung um halbe Seiten schließen. In ihnen führen 24 gleich lange kürzeste Wege zum Anfang zurück, sie haben die Gestalt des Gitters D₄, und Zeit und Raum zählen gleich. Ein einzelner ruhender Zustand kann deshalb neben dem Vakuum nicht übrig bleiben.
+
+Der Kasten wird etwas kleiner, rund 0,8 statt 0,93 fm in der Zeitseite [S]. Mehr zählt der Spielraum: Die Schwelle liegt fast neunmal so hoch, und so viel mehr Fehler verträgt der Weg zu dem Kasten. Für eine starke Kraft ist die Bedingung bewiesen, auf dem gewöhnlichen Gitter bis 6/g² = 1,48 [B]; der Beweis ist zum Teil gerechnet, jeder Rundungsfehler ist eingerechnet. An der kleinsten Länge ist 6/g² = 50. Offen ist der Weg von der einen Kraft zur anderen [S]. Zwei Abkürzungen genügen nicht: obere Schranken aus der einfachsten Regel [B]/[K] und Gewichte, bei denen die Energie springt [B]. Eine erste Rechnung auf groben Gittern kommt ohne Annahme über die Zustände aus [K]; über den stetigen Raum sagt sie noch wenig.
+
+Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (75/75). Im selben Ordner liegen der Rechenbeweis zur starken Kraft (`beweis_*`), die Zellrechnung (`zelle_428.c`), die Gitterprogramme mit ihren Ergebnissen (`gitter_*`), die Abbildungen und eine `LIESMICH.md`. Register: kein Eintrag.
+
+### Dok. 425, 421 und A230 (De/En)
+
+Dok. 425: Die Abschätzung für reines Gluonfeld zählt jetzt alle Zustände, auch die schweren und die angeregten Stränge, und ist auf zwei Wegen gerechnet; der Kasten hat 0,93 statt 0,92 fm Zeitseite, der Raum darin 1,86 fm [K], Annahme [S]. Tabelle und Bild sind neu, die 99 Schritte bleiben. Ergänzt ist, dass die Regel mit dem Schritt 3 zu langsam läuft. Was zum Beweis fehlt, steht kürzer und verweist auf Dok. 428. Prüfskript 54/54. Dok. 421 und A230 nennen die schwächere Bedingung und den Beweis für eine starke Kraft.
+
+
+## 27. Dezember 2026 — Deutsche und englische Fassungen auf gleichen Inhalt gebracht
+
+### 32 Dokumente (De/En)
+
+Ein Zählvergleich aller 430 Dokumentpaare (Formeln, Abschnitte, Tabellen, Aufzählungen, Statusmarker) zeigte 48, in denen eine Fassung weniger enthielt als die andere. Wo wirklich etwas fehlte, sind beide Fassungen gelesen und ergänzt worden; gekürzt wurde nichts. Am meisten fehlte im Englischen: in Dok. 259 rund 19 Formeln, in Dok. 403 rund 40 gekürzte Absätze, dazu größere Stücke in Dok. 322, 344, 348 und 349. Im Deutschen fehlten Teile von Dok. 172 und 176 und in Dok. 068 alle Literaturverweise im Text. Ergänzt sind Dok. 011, 014, 030, 039, 057, 068, 101, 132, 145, 172, 176, 202, 206, 252, 259, 321, 322, 324, 330, 340, 343, 344, 346, 347, 348, 349, 354, 356, 357, 371, 403 und die Brückenliste in Dok. 190. Unterschiede bleiben nur dort, wo das Englische den Marker [SETZUNG] erklärt.
+
+### Dabei berichtigt (De/En)
+
+Zahlen: In Dok. 259 sind die Kreuzterme halb so groß wie die reinen Terme, nicht fast so groß. In Dok. 252 gibt die Bedingung √5·φ⁻²ⁿ ≈ ξ rund 10 Stufen und nicht 8,4, wie schon in Dok. 172. Dok. 101 nennt jetzt neben 1/α = 137,035 aus dem gerundeten E₀ auch 137,06 aus dem ungerundeten (Dok. 011). Kleinere Werte sind in Dok. 172, 206, 343, 345, 347 und 348 richtiggestellt.
+
+Aussagen: In Dok. 321 steht im 5-Plet das Antiteilchen des d-Quarks, damit die Ladungen null ergeben; der Weinberg-Winkel 3/8 bleibt. Dass gerade Z₃ passt, liegt dort jetzt an der Zahl der Fixpunkte in der Ebene: drei bei Z₃, zwei bei Z₄, einer bei Z₆. In Dok. 322 ist die fraktale Dimension als Exponent des Spektrums geschrieben und als Skizze [S] geführt, weil sie für den Operator noch nicht ausgerechnet ist. In Dok. 340 gehört die Summe 1+0+0+0 zur dritten Darstellung. In Dok. 344 stehen die Witt-Paare ohne den Faktor −i, passend zum Prüfskript. In Dok. 403 ist der Verlust beim Vergessen einer Richtung vom Ausrollen getrennt, bei dem nichts verloren geht. In Dok. 176 ist ein Produkt zweier Zustände nicht mehr als Verschränkung bezeichnet. Der Untertitel von Dok. 356 lautet jetzt „Quantenzahlen aus der Algebra, Zuordnung gesetzt“.
+
+Die Dreiheit heißt im Englischen jetzt überall „triad“, wie in Dok. 407.
+
+Register: kein Eintrag.
+
+
+## 27. Dezember 2026 — Gesamtserie: Dok. 421 bis 428 in Teil 9, Bände neu gebaut
+
+### Teil 9 — neuer Abschnitt VI (De/En, 358/349 Seiten im Paperback)
+
+Der neunte Band enthält jetzt auch die Dokumente 421 bis 428, als sechsten Teil: Massenlücke, Proton, Neutrinos, Higgs-Feld und Messung. Einleitung und Rückseitentexte sind ergänzt, Titel und Untertitel bleiben. Bis zur Grenze von KDP (Hardcover 550 Seiten) ist noch Platz für weitere Dokumente.
+
+### Neu gebaut (De/En)
+
+Alle neun Teile der Gesamtserie in allen Formaten, „Quantengravitation“, „Quanten, Bell und Quantenrechner“, „Jenseits der Matrix“ (auch Japanisch), das Ikosaeder-Buch, „Von α=1“, das Gesamtbuch der A-Serie und alle Einzel-PDFs der heute geänderten Dokumente. Druckumschläge sind neu, wo sich die Seitenzahl geändert hat. Ränder der Druckausgaben geprüft; Seitenzahlen in `2/kdp/Gesamtserie/README_KDP.md`. Die KPF-Dateien der eBooks und der Upload auf KDP stehen aus.
+
+Register: kein Eintrag.
