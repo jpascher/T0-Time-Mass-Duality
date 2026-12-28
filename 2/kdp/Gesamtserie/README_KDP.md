@@ -86,13 +86,13 @@ in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 ×
 Grenze liegen Teil 1 Hardcover De (507) und das A-Serie-Gesamtbuch De (528). Wächst Teil 1 weiter, muss er geteilt
 oder gekürzt werden.
 
-**28. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–429 als neuen
+**28. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–430 als neuen
 Teil VI; der Rückseitentext ist ergänzt. Die Beschreibung auf KDP nennt noch Dok. 396–420 und ist beim nächsten Upload
-auf 396–429 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 27. Dezember; die von Teil 9 gelten
-mit Dok. 429. Seiten De/En:
-eBook 500/488, 457/445, 459/446, 371/359, 439/421, 372/355, 376/368, 452/435, 383/370;
-Paperback 500/488, 459/447, 459/446, 375/363, 454/436, 377/360, 380/372, 458/441, 389/376;
-Hardcover 507/494, 467/452, 464/455, 380/368, 461/443, 382/369, 388/379, 473/452, 400/384.
+auf 396–430 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 27. Dezember; die von Teil 9 gelten
+mit Dok. 430. Seiten De/En:
+eBook 500/488, 457/445, 459/446, 371/359, 439/421, 372/355, 376/368, 452/435, 395/382;
+Paperback 500/488, 459/447, 459/446, 375/363, 454/436, 377/360, 380/372, 458/441, 401/388;
+Hardcover 507/494, 467/452, 464/455, 380/368, 461/443, 382/369, 388/379, 473/452, 413/396.
 Die Druckumschläge aller neun Teile passen zu diesen Seitenzahlen. Quantengravitation hat 161/154 Seiten, Umschläge in
 `2/kdp/QG_Quantengravitation/`. Die KPF-Dateien aller 36 eBooks sind am 28. Dezember 2026 aus diesen PDFs in Kindle Create
 neu erzeugt und liegen neben den PDFs; der Upload auf KDP steht aus.

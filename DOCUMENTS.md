@@ -366,3 +366,4 @@
 | 427 | The Same Direction Everywhere — The Higgs field on the carrier: what the triad leaves it, and what is certain about its size and mass | [PDF](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
 | 428 | One Tenth Is Enough — A weaker condition for the mass gap, and where it is already proved | [PDF](2/pdf/428_Ein_Zehntel_En.pdf) |
 | 429 | Colour as a Phase — What connects mass, twist and 2/9 | [PDF](2/pdf/429_Farbe_als_Phase_En.pdf) |
+| 430 | The Common Action — What follows and what remains posited | [PDF](2/pdf/430_Gemeinsame_Wirkung_En.pdf) |

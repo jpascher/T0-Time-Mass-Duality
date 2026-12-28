@@ -66,6 +66,22 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Die gemeinsame Wirkung (Dok. 430) · 28. Dezember 2026
+
+Wie Massen einander anziehen, wie alle Massen im Lauf der Zeit wachsen, dass die Zyklusladung erhalten bleibt und wie sich
+Gravitationswellen ausbreiten, folgt aus einer einzigen Wirkung, in der nur Verhältnisse von Massen vorkommen [B]. Dieselbe Menge, die
+Galaxien zusammenhält, treibt deshalb zwangsläufig auch den Massenlauf. Als Mathematik ist diese Wirkung bekannt; es ist die von
+Einstein und Hilbert mit einem Feld aus Betrag und Phase, geschrieben in den Größen der FFGFT.
+
+Die Spiegelbilder von Materie und Licht, die an die Stelle der Dunklen Energie treten, folgen daraus nicht. Der Tausch von Masse und Zeit
+ist nur für ruhende Massen eine Symmetrie der Wirkung [B]. Auch das feste Glied im Massenlauf ist keine freie Anfangsbedingung, sondern
+braucht einen Träger. Geprüft sind Krümmung, Windungen, der Defekt 1/75 und weitere Kandidaten aus dem geschlossenen Raum; keiner
+trägt es [X]. Dieser Teil des Verlaufs bleibt gesetzt.
+
+[PDF auf Deutsch](2/pdf/430_Gemeinsame_Wirkung_De.pdf) ·
+[PDF auf Englisch](2/pdf/430_Gemeinsame_Wirkung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_De.tex) · [Python](2/python/Dok430_Skripte/)
+
 ## Starke Kraft, Higgs-Feld und Messung (Dok. 421–429) · 28. Dezember 2026
 
 Reines Gluonfeld ist schwer, obwohl Gluonen keine Masse haben. Wie schwer, folgt aus ξ und der Tau-Masse: 1,70 ± 0,05 GeV, nahe an
@@ -541,7 +557,7 @@ ist aber prinzipiell messbar (Dok. 230).
 
 **Bei den Quarks lautet die Frage nicht „wie genau?“, sondern „erzwungen oder gewählt?“.** Die Werte werden getroffen: Alle sechs Massen folgen aus rationalen Koeffizienten rᵢ, pᵢ auf 0,3–2 % gegenüber PDG 2024, das Up-Quark auf 5 % innerhalb seiner Messunsicherheit (Dok. 006, `2/python/calc_De.py`), und alle Yukawa-Koeffizienten liegen im Galois-Raster {2, 3, 5, 7, 11, 13} (Dok. 358). Genauer lässt sich dort gar nicht prüfen, denn die Quarkmassen selbst sind nur auf einige Prozent bekannt und hängen von Schema und Skala ab. Offen ist deshalb der Status der Koeffizienten. Bei den Leptonen sind sie durch Wicklungszahlen und Galois-Rekursion festgelegt. Bei den Quarks legen die Quantenzahlen (n, l, j) aus Dok. 006/046 nur Generation und Exponent fest, nicht den Vorfaktor rᵢ (R129), und für die Wicklungszahlen gibt es bisher nur einen Ansatz mit Farbfaktor (Dok. 189). Solange das so ist, bleibt offen, ob die Quark-rᵢ aus der Geometrie folgen oder aus einem Raster gewählt sind, das bei einigen Prozent Toleranz dicht genug ist. Das ist die größte offene Frage der FFGFT.
 
-**Im kosmischen Sektor gibt es seit Dezember 2026 einen durchgerechneten Verlauf der Massen (Dok. 404, 414–420).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen; wachsende Massen in einem ruhenden Raum sind deshalb mit der Expansion gleichwertig (R128, Dok. 267). Der Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen; schwache Linsen verkleinern den Vorsprung (Dok. 419). Er braucht die Zyklusladung, die am Himmel als Dunkle Materie erscheint (Dok. 414, 417). H₀ ist nicht aus ξ hergeleitet (P20, P39). Offen bleiben unter anderem die Häufigkeiten von ⁴He und D und die gemeinsame Wirkung.
+**Im kosmischen Sektor gibt es seit Dezember 2026 einen durchgerechneten Verlauf der Massen (Dok. 404, 414–420, 430).** Rotverschiebung, Lichtkurvendehnung, Tolman-Test und T(z) werden alle über Frequenzverhältnisse gemessen; wachsende Massen in einem ruhenden Raum sind deshalb mit der Expansion gleichwertig (R128, Dok. 267). Der Verlauf passt zu Hintergrundstrahlung, DESI und Supernovae besser als das Λ-Modell, bei gleich vielen freien Zahlen; schwache Linsen verkleinern den Vorsprung (Dok. 419). Er braucht die Zyklusladung, die am Himmel als Dunkle Materie erscheint (Dok. 414, 417). H₀ ist nicht aus ξ hergeleitet (P20, P39). Offen bleiben unter anderem die Häufigkeiten von ⁴He und D und was die Spiegelbilder von Materie und Licht trägt (Dok. 430).
 
 Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korrekturen_De.pdf).
 
@@ -767,7 +783,7 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
 | Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
-| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–429) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–430) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht

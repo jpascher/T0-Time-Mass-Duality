@@ -2839,3 +2839,23 @@ Die Kapitel über Gluonen und Leptonen sind um das Bild vom Seil ergänzt: warum
 Dok. 429 ist aufgenommen; Einleitung, Rückseitentext und KDP-README nennen jetzt Dok. 396–429. Seiten De/En: eBook 383/370, Paperback 389/376, Hardcover 400/384. Die Umschläge sind an die neuen Seitenzahlen angepasst.
 
 Register: kein Eintrag.
+
+## 28. Dezember 2026 — Dok. 430: Die gemeinsame Wirkung
+
+### Dok. 430 — Was folgt und was gesetzt bleibt (De/En, je 11 Seiten)
+
+Gaußsches Gesetz, Zeitteil des Massenlaufs, Abweichungen vom Mittel, Zyklusladung und Gravitationswellen folgen aus einer einzigen Wirkung in Massenverhältnissen (Sätze 1 bis 3) [B]. Der Rahmen ist der von Dok. 410 [SETZUNG]; als Mathematik ist es die Wirkung von Einstein und Hilbert mit einem Feld aus Betrag und Phase [E]. Dieselbe Menge treibt den Verlauf und hält Galaxien zusammen, jetzt als notwendige Folge und nicht nur als Messung [B].
+
+Das feste Glied g im Verlauf ist keine freie Anfangsbedingung (Satz 4) [B]. Es ist dieselbe Konstante, die Dok. 408 mit null angibt; ein Wert ungleich null verlangt einen Inhalt mit w = −1/3. Der Tausch von Masse und Zeit ist im laufenden Teil keine Symmetrie der Wirkung (Satz 5) [B], die Spiegelbilder bleiben deshalb gesetzt [SETZUNG]. Neun Kandidaten für einen Träger von g und vom Spiegelbild der Materie sind geprüft, darunter Krümmung, Windungen, der Defekt 1/75, die Gitterform und die Nullpunktsenergie; keiner trägt [X]. Ein einzelnes gewöhnliches Feld kann die gesetzten Glieder nicht tragen (Satz 6) [B]. Negativ ist g im Gleichgewicht wegen des gemischten Glieds −2x [B]. Offen bleiben der Träger, der Grund für das Gleichgewicht, der Faktor 3/2 und der Takt der Zyklusladung [S]. Am Anfang steht der Abschnitt „Einfach erklärt“ mit dem Bild des Haushaltsbuchs.
+
+Prüfskript: `2/python/Dok430_Skripte/pruef_430_gemeinsame_wirkung.py` (53/53). Abbildung: `abb_430_traeger.py`.
+
+### Dok. 415 bis 419, dazu 277, 384, 404 und 408 (De/En)
+
+Der offene Punkt „gemeinsame Wirkung“ ist geteilt: Was aus der Wirkung folgt, verweist auf Dok. 430, offen bleibt der Träger der Spiegelbilder und des festen Glieds. Das Glied g heißt nicht mehr Integrationskonstante.
+
+### Teil 9 der Gesamtserie
+
+Dok. 430 ist aufgenommen; Einleitung und Rückseitentext nennen Dok. 396–430. Seiten De/En: eBook 395/382, Paperback 401/388, Hardcover 413/396. Die Umschläge sind an die neuen Seitenzahlen angepasst. Teil 6, Teil 8 und „Dunkle Materie“ enthalten die kleinen Änderungen in Dok. 277, 384 und 404 noch nicht; sie folgen beim nächsten Neubau.
+
+Register: R216.

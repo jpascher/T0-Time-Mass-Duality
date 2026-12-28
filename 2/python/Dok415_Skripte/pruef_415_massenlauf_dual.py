@@ -15,7 +15,7 @@ def check(name, ok, info=""):
 
 print("--- 1 Gesetz")
 u,B,C_,g,ph,x=sp.symbols("u B C g phi x",real=True); X=sp.symbols("X",positive=True)
-check("(u')^2 = B(2 cosh u + g) + 2 C cosh 2u gibt u'' = B sinh u + 2 C sinh 2u, g ist Integrationskonstante", sp.simplify(sp.diff(B*(2*sp.cosh(u)+g)+2*C_*sp.cosh(2*u),u)/2-B*sp.sinh(u)-2*C_*sp.sinh(2*u))==0)
+check("(u')^2 = B(2 cosh u + g) + 2 C cosh 2u gibt u'' = B sinh u + 2 C sinh 2u, g faellt beim Ableiten heraus (kein freier Wert: Dok. 430)", sp.simplify(sp.diff(B*(2*sp.cosh(u)+g)+2*C_*sp.cosh(2*u),u)/2-B*sp.sinh(u)-2*C_*sp.sinh(2*u))==0)
 rs_=B*sp.sinh(u)+2*C_*sp.sinh(2*u)
 check("das Gesetz bleibt unter m <-> 1/m (u -> -u) gleich", sp.simplify(rs_+rs_.subs(u,-u))==0)
 check("bei g = -2 (ohne Licht) kommt das Wachstum am Umkehrpunkt zum Stillstand", (2*sp.cosh(u)-2).subs(u,0)==0)

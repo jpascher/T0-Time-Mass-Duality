@@ -64,6 +64,22 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The common action (Doc. 430) · 28 December 2026
+
+How masses attract one another, how all masses grow in the course of time, that the cycle charge is conserved and how gravitational
+waves travel all follow from a single action in which only ratios of masses occur [B]. The same amount that holds galaxies together
+therefore necessarily drives the mass drift as well. As mathematics this action is known; it is that of Einstein and Hilbert with a
+field of magnitude and phase, written in the quantities of FFGFT.
+
+The mirror images of matter and light, which take the place of dark energy, do not follow from it. The exchange of mass and time is a
+symmetry of the action only for masses at rest [B]. Nor is the fixed term in the mass drift a free initial condition; it needs a
+carrier. Curvature, windings, the defect 1/75 and further candidates from the closed space have been examined; none of them carries it
+[X]. This part of the course remains posited.
+
+[English PDF](2/pdf/430_Gemeinsame_Wirkung_En.pdf) ·
+[German PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_En.tex) · [Python](2/python/Dok430_Skripte/)
+
 ## Strong force, Higgs field and measurement (Docs. 421–429) · 28 December 2026
 
 Pure gluon field is heavy, although gluons have no mass. How heavy follows from ξ and the tau mass: 1.70 ± 0.05 GeV, close to the
@@ -530,7 +546,7 @@ but measurable in principle (Dok. 230).
 
 **For the quarks the question is not "how precise?" but "forced or selected?".** The values are hit: all six masses follow from rational coefficients rᵢ, pᵢ to 0.3–2 % against PDG 2024, the up quark to 5 %, within its measurement uncertainty (Doc. 006, `2/python/calc_De.py`), and all Yukawa coefficients lie in the Galois grid {2, 3, 5, 7, 11, 13} (Doc. 358). A sharper test is not possible there, because the quark masses themselves are known only to a few per cent and depend on scheme and scale. What is open is therefore the status of the coefficients. For the leptons they are fixed by winding numbers and the Galois recursion. For the quarks, the quantum numbers (n, l, j) in Doc. 006/046 fix only generation and exponent, not the prefactor rᵢ (R129), and for the winding numbers there is so far only an ansatz with a colour factor (Doc. 189). As long as this holds, it remains open whether the quark rᵢ follow from the geometry or are selected from a grid that is dense enough at a few per cent tolerance. This is the largest open question of FFGFT.
 
-**In the cosmic sector, a fully computed course of the masses has been available since December 2026 (Docs. 404, 414–420).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios; growing masses in a space at rest are therefore equivalent to expansion (R128, Doc. 267). The course fits the background radiation, DESI and supernovae better than the Λ model, with the same number of free parameters; weak lensing reduces the margin (Doc. 419). It needs the cycle charge, which appears in the sky as dark matter (Docs. 414, 417). H₀ is not derived from ξ (P20, P39). Still open are, among other things, the abundances of ⁴He and D and the common action.
+**In the cosmic sector, a fully computed course of the masses has been available since December 2026 (Docs. 404, 414–420, 430).** Redshift, light-curve stretching, the Tolman test and T(z) are all measured as frequency ratios; growing masses in a space at rest are therefore equivalent to expansion (R128, Doc. 267). The course fits the background radiation, DESI and supernovae better than the Λ model, with the same number of free parameters; weak lensing reduces the margin (Doc. 419). It needs the cycle charge, which appears in the sky as dark matter (Docs. 414, 417). H₀ is not derived from ξ (P20, P39). Still open are, among other things, the abundances of ⁴He and D and what carries the mirror images of matter and light (Doc. 430).
 
 The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.pdf).
 
@@ -745,7 +761,7 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
 | Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
-| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–429) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–430) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained
