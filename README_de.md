@@ -1,7 +1,7 @@
 # T0 Zeit-Masse-Dualität · FFGFT
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17390357.svg)](https://doi.org/10.5281/zenodo.17390357)
-**Version: v1.5.4** (12. Dezember 2026) — ersetzt v1.5.3 · Release Notes: [RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md)
+**Version: v1.5.5** (28. Dezember 2026) — ersetzt v1.5.4 · Release Notes: [RELEASE_NOTES_v1_5_5_De.md](RELEASE_NOTES_v1_5_5_De.md)
 
 **FFGFT — Fraktale Feldgeometrische Fundamentaltheorie** zeigt:
 Alle Konstanten des Standardmodells folgen aus einem einzigen
@@ -569,7 +569,7 @@ Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korr
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.5.4 | DOI folgt beim Deposit (Vorgänger v1.5.3: [DOI 10.5281/zenodo.24984823](https://doi.org/10.5281/zenodo.24984823)) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
+| 📦 Zenodo v1.5.5 | DOI folgt beim Deposit (Vorgänger v1.5.4: [DOI 10.5281/zenodo.25137925](https://doi.org/10.5281/zenodo.25137925)) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 
@@ -621,7 +621,7 @@ T0-Time-Mass-Duality/
 ├── 001_FFGFT_Changelog_De.md  # laufend (ab v1.3.4)
 ├── 000_FFGFT_Changelog_De.md  # Archiv bis v1.3.3 (eingefroren)
 ├── DOCUMENTS.md               # vollständiges Dokumentenverzeichnis
-├── RELEASE_NOTES_v1_5_4_De/En.md  # aktuelle Release Notes (De/En)
+├── RELEASE_NOTES_v1_5_5_De/En.md  # aktuelle Release Notes (De/En)
 ├── release_notes_sicherung/   # frühere Release Notes
 ├── README_de.md
 └── README.md
@@ -797,7 +797,7 @@ Zusätzliche Einzelausgaben: *FFGFT Narrativ — Das Kosmische Gehirn*,
 
 ## Versionshistorie
 
-Release Notes der aktuellen Version: **[RELEASE_NOTES_v1_5_4_De.md](RELEASE_NOTES_v1_5_4_De.md)**.
+Release Notes der aktuellen Version: **[RELEASE_NOTES_v1_5_5_De.md](RELEASE_NOTES_v1_5_5_De.md)**.
 Frühere Release Notes liegen in [`release_notes_sicherung/`](release_notes_sicherung/); alle Versionen mit ihren DOIs stehen auf
 [Zenodo](https://doi.org/10.5281/zenodo.17390357) und als [GitHub-Releases](https://github.com/jpascher/T0-Time-Mass-Duality/releases) · Änderungsprotokoll:
 **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**

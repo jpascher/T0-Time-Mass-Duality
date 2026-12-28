@@ -2859,3 +2859,9 @@ Der offene Punkt „gemeinsame Wirkung“ ist geteilt: Was aus der Wirkung folgt
 Dok. 430 ist aufgenommen; Einleitung und Rückseitentext nennen Dok. 396–430. Seiten De/En: eBook 395/382, Paperback 401/388, Hardcover 413/396. Die Umschläge sind an die neuen Seitenzahlen angepasst. Teil 6, Teil 8 und „Dunkle Materie“ enthalten die kleinen Änderungen in Dok. 277, 384 und 404 noch nicht; sie folgen beim nächsten Neubau.
 
 Register: R216.
+
+## 28. Dezember 2026 — v1.5.5 Release
+
+Release Notes: [RELEASE_NOTES_v1_5_5_De.md](RELEASE_NOTES_v1_5_5_De.md). Umfasst Dok. 404 bis 430, das neu gefasste Dok. 045, R179 bis R216 und Teil 9 der Gesamtserie. Die Webseiten „Kosmische Beziehungen“, „Teilchenphysik“, die Kaskade und die Startseite verweisen jetzt auch auf die neuen Dokumente bis 430.
+
+Register: kein Eintrag.
