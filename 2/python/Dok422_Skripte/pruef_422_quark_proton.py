@@ -2,7 +2,8 @@
 """Pruefskript zu Dok. 422: Vom Quark zum Proton (und zum Abschnitt "Wie die Quarks zusammenpassen" in Dok. 319).
 1 Umlauf und Farbe, eigener Torus, 2 Leptonformel, 3 Regel (Grundwert und Phase dreifach) und die Massen von s, c, b,
 4 Top und Vorfaktoren, 5 gemessenes Tripel, 6 Zufallsprobe, 7 Proton und Lambda_QCD, 8 Groesse, 9 up und down,
-10 Mittel ueber die Farbdrehungen, 11 gemeinsame Energie.
+10 Mittel ueber die Farbdrehungen, 11 gemeinsame Energie,
+12 vom Proton zum Atomkern.
 Benoetigt nur numpy. Messwerte und Gitterwerte (PDG 2026, FLAG 2024, Yang 2018, Shanahan 2014, Alexandrou 2010)
 dienen dem Vergleich. Die PDG gibt bei den Quarks ausser dem Top 90-%-Bereiche an; durch 1,645 geteilt sind es
 Standardabweichungen. Lambda_QCD kommt aus dem Pruefskript zu Dok. 421. Laufzeit etwa eine Minute."""
@@ -274,6 +275,16 @@ check("Quarks gleicher Ladung bei gemeinsamer Energie: 0,75 und 0,89", round(Qa[
 pol = lambda m, a, n: m*(1+4/3*a+(13.4434-1.0414*n)*a*a); nach = [pol(mc,ac4,3),pol(mb,ab5,4),mc*lauf(ac4,gc,3.,4)[1],mb*lauf(ab5,gb,3.,5)[1],ms*leicht[1]]
 eins = ms*lauf(a2_,2.,gc,4)[1]*(1+89/432*ac4**2)*lauf(ac3,gc,1.,3)[1]; print("     Umrechnungen aus Teil 6: Pol %.0f und %.0f, bei 3 GeV %.0f und %.0f, strange bei 1 GeV %.0f MeV"%(*nach[:4],eins))
 check("die Umrechnungen in Teil 6 stimmen: Pol und 3 GeV auf 0,5 %, 1 GeV (dort ist die Kraft gross) auf 2 %", np.allclose(nach[:4],[DEF["c"][1],DEF["b"][1],DEF["c"][4],DEF["b"][4]],rtol=.005) and abs(eins/nach[4]-1) < .02)
+
+print("--- 12 Vom Proton zum Atomkern")
+check("Reichweite hbar/(m_pi c) = 1,4 fm, gleich dem Halbmesser des eigenen Torus des Pions", round(hc/mpi,1) == 1.4)
+check("rho und omega: 0,25 fm", all(round(hc/m,2) == .25 for m in (775.3,782.7)))
+uM, mHu, mnu = 931.494102, 1.00782503, 1.00866492                                # gemessene Atommassen in u
+Bn = {k: (Z_*mHu+(A_-Z_)*mnu-m)*uM/A_ for k,Z_,A_,m in (("C12",6,12,12.),("Fe56",26,56,55.934936),("Pb208",82,208,207.976652),("U238",92,238,238.050788))}
+print("     Bindung je Nukleon: "+", ".join(f"{k} {x:.2f} MeV" for k,x in Bn.items()))
+check("Bindung rund 8 MeV je Nukleon", all(7.5 < x < 8.9 for x in Bn.values()))
+check("das ist weniger als ein Hundertstel der Masse des Nukleons", max(Bn.values())/mp < .01)
+check("mittlerer Abstand bei 0,16 Nukleonen je fm^3: knapp 2 fm", 1.8 < .16**(-1/3) < 2)
 
 print(f"\nErgebnis: {n_ok}/{n_all}")
 sys.exit(0 if n_ok == n_all else 1)

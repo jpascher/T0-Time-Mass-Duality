@@ -64,7 +64,7 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
-## Strong force, Higgs field and measurement (Docs. 421–428) · 27 December 2026
+## Strong force, Higgs field and measurement (Docs. 421–429) · 28 December 2026
 
 Pure gluon field is heavy, although gluons have no mass. How heavy follows from ξ and the tau mass: 1.70 ± 0.05 GeV, close to the
 lattice calculations (Doc. 421). Whether this mass gap remains in every larger space is decided by a single box (Doc. 425). If all
@@ -83,10 +83,15 @@ field is matched by v/E_P = ξ⁴/(5π) to 0.23 %; a derivation is still missing
 
 In a measurement it is not the particle that decides; the measuring device tips over, depending on its inner position. If every
 position occurs equally often, every outcome has the frequency |ψ|², and only then. Two entangled particles each have a device of
-their own and share a table of shares (Doc. 426). Which process distributes the positions evenly remains open; it does not need chance.
+their own and share a table of shares (Doc. 426). Which process distributes the positions evenly remains open; it does not need chance, and the device need not stand still.
 
-English PDF: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)\
-German PDF: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)
+Colour is not a new quantity beside energy and phase but a rule: two shifts of the same phase commute only up to a third of a circuit,
+and the algebra of the eight gluons follows from this (Doc. 429). Three strands that pass into one another in turn have a ground energy
+exactly (2/9)·hc/L above that of three strands closed singly. This does not yet explain the angle 2/9 of the lepton masses; a reason for
+the step from energy to angle is missing.
+
+English PDF: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf) · [429](2/pdf/429_Farbe_als_Phase_En.pdf)\
+German PDF: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf) · [429](2/pdf/429_Farbe_als_Phase_De.pdf)
 
 ## Gas and galaxies (Doc. 420) · 23 December 2026
 
@@ -735,7 +740,7 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
 | Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
-| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–428) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–429) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained

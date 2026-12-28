@@ -3,6 +3,7 @@
 | Datei | Zweck | Laufzeit |
 |---|---|---|
 | `pruef_428_ein_zehntel.py` | prüft alle Zahlen und die Beweisschritte an Beispielen, dazu die Zellrechnung zu Satz 2 und das gespeicherte Ergebnis zu Satz 3 | unter 2 Minuten |
+| `pruef_428_verdrehter_rand.py` | prüft Abschnitt 9 und Anhang G: Fluss, freie Felder im verdrehten Kasten, Stillstand der Schwelle | gut 1 Minute |
 | `zelle_428.c` | Zellrechnung zu Satz 2 noch einmal mit Intervallen, jede Rundung nach außen; wird vom Prüfskript übersetzt und aufgerufen | 1 Sekunde |
 | `beweis_*` | Rechenbeweis zu Satz 3 (starke Kraft), siehe unten | rund 20 Minuten |
 | `gitter_su3.cu`, `gitter_zwei.cu`, `gitter_zwei.py` | Gitterrechnung aus Anhang D: direkter Weg, untere Schranke, Auswertung (Grafikkarte, CUDA) | Stunden |

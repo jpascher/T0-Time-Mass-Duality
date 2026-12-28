@@ -2,7 +2,8 @@
 """Pruefskript zu Dok. 421: Die Massenluecke der starken Kraft.
 1 Phasen der acht Gluonen von Fixpunkt zu Fixpunkt (Satz A), 2 Ausrollen der vierten Richtung,
 3 Luecke auf einem endlichen Gitter (Beispiel mit drei Phasen), 4 Lauf der starken Kopplung und Lambda,
-5 Groesse der Luecke und die uebrigen Zahlen im Text, 6 eigener Torus (Dok. 182).
+5 Groesse der Luecke und die uebrigen Zahlen im Text, 6 eigener Torus (Dok. 182),
+7 was das System zusammenhaelt: Bewegung und Feld, Lichtgeschwindigkeit, Schwerkraft, schaerfere Lueckenfrage, Wege, die nicht tragen.
 Benoetigt nur numpy. Messwerte und Gitterwerte (PDG, FLAG 2024, Athenodorou/Teper 2020) dienen dem Vergleich."""
 import itertools, sys
 import numpy as np
@@ -207,6 +208,38 @@ check("Umfang des eigenen Torus = 2 pi = 6,28 mal hbar/(m c): oberhalb von 6 ist
 check("die beiden Tori, R* und der des Gluonsystems, liegen 42 Groessenordnungen auseinander, so weit wie die Energien",
       round(np.log10(Rs/(RG*1e-15))) == 42 and np.isclose(Rs/(RG*1e-15), m*1e9/EL))
 check("mit Quarks geht es groesser: Pion 1,4 fm", round(RT(.13957),1) == 1.4)
+
+print("--- 7 Was das System zusammenhaelt")
+G,cl,hb,eV,mpk = 6.67430e-11, 299792458., 1.054571817e-34, 1.602176634e-19, 1.67262192595e-27
+Mp = .93827; hcG = hb*cl/eV/1e9*1e15                                             # GeV fm
+def gl(z, eps):                                                                  # Minimum von z hc/R + eps 4pi/3 R^3, durch Suche
+    R = np.geomspace(.05,5,400001); E = z*hcG/R+eps*4*np.pi/3*R**3; i = E.argmin(); return R[i], E[i], eps*4*np.pi/3*R[i]**3/E[i]
+eps = 3*hcG/(4*np.pi*(4*hcG/Mp)**4); Rg,Eg,an = gl(3, eps); E2 = gl(2, eps)[1]
+print(f"     eps = {eps:.4f} GeV/fm^3 = {eps*1e9*eV*1e45:.2e} J/m^3; Minimum R = {Rg:.3f} fm, E = {Eg:.4f} GeV, Feldanteil {an:.4f}; zwei Wellen {E2:.2f} GeV")
+check("Proton: Minimum bei der Protonmasse, Feld 1/4, Bewegung 3/4, eps = 0,094 GeV/fm^3", abs(Eg-Mp) < 1e-6 and abs(an-.25) < 1e-4 and round(eps,3) == .094)
+check("zwei Wellen mit demselben eps: 0,7 GeV statt 1,7", round(E2,1) == .7)
+R1 = hb/(mpk*cl); sch = G*mpk/(R1*cl**2)
+print(f"     GM/(Rc^2) = {sch:.2e}; Umlauf 2 pi R/c = {2*np.pi*R1/cl:.2e} s")
+check("Schwerkraft: GM/(Rc^2) = G m^2/(hbar c) = 6e-39, also 1e38-mal zu schwach", f"{sch:.0e}" == "6e-39" and np.isclose(sch, G*mpk**2/(hb*cl)) and round(-np.log10(sch)) == 38)
+check("Umlauf auf dem eigenen Torus des Protons 4,4e-24 s", round(2*np.pi*R1/cl*1e24,1) == 4.4)
+r = np.geomspace(1e-3,1e12,300001); l = np.log(r); st = lambda E: np.gradient(np.log(E*r), l).max()   # E = z(R)/R
+mit, ohne_ = 1+1/r, (1+30*np.exp(-(l-np.log(10))**2))/r
+check("'z waechst irgendwo so schnell wie R' ist weder noetig (E = 1+1/R: Luecke, Steigung < 1) noch hinreichend (Berg bei R = 10: keine Luecke)",
+      (r/(1+r)).max() < 1 and mit.min() >= 1 and st(ohne_) > 1 and ohne_[-1] < 1e-11)
+check("Schwelle fuer den Ueberschuss: 0,2/16 = 0,0125 (Dok. 428, Satz 2 und 6)", np.isclose(.2/16, .0125))
+nn = np.arange(-40,41); n2 = sum(np.meshgrid(nn**2,nn**2,nn**2)).astype(float); n2[40,40,40] = np.inf   # Wuerfel mit vier Seiten L, masselos: Casimir-Energie und Wellen
+ue = 2*((1/n2**2).sum()/(2*np.pi**2)-np.log1p(-np.exp(-2*np.pi*np.sqrt(n2))).sum()); print(f"     Ueberschuss beim Licht (ohne ueberall gleiche Felder): {ue:.2f}, fuer jedes L gleich")
+check("beim Licht bleibt der Ueberschuss weit ueber der Schwelle stehen", ue > 1.6)
+EP = np.sqrt(hb*cl**5/G)/eV/1e9; D = 1-(1+2*np.cos(2*np.pi/5))/3                 # naechste Drehung der Gruppe mit 1080 Elementen
+print(f"     xi E_P = {xi*EP:.2e} GeV; endliche Gruppe bei 6/g^2 = 50: {200*D*EP/xi:.1e} GeV (1080 Elemente), {200*EP/xi:.1e} GeV (27)")
+check("feste Platzzahl: Masse mindestens xi E_P = 1e15 GeV; endliche Gruppe: Luecke um 1e25 GeV (fuehrende Ordnung)", 1e15 < xi*EP < 2e15 and all(round(np.log10(200*d*EP/xi)) == 25 for d in (D,1)))
+check("groberes Gitter: hbar/(m_tau c) = 0,11 fm, tausendmal ueber 1e-4 fm", round(hcG/mtau,2) == .11 and round(hcG/mtau/1e-4,-2) == 1100)
+y = 1/75; m1 = 2000; m2 = 200000                                                 # y -> y(1-y): 1/y = n + k ln n + ...; k = 1, also b1/b0^2 = ln(Schritt)
+for i in range(1,m2+1):
+    y *= 1-y
+    if i == m1: u1 = 1/y
+k = (1/y-u1-(m2-m1))/np.log((m2+75)/(m1+75))
+check("Rekursion: zweites Glied mit dem Schritt Wurzel 3 um 30 % zu gross gegen 51/121", abs(k-1) < .01 and round(100*(np.log(3)/2/(51/121)-1)) == 30)
 
 print(f"\n{n_ok}/{n_all} Pruefungen bestanden")
 sys.exit(n_ok != n_all)

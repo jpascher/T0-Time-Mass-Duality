@@ -2616,15 +2616,15 @@ Register: kein Eintrag.
 
 ## 27. Dezember 2026 — Dok. 426: Zwei Geräte, eine Tafel
 
-### Dok. 426 — Woher |ψ|² kommt und wie verschränkte Teilchen zusammenhängen (De/En, 22/21 S.)
+### Dok. 426 — Woher |ψ|² kommt und wie verschränkte Teilchen zusammenhängen (De/En, 24/23 S.)
 
 Dok. 230 und 401 führen den Ausgang einer Messung auf das Messgerät zurück: Nicht das Teilchen entscheidet, sondern das Gerät kippt, je nach seiner inneren Lage. Dok. 426 klärt die beiden Fragen, die dabei offen waren. Die Häufigkeit |ψ|² kommt genau dann heraus, wenn jede innere Lage gleich oft vorkommt, für jede Zahl von Ausgängen [B]. Eine Vorliebe, die nur regellos wechselt, genügt nicht [B].
 
 Verschränkte Teilchen haben jedes ihr eigenes Gerät, gemeinsam ist ihnen eine Tafel der Anteile. Der erste Abschluss legt darin eine Zeile fest [SETZUNG], das zweite Gerät entscheidet innerhalb dieser Zeile. Der Hauptsatz: Am zweiten Teilchen ist genau dann nie zu merken, ob am ersten gemessen wurde, wenn die Lagen der Geräte gleichmäßig verteilt und voneinander unabhängig sind [B]. Eine der beiden Aussagen ist gesetzt [SETZUNG], und mit ihr kommen alle Häufigkeiten der Quantenmechanik heraus, für jede Zahl von Teilchen. Das voll verschränkte Paar allein genügt als Prüfung nicht, jedes teilweise verschränkte schon [B].
 
-Die Häufigkeiten hängen nicht daran, wer zuerst misst, der einzelne Lauf schon [B]. Gesetzt ist dafür die durchgehende Zeit des geschlossenen Raums [SETZUNG]. Eine Laufzeit hat die Verbindung nach dieser Regel nicht. Dass ihre Stärke bei 2√2 endet, folgt aus der runden Kugel der Zustände [B]. Diese Kugel braucht keine Quantenmechanik, jede Welle mit zwei Schwingungsarten hat sie; beim Licht ist sie seit 1892 bekannt [B]. Für das voll verschränkte Paar folgt daraus mit der Tafelregel und gleichmäßig verteilten Lagen [SETZUNG] genau die Kosinusform [B], und Dok. 397 ist angepasst. Offen ist, wie auf einem einzigen T⁴ eine Welle entsteht, die von zwei Orten zugleich abhängt [S]. Offen ist auch der Vorgang, der die Lagen gleichmäßig verteilt; Rauschen an den Zeigern ist eine mögliche Lesart [S]. Zufall braucht es dafür nicht: Viele Wellen mit eigenen Frequenzen laufen um wie ein Uhrwerk, und nach einem Satz von Weyl kommt über lange Zeit jede Stellung ihrer Phasen gleich oft vor, bei jedem Anfang [E]; für Wellen mit Masse im geschlossenen Raum ist die Voraussetzung bis auf abzählbar viele Massen erfüllt [B]. Hundert Wellen, die alle bei der Phase null beginnen, geben ohne eine einzige Zufallszahl S = 2,83 [K].
+Die Häufigkeiten hängen nicht daran, wer zuerst misst, der einzelne Lauf schon [B]. Gesetzt ist dafür die durchgehende Zeit des geschlossenen Raums [SETZUNG]. Eine Laufzeit hat die Verbindung nach dieser Regel nicht. Dass ihre Stärke bei 2√2 endet, folgt aus der runden Kugel der Zustände [B]. Diese Kugel braucht keine Quantenmechanik, jede Welle mit zwei Schwingungsarten hat sie; beim Licht ist sie seit 1892 bekannt [B]. Für das voll verschränkte Paar folgt daraus mit der Tafelregel und gleichmäßig verteilten Lagen [SETZUNG] genau die Kosinusform [B], und Dok. 397 ist angepasst. Offen ist, wie auf einem einzigen T⁴ eine Welle entsteht, die von zwei Orten zugleich abhängt [S]. Offen ist auch der Vorgang, der die Lagen gleichmäßig verteilt; Rauschen an den Zeigern ist eine mögliche Lesart [S]. Zufall braucht es dafür nicht: Viele Wellen mit eigenen Frequenzen laufen um wie ein Uhrwerk, und nach einem Satz von Weyl kommt über lange Zeit jede Stellung ihrer Phasen gleich oft vor, bei jedem Anfang [E]; für Wellen mit Masse im geschlossenen Raum ist die Voraussetzung bis auf abzählbar viele Massen erfüllt [B]. Hundert Wellen, die alle bei der Phase null beginnen, geben ohne eine einzige Zufallszahl S = 2,83 [K]. Auch stillstehen muss ein Gerät beim Entscheiden nicht. Wird es so stark gerüttelt, wie es von selbst kippt, so kommen dieselben Häufigkeiten heraus, und Messungen dürfen sich überlappen (Satz 8) [B]. Das passt zu Versuchen an supraleitenden Schaltkreisen, in denen der Zustand während einer langsamen Messung verfolgt wurde [Q]; warum das Rütteln gerade diese Stärke hat, ist offen [S].
 
-Prüfskript: `2/python/Dok426_Skripte/pruef_426_zwei_geraete.py` (62/62). Abbildungen: `2/python/Dok426_Skripte/abb_426_bilder.py`. Angepasst sind Dok. 055, 175, 230, 384 (mit HTML), 397, 401, A160, A230, A284, „Quanten, Bell und Quantenrechner“ (Kapitel Algorithmen), „Jenseits der Matrix“ (De/En/Ja), „Von α=1“ (Kap. 11, De/En) und das Prüfskript zu Dok. 230 (weiter 14/14). Register: R210, R214.
+Prüfskript: `2/python/Dok426_Skripte/pruef_426_zwei_geraete.py` (68/68). Abbildungen: `2/python/Dok426_Skripte/abb_426_bilder.py`. Angepasst sind Dok. 055, 175, 230, 384 (mit HTML), 397, 401, A160, A230, A284, „Quanten, Bell und Quantenrechner“ (Kapitel Algorithmen), „Jenseits der Matrix“ (De/En/Ja), „Von α=1“ (Kap. 11, De/En) und das Prüfskript zu Dok. 230 (weiter 14/14). Register: R210, R214.
 
 
 ## 27. Dezember 2026 — Dok. 427: Überall dieselbe Richtung
@@ -2683,5 +2683,141 @@ Der neunte Band enthält jetzt auch die Dokumente 421 bis 428, als sechsten Teil
 ### Neu gebaut (De/En)
 
 Alle neun Teile der Gesamtserie in allen Formaten, „Quantengravitation“, „Quanten, Bell und Quantenrechner“, „Jenseits der Matrix“ (auch Japanisch), das Ikosaeder-Buch, „Von α=1“, das Gesamtbuch der A-Serie und alle Einzel-PDFs der heute geänderten Dokumente. Druckumschläge sind neu, wo sich die Seitenzahl geändert hat. Ränder der Druckausgaben geprüft; Seitenzahlen in `2/kdp/Gesamtserie/README_KDP.md`. Die KPF-Dateien der eBooks und der Upload auf KDP stehen aus.
+
+Register: kein Eintrag.
+
+---
+
+## 27. Dezember 2026 — „Das Kosmische Gehirn“: Kapitel 7 und 14
+
+### Zwei Vorhersagen gestrichen, Front ohne Zahl (De/En, 264/254 Seiten)
+
+Kapitel 7 nennt keine Abweichungen beim Schatten und beim Nachhall Schwarzer Löcher mehr. Außerhalb des Kerns gilt genau die Metrik Einsteins (Dok. 403), beide bleiben also die bekannten. Es bleiben drei Vorhersagen: Muster im CMB, feste Konstanten bei laufenden Massen, Verschränkung durch Gravitation.
+
+In Kapitel 14 bleibt die Front, die den Raum weckt, als Bild stehen. Die Geschwindigkeit knapp über c ist entfallen, weil sie nicht hergeleitet war.
+
+Druckumschläge an die neue Seitenzahl angepasst: `2/kdp/KG_Kosmisches_Gehirn/`.
+
+Register: kein Eintrag.
+
+---
+
+## 28. Dezember 2026 — Dok. 385: Higgs-Weg in voller Form; Dok. 133: Begründung der Zahl 100; R167, R215
+
+### Dok. 385 — Der Higgs-Vakuum-Weg zu ξ: volle Form mit ε₀, μ₀ und h (De/En)
+
+Die Kurzform ξ = λ_h²v²/(16π³m_h²) gilt nur mit ħ = c = 1 und α = 1. In ihr sieht man nicht mehr, wo die Feldkonstanten und h stehen. Dok. 385 enthält jetzt die volle Form in SI als Kasten: ξ·α = λ_h²v²/(m_hc²)² · Z₀e²/(32π³h) = 9,508·10⁻⁷, mit dem Widerstand des Vakuums Z₀ = √(μ₀/ε₀) **[B]**. Wiederhergestellt ist auch der Gedanke vom 6. April 2025, Z₀ mit dem Quantenwiderstand h/e² zu vergleichen; das Verhältnis ist genau 2α **[B]**. Die Einheitenprüfung ist um die SI-Zeilen erweitert.
+
+Der Faktor 2 gegenüber Dok. 097 ist kein Widerspruch. Die ½ dort ist angesetzt und nicht gerechnet, und die Größe, zu der sie gehört, ist null **[B]**. Der Rest von 2,3 % liegt in der Unschärfe der Formel: Mit der laufenden Selbstkopplung bei μ = m_h sind es +0,35 ± 0,32 % **[K]**. Ein genauer Treffer ist das nicht, denn der Wert hängt von der gewählten Energie ab **[S]**.
+
+Neu ist der Abschnitt, wie die FFGFT Higgs-Vakuum und elektrisches Vakuum liest: als zwei Seiten eines Vakuums **[S]**. Einen Teil der Verbindung gibt die bekannte Vakuumpolarisation **[E]**. Die geladenen Fermionen liefern bis zur Planck-Energie rund 75 von 1/α = 137 **[K]**; woher der übrige Teil kommt, ist offen **[S]**.
+
+Prüfskript: `2/python/Dok385_Skripte/pruef_385_higgs_weg_si.py` — 32/32.
+
+### Dok. 097, 006, 046, 073, 310, 354, 384, 387; A015, A190, A230 — Faktor 2 und Rest berichtigt (De/En)
+
+Faktor 2 und Rest sind nicht mehr als offen geführt, mit Verweis auf Dok. 385. A190 schrieb den Wert 1,303·10⁻⁴ einem Fermion zu; er gehört zur Selbstkopplung des Higgs-Felds. Dok. 387 las die Zahl 7519 als frühe Abweichung; sie ist nur der Kehrwert des gerundeten 1,33·10⁻⁴.
+
+### Verweis auf die volle Form (De/En)
+
+Dok. 001a, 003, 009, 019, 041, 042, 049, 053, 054, 061, 067, 068, 070, 081, 180, 189, 202, 230, 232, 255, 262, 320, 373, 403; A020, A142, A240 verweisen bei der Kurzform auf Dok. 385. Dok. 010, 051, 055, 129, 388 und A145 sagen, was α = 1 in SI bedeutet: e² = 4πε₀ħc.
+
+### Dok. 133 — Zahl 100: neue Ordnung der Begründung (De/En)
+
+An erster Stelle stehen jetzt die zwei Wege zu α. Eingerollt ist 1/(ξ·m_e·m_μ) = 138,91, gemessen sind 137,036; das legt Größe und Richtung der Korrektur fest und verlangt 101,2 statt 100 **[K]**. An zweiter Stelle steht die Packungsdichte des D₄-Gitters, die über den Exponenten 36 auf 99,98 führt **[K]**. Die Zerlegung 1/ξ = 100·75 und die Rekursionstiefe sind dazu passende Bilder; die Tiefe setzt die 100 schon voraus. Ob 99,98 oder 100 der eigentliche Wert ist, bleibt offen **[S]**. Gerechnet wird mit 100, weil der Bruch 74/75 genau ist und nach 75 Schritten schließt **[SETZUNG]**. Angepasst sind auch Dok. 189, 311, 315, 384, 394, 395, 408, A040 und A270.
+
+### Dok. 384 und 190 — Offene Punkte bei den Teilchen genauer gefasst (De/En)
+
+Spin 1, zweites Vakuumfeld und Spiegelung bei den Neutrinos sind enger formuliert; geschlossen ist davon nichts.
+
+Register: R215 neu; R59, R66, R167 und R213 ergänzt, Brückenliste auf Stand R215.
+
+---
+
+## 28. Dezember 2026 — Dok. 427: Drei Skalen und das zweite Vakuumfeld, dazu Dok. 339, 402, 410, 411, 412
+
+### Dok. 427 — Überall dieselbe Richtung (De 21, En 20 Seiten)
+
+Zwei neue Abschnitte. Der erste fragt, ob das zweite Vakuumfeld aus den Moden bestehen kann. Eine farblose Verbindung mit ungeradem B−L hat immer eine ungerade Zahl von Teilchen [B] (als Materieparität bekannt [Q]); das Viererfeld mit B−L = 3 scheidet als Verbindung damit aus [X]. Eine Verbindung aller sechs rechten Neutrinos wäre mit dem genauen Verbot des Majorana-Terms und der freien rechten Drehung verträglich [B]. Ob es sie gibt, ist offen [S].
+
+Der zweite Abschnitt prüft, ob die Schwelle der rechten Drehung bei ξ²E_P liegt. Die elektroschwachen Kopplungen kommen damit auf 0,5 % und 1,5 % heraus [K]. Gezählt ist, wie viele Skalen derselben Bauart ebenso gut träfen: je nach Bauart sind es 4 bis 83 % Zufall, also ein schwacher Hinweis [S]. Die Masse des Higgs-Teilchens bestätigt die Skala nicht mit, denn ihre Rechnung braucht andere Felder [X]. Die Einheitenprüfung zeigt h, ε₀ und μ₀ ausdrücklich.
+
+Prüfskript: `2/python/Dok427_Skripte/pruef_427_skalen_und_verbindung.py` (29/29).
+
+### Dok. 410 und 339 — Spin des Kraftfelds (De/En)
+
+Das masselose Kraftfeld aus Dok. 410 hat Helizität ±1 [B], weil es benachbarte Orte vergleicht. Für die Frobenius-Orbits aus Dok. 339 ist das nicht gezeigt, dort bleibt die Frage offen [S].
+
+### Dok. 411 — Vier Fälle bei den Neutrinos (De/En)
+
+Welcher Neutrinozustand unberührt bleibt, hängt daran, welche von zwei Spiegelungen gilt [B], aus der Literatur bekannt [Q]. Gemessen ist der Fall, in dem nur ihr Produkt gilt; warum, ist offen [S].
+
+### Dok. 402 und 412 — Ergänzungen (De/En)
+
+Dok. 402 nennt eine weitere Lesart der Koide-Setzung: Aus einer Tauschsymmetrie der beiden Sektoren folgt sie, umgekehrt nicht [S]. Dok. 412 verweist auf die neuen Abschnitte in Dok. 427.
+
+Register: kein neuer Eintrag; R213 (iii) und die Brückenliste sind ergänzt.
+
+---
+
+## 28. Dezember 2026 — Dok. 428: Hilft ein verdrehter Rand?
+
+### Dok. 428 — Ein Zehntel genügt (De 24, En 23 Seiten)
+
+Ein neuer Abschnitt fragt, ob ein Kasten, der sich erst nach einer Farbdrehung schließt, die Bedingung für die Massenlücke leichter macht. Die Antwort ist nein. Bei schwacher Kraft laufen die Gluonen fast frei, und ein freies Feld ohne Masse kennt keine feste Länge; seine Lücke sinkt wie 1/L. Freie Gluonen geben mit Fluss x = 24,9 bis 27,1, ihre Wellen ohne Fluss 15,5, gebraucht wird weniger als 0,2 [K].
+
+Anhang G enthält die Beweise. Keine Bedingung fester Gestalt lässt sich an freien Gluonen ablesen (Satz 7) [B], das Verhalten bei schwacher Kraft ist dabei als bekannt vorausgesetzt [E]. Aus dem Vergleich der Kästen mit und ohne Fluss allein folgt keine Lücke (Satz 8) [B]. Verdoppeln aller Seiten erhält den Fluss, Verdreifachen löscht ihn [B].
+
+Der offene Bereich der Schwelle ist genauer angegeben: 0,22 bis 0,317 statt 0,22 bis 0,32 [S]. Anhang B sagt jetzt auch, warum der Beweis von Satz 2 mit dem Größten von drei Zahlen arbeitet: Eine einzelne Summe reicht nur bis 0,177 [K]. Offen bleiben sehr lange, schmale Kästen, deren Gestalt von der Kraft abhängt [S].
+
+Prüfskript: `2/python/Dok428_Skripte/pruef_428_verdrehter_rand.py` (14/14).
+
+Register: kein Eintrag.
+
+---
+
+## 28. Dezember 2026 — Dok. 421, 422: Was das Proton und den Atomkern zusammenhält
+
+### Dok. 421 — Die Massenlücke der starken Kraft (De 12, En 12 Seiten)
+
+Neuer Abschnitt „Was hält das System zusammen?“. Fast die ganze Protonmasse ist Energie der Bewegung und des Gluonfelds. Laufende Wellen drücken nach außen [B]; zusammen hält die Wirkung der Gluonen aufeinander [E]. Im einfachsten Bild, einer festen Feldenergie je Volumen [SETZUNG], trägt die Bewegung drei Viertel und das Feld ein Viertel [B]. Die Feldenergie ist dabei 0,094 GeV/fm³ [K], aus der Protonmasse bestimmt und nicht aus ξ hergeleitet [S].
+
+Die Lichtgeschwindigkeit legt fest, welche Energie zu welcher Größe gehört und wie lange ein Umlauf dauert; sie treibt nach außen und hält nichts zusammen. Die Verformung des Raums durch die Masse reicht nicht: GM/(Rc²) ist beim Proton 6·10⁻³⁹ [K]. Verformt ist die Verbindung der Farben von Ort zu Ort, eine bekannte Verwandtschaft mit der Schwerkraft, keine Gleichheit [E].
+
+Die Lückenfrage ist schärfer gefasst: Mit der kleinsten Energie z(R)·ħc/R gibt es eine Lücke genau dann, wenn z(R)/R in allen großen Räumen über einer festen Grenze bleibt [B]. Dass z an einer Stelle so schnell wächst wie R, genügt nicht [B]. Hinreichend ist ein Überschuss unter 0,0125 in einem einzigen Kasten (Dok. 428, Satz 2 und 6) [B]. Eine Tabelle nennt vier eigene Wege, die nicht tragen [X]. Der Beweis der Lücke bleibt offen [S].
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (51/51, neu Teil 7).
+
+### Dok. 422 — Vom Quark zum Proton (De 17, En 16 Seiten)
+
+Neuer Abschnitt „Vom Proton zum Atomkern“. Zwischen farblosen Nukleonen bleibt ein Rest der starken Kraft; seine Reichweite ist ħ/(m_π c) = 1,4 fm (Yukawa 1935) [E]. Das ist zugleich der Halbmesser des eigenen Torus des Pions; dass sich zwei Nukleonen einen Pion-Torus teilen, ist eine Lesart [S]. Bekannt sind die Abstoßung bei kleinem Abstand und die Bindung von rund 8 MeV je Nukleon [E]; berechnet ist davon nichts [S]. Im Innern des Kerns läuft das Pion nicht frei, und schwerere Mesonen tragen bei [E].
+
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_quark_proton.py` (78/78, neu Teil 12).
+
+Register: kein Eintrag.
+
+---
+
+## 28. Dezember 2026 — Dok. 429: Farbe als Phase
+
+### Dok. 429 — Was Masse, Verdrehung und 2/9 verbindet (De 10, En 10 Seiten)
+
+Ausgangspunkt ist der Gedanke, dass Farbe nichts Neues neben Energie ist, sondern ein anderer Name für eine Phase. Er trägt in dieser Form: Farbe ist die Regel, nach der zwei Verschiebungen derselben Phase nur bis auf ein Drittel Umlauf vertauschen. Aus ihr folgt die Algebra der acht Gluonen (Satz 1) [B], als Mathematik bekannt [Q]; dass das Gluonfeld ihr folgt, bleibt gesetzt [SETZUNG]. Auf einem Torus mit verdrehtem Rand lassen sich die acht Gluonfelder als ein einziges Feld auf der dreifachen Länge schreiben, ohne Ersparnis und nicht für den Raum außen [B]. Quarks schließen sich dort erst in Kopien, und genau drei sind es genau dann, wenn das Quark auf dem großen Torus ein einziges Feld ist [B]; dass es eines ist, bleibt gesetzt [SETZUNG]. Das ist dieselbe Zerlegung wie an den neun Fixpunkten in Dok. 410 und keine zweite Erklärung der Drei. Als Index kommt sie hier nicht heraus, mit diesem Rand wären die drei Kopien gleich schwer, und auch ein Feld der Hyperladung könnte die Phase ausgleichen [B]. Ob die Kopien die drei Generationen sind, bleibt offen [S].
+
+Bei Leptonen erzwingt das Schließen nichts. Aus der Aufhebung der Anomalien folgen mit den Quarkladungen aus Dok. 346 [SETZUNG] aber gleich viele Generationen von Leptonen wie von Quarks; ohne diese Ladungen hätte das Proton die Ladung (r+1)/(2r)·e, mit r als Verhältnis der beiden Zahlen [B].
+
+Bleibt die Farbe ungebrochen und ändert die Verschiebung um p den Massenoperator nicht [SETZUNG], so enthält er nur Kopienschritte, und die Form der Massenformel aus Dok. 411 folgt (Satz 2) [B]. Eine Masse sagt der Satz nicht voraus.
+
+Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen (Satz 3) [B]. Das gehört zur Vertauschung dreier Richtungen und nicht zur Farbe. Auf den Halbmesser bezogen ist es der Drehimpuls (2/9)·ħ, und der Schritt von h (je Umlauf) zu ħ (je Bogenmaß) zeigt, wie 2/9 im Bogenmaß stehen kann [B]. Den Winkel 2/9 der Leptonen erklärt es noch nicht: Im Grundzustand heben sich die beiden Laufrichtungen auf [B], und offen ist, warum der Zuschlag umlaufen sollte und warum ein Schritt ein Bogenmaß dauert [S]. Bruchteile eines Umlaufs scheiden aus [X]. Der Winkel 2/3 der Quarks folgt nicht [B]. Acht Zahlentreffer sind geprüft und verworfen [X].
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (51/51). Abbildung: `abb_429_straenge.py`.
+
+### Dok. 411 und 367 — Vermerke (De/En)
+
+Dok. 411: Die Annahme, dass im Massenoperator der Quarks nur der Kopienschritt steht, folgt aus ungebrochener Farbe und der Verschiebung um p (Dok. 429, Satz 2) [B], die Verschiebung gesetzt [SETZUNG]. Dok. 367: Das Gewicht 1/9 + 1/9 gehört auch zur zyklischen Vertauschung dreier Richtungen (Dok. 429, Satz 3) [B].
+
+### Teil 9 der Gesamtserie
+
+Dok. 429 ist aufgenommen; Einleitung, Rückseitentext und KDP-README nennen jetzt Dok. 396–429. Seiten De/En: eBook 380/367, Paperback 386/373, Hardcover 397/381. Die Umschläge sind an die neuen Seitenzahlen angepasst.
 
 Register: kein Eintrag.

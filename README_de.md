@@ -66,7 +66,7 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
-## Starke Kraft, Higgs-Feld und Messung (Dok. 421–428) · 27. Dezember 2026
+## Starke Kraft, Higgs-Feld und Messung (Dok. 421–429) · 28. Dezember 2026
 
 Reines Gluonfeld ist schwer, obwohl Gluonen keine Masse haben. Wie schwer, folgt aus ξ und der Tau-Masse: 1,70 ± 0,05 GeV, nahe an
 den Gitterrechnungen (Dok. 421). Ob diese Massenlücke in jedem größeren Raum bestehen bleibt, entscheidet ein einziger Kasten
@@ -85,10 +85,15 @@ Wie groß das Feld ist, trifft v/E_P = ξ⁴/(5π) auf 0,23 %, eine Herleitung f
 
 Bei einer Messung entscheidet nicht das Teilchen, sondern das Messgerät kippt, je nach seiner inneren Lage. Kommt jede Lage gleich
 oft vor, so hat jeder Ausgang die Häufigkeit |ψ|², und nur dann. Zwei verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen
-eine Tafel der Anteile (Dok. 426). Durch welchen Vorgang die Lagen gleichmäßig verteilt werden, ist offen; Zufall braucht er nicht.
+eine Tafel der Anteile (Dok. 426). Durch welchen Vorgang die Lagen gleichmäßig verteilt werden, ist offen; Zufall braucht er nicht, und das Gerät muss dabei nicht stillstehen.
 
-PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf)\
-PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf)
+Farbe ist keine neue Größe neben Energie und Phase, sondern eine Regel: Zwei Verschiebungen derselben Phase vertauschen nur bis auf
+ein Drittel Umlauf, und daraus folgt die Algebra der acht Gluonen (Dok. 429). Drei Stränge, die reihum ineinander übergehen, liegen in
+ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen. Den Winkel 2/9 der Leptonmassen erklärt das noch nicht; für den
+Schritt von der Energie zum Winkel fehlt eine Begründung.
+
+PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf) · [429](2/pdf/429_Farbe_als_Phase_De.pdf)\
+PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf) · [429](2/pdf/429_Farbe_als_Phase_En.pdf)
 
 ## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
 
@@ -757,7 +762,7 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
 | Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
-| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–428) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–429) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht

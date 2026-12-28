@@ -83,16 +83,17 @@ ebenfalls neu gebaut (160/151 Seiten, Umschläge in `2/kdp/QG_Quantengravitation
 
 **Höchste Seitenzahl bei KDP (schwarz-weiß, weißes Papier; KDP-Hilfe, nachgesehen am 26. Dezember 2026):** Hardcover
 in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 × 9 Zoll 828 Seiten. Am nächsten an der
-Grenze liegen Teil 1 Hardcover De (506) und das A-Serie-Gesamtbuch De (527). Wächst Teil 1 weiter, muss er geteilt
+Grenze liegen Teil 1 Hardcover De (507) und das A-Serie-Gesamtbuch De (528). Wächst Teil 1 weiter, muss er geteilt
 oder gekürzt werden.
 
-**27. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–428 als neuen
+**28. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–429 als neuen
 Teil VI; der Rückseitentext ist ergänzt. Die Beschreibung auf KDP nennt noch Dok. 396–420 und ist beim nächsten Upload
-auf 396–428 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 26. Dezember. Seiten De/En:
-eBook 499/487, 457/445, 459/446, 371/359, 439/420, 371/355, 376/368, 450/433, 359/349;
-Paperback 499/487, 459/447, 459/446, 375/363, 454/435, 376/360, 380/372, 456/439, 365/355;
-Hardcover 506/493, 467/452, 464/455, 380/368, 461/442, 382/369, 386/379, 469/449, 374/359.
-Alle Druckumschläge passen zu diesen Seitenzahlen. Quantengravitation hat 161/154 Seiten, Umschläge in
+auf 396–429 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 27. Dezember; die von Teil 9 gelten
+mit Dok. 429 (Probebau). Seiten De/En:
+eBook 500/488, 457/445, 459/446, 371/359, 439/421, 371/355, 376/368, 452/435, 380/367;
+Paperback 500/488, 459/447, 459/446, 375/363, 454/436, 376/360, 380/372, 458/441, 386/373;
+Hardcover 507/494, 467/452, 464/455, 380/368, 461/443, 382/369, 388/379, 473/452, 397/381.
+Die Druckumschläge der Teile 1–8 passen zu diesen Seitenzahlen; die von Teil 9 sind mit Dok. 429 neu zu erzeugen. Quantengravitation hat 161/154 Seiten, Umschläge in
 `2/kdp/QG_Quantengravitation/`. Die KPF-Dateien müssen aus den neuen eBook-PDFs in Kindle Create neu erzeugt werden.
 Die Druckausgaben werden seit dem Abend des 27. Dezember 2026 auf KDP ersetzt, zuerst Teil 1 bis 6, Quantengravitation,
 Dunkle Materie und Kein Anfang. Teil 7 bis 9, das Narrativ, die A-Serie, die beiden Hyperbit-Bände und „Quanten, Bell und

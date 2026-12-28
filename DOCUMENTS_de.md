@@ -366,3 +366,4 @@
 | 426 | Zwei Geräte, eine Tafel — Woher \|ψ\|² kommt und wie verschränkte Teilchen zusammenhängen | [PDF](2/pdf/426_Zwei_Geraete_De.pdf) |
 | 427 | Überall dieselbe Richtung — Das Higgs-Feld auf dem Träger: was die Dreiheit ihm lässt, und was über seine Größe und Masse feststeht | [PDF](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
 | 428 | Ein Zehntel genügt — Eine schwächere Bedingung für die Massenlücke, und wo sie schon bewiesen ist | [PDF](2/pdf/428_Ein_Zehntel_De.pdf) |
+| 429 | Farbe als Phase — Was Masse, Verdrehung und 2/9 verbindet | [PDF](2/pdf/429_Farbe_als_Phase_De.pdf) |

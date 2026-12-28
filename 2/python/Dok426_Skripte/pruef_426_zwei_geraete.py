@@ -8,7 +8,8 @@ Teil 5: Laufzeit der Verbindung.
 Teil 6: Satz 6, warum S bei 2 Wurzel 2 endet, und woher die runde Zustandskugel kommt.
 Teil 7: Rauschen an den Zeigern als moeglicher Vorgang, mit seinen Bedingungen; ein Uhrwerk ohne Zufallszahl.
 Teil 8: Was sich messen laesst, Satz 7 (Signal und Abweichung).
-Aufruf: python3 pruef_426_zwei_geraete.py   (numpy, scipy; unter einer Minute)"""
+Teil 9: Satz 8, wenn das Geraet nicht stillsteht (schwankender Grat, faires Spiel).
+Aufruf: python3 pruef_426_zwei_geraete.py   (numpy, scipy; unter zwei Minuten)"""
 import os
 for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ.setdefault(_k, "1")
 import itertools, math, random, time
@@ -316,5 +317,41 @@ def zugleich(E0, m=90, dt=.1, T=150):                                           
 Sz = 4*abs(zugleich(-1/W2)); ub = (2*W2-2.82759+2*.00051)/(2*W2-Sz)
 p("rollen beide Kugeln zugleich, gibt die einfachste Gleichung S = 2,6; gemessen 2,82759(51), also hoechstens rund 1 % Ueberlappung", 2.58 < Sz < 2.66 and .005 < ub < .013, f"S = {Sz:.2f}, Anteil hoechstens {100*ub:.1f} %")
 p("Zustand des NIST-Versuchs 0,982 |HH> + 0,191 |VV>: s = 0,93, weder voll noch gar nicht verschraenkt", abs((.982**2-.191**2)/(.982**2+.191**2)-.927) < 2e-3)
+print("== Teil 9: Wenn das Geraet nicht stillsteht")
+rn4 = np.random.default_rng(4268); I4, J4 = np.array([1, 1, -1, -1]), np.array([1, -1, 1, -1]); gewicht = lambda P, x, y: (lambda w: w/w.sum(-1, keepdims=True))(P*np.exp(I4*x[..., None]+J4*y[..., None]-(np.abs(x)+np.abs(y))[..., None]))
+u = []
+for _ in range(400):                                                                       # Drift jedes Feldes der Tafel nach Ito: null bei sigma^2 = k, sonst nicht
+    P = teilung(4); kA, kB = rn4.uniform(.1, 3, 2); zA, zB = P@I4, P@J4
+    def drift(sA, sB): m = kA*I4*zA+kB*J4*zB; q2 = sA*(I4-zA)**2+sB*(J4-zB)**2; return m-P@m-.5*(sA+sB-sA*zA**2-sB*zB**2)+.5*q2
+    u.append((np.abs(drift(kA, kB)).max(), np.abs(drift(.5*kA, kB)).max()))
+u = np.array(u); p("Satz 8: bei sigma^2 = k aendert sich im Mittel kein Feld der Tafel, auch wenn beide Kugeln zugleich und verschieden schnell rollen", u[:, 0].max() < 1e-12 and np.median(u[:, 1]) > .01, f"groesste Drift {u[:, 0].max():.0e}; bei halber Staerke im Mittel {np.median(u[:, 1]):.2f}")
+def rollen(P, N, kB=1., t0=0., dt=.01, T=30., mess=None, A=True, ka=1.):                   # beide Kugeln rollen zugleich; ka = k/sigma^2; mess = Zeit, zu der Bs Weg abgelesen wird
+    x, y, yt = np.zeros(N), np.zeros(N), None
+    for m in range(int(T/dt)):
+        w = gewicht(P, x, y); zA, zB = w@I4, w@J4
+        if A: x = x+zA*dt+math.sqrt(dt/ka)*rn4.normal(size=N)
+        if m*dt >= t0: y = y+kB*zB*dt+math.sqrt(kB*dt/ka)*rn4.normal(size=N)
+        if mess and m == int(mess/dt): return y
+        if m % 100 == 0 and m*dt > t0 and min(np.abs(x).min(), np.abs(y).min()) > 6: break
+    return np.array([np.mean((x*i > 0) & (y*j > 0)) for i, j in zip(I4, J4)])
+def voll(g): c = math.cos(gr(g)); return np.array([1-c, 1+c, 1+c, 1-c])/4
+fS = lambda **kw: abs(sum(v*(rollen(voll(a-b), 4000, **kw)@(I4*J4)) for v, a, b in ((1, 0, 45), (-1, 0, 135), (1, 90, 45), (1, 90, 135))))
+s1, s2_, s3_ = fS(), fS(kB=3., t0=.5), fS(ka=3.); p("voll verschraenktes Paar, Messungen ganz ueberlappend: S = 2,83, auch bei verschiedenem Tempo und Beginn; bei schwaecherem Schuetteln nicht", abs(s1-2*W2) < .1 and abs(s2_-2*W2) < .1 and s3_ > 3.1, f"{s1:.2f}, {s2_:.2f}; bei sigma^2 = k/3: {s3_:.2f}")
+P = np.array([.5, .12, .08, .3]); h_ = rollen(P, 20000, kB=2.); p("schiefe Tafel, ueberlappende Messungen: jedes Feld im richtigen Anteil", np.abs(h_-P).max() < .012, ", ".join(f"{v:.3f}" for v in h_))
+w0_, w1_, w2_ = [np.sort(rollen(q, 12000, mess=1., A=a)) for q, a in ((P, False), (P, True), (np.array([.35, .3, .23, .12]), True))]; ks = max(np.abs(np.searchsorted(b, w0_)/12000-np.arange(12000)/12000).max() for b in (w1_, w2_)); p("waehrend des Rollens merkt B nichts: Bs Weg nach der Zeit 1/k ist gleich verteilt, ob A misst oder nicht und in welcher Richtung", ks < .025, f"groesster Unterschied der Verteilungen {ks:.3f}")
+def allein(z0, ka, N=8000, dt=.01):
+    x = np.full(N, math.atanh(z0))
+    for m in range(4000):
+        x = x+np.tanh(x)*dt+math.sqrt(dt/ka)*rn4.normal(size=N)
+        if m % 100 == 0 and np.abs(x).min() > 6: break
+    return np.mean(x > 0)
+gz = np.linspace(-1, 1, 200002)[1:-1]
+def Fk(z, ka): w = (1-gz*gz)**(ka-1); return w[gz < z].sum()/w.sum()
+u = [(allein(.6, ka), Fk(.6, ka)) for ka in (.5, 1., 3.)]; p("ein Geraet, Anteil 0,8: schwach geschuettelt gewinnt der groessere Anteil zu oft, stark geschuettelt zu selten, wie die Formel mit (1-z^2)^(kappa-1)", all(abs(a-b) < .02 for a, b in u) and u[0][1] < .75 and abs(u[1][1]-.8) < 1e-4 and u[2][1] > .9, ", ".join(f"{a:.3f} ({b:.3f})" for a, b in u))
+pp = np.array([.5, .3, .2]); y = np.tile(np.log(pp), (12000, 1))
+for m in range(6000):
+    w = np.exp(y-y.max(1, keepdims=True)); w /= w.sum(1, keepdims=True); y += w*.01+.1*rn4.normal(size=y.shape)
+    if m % 200 == 0 and w.max(1).min() > .999: break
+h_ = np.bincount(y.argmax(1), minlength=3)/12000; p("drei Ausgaenge: jeder kommt in seinem Anteil", np.abs(h_-pp).max() < .013, ", ".join(f"{v:.3f}" for v in h_))
 print(f"\n{ok}/{n_} Pruefungen bestanden   ({time.time()-T0:.0f} s)")
 raise SystemExit(0 if ok == n_ else 1)
