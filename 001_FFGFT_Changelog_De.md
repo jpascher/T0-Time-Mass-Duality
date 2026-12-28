@@ -2696,7 +2696,7 @@ Kapitel 7 nennt keine Abweichungen beim Schatten und beim Nachhall Schwarzer Lö
 
 In Kapitel 14 bleibt die Front, die den Raum weckt, als Bild stehen. Die Geschwindigkeit knapp über c ist entfallen, weil sie nicht hergeleitet war.
 
-Druckumschläge an die neue Seitenzahl angepasst: `2/kdp/KG_Kosmisches_Gehirn/`.
+Druckumschläge an die neue Seitenzahl angepasst; auf der Rückseite steht jetzt „Dunkle Materie und Dunkle Energie als zwei Seiten des Zeitzyklus“ statt „Keine Dunkle Materie/Energie“: `2/kdp/KG_Kosmisches_Gehirn/`.
 
 Register: kein Eintrag.
 
@@ -2762,7 +2762,7 @@ Register: kein neuer Eintrag; R213 (iii) und die Brückenliste sind ergänzt.
 
 ## 28. Dezember 2026 — Dok. 428: Hilft ein verdrehter Rand?
 
-### Dok. 428 — Ein Zehntel genügt (De 24, En 23 Seiten)
+### Dok. 428 — Ein Zehntel genügt (De 24, En 24 Seiten)
 
 Ein neuer Abschnitt fragt, ob ein Kasten, der sich erst nach einer Farbdrehung schließt, die Bedingung für die Massenlücke leichter macht. Die Antwort ist nein. Bei schwacher Kraft laufen die Gluonen fast frei, und ein freies Feld ohne Masse kennt keine feste Länge; seine Lücke sinkt wie 1/L. Freie Gluonen geben mit Fluss x = 24,9 bis 27,1, ihre Wellen ohne Fluss 15,5, gebraucht wird weniger als 0,2 [K].
 
@@ -2800,7 +2800,7 @@ Register: kein Eintrag.
 
 ## 28. Dezember 2026 — Dok. 429: Farbe als Phase
 
-### Dok. 429 — Was Masse, Verdrehung und 2/9 verbindet (De 10, En 10 Seiten)
+### Dok. 429 — Was Masse, Verdrehung und 2/9 verbindet (De 13, En 13 Seiten)
 
 Ausgangspunkt ist der Gedanke, dass Farbe nichts Neues neben Energie ist, sondern ein anderer Name für eine Phase. Er trägt in dieser Form: Farbe ist die Regel, nach der zwei Verschiebungen derselben Phase nur bis auf ein Drittel Umlauf vertauschen. Aus ihr folgt die Algebra der acht Gluonen (Satz 1) [B], als Mathematik bekannt [Q]; dass das Gluonfeld ihr folgt, bleibt gesetzt [SETZUNG]. Auf einem Torus mit verdrehtem Rand lassen sich die acht Gluonfelder als ein einziges Feld auf der dreifachen Länge schreiben, ohne Ersparnis und nicht für den Raum außen [B]. Quarks schließen sich dort erst in Kopien, und genau drei sind es genau dann, wenn das Quark auf dem großen Torus ein einziges Feld ist [B]; dass es eines ist, bleibt gesetzt [SETZUNG]. Das ist dieselbe Zerlegung wie an den neun Fixpunkten in Dok. 410 und keine zweite Erklärung der Drei. Als Index kommt sie hier nicht heraus, mit diesem Rand wären die drei Kopien gleich schwer, und auch ein Feld der Hyperladung könnte die Phase ausgleichen [B]. Ob die Kopien die drei Generationen sind, bleibt offen [S].
 
@@ -2808,16 +2808,34 @@ Bei Leptonen erzwingt das Schließen nichts. Aus der Aufhebung der Anomalien fol
 
 Bleibt die Farbe ungebrochen und ändert die Verschiebung um p den Massenoperator nicht [SETZUNG], so enthält er nur Kopienschritte, und die Form der Massenformel aus Dok. 411 folgt (Satz 2) [B]. Eine Masse sagt der Satz nicht voraus.
 
-Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen (Satz 3) [B]. Das gehört zur Vertauschung dreier Richtungen und nicht zur Farbe. Auf den Halbmesser bezogen ist es der Drehimpuls (2/9)·ħ, und der Schritt von h (je Umlauf) zu ħ (je Bogenmaß) zeigt, wie 2/9 im Bogenmaß stehen kann [B]. Den Winkel 2/9 der Leptonen erklärt es noch nicht: Im Grundzustand heben sich die beiden Laufrichtungen auf [B], und offen ist, warum der Zuschlag umlaufen sollte und warum ein Schritt ein Bogenmaß dauert [S]. Bruchteile eines Umlaufs scheiden aus [X]. Der Winkel 2/3 der Quarks folgt nicht [B]. Acht Zahlentreffer sind geprüft und verworfen [X].
+Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen (Satz 3) [B]. Das gehört zur Vertauschung dreier Richtungen und nicht zur Farbe. Auf den Halbmesser bezogen ist es der Drehimpuls (2/9)·ħ, und der Schritt von h (je Umlauf) zu ħ (je Bogenmaß) zeigt, wie 2/9 im Bogenmaß stehen kann [B]. Als Winkel der Leptonen kann 2/9 erst nach dem Ausrollen erscheinen. Eingerollt führt A jeden Schritt vorwärts längs x₄ in einen Schritt rückwärts über, die Phasen heben sich auf, und der Winkel wäre 0° [B]. Ausgerollt bleibt nur τ, das beide Richtungen stehen lässt. In der Zeit addieren sich die Laufrichtungen zu 1/9 + 1/9, ein Umlauf des Zuschlags ist nicht nötig; der Drehimpuls bleibt eine Lesart. Auf dem Träger gehört ein Umlauf längs x₄ zu einem Schritt von 0 nach p, einer rückwärts zum Schritt nach −p [B]. Gesetzt bleibt, dass ein Schritt zwischen den Generationen mit einem Schritt T̃ der ausgerollten Zeit geht [SETZUNG]. Die Dauer liefert der Träger nicht: Er kennt nur halbe und ganze Umläufe, also 40° und 80°, und das ist durch die Massen ausgeschlossen [X]. Die Nichtschließung um 1/75 je Umlauf macht Vorlauf und Rücklauf verschieden [B]. Eine Richtung hat sie nur bei laufendem ξ, in der Rekursionstiefe und nicht in der Zeit eines stabilen Teilchens, und den Wert 2/9 gibt sie nicht [X]; er wird durch sie auch nicht verschoben [B].
 
-Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (51/51). Abbildung: `abb_429_straenge.py`.
+Der Winkel 2/3 der Quarks folgt nicht [B]. Acht Zahlentreffer sind geprüft und verworfen [X]. Am Anfang des Dokuments erzählt der Abschnitt „Einfach erklärt“ alles ohne Formeln am Bild des Seils.
 
-### Dok. 411 und 367 — Vermerke (De/En)
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (68/68). Abbildung: `abb_429_straenge.py`.
 
-Dok. 411: Die Annahme, dass im Massenoperator der Quarks nur der Kopienschritt steht, folgt aus ungebrochener Farbe und der Verschiebung um p (Dok. 429, Satz 2) [B], die Verschiebung gesetzt [SETZUNG]. Dok. 367: Das Gewicht 1/9 + 1/9 gehört auch zur zyklischen Vertauschung dreier Richtungen (Dok. 429, Satz 3) [B].
+### Dok. 411, 367 und 157 — Vermerke (De/En)
+
+Dok. 411: Die Annahme, dass im Massenoperator der Quarks nur der Kopienschritt steht, folgt aus ungebrochener Farbe und der Verschiebung um p (Dok. 429, Satz 2) [B], die Verschiebung gesetzt [SETZUNG]. Dok. 367: Das Gewicht 1/9 + 1/9 gehört auch zur zyklischen Vertauschung dreier Richtungen (Dok. 429, Satz 3) [B]. Dok. 157: Ein Satz verweist auf die Folge der Zeitrichtung für den Winkel der Leptonen.
+
+### Dok. 428 — Nichtschließung und Massenlücke (De/En)
+
+Der Fehlbetrag 1/75 je Umlauf berührt die Massenlücke nicht: Eine gemeinsame Phase kann das Gluonfeld nicht tragen, eine Farbdrehung ohne Fluss lässt sich am Rand wegdrehen, und eine Spirale im Maßstab spräche gegen eine Lücke [B]. Verwandt ist der verschobene Kasten aus Satz 2, der sich erst nach zwei Umläufen schließt. Prüfskript: `2/python/Dok428_Skripte/pruef_428_verdrehter_rand.py` (17/17).
+
+### Dok. 291 — Beide Umlaufsinne gleichwertig (De/En)
+
+Die Zweige χ = π/2 und 3π/2 sind Spiegelbilder und geben dieselben drei Massen. Vorher stand dort, sie seien nicht äquivalent. Der Vermerk im Dokument genügt.
+
+### A-Serie, Gesamtbuch (De/En)
+
+In A267 (De) und A165 (En) ragte je eine Zeile in den Innenrand; sie ist umbrochen. Der Inhalt ist gleich.
+
+### Jenseits der Matrix (De 116, En 111 Seiten)
+
+Die Kapitel über Gluonen und Leptonen sind um das Bild vom Seil ergänzt: warum sich Quarks erst zu dritt schließen und wie aus 2/9 als Energie ein Winkel werden kann.
 
 ### Teil 9 der Gesamtserie
 
-Dok. 429 ist aufgenommen; Einleitung, Rückseitentext und KDP-README nennen jetzt Dok. 396–429. Seiten De/En: eBook 380/367, Paperback 386/373, Hardcover 397/381. Die Umschläge sind an die neuen Seitenzahlen angepasst.
+Dok. 429 ist aufgenommen; Einleitung, Rückseitentext und KDP-README nennen jetzt Dok. 396–429. Seiten De/En: eBook 383/370, Paperback 389/376, Hardcover 400/384. Die Umschläge sind an die neuen Seitenzahlen angepasst.
 
 Register: kein Eintrag.

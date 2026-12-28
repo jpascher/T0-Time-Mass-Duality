@@ -2,7 +2,7 @@
 
 | Datei | Zweck | Laufzeit |
 |---|---|---|
-| `pruef_429_farbe_als_phase.py` | prüft alle Zahlen und die Sätze 1 bis 3 an Beispielen, dazu die verworfenen Treffer (51/51) | wenige Sekunden |
+| `pruef_429_farbe_als_phase.py` | prüft alle Zahlen und die Sätze 1 bis 3 an Beispielen, dazu die Wege von 0 nach p und die verworfenen Treffer (68/68) | wenige Sekunden |
 | `abb_429_straenge.py` | Abbildung zu Satz 3 (De/En): drei einzelne Ringe gegen einen dreimal so langen, dazu die Grundenergien | Sekunden |
 
 Benötigt werden Python mit numpy, scipy, mpmath und sympy, für die Abbildung matplotlib.
@@ -19,6 +19,7 @@ Was das Prüfskript rechnet:
    **Leptonen:** Lösung der Anomaliegleichungen für ungleiche Zahlen von Quark- und Leptongenerationen, Protonladung (r+1)/(2r).
 3. **Satz 2:** Wie viele Zahlen ein Massenoperator haben darf: neun bei ungebrochener Farbe, drei mit der Verschiebung um p, eine mit allen neun Verschiebungen.
 4. **Satz 3:** 2/9 mit Zeta-Funktion, glattem Abschneiden, Summe über Umläufe und Perlenkette; dazu der Drehimpuls (2/9)ħ in SI, der Anteil je Laufrichtung, die drei Zustände der verbundenen Stränge, die Umrechnung in den Winkel und die Zählung der Neuntel.
-5. **Verworfene Treffer:** Rechnung für mehrere Farbzahlen und mehrere Näherungen der Kopplung.
+5. **Erst ausgerollt eindeutig:** exakt auf dem D₄-Gitter die Wege von 0 nach p und ihr Anteil längs x₄, die beiden Schrauben unter A und τ, die Phase auf dem geschlossenen Weg 3p, der Umlauf längs x₄ als Drehung um p, Umkehr von Reihenfolge und Zeit, dazu die Massen bei 0°, 40° und 80°. **Nichtschließung:** Defekt 1/75 bei festem und laufendem ξ, seine Richtung, die erreichbaren Winkel und warum er sich aus 2/9 kürzt; Vergleich mit Dok. 291.
+6. **Verworfene Treffer:** Rechnung für mehrere Farbzahlen und mehrere Näherungen der Kopplung.
 
 Der Lauf der Kopplung ist mit drei Quarksorten und ein bis vier Schleifen im üblichen Schema gerechnet.

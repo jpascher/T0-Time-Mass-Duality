@@ -6,14 +6,14 @@ T={'de':dict(l='de',t=['Das','Kosmische','Gehirn'],st='Das Kosmische Gehirn',s='
  h='Ein fraktales Universum aus einem Parameter',
  p=['Das gesamte Universum – von Planck-Skala bis Kosmos, von Gravitation bis Bewusstsein – beschrieben durch eine einzige Zahl: <b><x>ξ</x> = 4/30000</b>.',
  'Johann Pascher präsentiert die FFGFT – eine Vereinheitlichung der Physik ohne zusätzliche Dimensionen, exotische Teilchen oder Feinabstimmung.',
- 'Einzigartig: Keine Dunkle Materie/Energie, keine Singularitäten, keine Inflation. Alle Konstanten, Massenhierarchien und Quantenphänomene emergieren aus <x>ξ</x>. Bewusstsein als globale Vakuum-Phasenkohärenz.',
+ 'Einzigartig: Dunkle Materie und Dunkle Energie als zwei Seiten des Zeitzyklus, keine Singularitäten, keine Inflation. Alle Konstanten, Massenhierarchien und Quantenphänomene emergieren aus <x>ξ</x>. Bewusstsein als globale Vakuum-Phasenkohärenz.',
  'In 42 Kapiteln entfaltet sich das Universum als vertiefendes kosmisches Gehirn.'],
  q='„Das Universum expandiert nicht – es vertieft sich fraktal.“',a='Permanente Archivierung:<br>zenodo.org/records/18135037'),
 'en':dict(l='en',t=['The','Cosmic','Brain'],st='The Cosmic Brain',s='From Quantum Gravity to Consciousness',f='Fundamental Fractal-Geometric Field Theory (FFGFT)',
  h='A Fractal Universe from One Parameter',
  p=['The entire universe – from Planck scale to cosmos, gravity to consciousness – described by a single number: <b><x>ξ</x> = 4/30000</b>.',
  'Johann Pascher presents the FFGFT – a unification of physics without extra dimensions, exotic particles, or fine-tuning.',
- 'Unique: No Dark Matter/Energy, no singularities, no inflation. All constants, mass hierarchies, and quantum phenomena emerge from <x>ξ</x>. Consciousness as global vacuum phase coherence.',
+ 'Unique: Dark Matter and Dark Energy as two sides of the time cycle, no singularities, no inflation. All constants, mass hierarchies, and quantum phenomena emerge from <x>ξ</x>. Consciousness as global vacuum phase coherence.',
  'In 42 chapters, the universe unfolds as a deepening cosmic brain.'],
  q='“The universe is not expanding – it is deepening fractally.”',a='Permanent archive:<br>zenodo.org/records/18135037')}
 S=cv2.imread('gross.png'); D=300

@@ -89,8 +89,13 @@ eine Tafel der Anteile (Dok. 426). Durch welchen Vorgang die Lagen gleichmäßig
 
 Farbe ist keine neue Größe neben Energie und Phase, sondern eine Regel: Zwei Verschiebungen derselben Phase vertauschen nur bis auf
 ein Drittel Umlauf, und daraus folgt die Algebra der acht Gluonen (Dok. 429). Drei Stränge, die reihum ineinander übergehen, liegen in
-ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen. Den Winkel 2/9 der Leptonmassen erklärt das noch nicht; für den
-Schritt von der Energie zum Winkel fehlt eine Begründung.
+ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen. Als Winkel der Leptonmassen kann 2/9 erst nach dem
+Ausrollen erscheinen, wenn die Zeit eine Richtung hat; eingerollt heben sich vorwärts und rückwärts auf. Gesetzt bleibt, dass ein
+Schritt zwischen den Generationen mit einem Schritt in der Zeit geht und gerade ein Bogenmaß dauert.
+
+Als Bild: Ein Quark ist wie ein verdrehtes Seil, das sich allein nicht schließen kann. Es schließt sich zu dritt, und zusammen sind die
+drei ein einziges langes Seil. Ohne Formeln steht das am Anfang von Dok. 429 unter „Einfach erklärt“ und in „Jenseits der Matrix“ in den
+Kapiteln über Gluonen und Leptonen.
 
 PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf) · [429](2/pdf/429_Farbe_als_Phase_De.pdf)\
 PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf) · [429](2/pdf/429_Farbe_als_Phase_En.pdf)

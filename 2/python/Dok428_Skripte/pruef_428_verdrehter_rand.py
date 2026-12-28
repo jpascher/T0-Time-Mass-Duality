@@ -4,7 +4,7 @@ Teil 1  Fluss beim Vergroessern.                Teil 2  Freie Gluonen im verdreh
 Teil 3  Zustandssummen mit Fluss an der Gruppe der Ordnung 27, exakt.   Teil 4  Saetze 7 und 8 an Beispielen.
 Teil 5  Schwelle: Stillstand bei 0,317; eine einzelne Groesse reicht hoechstens bis 0,177 (Anhang B).
 Aufruf: python3 pruef_428_verdrehter_rand.py   (numpy, scipy; rund zwei Minuten)"""
-import itertools, math, os, sys, time
+import cmath, itertools, math, os, sys, time
 os.environ.setdefault("OPENBLAS_NUM_THREADS","2")
 import numpy as np
 from scipy.optimize import brentq, linprog
@@ -115,4 +115,11 @@ p("Stillstand in einer Verteilung: zwischen 0,02 und 0,31 keiner im Netz, der ti
 V=np.array([[.0978,0,0,0],[0,.0861,0,0],[0,0,.0930,0],[0,0,0,.0861]]); x,_,B_=F(V)
 o=linprog([0]*4+[-1],A_ub=np.c_[-B_[:,:3].T,np.ones(3)],b_ub=[0]*3,A_eq=[[*B_[:,3],0],[1]*4+[0]],b_eq=[0,1],bounds=[(0,None)]*4+[(None,None)]); g_=o.x[:4]@B_
 p("vier Verteilungen mit x zwischen 0,164 und 0,1772, deren gewichtetes Mittel fuer j = 0, 1, 2 positiv und fuer j = 3 null ist: keine einzelne Summe der Y_j faellt dort immer",x.max()<.1773 and x.min()>.163 and min(g_[:3])>1e-5 and abs(g_[3])<1e-10,"x = "+", ".join(f"{q:.4f}" for q in x)+"; Anteile "+", ".join(f"{q:.3f}" for q in o.x[:4])+f"; Mittel {min(g_[:3]):.1e}")
+print("== Teil 6: Nichtschliessung 1/75")
+rt=[(1,0),(0,1),(1,1)]; w3=cmath.exp(2j*math.pi/75)
+p("eine gemeinsame Phase f vertraegt der Dreierterm nur mit f*f = f, also f = 1; 1/75 Umlauf nicht",abs(w3*w3-w3)>.08 and rt[2]==tuple(a+b for a,b in zip(*rt[:2])))
+hc=2*math.pi*197.3269804; E=[min(abs(k+1/75) for k in range(-3,4))*hc/M for M in (1.6,3.2)]
+p("freie Welle mit Phase 1/75 Umlauf: hc/(75 M), halbiert sich im doppelten Wuerfel",abs(E[0]-hc/75/1.6)<1e-9 and abs(E[0]/E[1]-2)<1e-12,f"{E[0]:.1f} MeV bei 1,6 fm")
+q=(1-math.cos(math.pi))/(1-math.cos(2*math.pi/75))
+p("Versatz um eine halbe Seite gegen 1/75 Seite: Wirkung auf die langsamste Welle rund 570-mal so gross",565<q<575,f"{q:.0f}")
 print(f"\n{ok}/{n} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok<n)

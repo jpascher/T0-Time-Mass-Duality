@@ -90,9 +90,9 @@ oder gekürzt werden.
 Teil VI; der Rückseitentext ist ergänzt. Die Beschreibung auf KDP nennt noch Dok. 396–420 und ist beim nächsten Upload
 auf 396–429 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 27. Dezember; die von Teil 9 gelten
 mit Dok. 429 (Probebau). Seiten De/En:
-eBook 500/488, 457/445, 459/446, 371/359, 439/421, 371/355, 376/368, 452/435, 380/367;
-Paperback 500/488, 459/447, 459/446, 375/363, 454/436, 376/360, 380/372, 458/441, 386/373;
-Hardcover 507/494, 467/452, 464/455, 380/368, 461/443, 382/369, 388/379, 473/452, 397/381.
+eBook 500/488, 457/445, 459/446, 371/359, 439/421, 372/355, 376/368, 452/435, 383/370;
+Paperback 500/488, 459/447, 459/446, 375/363, 454/436, 377/360, 380/372, 458/441, 389/376;
+Hardcover 507/494, 467/452, 464/455, 380/368, 461/443, 382/369, 388/379, 473/452, 400/384.
 Die Druckumschläge der Teile 1–8 passen zu diesen Seitenzahlen; die von Teil 9 sind mit Dok. 429 neu zu erzeugen. Quantengravitation hat 161/154 Seiten, Umschläge in
 `2/kdp/QG_Quantengravitation/`. Die KPF-Dateien müssen aus den neuen eBook-PDFs in Kindle Create neu erzeugt werden.
 Die Druckausgaben werden seit dem Abend des 27. Dezember 2026 auf KDP ersetzt, zuerst Teil 1 bis 6, Quantengravitation,

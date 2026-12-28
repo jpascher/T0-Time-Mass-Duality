@@ -2,7 +2,7 @@
 """Pruefskript zu Dok. 429 (Farbe als Phase).
 Teil 1  Satz 1: Algebra aus einer Phase.            Teil 2  Acht Felder als eines, volle klassische Wirkung; Quarks und drei Kopien; Index; Leptonen.
 Teil 3  Satz 2: Massenoperator.                     Teil 4  Zelle h/3, umlaufendes Seil.
-Teil 5  Satz 3: 2/9 auf vier Wegen; Drehimpuls und Winkel; Zufall.   Teil 6  Widerstand Z_F.   Teil 7  verworfene Treffer.
+Teil 5  Satz 3: 2/9 auf vier Wegen; Drehimpuls und Winkel; Zufall; Wege von 0 nach p, Schrauben, Zeitpfeil, Defekt 1/75.   Teil 6  Widerstand Z_F.   Teil 7  verworfene Treffer.
 Messwerte (Leptonmassen) dienen dem Vergleich. Aufruf: python3 pruef_429_farbe_als_phase.py   (numpy, scipy, mpmath, sympy; unter einer Minute)"""
 import itertools, math, sys, time
 from fractions import Fraction as Fr
@@ -124,8 +124,8 @@ Rt=Lt/(2*PI); J=dE*Rt/cl
 p("dE L = 2/9 hc, dE R = 2/9 hbar c, J = dE R/c = 2/9 hbar = 2,34e-35 Js; ein Bogenmass dauert R/c = T",abs(dE*Lt/(h*cl)-2/9)<1e-12 and abs(dE*Rt/(hq*cl)-2/9)<1e-12 and abs(J/hq-2/9)<1e-12 and round(J*1e35,2)==2.34 and abs(Rt/cl/Tt-1)<1e-12,f"{J:.3e} Js")
 p("Phase J phi/hbar: 2/9 bei einem Bogenmass, 80 Grad bei einem Umlauf",abs(J*1/hq-2/9)<1e-12 and abs(math.degrees(J*2*PI/hq)-80)<1e-9)
 halb=lambda n,sg:np.sum(np.abs(np.sin(PI*(sg*np.arange(1,(n+1)//2))/n)))      # Wellenzahlen nur einer Laufrichtung, n ungerade
-Pu=1201; lr=[(halb(3*Pu,sg)-3*halb(Pu,sg))*Pu/(2*PI) for sg in (1,-1)]
-p("jede Laufrichtung traegt 1/9 bei, der Impuls des Grundzustands ist null",all(abs(q-1/9)<1e-6 for q in lr) and abs(lr[0]-lr[1])<1e-9,", ".join(f"{q:.7f}" for q in lr))
+Pu=1201; lr_w=[(halb(3*Pu,sg)-3*halb(Pu,sg))*Pu/(2*PI) for sg in (1,-1)]
+p("jede Laufrichtung traegt 1/9 bei, der Impuls des Grundzustands ist null",all(abs(q-1/9)<1e-6 for q in lr_w) and abs(lr_w[0]-lr_w[1])<1e-9,", ".join(f"{q:.7f}" for q in lr_w))
 sek=[Fr(2,9)+min(Fr(abs(k),3) for k in range(-6,7) if k%3==j) for j in range(3)]; z=np.fft.fft([float(q) for q in sek])/3
 p("Zustaende der verbundenen Straenge: 2/9, 5/9, 5/9; zwei gleich, Winkel 0 oder 60 Grad",sek==[Fr(2,9),Fr(5,9),Fr(5,9)] and abs(math.sin(3*np.angle(z[1])))<1e-9)
 p("2/9 im Bogenmass sind 1/(9 pi) eines Umlaufs (pi irrational: kein Bruch ganzer Zahlen)",sp.Rational(2,9)/(2*sp.pi)==1/(9*sp.pi) and sp.pi.is_irrational)
@@ -134,6 +134,54 @@ p("Leptonmassen mit diesem Schritt: 10, 264, 1608 MeV, ausgeschlossen",list(np.r
 t=anpass([mt,me,mm])[2]; t=min(t%(2*PI/3),2*PI/3-t%(2*PI/3)); p("gemessener Winkel 0,22222, nahe 2/9",abs(t-.22222)<1e-5,f"{t:.6f}")
 q=lambda t:(lambda m:m[1]/m[0])(mk(t)); p("genaues Paar (Wurzel 2, 2/9): m_mu/m_e verfehlt den Messwert 206,7682827(46) um viele Standardabweichungen (Dok. 369)",abs(q(2/9)-206.7682827)>100*4.6e-6,f"{q(2/9):.5f}")
 neu=[Fr(k,9) for k in range(1,20) if k/9<=PI/3]; p("im Bereich 0 bis 60 Grad liegen neun Neuntel, getroffen werden 1/9, 2/9, 4/9: ein Drittel",len(neu)==9 and len({Fr(1,9)*b*r for b in (1,2) for r in (1,2)}&set(neu))==3)
+
+print("== Teil 5b: erst ausgerollt eindeutig")
+Q=lambda v:sp.Matrix(v); Hs=sp.Rational(1,2)
+def quat(q,links): cols=[hami(q,e) if links else hami(e,q) for e in ([int(i==j) for j in range(4)] for i in range(4))]; return Q([[sp.nsimplify(x) for x in c_] for c_ in cols]).T
+As=quat([-Hs]*4,False); I4=sp.eye(4); e4=Q([0,0,0,1]); um=2*e4                    # um: ein Umlauf laengs x4, kuerzester Gittervektor in dieser Richtung
+Bs=[b for q in itertools.product((-Hs,Hs),repeat=4) if q[0]<0 for b in [quat(list(q),True)] if As*b*e4==e4]; Bq=Bs[0]; ts=As*Bq; gi=lambda v:all(x.is_integer for x in v) and sum(v)%2==0
+f=(I4-As).inv()*um; kl=lambda v:0 if gi(v) else 1 if gi(v-f) else -1 if gi(v+f) else None
+p("ein Umlauf laengs x4 nach A ist eine Drehung um einen der Punkte p, -p; rueckwaerts um den anderen; k Umlaeufe zaehlen modulo drei",len(Bs)==1 and gi(Bq*f-f) and not gi(f) and [kl((I4-As).inv()*(k*um)) for k in range(-3,4)]==[0,1,-1,0,1,-1,0])
+p("umgekehrter Drehsinn A^2 oder der Partner B: p und -p tauschen",kl((I4-As**2).inv()*um)==-1 and kl((I4-Bq).inv()*um)==-1)
+wege=[Q(f)+Q(m) for m in itertools.product(range(-3,4),repeat=4) if sum(m)%2==0]; nq=lambda v:v.dot(v); sch=sorted({nq(v) for v in wege})[:5]; nah=[v for v in wege if nq(v)<=sch[-1]]
+z=lambda i:[v for v in nah if nq(v)==sch[i]]
+p("Wege von 0 nach p: die drei kuerzesten (Laenge^2 2/3) liegen im Raum, danach (4/3) zwei Schrauben mit einem halben Umlauf vor oder zurueck",sch[:2]==[sp.Rational(2,3),sp.Rational(4,3)] and [v[3] for v in z(0)]==[0,0,0] and sorted(v[3] for v in z(1))==[-1,0,1])
+p("jeder Weg hat laengs x4 eine ganze Zahl halber Umlaeufe, und jedes Laengenquadrat ist rational (ein Bogenmass ist 1/(2 pi) eines Umlaufs)",all(v[3].is_integer and nq(v).is_rational for v in wege))
+s1=[v for v in z(1) if v[3]==1][0]; s2=[v for v in z(1) if v[3]==-1][0]
+p("Schraube: ein Drittel der Raumdiagonale; A fuehrt vor in zurueck ueber, tau laesst beide stehen",[abs(x) for x in s1[:3]]==[sp.Rational(1,3)]*3 and s1[:3]==s2[:3] and As*s1==s2 and ts*s1==s1 and ts*s2==s2)
+GB=sp.Matrix([[1,-1,0,0],[0,1,-1,0],[0,0,1,-1],[0,0,1,1]]).T
+def erzwungen(g,v,N=9):                                               # hat jede mit g vertraegliche Phase (dritte Wurzeln und stetige Teile) auf v den Wert 1? <=> v in (1-g)D4
+    M=np.array((GB.inv()*(I4-g)*GB).tolist(),int); y=np.array(list(GB.inv()*v),int)
+    return any((M@np.array(k)==y).all() for k in itertools.product(range(-4,5),repeat=4))
+p("dreimal derselbe Weg ist geschlossen; eine mit A vertraegliche Phase ist darauf 1 fuer jeden Weg, mit tau fuer die Wege im Raum, fuer die Schraube nicht",all(erzwungen(As,3*v) for v in z(0)+[s1,s2]) and all(erzwungen(ts,3*v) for v in z(0)) and not erzwungen(ts,3*s1))
+vor,zur=np.exp(.7j),np.exp(-.7j); p("beide Schrauben gleich stark: keine Phase; nur eine: Phase bleibt",abs(np.angle(vor+zur))<1e-12 and abs(np.angle(vor)-.7)<1e-12)
+wM=lambda t:np.eye(3)+2**-.5*(np.exp(1j*t)*X+np.exp(-1j*t)*X.conj().T); Pk=np.eye(3)[[0,2,1]]; rund=lambda m:m[1,0]*m[2,1]*m[0,2]; m0=wM(2/9)
+p("Wurzel M: Reihenfolge umkehren oder Zeit umkehren aendert sie, beides zusammen nicht; Massen bei theta und -theta gleich",abs(rund(Pk@m0@Pk)-rund(m0))>.1 and abs(rund(m0.conj())-rund(m0))>.1 and np.allclose(Pk@m0.conj()@Pk,m0) and np.allclose(np.linalg.eigvalsh(wM(-2/9)),np.linalg.eigvalsh(m0)))
+p("als Phase in der Zeit 1/9 + 1/9 = 2/9 je Bogenmass, als Verschiebung laengs der Saite 1/9 - 1/9 = 0; L = 2 pi c T",abs(sum(lr_w)-2/9)<2e-6 and abs(lr_w[0]-lr_w[1])<1e-9 and abs(Lt/(2*PI*cl*Tt)-1)<1e-12)
+p("halber Umlauf 40 Grad, ganzer 80 Grad: beide Male 34, 487, 1362 MeV, ausgeschlossen; keine Phase: zwei gleich",all(list(np.round(mk(math.radians(g))))==[34,487,1362] for g in (40,80)) and abs(mk(0)[0]-mk(0)[1])<1e-9)
+
+d75=Fr(100*4,30000); wl=np.exp(2j*PI*float(d75))
+p("Defekt 100 xi = 1/75 fest: der Weg schliesst erst nach 75 Umlaeufen; Gegenlauf hat die Gegenphase und gleiche Massen",d75==Fr(1,75) and [k for k in range(1,151) if (k*d75).denominator==1]==[75,150] and all(np.allclose(np.sort(mk(2*PI*k/75)),np.sort(mk(-2*PI*k/75))) for k in range(1,75)))
+c8=[Fr(round(N/(9*PI)),N) for N in (225,450,675,1350)]; v=mk(2*PI*8/225)
+p("Defekt und Dreiheit: naechster Bruch 8/225 Umlauf = 12,8 Grad, m_mu/m_e = 221 statt 207, ausgeschlossen",set(c8)=={Fr(8,225)} and round(360*8/225,1)==12.8 and round(v[1]/v[0])==221,f"{v[1]/v[0]:.1f}")
+x_,D_,br=Fr(1,7500),Fr(0),True
+for k in range(12): D_+=100*x_; x_*=1-100*x_; br&=isinstance(D_,Fr) and abs(float(D_)-1/(9*PI))>1e-3
+p("laufendes xi: angesammelter Defekt bleibt nach jedem Umlauf ein Bruch ganzer Zahlen, also nie genau 1/(9 pi)",br)
+y_,rk=1/7500,0
+while y_<=1/400: y_=(1-math.sqrt(1-400*y_))/200; rk+=1
+x_=1/7500; mono=True
+for k in range(10**5): z_=x_*(1-100*x_); mono&=0<z_<x_; x_=z_
+p("laufendes xi hat eine Richtung: vorwaerts ohne Ende fallend, rueckwaerts nach 68 Schritten kein Vorgaenger mehr (100 x (1 - 100 x) <= 1/4)",mono and rk==68)
+x_,D2,k=1/7500,0.,0; rn=[]
+while len(rn)<8:
+    D2+=100*x_; x_*=1-100*x_; k+=1
+    if D2>=len(rn)+1: rn.append(math.log((k+75)/75)-(D2-len(rn)-1))
+st=np.diff(rn); p("Spirale aus der Rekursion: ln rho waechst je Runde um 1 (Faktor e), je Bogenmass nur um 1/(2 pi)",abs(st[-1]-1)<1e-3 and abs(st[-1]/(2*PI)-1/(2*PI))<1e-3,f"{st[-1]:.5f}")
+K75=74/75; Tk,Lk=Tt/K75,Lt/K75; v=mk(2/9*K75)
+p("der Defekt kuerzt sich aus dE T/hbar, weil T und L denselben Kreis meinen; 2/9 mal 74/75 gaebe m_e = 0,59 MeV",abs(2/9*h*cl/Lk*Tk/hq-2/9)<1e-12 and round(v[0],2)==.59,f"{v[0]:.3f} MeV")
+def e3(t,ch,de=.2389): t=np.asarray(t); return np.prod([1+2**.5*np.cos(t+2*PI*k/3)+de*np.cos(2*(t+2*PI*k/3)+ch) for k in range(3)],axis=0)
+tg=np.linspace(0,2*PI/3,120001); y=e3(tg,PI/2); ex=[tg[i+1] for i in range(len(y)-2) if (y[i+1]-y[i])*(y[i+2]-y[i+1])<0]
+p("Dok. 291: Extremum bei 2/9 fuer chi = pi/2; der umgekehrte Umlaufsinn ist das Spiegelbild bei -2/9",min(abs(q-2/9) for q in ex)<1e-3 and np.allclose(e3(tg,PI/2),e3(-tg,-PI/2)),", ".join(f"{q:.3f}" for q in ex))
 
 print("== Teil 6: Widerstand")
 mu0=2*al*h/(cl*e**2); ep0=1/(mu0*cl**2); Z0=math.sqrt(mu0/ep0); xi=4/30000; as_=3*xi**.25; ZF=2*as_*h/e**2
