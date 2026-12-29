@@ -2931,3 +2931,67 @@ Zwei weitere Wege sind geprüft und verworfen [X]. Die Dreierstruktur gibt jeder
 Prüfskript: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (54/54).
 
 Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 421: Mit Quarks steht eine Mindestmasse fest
+
+### Dok. 421 — Die Massenlücke der starken Kraft (De 16, En 15 Seiten)
+
+Neu ist Abschnitt 9 mit Satz B. Das Gluonfeld sitzt auf einem Gitter mit dem Abstand L₀ und der Wirkung von Wilson, die Quarks haben eine Masse größer als null und springen nur zum Nachbarplatz, und es wirkt nur die starke Kraft, ohne einen Zusatz, der Bild und Spiegelbild unterscheidet [SETZUNG]. Dann liegt jeder Zustand, der von einer Sorte mehr Quarks als Gegenstücke hat oder umgekehrt, um mindestens die Summe dieser Quarkmassen über dem Vakuum, gleich wie groß der Raum ist und wie stark die Kraft [B]. Der Gedanke stammt von Vafa und Witten (1984) und ist auf dem Gitter bekannt [E]. Für das Pion sind das 1,2 MeV, für das Proton 1,6 MeV [K]. Gemessen sind 140 und 938 MeV. Von den 42 Größenordnungen zwischen Licht und Proton sind damit 39 bewiesen; schärfer geht es mit diesem Satz nicht [B]. Ohne kleinste Länge gäbe er nichts, denn die Quarkmasse im Gitter ginge dann gegen null [E].
+
+Bei Gluonen geht der Beweis nicht. Ein Gluon bringt keine eigene Masse mit, und das magnetische Moment seines Spins kann die Summe unter null drücken [E]. Offen ist die Massenlücke deshalb nur noch für Zustände, in denen sich Quarks und Gegenstücke Sorte für Sorte aufheben, vor allem für reines Gluonfeld.
+
+Ein siebter Weg ist geprüft und verworfen [X]: Farbige Bosonen wie S und P aus Dok. 432, die alle Farben festlegen, geben zwar eine beweisbare Lücke, aber die Gluonen wären dann selbst schwer. Gemessen sind für sie höchstens rund 1 MeV [Q]. Unbekannte farbige Teilchen verkürzen den Weg von der kleinsten Länge zum einen Kasten kaum [K].
+
+Am Anfang steht jetzt der Abschnitt „Einfach erklärt“: Eine Massenlücke ist eine Lücke in der Liste der Massen und keine Lücke in der Rechnung. Was fehlt, ist ein Beweis für jeden noch so großen Raum.
+
+Prüfskripte: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (54/54), neu `2/python/Dok421_Skripte/pruef_421_satz_b.py` (21/21). Das neue Skript prüft die drei Schritte des Beweises an Zufallsfeldern, rechnet den Satz mit einer Raumrichtung in 60 Fällen ohne Näherung nach und zeigt an Beispielen, dass er ohne zwei seiner Voraussetzungen falsch wäre.
+
+### Dok. 422 — Quark und Proton (De 17, En 16 Seiten)
+
+Bei der Masse des Protons steht jetzt, was bewiesen ist (Mindestmasse 1,6 MeV aus Satz B) und was Setzung bleibt (die Regel mit 941,55 MeV). Beim Halbmesser steht dabei, dass 0,841 fm mit der gemessenen Masse gerechnet ist; mit der Masse aus der Regel sind es 0,838 fm, vier Messfehler unter dem gemessenen Wert [K]. Prüfskript: `2/python/Dok422_Skripte/pruef_422_quark_proton.py` (79/79).
+
+### Dok. 429 — Farbe als Phase (De 15, En 14 Seiten)
+
+Neuer Abschnitt 2 „Was von den Gluonen gesichert ist“. Eine Tabelle stellt Messung und Herkunft nebeneinander. Drei Farben, acht Gluonen und ihre Wirkung aufeinander folgen aus der Phasenregel [B], Spin 1 und Masse null daraus, dass jeder Ort seine Farbe für sich drehen darf [SETZUNG], [B]. Drei Farben und Spin 1 sind gemessen, die Masse null nur bis rund 1 MeV [Q]. Die Stärke folgt nicht. Dazu steht jetzt, woher die hohe Energie eines masselosen Gluons kommt (vom engen Raum, nicht vom Gluon) und in welchem Sinn sein Feld ein eigenes ist: Es ist kein eigener Stoff, hat aber eine eigene Regel und kann allein Energie forttragen. Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (72/72).
+
+### Dok. 432 — Der Teilchenzoo: die leeren Plätze (De 23, En 23 Seiten)
+
+Vier neue Absätze in Abschnitt 8.
+
+Die kleinste Länge: Die Quarks X mit den Ladungen 5/3 und −4/3 ließen die Hyperladungskraft unendlich werden, bei 2 TeV Masse schon bei rund 3·10⁷ GeV [K]. Ihre Plätze bleiben deshalb wohl leer [S]. Mit S und P vom Spin 1 ginge es, dann fehlt den X aber ein Partner ohne Farbe [B]. S und P selbst stören nicht.
+
+S mit der Ladung 2/3 als vierte Farbe: Es macht aus N ein u und aus E ein d, beide Male mit demselben Schritt. Nimmt man es zu den acht Farbschritten dazu, so sind es fünfzehn, und der eine neue ungeladene Schritt ist B−ℓ [B]. Als Gedanke ist das von Pati und Salam bekannt [E]. Es gäbe dem zweiten ungeladenen Kraftteilchen aus Satz 9 eine Herkunft [S]; das Z selbst ist damit nicht erklärt.
+
+Alle vier Kraftsorten zusammen: Behandelt das W beide Händigkeiten gleich, so bleiben L, K, S und P genau unter sich, mit 39 Schritten, und B und ℓ bleiben einzeln erhalten [B]. In der Natur wirkt das W nur auf eine Hälfte. Dann verlangt es mit dem S mit −1/3 einen Schritt mit der Ladung −4/3, den der Zoo nicht hat [B]; als Vermittler passt also nur das S mit 2/3 [S].
+
+Das Proton: P und das Gegenstück von S mit −1/3 haben dieselbe Ladung und zeigen dasselbe Drittel. Gingen sie ineinander über, so lebte das Proton bei 2 TeV nur rund 10⁻¹¹ Sekunden [K]. Die Ziffer ΣT̃+Q trennt sie, unter den 39 Schritten auch die Farbe [B]. An der Masse des Protons ändern sie weniger als ein Tausendstel MeV [E].
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_teilchenzoo.py` (134/134).
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 421: Warum die Massenlücke nicht mit dem Raum sinkt
+
+### Dok. 421 — Die Massenlücke der starken Kraft (De 21, En 20 Seiten)
+
+Neu ist Abschnitt 8 „Warum die Stufe stehen bleibt“. Beim Licht sinkt die kleinste Energie, wenn der Raum wächst, bei reinem Gluonfeld nicht. Eine Stufe, die nicht mit dem Raum sinkt, braucht eine eigene Länge [B]. Licht hat keine, das Gluonfeld hat eine, und der Grund dafür liegt in einem Winkel.
+
+Satz C [B]: Zwei Schritte auf n Zuständen, die sich in umgekehrter Reihenfolge nur um eine Phase unterscheiden, lassen dafür nur Vielfache von 360°/n zu. Mit einem Zustand, wie beim Licht, ist es null. Mit drei Farben ist es null oder ein Drittel Umlauf, dazwischen gibt es nichts. Beim Drittel entstehen acht Farbschritte, jeder vertauscht mit genau sechs anderen nicht, und das ergibt die Stärke C_A = 3, mit der Gluonen aufeinander wirken. Gemessen sind 2,89 ± 0,21 [Q].
+
+Dürfen außerdem alle Orte ihre Farbe für sich drehen [SETZUNG], so wächst die Kraft in vier Richtungen mit dem Abstand, solange sie schwach ist [E]. Nach dieser Rechnung wird sie in reinem Gluonfeld bei rund 0,7 fm stark [K]. Vier Richtungen sind der Grenzfall: Bei drei gerät das Feld von selbst in Unordnung, bei fünf bleibt es steif, und nur bei vier entscheidet der Winkel. Eine Rechnung mit Pfeilen auf einem Ring zeigt dasselbe im Kleinen: Drehen sie sich in einer Ebene, so halbiert sich die Stufe mit jeder Verdopplung; drehen sie sich im Raum, so bleibt sie ab rund 100 Plätzen stehen [K].
+
+Die Kette vom Winkel bis zur Lücke hat sechs Glieder. Nicht bewiesen sind das vierte (die Kraft wächst weiter, bis sie stark ist) und das fünfte (ein Kasten von knapp 2 fm ist fast leer). Für den Beweis der Lücke zählt nur das fünfte. Was außer dem Winkel gelten muss, steht dabei: keine masselosen Quarks, und nichts darf eine Farbe auszeichnen.
+
+Neu ist auch ein zweites Bild für reines Gluonfeld, ein Ring aus einem Strang: 2,4 GeV mit einer Welle, also zu schwer [K]; mit den eigenen Schwingungen des Rings sind in der Literatur 1,5 GeV gerechnet [Q]. Ein achter Weg ist geprüft und verworfen [X]: Dass der billigste Zustand ein Klumpen fester Größe ist, ist schon die Lücke mit anderen Worten.
+
+Prüfskripte: neu `2/python/Dok421_Skripte/pruef_421_grund.py` (28/28), dazu die Ringrechnung `2/python/Dok421_Skripte/pfeile_421.c` mit den Ergebnissen in `2/python/Dok421_Skripte/pfeile_421.txt`; unverändert `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (54/54) und `2/python/Dok421_Skripte/pruef_421_satz_b.py` (21/21).
+
+### Dok. 428 — Ein Zehntel genügt (De 24, En 24 Seiten)
+
+Neu ist Satz 9 in Anhang F [B]. Er sagt anschaulich, was die Bedingung verlangt. Man legt durch zwei gleiche Kästen an denselben zwei Zeitpunkten je einen Schnitt. An jedem Schnitt gehen beide Felder im eigenen Kasten weiter oder wechseln in den anderen. Ob sich beide Schnitte gleich oder verschieden entscheiden, steht im Verhältnis e^x zu 1. Beim Licht sind das in jedem Kasten rund 33 000 zu 1, beim Gluonfeld nach der Abschätzung aus Dok. 425 in einem Kasten von 0,93 fm nur noch 1,02 zu 1 [K]: Die Schnitte wissen dann fast nichts mehr voneinander. In dieser Form kommen die riesigen Zahlen aus Satz 6 nicht mehr vor. Die Ungleichung selbst bleibt offen [S]. Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (85/85).
+
+### Dok. 429 — Farbe als Phase (De 15, En 14 Seiten)
+
+Neuer Absatz „Warum gerade ein Drittel“ mit Verweis auf Satz C in Dok. 421. Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (72/72).
+
+Register: kein Eintrag.

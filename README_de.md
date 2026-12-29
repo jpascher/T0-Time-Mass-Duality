@@ -88,8 +88,12 @@ Die Wurzel eines Elektrons ist in der Innenwelt immer dasselbe der beiden Neutri
 Und wenn die Kraftteilchen unter sich bleiben sollen [SETZUNG], dann verlangen das W und die Drittelladungen der Quarks ein zweites
 ungeladenes Kraftteilchen [B]. Das ist ein Grund für das Z. Einen eigenen Platz hat die Zählung dafür nicht.
 
-Als unbekannt eingetragen sind Quarks mit den Ladungen 5/3 und −4/3 und mehrere Kraftteilchen [S]. Für das Higgs gibt es weder Platz noch
-Grund. Massen, die Größe der Kräfte und die Händigkeit kommen nicht heraus.
+Als unbekannt eingetragen sind Quarks mit den Ladungen 5/3 und −4/3 und mehrere Kraftteilchen [S]. Die Quarks vertragen sich schlecht mit
+der kleinsten Länge, denn mit ihren großen Ladungen würde eine der Kräfte unendlich, lange bevor man dort ankommt. Eines der Kraftteilchen
+macht aus Leptonen Quarks, als wären Leptonen eine vierte Farbe. Dabei entsteht genau ein neues ungeladenes Kraftteilchen [B], und das
+könnte der Grund sein, warum das zweite keinen Platz braucht [S].
+
+Für das Higgs gibt es weder Platz noch Grund. Massen, die Größe der Kräfte und die Händigkeit kommen nicht heraus.
 
 [PDF auf Deutsch](2/pdf/432_Teilchenzoo_De.pdf) ·
 [PDF auf Englisch](2/pdf/432_Teilchenzoo_En.pdf) ·
@@ -137,12 +141,23 @@ trägt es [X]. Dieser Teil des Verlaufs bleibt gesetzt.
 [PDF auf Englisch](2/pdf/430_Gemeinsame_Wirkung_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_De.tex) · [Python](2/python/Dok430_Skripte/)
 
-## Starke Kraft, Higgs-Feld und Messung (Dok. 421–429) · 28. Dezember 2026
+## Starke Kraft, Higgs-Feld und Messung (Dok. 421–429) · 29. Dezember 2026
 
 Reines Gluonfeld ist schwer, obwohl Gluonen keine Masse haben. Wie schwer, folgt aus ξ und der Tau-Masse: 1,70 ± 0,05 GeV, nahe an
 den Gitterrechnungen (Dok. 421). Ob diese Massenlücke in jedem größeren Raum bestehen bleibt, entscheidet ein einziger Kasten
 (Dok. 425). Wiegen darin alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums, so bleibt sie (Dok. 428). Für eine starke
 Kraft ist diese Bedingung bewiesen, für die schwache Kraft an der kleinsten Länge noch nicht.
+
+Warum bleibt die Lücke stehen, während beim Licht die kleinste Energie mit dem Raum sinkt? Der Grund liegt in einem Winkel. Zwei
+Farbschritte ergeben in umgekehrter Reihenfolge etwas anderes, der Unterschied ist ein Drittel Umlauf. Bei drei Farben ist nur das möglich
+oder gar kein Unterschied, wie beim Licht [B]. Wegen dieses Winkels wirken Gluonen aufeinander, in vier Richtungen wächst dadurch die
+Kraft mit dem Abstand [E], und das Gluonfeld bekommt eine eigene Länge von rund 0,7 fm [K]. Licht hat keine. Nicht bewiesen ist das Stück
+zwischen schwacher und starker Kraft (Dok. 421).
+
+Mit Quarks ist es leichter. Ein Quark bringt eine eigene Masse mit, und kein Gluonfeld kann sie ihm nehmen. Darum hat das Proton in jedem
+noch so großen Raum eine kleinste Masse, und ebenso alles, was von einer Sorte mehr Quarks als Gegenstücke hat oder umgekehrt [B]. Beim
+Proton sind das 1,6 MeV. Gemessen sind 938, und der große Rest kommt aus dem Gluonfeld. Offen bleibt nur noch, was von jeder Sorte gleich
+viele Quarks und Gegenstücke hat, vor allem reines Gluonfeld (Dok. 421).
 
 Ein Quark ist ein Drittel eines Umlaufs, und erst drei zusammen schließen sich zum Proton (Dok. 422). Allein aus den Massen von
 Elektron, Myon und Tau kommen strange, bottom, das Top und das Proton auf weniger als ein Prozent heraus, charm auf sieben. Das ist
@@ -159,10 +174,13 @@ oft vor, so hat jeder Ausgang die Häufigkeit |ψ|², und nur dann. Zwei verschr
 eine Tafel der Anteile (Dok. 426). Durch welchen Vorgang die Lagen gleichmäßig verteilt werden, ist offen; Zufall braucht er nicht, und das Gerät muss dabei nicht stillstehen.
 
 Farbe ist keine neue Größe neben Energie und Phase, sondern eine Regel: Zwei Verschiebungen derselben Phase vertauschen nur bis auf
-ein Drittel Umlauf, und daraus folgt die Algebra der acht Gluonen (Dok. 429). Drei Stränge, die reihum ineinander übergehen, liegen in
-ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen. Als Winkel der Leptonmassen kann 2/9 erst nach dem
-Ausrollen erscheinen, wenn die Zeit eine Richtung hat; eingerollt heben sich vorwärts und rückwärts auf. Gesetzt bleibt, dass ein
-Schritt zwischen den Generationen mit einem Schritt in der Zeit geht und gerade ein Bogenmaß dauert.
+ein Drittel Umlauf, und daraus folgt die Algebra der acht Gluonen (Dok. 429). Darf jeder Ort seine Farbe für sich drehen [SETZUNG], so
+folgen auch ihr Spin und dass sie keine Masse haben [B]. Eine Tabelle stellt daneben, was davon gemessen ist.
+
+Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie um genau (2/9)·hc/L über drei einzeln geschlossenen. Als
+Winkel der Leptonmassen kann 2/9 erst nach dem Ausrollen erscheinen, wenn die Zeit eine Richtung hat; eingerollt heben sich vorwärts und
+rückwärts auf. Gesetzt bleibt, dass ein Schritt zwischen den Generationen mit einem Schritt in der Zeit geht und gerade ein Bogenmaß
+dauert.
 
 Als Bild: Ein Quark ist wie ein verdrehtes Seil, das sich allein nicht schließen kann. Es schließt sich zu dritt, und zusammen sind die
 drei ein einziges langes Seil. Ohne Formeln steht das am Anfang von Dok. 429 unter „Einfach erklärt“ und in „Jenseits der Matrix“ in den
@@ -425,7 +443,7 @@ was Eingabe ist, was folgt, ist immer klar deklariert.
 | Alle drei Neutrinos im einzigen Orbit auf den neun Fixpunkten; vier Orbits für vier Teilchensorten [B], Zuordnung gesetzt | [Dok. 423](2/pdf/423_Neutrino_Orbit_De.pdf) |
 | Warum das Higgs-Feld im Vakuum nicht null ist: Die Masse eines Quarks oder geladenen Leptons verbindet linke Paare mit einzelnen rechten Zuständen, dafür muss das Vakuum eine Richtung auszeichnen; Licht bleibt masselos [B], Bau der Moden gesetzt | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) |
 | Das Higgs-Feld auf dem eingerollten Träger: Es darf überall in dieselbe Richtung zeigen [B], denn die Dreiheit führt Orte nur ineinander über, ein gedrehter Ort ist ein anderer Ort [SETZUNG]. Dass die schwache Kraft nur links wirkt, ist gesetzt, und seine Größe v/E_P = ξ⁴/(5π) trifft auf 0,23 %, ohne dass der Vorgang dahinter bekannt ist | [Dok. 424](2/pdf/424_Vakuum_Richtung_De.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) |
-| Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], in dem alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums wiegen dürfen [B]; für eine starke Kraft ist sie bewiesen [B], für die schwache Kraft an der kleinsten Länge noch offen [S] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) / [428](2/pdf/428_Ein_Zehntel_De.pdf) |
+| Massenlücke der starken Kraft: Größe aus ξ und m_τ [K]; Grund: Farbschritte vertauschen nur bis auf ein Drittel Umlauf [B], dadurch wächst die Kraft in vier Richtungen mit dem Abstand [E], und das Gluonfeld bekommt eine eigene Länge [K]; für den Beweis und für das Flächengesetz genügt eine Ungleichung in einem einzigen Kasten von knapp 2 fm [B], in dem alle übrigen Zustände zusammen höchstens ein Zehntel des Vakuums wiegen dürfen [B]; für eine starke Kraft ist sie bewiesen [B], für die schwache Kraft an der kleinsten Länge noch offen [S]; für das Proton und alles, was von einer Sorte mehr Quarks als Gegenstücke hat, ist eine kleinste Masse in jedem Raum bewiesen [B] | [Dok. 421](2/pdf/421_Massenluecke_De.pdf) / [425](2/pdf/425_Ein_Kasten_De.pdf) / [428](2/pdf/428_Ein_Zehntel_De.pdf) |
 | Woher die Häufigkeit \|ψ\|² kommt: Das Messgerät liefert sie genau dann, wenn jede seiner inneren Lagen gleich oft vorkommt [B]. Verschränkte Teilchen haben jedes ihr eigenes Gerät und teilen eine Tafel der Anteile; gleichmäßig verteilte, unabhängige Lagen sind gleichwertig damit, dass nichts übertragen wird [B], eine der beiden Aussagen ist gesetzt | [Dok. 230](2/pdf/230_Hilbertraum_Uebersetzung_De.pdf) / [426](2/pdf/426_Zwei_Geraete_De.pdf) |
 | SI-Brücke: alle Konstanten aus ξ | [Dok. 013](2/pdf/013_T0_SI_De.pdf) |
 | E = mc² = E = m: Einheiten-Identität | [Dok. 077](2/pdf/077_E-mc2_De.pdf) |

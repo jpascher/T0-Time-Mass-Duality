@@ -86,8 +86,12 @@ In the inner world the root of an electron is always the same one of the two neu
 if the force particles are to form a closed set [SETZUNG], the W and the third-charges of the quarks call for a second uncharged force
 particle [B]. That is a reason for the Z. The counting has no place of its own for it.
 
-Quarks with the charges 5/3 and −4/3 and several force particles are entered as unknown [S]. For the Higgs there is neither a place nor a
-reason. Masses, the size of the forces and handedness do not come out.
+Quarks with the charges 5/3 and −4/3 and several force particles are entered as unknown [S]. The quarks do not go well with the smallest
+length, because with their large charges one of the forces would become infinite long before one gets there. One of the force particles
+turns leptons into quarks, as if leptons were a fourth colour. Exactly one new uncharged force particle arises in this way [B], and that
+could be the reason why the second one needs no place [S].
+
+For the Higgs there is neither a place nor a reason. Masses, the size of the forces and handedness do not come out.
 
 [English PDF](2/pdf/432_Teilchenzoo_En.pdf) ·
 [German PDF](2/pdf/432_Teilchenzoo_De.pdf) ·
@@ -134,12 +138,23 @@ carrier. Curvature, windings, the defect 1/75 and further candidates from the cl
 [German PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_En.tex) · [Python](2/python/Dok430_Skripte/)
 
-## Strong force, Higgs field and measurement (Docs. 421–429) · 28 December 2026
+## Strong force, Higgs field and measurement (Docs. 421–429) · 29 December 2026
 
 Pure gluon field is heavy, although gluons have no mass. How heavy follows from ξ and the tau mass: 1.70 ± 0.05 GeV, close to the
 lattice calculations (Doc. 421). Whether this mass gap remains in every larger space is decided by a single box (Doc. 425). If all
 other states in it together weigh at most one tenth of the vacuum, the gap remains (Doc. 428). For a strong force this condition is
 proved, for the weak force at the smallest length not yet.
+
+Why does the gap stay where it is, while for light the smallest energy falls as the space grows? The reason lies in an angle. Two colour
+steps give something different in the reverse order; the difference is a third of a circuit. With three colours only this is possible, or no
+difference at all, as for light [B]. Because of this angle gluons act on one another, in four directions this makes the force grow with
+distance [E], and the gluon field acquires a length of its own of about 0.7 fm [K]. Light has none. The stretch between weak and strong
+force is not proven (Doc. 421).
+
+With quarks it is easier. A quark brings a mass of its own, and no gluon field can take it away. The proton therefore has a smallest mass in
+every space, however large, and so does everything that has more quarks than counterparts of one flavour or the other way round [B]. For
+the proton this is 1.6 MeV. Measured are 938, and the large remainder comes from the gluon field. What remains open is only what has
+equally many quarks and counterparts of every flavour, above all pure gluon field (Doc. 421).
 
 A quark is a third of a circuit, and only three together close to form the proton (Doc. 422). From the masses of electron, muon and
 tau alone, strange, bottom, the top and the proton come out to within less than one per cent, charm to within seven. This is an
@@ -156,10 +171,12 @@ position occurs equally often, every outcome has the frequency |ψ|², and only 
 their own and share a table of shares (Doc. 426). Which process distributes the positions evenly remains open; it does not need chance, and the device need not stand still.
 
 Colour is not a new quantity beside energy and phase but a rule: two shifts of the same phase commute only up to a third of a circuit,
-and the algebra of the eight gluons follows from this (Doc. 429). Three strands that pass into one another in turn have a ground energy
-exactly (2/9)·hc/L above that of three strands closed singly. As the angle of the lepton masses, 2/9 can appear only after the
-unrolling, when time has a direction; rolled up, forward and backward cancel. It remains posited that a step between the generations
-goes with a step in time and takes just one radian.
+and the algebra of the eight gluons follows from this (Doc. 429). If every place may rotate its colour on its own [SETZUNG], their spin
+and the fact that they have no mass follow as well [B]. A table sets beside this what has been measured.
+
+Three strands that pass into one another in turn have a ground energy exactly (2/9)·hc/L above that of three strands closed singly. As
+the angle of the lepton masses, 2/9 can appear only after the unrolling, when time has a direction; rolled up, forward and backward
+cancel. It remains posited that a step between the generations goes with a step in time and takes just one radian.
 
 As a picture: a quark is like a twisted rope that cannot close on its own. It closes in threes, and together the three are one long
 rope. Doc. 429 tells this without formulas at the beginning, under "In Simple Terms", and "Beyond the Matrix" does so in the chapters on
@@ -417,7 +434,7 @@ what is input, what follows, is always clearly declared.
 | All three neutrinos in the only orbit on the nine fixed points; four orbits for four kinds of particle [B], assignment set | [Doc. 423](2/pdf/423_Neutrino_Orbit_En.pdf) |
 | Why the Higgs field is not zero in the vacuum: the mass of a quark or charged lepton connects left-handed pairs with single right-handed states, so the vacuum must distinguish a direction; light stays massless [B], structure of the modes set | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) |
 | The Higgs field on the rolled-up carrier: it may point in the same direction everywhere [B], because the triad only carries places into one another: a rotated place is another place [SETZUNG]. That the weak force acts only on the left is posited, and the size v/E_P = ξ⁴/(5π) agrees to 0.23 %, although the process behind it is not known | [Doc. 424](2/pdf/424_Vakuum_Richtung_En.pdf) / [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) |
-| Mass gap of the strong force: size from ξ and m_τ [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], in which all other states together may weigh at most one tenth of the vacuum [B]; for a strong force it is proved [B], for the weak force at the smallest length it is still open [S] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) / [428](2/pdf/428_Ein_Zehntel_En.pdf) |
+| Mass gap of the strong force: size from ξ and m_τ [K]; reason: colour steps commute only up to a third of a circuit [B], in four directions this makes the force grow with distance [E], and the gluon field acquires a length of its own [K]; for the proof and for the area law one inequality in a single box of just under 2 fm is enough [B], in which all other states together may weigh at most one tenth of the vacuum [B]; for a strong force it is proved [B], for the weak force at the smallest length it is still open [S]; for the proton and everything that has more quarks than counterparts of one flavour, a smallest mass is proved in every space [B] | [Doc. 421](2/pdf/421_Massenluecke_En.pdf) / [425](2/pdf/425_Ein_Kasten_En.pdf) / [428](2/pdf/428_Ein_Zehntel_En.pdf) |
 | Where the frequency \|ψ\|² comes from: the measuring device yields it exactly when each of its inner positions occurs equally often [B]. Entangled particles each have a device of their own and share a table of shares; evenly distributed, independent positions are equivalent to nothing being transmitted [B], one of the two statements is set | [Doc. 230](2/pdf/230_Hilbertraum_Uebersetzung_En.pdf) / [426](2/pdf/426_Zwei_Geraete_En.pdf) |
 | SI bridge: all constants from ξ | [Dok. 013](2/pdf/013_T0_SI_En.pdf) |
 | E = mc² = E = m: unit identity | [Dok. 077](2/pdf/077_E-mc2_En.pdf) |

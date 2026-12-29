@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Abbildung zu Dok. 421 (De/En): kleinste Energie in einem geschlossenen Raum mit dem Halbmesser R, fuer Licht und fuer reines Gluonfeld.
+"""Abbildungen zu Dok. 421 (De/En).
+421_luecke: kleinste Energie in einem geschlossenen Raum mit dem Halbmesser R, fuer Licht und fuer reines Gluonfeld.
 Licht: hbar c/R. Gluonen: Wurzel aus (1,4 hbar c/R)^2 + m^2 mit der Luecke m = 1,70 GeV aus pruef_421_massenluecke.py; der Uebergang ist schematisch.
 Eigener Torus des Gluonsystems: Halbmesser hbar/(m c) = 0,12 fm (Dok. 182). Durchgezogen bis zu einem Umfang von 2 fm, so weit reichen die
 Gitterrechnungen; gestrichelt ist, was erwartet, aber nicht bewiesen ist.
+421_pfeile: erste Stufe eines Rings aus Pfeilen gegen die Zahl der Plaetze, Werte aus pfeile_421.txt (gerechnet mit pfeile_421.c).
 Aufruf: python3 abb_421.py [Zielordner] [Endung]. numpy, matplotlib."""
 import os, sys
 import numpy as np
@@ -31,7 +33,25 @@ def luecke(l):
     ax.plot([RG],[g(RG)],"o",ms=4.5,color=OR); ax.plot([RS],[unten],"o",ms=4.5,color=BL)
     ax.text(RG*8,1e-7,t["et"],color=OR,ha="left",va="top",linespacing=1.15); ax.text(RS*8,unten,t["ra"],color=BL,ha="left",va="center",linespacing=1.15)
     return fig
+TP={"De":dict(x="Zahl der Plätze im Ring",y="Höhe der ersten Stufe",a="halbiert sich mit\njeder Verdopplung",b="bleibt stehen",fa="Pfeile in der Ebene:\nDrehungen vertauschen,\nwie beim Licht",
+              fb="Pfeile im Raum:\nDrehungen vertauschen nicht,\nwie bei den Farben"),
+    "En":dict(x="number of sites in the ring",y="height of the first step",a="halves with\nevery doubling",b="stays where it is",fa="arrows in a plane:\nrotations commute,\nas for light",
+              fb="arrows in space:\nrotations do not commute,\nas for the colours")}
+def pfeile(l):
+    t=TP[l]; W={2:[],3:[]}
+    for z in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pfeile_421.txt"),encoding="utf-8"):
+        if z[0]!="#" and z.strip(): a=z.split(); W[int(a[0])].append((float(a[2]),float(a[4])))
+    fig,ax=plt.subplots(figsize=(6.3,2.7),layout="constrained")
+    a,b=(np.array([w for w in sorted(W[n]) if w[0]>=4]) for n in (2,3))
+    ax.plot(a[:,0],a[:,1],color=BL,lw=1.6,marker="o",ms=4.5); ax.plot(b[:,0],b[:,1],color=OR,lw=1.6,marker="o",ms=4.5)
+    x=[4,8,16,32,64,128,256,512]; x=[v for v in x if v<=max(a[-1,0],b[-1,0])]
+    ax.set(xscale="log",yscale="log",xlim=(3.4,1900),ylim=(6e-4,.4),xlabel=t["x"],ylabel=t["y"],xticks=x,yticks=[.001,.01,.1]); ax.set_xticklabels([str(v) for v in x]); ax.set_yticklabels(["0,001","0,01","0,1"] if l=="De" else ["0.001","0.01","0.1"]); ax.minorticks_off()
+    for k,c,h,f in ((b,OR,t["b"],t["fb"]),(a,BL,t["a"],t["fa"])):
+        ax.annotate(h,k[-1],xytext=(10,0),textcoords="offset points",color=c,ha="left",va="center",fontsize=8,linespacing=1.15)
+    ax.text(40,.3,t["fb"],color=OR,ha="left",va="top",linespacing=1.2); ax.text(4,.0068,t["fa"],color=BL,ha="left",va="top",linespacing=1.2)
+    return fig
 if __name__=="__main__":
     ziel=sys.argv[1] if len(sys.argv)>1 else "."; end=sys.argv[2] if len(sys.argv)>2 else "pdf"
     with plt.rc_context(STIL):
-        for l in T: f=luecke(l); f.savefig(os.path.join(ziel,f"421_luecke_{l}.{end}"),dpi=300); plt.close(f)
+        for l in T:
+            for n,b in (("luecke",luecke),("pfeile",pfeile)): f=b(l); f.savefig(os.path.join(ziel,f"421_{n}_{l}.{end}"),dpi=300); plt.close(f)

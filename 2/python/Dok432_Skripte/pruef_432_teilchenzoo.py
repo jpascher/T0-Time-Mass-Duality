@@ -5,13 +5,14 @@ Teil 3  Frei und gebunden, drei Kopien                                     Teil 
 Teil 5  Ganz zaehlen: die Aussensumme und die kleinsten ganzen Zahlen      Teil 6  Knoten, Wellen und Wurzeln
 Teil 7  Vergleich mit den bekannten Teilchen                               Teil 8  Gegenproben
 Teil 9  Was den Dreier schuetzt, die strengere Regel und was den Tausch von T und m bricht
+Teil 10 Die leeren Plaetze: S als vierte Farbe, Lauf der Kraefte bis zur kleinsten Laenge, S und P und das Proton (hier mit gemessenen Staerken)
 Aufruf: python3 pruef_432_teilchenzoo.py  (nur Standardbibliothek, unter einer Minute)"""
 import sys, time
 from collections import Counter, defaultdict
 from fractions import Fraction as Fr
 from functools import reduce
 from itertools import combinations, combinations_with_replacement as cwr, product
-from math import comb, cos, fsum, pi, sin
+from math import comb, cos, exp, fsum, log, pi, sin
 T0 = time.time(); ok = n_ = 0
 def p(name, b, info=""):
     global ok, n_; n_ += 1; ok += bool(b)
@@ -614,5 +615,88 @@ p("der Tausch vertraegt sich mit Takt, Weiterruecken und Umkehren der Vorzeichen
 p("Satz 10 (b): kehrt der Tausch auch die Phasen um, so wird aus der Welle r mit theta die Welle -r mit -theta, die drei Massen bleiben dieselben", all(welle(5, (Fr(u), Fr(v)), r_) == welle(5, (Fr(u - v), Fr(-v)), -r_ % 3) for u in range(-3, 4) for v in range(-3, 4) for r_ in range(3)))
 ms = lambda th, n: fsum((1 + 2**.5 * cos(th + 2 * pi * k / 3))**(2 * n) for k in range(3)); gi = [i * pi / 1800 for i in range(601)]
 p("Summe der Massen haengt nicht von theta ab; Summe der Quadrate und der dritten Potenzen haben ihre tiefste Lage bei 3 theta = pi, nicht bei 2/3", max(ms(x, 1) for x in gi) - min(ms(x, 1) for x in gi) < 1e-12 and all(min(gi, key=lambda x: ms(x, n)) == gi[-1] for n in (2, 3)))
+
+print("== Teil 10: die leeren Plaetze")
+N_, E_, U_, D_, S1, S2, P_ = (0, 0), (1, -1), (0, 1), (1, 0), (0, 1), (1, 0), (1, 1); ab = lambda x, y: (x[0] - y[0], x[1] - y[1])
+p("S mit 2/3 macht aus N ein u und aus E ein d, derselbe Schritt (0,1); S mit -1/3 macht aus N ein d und aus dem Gegenstueck von E ein u", ab(U_, N_) == ab(D_, E_) == S1 and Q(S1) == Fr(2, 3) and ab(D_, N_) == ab(U_, mn(E_)) == S2 and Q(S2) == Fr(-1, 3))
+def huelle(erz):                                                 # alle Schritte, die durch Vertauschen dazukommen; Matrizen als {(i, j): Zahl}
+    mal = lambda x, y: {k: v for k, v in ((k, sum(x.get((k[0], m), 0) * y.get((m, k[1]), 0) for m in {b for a, b in x if a == k[0]})) for k in {(a, d) for a, b in x for c, d in y if b == c}) if v}
+    minus = lambda x, y: {k: v for k, v in ((k, x.get(k, 0) - y.get(k, 0)) for k in set(x) | set(y)) if v}
+    stufe, basis = {}, []
+    def dazu(x):
+        y = {k: Fr(v) for k, v in x.items()}
+        while y:
+            k = min(y)
+            if k not in stufe: stufe[k] = {i: v / y[k] for i, v in y.items()}; basis.append(x); return True
+            f_ = y[k]; y = {i: v for i, v in ((i, y.get(i, 0) - f_ * stufe[k].get(i, 0)) for i in set(y) | set(stufe[k])) if v}
+        return False
+    for x in erz: dazu(x)
+    i = 0
+    while i < len(basis):
+        for j in range(i): dazu(minus(mal(basis[i], basis[j]), mal(basis[j], basis[i])))
+        i += 1
+    return basis, dazu, mal, minus
+reihe = lambda n, *paare: {(n * o + i, n * o + j): v for o in (0, 1) for i, j, v in paare}      # obere Reihe u u u N (und Gegenstueck von E), untere d d d E (und N')
+farbe = lambda n: [reihe(n, (i, j, 1)) for i in range(3) for j in range(3) if i != j] + [reihe(n, (0, 0, 1), (1, 1, -1)), reihe(n, (1, 1, 1), (2, 2, -1))]
+schr = lambda n, q: [reihe(n, x) for c in range(3) for x in ((c, q, 1), (q, c, 1))]
+bl = reihe(4, (0, 0, 1), (1, 1, 1), (2, 2, 1), (3, 3, -3)); g8, g15 = huelle(farbe(4)), huelle(farbe(4) + schr(4, 3)); neu8, neu15 = g8[1](bl), g15[1](bl)
+wp = {(i, 4 + i): 1 for i in range(4)}
+p("acht Farbschritte und S mit 2/3 geben zusammen 15 Schritte; der neue ist 3(B-l), und alle vertragen sich mit dem W", len(g15[0]) == 15 and neu8 and not neu15 and not any(g15[3](g15[2](x, wp), g15[2](wp, x)) for x in g15[0]))
+kopien = lambda paare, ks: {(3 * i + k, 3 * j + k): v for i, j, v in paare for k in ks}; hin = lambda x: {(j, i): v for (i, j), v in x.items()}
+f3 = [kopien([(i, j, 1)], (0, 1, 2)) for i in range(3) for j in range(3) if i != j]; s1_ = [kopien([(c, 3, 1)], (0, 1, 2)) for c in range(3)]; s3_ = [kopien([(c, 3, 1)], (k,)) for c in range(3) for k in range(3)]
+p("ein S, das alle drei Kopien gleich behandelt: 15 Schritte; drei S, eines je Kopie: 45", (len(huelle(f3 + s1_ + [hin(x) for x in s1_])[0]), len(huelle(f3 + s3_ + [hin(x) for x in s3_])[0])) == (15, 45))
+# alle vier Kraftsorten: acht Dinge u u u N d d d E (0 bis 7) und ihre Gegenstuecke (8 bis 15); auf den Gegenstuecken wirkt ein Schritt umgekehrt
+dinge = [U_] * 3 + [N_] + [D_] * 3 + [E_]; zab = dinge + [mn(v) for v in dinge]; zb = [Fr(1, 3)] * 3 + [0] + [Fr(1, 3)] * 3 + [0]; zb += [-x for x in zb]; zl = [0, 0, 0, 1] * 2 + [0, 0, 0, -1] * 2
+def tz(*paare):                                                  # Ding -> Ding
+    x = {}
+    for i, j, v in paare: x[i, j] = v; x[j + 8, i + 8] = -v
+    return x
+def zu(*paare):                                                  # Gegenstueck -> Ding
+    x = {}
+    for i, j, v in paare: x[i, j + 8] = v; x[j, i + 8] = -v
+    return x
+wq = [tz(*[(i, i + 4, 1) for i in range(4)])]; wq.append(hin(wq[0])); fq = [tz((i, j, 1), (i + 4, j + 4, 1)) for i in range(3) for j in range(3) if i != j]
+sq1 = [tz((c, 3, 1), (c + 4, 7, 1)) for c in range(3)]; sq2 = [zu((c, 7, 1), (c + 4, 3, -1)) for c in range(3)]; sq = [y for x in sq1 + sq2 for y in (x, hin(x))]
+h36, h39 = huelle(fq + sq), huelle(fq + sq + wq); weite = lambda x: {ab(zab[i], zab[j]) for i, j in x}; feld_ = {(0, 0), (1, -1), (-1, 1), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)}
+anz = {}
+for x in h39[0]: anz[max(weite(x))] = anz.get(max(weite(x)), 0) + 1
+p("Farbe, W und beide S, wenn das W beide Haendigkeiten gleich behandelt: 39 Schritte, alle mit Zahlen a, b von L, K, S oder P", len(h36[0]) == 36 and len(h39[0]) == 39 and all(len(weite(x)) == 1 and weite(x) <= feld_ for x in h39[0]), anz)
+p("dabei 8+1+1+1 neutrale, zweimal zwei mit (1,-1), je 6 von beiden S, 12 von P", anz == {(0, 0): 11, (1, -1): 2, (-1, 1): 2, (1, 0): 3, (-1, 0): 3, (0, 1): 3, (0, -1): 3, (1, 1): 6, (-1, -1): 6})
+dia = lambda z: {(i, i): z[i] for i in range(16) if z[i]}
+p("jeder dieser Schritte aendert B und l um einen festen Betrag, und B und l sind selbst zwei der neutralen", all(len({(zb[i] - zb[j], zl[i] - zl[j]) for i, j in x}) == 1 for x in h39[0]) and not h39[1](dia(zb)) and not h39[1](dia(zl)))
+pp = [x for x in h36[0] if weite(x) == {(1, 1)}]
+p("die P-Schritte sind in den Farben symmetrisch: P traegt zwei Farben zugleich, S nur eine", len(pp) == 6 and all(x.get((c, 12 + k), 0) == x.get((k, 12 + c), 0) for x in pp for c in range(3) for k in range(3)))
+minus_, mal_ = h36[3], h36[2]; halb = {(4 + i, i): 1 for i in range(4)}; geht = {(0, 15): 1}
+k_ = minus_(mal_(halb, geht), mal_(geht, halb)); ganz = minus_(mal_(wq[1], sq2[0]), mal_(sq2[0], wq[1]))
+p("wirkt das W nur auf eine Haelfte, so verlangt es mit dem S mit -1/3 einen Schritt (2,-1) mit der Ladung -4/3; wirkt es auf beide, hebt sich das auf", weite(k_) == {(2, -1)} and Q((2, -1)) == Fr(-4, 3) and not ganz and (2, -1) not in feld_)
+p("mit S mit 2/3 als Vermittler braucht jedes X einen farblosen Partner; der von -4/3 haette die Ladung -2, und (2,-2) gibt es im Zoo nicht", Q(ab((2, -1), S1)) == -2 and ab((2, -1), S1) == (2, -2) and Q(ab((-1, 2), S1)) == 1)
+gut_ = lambda su, sd: all((-sd * r_) % 3 == (su * r_) % 3 for r_ in range(3))      # E(r) -> d(sd r) -> u(-sd r) gegen E(r) -> N(r) -> u(su r)
+p("S muss die Kopie so mitnehmen wie das W: N(r) -> u(r) und E(r) -> d(-r) oder beides umgekehrt", [(a, c) for a in (1, -1) for c in (1, -1) if gut_(a, c)] == [(1, -1), (-1, 1)])
+stark = lambda nf, ns: 11 - Fr(2, 3) * nf - Fr(1, 6) * ns; qx, qs, qp = (Fr(5, 3), Fr(-4, 3)), (Fr(2, 3), Fr(-1, 3)), (Fr(1, 3),); y2 = lambda qs_: 9 * sum(q * q for q in qs_)
+p("starke Kraft: 7 mit den bekannten Quarks, 3 mit den X, 3/2 mit allen; Hyperladung: 164/3 von den X, 2 von S und P ohne Spin, -42 mit Spin 1", (stark(6, 0), stark(12, 0), stark(12, 9)) == (7, 3, Fr(3, 2)) and (Fr(4, 3) * y2(qx), Fr(1, 3) * (y2(qs) + y2(qp)), -7 * (y2(qs) + y2(qp))) == (Fr(164, 3), 2, -42))
+EP, UV = 1.220890e19, 1.220890e19 * 7500; ay = lambda m: (1 - .23122) * 127.930 - 41 / 6 / (2 * pi) * log(m / 91.188)     # 1/alpha_Y mit den bekannten Teilchen, m in GeV
+pol = 2e3 * exp(2 * pi * ay(2e3) / (41 / 6 + 164 / 3)); mx = UV * exp(-2 * pi * ay(UV) / (164 / 3))
+lo, hi = log(2e3), log(UV)
+for _ in range(100):
+    mi = (lo + hi) / 2; w_ = ay(UV) + 42 / (2 * pi) * log(UV / 2e3) - 164 / 3 / (2 * pi) * (log(UV) - mi); lo, hi = (lo, mi) if w_ > 0 else (mi, hi)
+mp_ = EP * exp(-2 * pi * ay(EP) / (164 / 3))
+def zwei(m_, ziel):                                              # zwei Schleifen, ohne Yukawa; 1/alpha von Hyperladung, schwacher und starker Kraft; X ab m_
+    y_ = [(1 - .23122) * 127.930, .23122 * 127.930, 1 / .1180]; t_, h_ = log(91.188), .002; x4 = 3 * Fr(625 + 256, 81); x2 = 3 * Fr(41, 9)
+    B1_, B2_ = [41 / 6, -19 / 6, -7.], [[199 / 18, 9 / 2, 44 / 3], [3 / 2, 35 / 6, 12.], [11 / 6, 9 / 2, -26.]]
+    while t_ < log(ziel):
+        an = t_ > log(m_); b1 = [B1_[0] + an * 164 / 3, B1_[1], B1_[2] + an * 4]; b2 = [z[:] for z in B2_]
+        if an: b2[0][0] += float(12 * x4); b2[0][2] += float(16 * x2); b2[2][0] += float(2 * x2); b2[2][2] += 76
+        y_ = [y_[i] - h_ / (2 * pi) * (b1[i] + sum(b2[i][j] / y_[j] for j in range(3)) / (4 * pi)) for i in range(3)]; t_ += h_
+        if y_[0] < .3: return exp(t_)
+    return None
+pol2 = zwei(2e3, 1e30); lo2, hi2 = log(1e18), log(UV)
+for _ in range(12): mi = (lo2 + hi2) / 2; lo2, hi2 = (mi, hi2) if zwei(exp(mi), UV) else (lo2, mi)
+p("bis zur Planckmasse endlich erst ab 2e16 GeV; zwei Schleifen aendern die Zahlen um weniger als das Doppelte", f"{mp_:.0e}" == "2e+16" and .5 < pol2 / pol < 1 and 1 < exp(hi2) / mx < 2, f"{mp_:.1e} GeV; {pol2:.1e} GeV statt {pol:.1e}; {exp(hi2) / EP:.0f} statt {mx / EP:.0f} Planckmassen")
+p("X bei 2 TeV: Hyperladungskraft unendlich bei 3e7 GeV; bis zur kleinsten Laenge endlich erst ab 39 Planckmassen; mit S und P vom Spin 1 bei 2 TeV ab rund 400 TeV", f"{pol:.0e}" == "3e+07" and round(mx / EP) == 39 and round(exp(hi) / 1e5) == 4, f"{pol:.2e} GeV, {mx:.2e} GeV, {exp(hi):.2e} GeV")
+p("S und P ohne X stoeren nicht: 1/alpha_Y bleibt bis zur kleinsten Laenge positiv", ay(UV) - 2 / (2 * pi) * log(UV / 2e3) > 30)
+dig = lambda v: v[0] + Q(v)
+p("P und das Gegenstueck von S mit -1/3: gleiche Ladung, gleiches Drittel, aber Ziffer plus Ladung 4/3 gegen -2/3", Q(P_) == Q(mn(S2)) == Fr(1, 3) and (sum(P_) - sum(mn(S2))) % 3 == 0 and (dig(P_), dig(mn(S2))) == (Fr(4, 3), Fr(-2, 3)) and (dig(P_) - dig(mn(S2))) % 3 == 2)
+tau = 2e3**4 / .938272**5 * 6.582120e-25
+p("mischten sie sich, so lebte das Proton bei 2 TeV rund 1e-11 s; gemessen ist mehr als 2,4e34 Jahre, der Schutz muesste auf 1e-27 genau sein", f"{tau:.0e}" == "1e-11" and 1e-27 < (tau / (2.4e34 * 3.156e7))**.5 < 1e-26 and 15 * (.3 / 2e3)**2 * 938 < 1e-3, f"{tau:.1e} s, {(tau / (2.4e34 * 3.156e7))**.5:.0e}")
 
 print(f"\n{ok}/{n_} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok < n_)

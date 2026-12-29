@@ -204,4 +204,18 @@ p("alpha_s = 1/2 zwischen 0,8 und 1,0 GeV, je nach Naeherung",round(min(mu),1)==
 ws=[math.sqrt(8*PI/3/f)*m for m in (mu[0],mu[3]) for f in (PI,4*PI**2,1)]
 p("Wurzel(sigma) mit dem Querschnitt des eigenen Torus 0,46 GeV; andere Querschnitte 0,4 bis 2,9 GeV",round(ws[4],2)==.46 and round(min(ws),1)==.4 and round(max(ws),1)==2.9,", ".join(f"{q:.2f}" for q in ws))
 p("6/g^2 bei m_tau = 1,481",round(6/(4*PI*as_),3)==1.481)
+print("== Teil 8: was von den Gluonen gesichert ist")
+G=[]                                                                # acht hermitesche Erzeuger aus den Produkten X^m Z^n, Spur 1/2
+for q in E8:
+    for g in (W(q)+W(q).conj().T,1j*(W(q)-W(q).conj().T)):
+        if np.linalg.norm(g)>1e-9 and (not G or np.linalg.matrix_rank(np.array([x.ravel() for x in G]+[g.ravel()]),tol=1e-9)>len(G)): G.append(g/math.sqrt(2*np.trace(g@g).real))
+CF=sum(g@g for g in G); f3=np.array([[[-2j*np.trace((a@b-b@a)@c) for c in G] for b in G] for a in G]); CA=np.einsum("acd,bcd->ab",f3,f3)
+p("aus den acht Produkten: C_F = 4/3 und C_A = 3; gemessen 1,30(9) und 2,89(21)",len(G)==8 and np.allclose([[np.trace(a@b) for a in G] for b in G],np.eye(8)/2) and np.allclose(CF,4/3*np.eye(3)) and np.allclose(CA,3*np.eye(8)) and abs(4/3-1.30)<.09 and abs(3-2.89)<.21)
+eta=np.diag([1.,-1,-1,-1]); m0=lambda k:(k@eta@k)*np.eye(4)-np.outer(k,k@eta)          # k^2 eps_mu - k_mu (k.eps), eps mit unterem Index
+def kern(k): u,s_,v=np.linalg.svd(m0(k)); return v[s_<1e-9]
+km=np.array([5.,1,2,3]); k0=np.array([3.,1,2,2]); F=lambda k,e_:np.outer(k,e_)-np.outer(e_,k); N1,N0=kern(km),kern(k0)
+p("schwache Welle mit Masse: nur Loesungen in Richtung von k, ohne Feldstaerke, also nur eine andere Wahl der Farben",abs(km@eta@km)>1 and len(N1)==1 and np.allclose(F(km,N1[0]),0))
+p("ohne Masse: drei Loesungen, davon zwei mit Feldstaerke, quer zur Bewegung",abs(k0@eta@k0)<1e-12 and len(N0)==3 and np.linalg.matrix_rank(np.array([F(k0,e_).ravel() for e_ in N0]),tol=1e-9)==2)
+hc=197.3269804; Rp=4*hc/938.272                                       # MeV fm; Dok. 422: vier gleiche Teile, drei Wellen und das Feld
+p("drei Wellen auf 0,84 fm mit je 235 MeV und einmal so viel fuer das Feld sind 938 MeV; hbar c/Lambda = 0,57 fm",round(Rp,2)==.84 and round(hc/Rp)==235 and round(4*hc/Rp)==938 and round(hc/349,2)==.57)
 print(f"\n{ok}/{n} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok<n)

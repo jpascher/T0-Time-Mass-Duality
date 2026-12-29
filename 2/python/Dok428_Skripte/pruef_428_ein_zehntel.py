@@ -401,6 +401,19 @@ for be in (.2,.35,.5,.7,1.):
             w_=(U.T@c)**2; g_=[2*(ln(z1)+ln((w_*l**(2*a)).sum())-ln((w_*l**(t+2*a)).sum())) for a in (0,.5,1,2,4,40)]; b2+=[min(g_)>=x-1e-12,np.all(np.diff(g_)<=1e-12),g_[-1]>=2*ln(z1)-1e-12]
 p("Satz 5: x = -ln Spur rho^2, x <= S, ln(1+R) <= x <= 2 ln(1+R) (Z_2-Feld genau)",all(b),f"{len(b)} Pruefungen")
 p("Satz 5: jeder Zustand phi gibt eine obere Schranke; je naeher am Vakuum, desto besser, nie unter 2 ln(1+R) (Z_2-Feld genau)",all(b2),f"{len(b2)} Pruefungen")
+def schnitte(R_,n_,be,Lz,ab,m_=16):                                # Satz 9 ohne Naeherung: Ring aus R_ Pfeilen mit n_ Richtungen, zwei Kopien, Lz Zeitschritte, Schnitte im Abstand ab
+    w_=2*PI*np.arange(n_)/n_; W_=w_[np.array(list(itertools.product(range(n_),repeat=R_)))]; N_=len(W_)
+    v_=np.exp(be*np.cos(W_-np.roll(W_,-1,axis=1)).sum(1)/2); K_=be*np.cos(W_[:,None]-W_[None]).sum(2); T_=v_[:,None]*np.exp(K_)*v_[None]
+    sp=lambda M_,j_: float(np.trace(np.linalg.matrix_power(M_,j_))); xx=2*ln(sp(T_,Lz))-ln(sp(T_,2*Lz))
+    gl=(K_[:,None,:,None]+K_[None,:,None,:]).reshape(N_*N_,-1); ta=(K_[:,None,None,:]+K_[None,:,:,None]).reshape(N_*N_,-1); vv=np.outer(v_,v_).ravel(); D_=ta-gl    # im eigenen Kasten, im anderen
+    TT=np.kron(T_,T_); P1,P2=(np.linalg.matrix_power(TT,j_-1) for j_ in (ab,Lz-ab)); G_=lambda s_: vv[:,None]*np.exp((1-s_)*gl+s_*ta)*vv[None]; Zs=lambda A_,B_: float(np.einsum("ij,ji->",A_,P1@B_@P2))
+    Z4=[[Zs(G_(a_),G_(b_)) for b_ in (0,1)] for a_ in (0,1)]; verh=(Z4[0][0]+Z4[1][1])/(Z4[0][1]+Z4[1][0]); z_,g_=np.polynomial.legendre.leggauss(m_); z_=(z_+1)/2; I_=0
+    for a_,ga in zip(z_,g_/2):
+        for b_,gb in zip(z_,g_/2): A_,B_=G_(a_),G_(b_); q0=Zs(A_,B_); I_+=ga*gb*(Zs(A_*D_,B_*D_)/q0-Zs(A_*D_,B_)*Zs(A_,B_*D_)/q0**2)
+    return xx,ln(verh),I_/2
+b=[schnitte(*q_) for q_ in ((1,8,1.,4,2),(1,8,2.5,4,2),(2,4,.8,4,2),(2,4,1.5,5,2))]
+p("Satz 9: beide Schnitte entscheiden sich im Verhaeltnis e^x : 1 gleich (Ring aus Pfeilen, vier Faelle ohne Naeherung)",all(abs(x_-v_)<1e-9 for x_,v_,_ in b),"; ".join(f"{x_:.4f}" for x_,_,_ in b))
+p("Satz 9: x ist der halbe Zusammenhang der beiden Schnitte, ueber beide Schalter gemittelt; e^10,4 = 33 000, e^0,0231 = 1,02",all(abs(x_-i_)<2e-6 for x_,_,i_ in b) and abs(math.exp(10.4)/33000-1)<.01 and round(math.exp(XS),2)==1.02,", ".join(f"{abs(x_-i_):.0e}" for x_,_,i_ in b))
 def zm(S,m2): k=[4*np.sin(PI*(np.arange(s//2)+.5)/s)**2 for s in S]; return float(np.log(m2+np.add.outer(np.add.outer(np.add.outer(k[0],k[1]),k[2]),k[3])).sum())   # Feld aus Anhang B, mit Masse
 b=[]; cs=[]
 for m_ in (0.,.4,.8,1.2):

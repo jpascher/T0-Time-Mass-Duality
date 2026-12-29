@@ -162,6 +162,8 @@ check("Gleichgewicht von a/R und b R^3: das Feld traegt ein Viertel des Ganzen",
 Rq = lambda m: 4*hc/m
 print(f"     4 hbar/(Mc): Proton {Rq(mp):.4f} fm, gemessen 0,8407(6)")
 check("das Vierfache des eigenen Torus: 0,841 fm, innerhalb des Fehlers von 0,8407(6) fm", round(Rq(mp),3) == .841 and abs(Rq(mp)-.8407) < .0006)
+Rr = Rq((.51099895+105.6583755+1776.93)/2)                                       # mit der Masse aus der Regel statt der gemessenen
+check("mit den 941,55 MeV der Regel sind es 0,838 fm, vier Messfehler unter dem gemessenen Wert", round(Rr,3) == .838 and round((.8407-Rr)/.0006) == 4)
 riso = np.sqrt(.8407**2-.1155)                                                   # mittlere Lage aller drei Quarks: r_p^2 + r_n^2
 vgl = [("Nukleon, alle Quarks",(mp+mn)/2,riso,0), ("Sigma-",1197.449,np.sqrt(.45),.03/2/np.sqrt(.45)), ("Xi-",1321.71,np.sqrt(.37),.02/2/np.sqrt(.37)), ("Omega-",1672.45,np.sqrt(.355),.014/2/np.sqrt(.355))]
 for n_,m,x,dx in vgl: print(f"     {n_:21s} {Rq(m):.3f} fm, Vergleich {x:.3f} +- {dx:.3f} ({ab(Rq(m),x):+.0f} %)")
