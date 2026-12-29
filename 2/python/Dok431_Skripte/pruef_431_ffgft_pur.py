@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Pruefskript zu Dok. 431 (FFGFT pur). Alles wird abgezaehlt oder mit ganzen Zahlen gerechnet; kein Messwert, kein xi als Eingang.
+"""Pruefskript zu Dok. 431 (FFGFT pur). Alles wird abgezaehlt oder mit ganzen Zahlen gerechnet; kein Messwert, kein xi als Eingang (Messwerte nur am Ende von Teil 8 zum Vergleich).
 Teil 1  Innen: Paare T*m=1, Takt x -> x^3, Spur.              Teil 2  Grundgleichung z^3-z = T+m: Loesungen, zwoelf Symmetrien, T^4 mit Dreiheit.
 Teil 3  Innen zaehlen, aussen messen: Plaetze = Luecke^2.     Teil 4  D4 traegt Dreiheit und Takt zugleich.
 Teil 5  Vier Takte: Satz 5 mit vollstaendigem Beweis.         Teil 6  75, 7500 und xi (Satz 6); was sonst haette herauskommen koennen.
+Teil 7  Form der Massenformel, 2/3 und 2/9 als Zahlen, kein Winkel im Bogenmass; die Rechnungen aus dem Abschnitt zum Nachrechnen.
+Teil 8  Verhaeltnisse der Massen, alpha und G als reine Zahlen; Einheiten; wie nahe an der Messung und wie leicht zufaellig zu treffen.
 Aufruf: python3 pruef_431_ffgft_pur.py  (nur Standardbibliothek, unter einer Minute)"""
 import sys, time
 from collections import Counter
 from fractions import Fraction as Fr
 from functools import reduce
 from itertools import product
-from math import acos, degrees, gcd, sqrt
+from math import acos, cos, degrees, gcd, log, pi, sqrt
 T0 = time.time(); ok = n_ = 0
 def p(name, b, info=""):
     global ok, n_; n_ += 1; ok += bool(b)
@@ -283,4 +285,88 @@ p("Gegenprobe T*m = a: nur die zwoelf Vielfachen von 3 von 66 bis 99; 75 bei 5 v
 p("Gegenprobe T - m statt T + m: 6, 12, 18, 96, 246, 684 Plaetze, Rundensumme +4", [plaetze(W[n], 1) for n in W] == [luecke(n, -2) for n in W] == [6, 12, 18, 96, 246, 684] and runde(4, -2) == (4, 0))
 p("alle Tori dieser Art ueber drei Ziffern haben in 3^4 Zahlen 64, 75, 91 oder 96 Plaetze", {81 + 1 - (t**4 - 12 * t * t + 18) for t in range(-3, 4)} == {64, 75, 91, 96})
 p("Gegenprobe andere Runden: 2/3, 14/15, 35/36, 74/75, 212/213, 719/720", [Fr(N[n] - 1, N[n]) for n in W] == [Fr(2, 3), Fr(14, 15), Fr(35, 36), Fr(74, 75), Fr(212, 213), Fr(719, 720)])
+print("== Teil 7: 2/9 und die Rechnungen zum Nachrechnen")
+# Drei Loesungen z, z+1, z+2 ueber jedem Paar: welche Groessen verbinden sie, ohne eine zu bevorzugen? M mit S M = M S, S = Verschiebung um 1.
+S3 = [[int(i == (j + 1) % 3) for j in range(3)] for i in range(3)]; i3 = [(i, j) for i in range(3) for j in range(3)]
+gls = [[(S3[i][k] if l == j else 0) - (S3[l][j] if k == i else 0) for k, l in i3] for i, j in i3]
+wm = lambda a, b: (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0] - a[1] * b[1])         # x + y w mit w^2 = -1 - w
+wp = [(1, 0), (0, 1), (-1, -1)]
+p("die Form: nur a + b S + c S^2 (drei freie Zahlen); S hat die Werte 1, w, w^2, also drei Werte a + 2|b| cos(phi + 2 Pi k/3)", 9 - rang(gls) == 3 and all(tuple(sum(S3[i][j] * wp[k * j % 3][c] for j in range(3)) for c in (0, 1)) == wm(wp[-k % 3], wp[k * i % 3]) for k in range(3) for i in range(3)))
+kj = lambda x: (x[0] - x[1], -x[1]); ad = lambda *v: tuple(map(sum, zip(*v))); wert = lambda a, b, k: ad((a, 0), wm(b, wp[k]), wm(kj(b), wp[-k % 3]))   # a + b w^k + b* w^-k
+p("Summe der drei Werte 3a, Summe ihrer Quadrate 3a^2 + 6|b|^2; mit r = 2|b|/a ist (Summe der Massen)/(Summe der Wurzeln)^2 = (1 + r^2/2)/3, also 2/3 genau bei r^2 = 2", all(ad(*[wert(a, b, k) for k in range(3)]) == (3 * a, 0) and ad(*[wm(wert(a, b, k), wert(a, b, k)) for k in range(3)]) == (3 * a * a + 6 * wm(b, kj(b))[0], 0) for a in range(1, 6) for b in product(range(-3, 4), repeat=2)) and [r2 for r2 in range(9) if (1 + Fr(r2, 2)) / 3 == Fr(2, 3)] == [2])
+p("die Form allein sagt nichts: aus a, b cos(phi), b sin(phi) wird jedes beliebige Zahlentripel (die Umrechnung ist umkehrbar)", det([[1, 1, 0], [1, Fr(-1, 2), -1], [1, Fr(-1, 2), 1]]) != 0)
+p("dieselbe Regel (N_n - 1)/N_n: 2/3 bei einem Takt, 74/75 bei vier Takten", (Fr(N[1] - 1, N[1]), Fr(N[4] - 1, N[4])) == (Fr(2, 3), Fr(74, 75)))
+# Die neun Plaetze der Welt mit einer Ziffer auf T^4 (alle sind Drittelpunkte)
+pl1 = [x for x in dr if mod3(fm, x) == x]; ba = Counter(len({mod3(g, x) for g in zw}) for x in pl1); paar = [x for x in pl1 if len({mod3(g, x) for g in zw}) == 2]
+p("die zwei Enden: unter den neun Plaetzen mit einer Ziffer sind der Start, ein Paar x, -x und eine Sechsergruppe; genau Start und Paar laesst auch die Dreiheit stehen", len(pl1) == 9 and ba == {1: 1, 2: 2, 6: 6} and sorted(x for x in pl1 if mod3(am, x) == x) == sorted(paar + [(0, 0, 0, 0)]) and set(paar) <= set(fixA) and len(fixA) == 9)
+# Das Paar ist der Abstand der beiden Enden, hin und zurueck: Dreiheit und Takt lassen jedes Ende stehen, also ist ihr Abstand einer dieser drei Punkte. Der Start ist er nicht, denn auf einer
+# Flaeche mit Loechern sind verschiedene Punkte auch auf dem Torus verschieden. Probe der Ordnung: T hat ueber jedem Wert drei Loesungen, ist also am einen Ende dreifach null, am anderen dreifach unendlich.
+p("dreimal der Abstand der Enden ist der Start: T nimmt jeden Wert dreimal an oder gar nicht (3^4 Zahlen)", set(Counter(c[0] for c in C).values()) == {3})
+# Haendigkeit ohne Laengenmass: Ebenen (2-Formen) auf dem Torus, die A stehen laesst, und ihre Schnittform
+e2 = [(i, j) for i in range(4) for j in range(i + 1, 4)]; L2 = lambda M: [[M[i][k] * M[j][l] - M[i][l] * M[j][k] for k, l in e2] for i, j in e2]
+def kern(M):
+    M = [[Fr(x) for x in r] for r in M]; n = len(M[0]); piv = []; rk = 0
+    for c in range(n):
+        k = next((i for i in range(rk, len(M)) if M[i][c] != 0), None)
+        if k is None: continue
+        M[rk], M[k] = M[k], M[rk]; M[rk] = [x / M[rk][c] for x in M[rk]]
+        for i in range(len(M)):
+            if i != rk and M[i][c] != 0: M[i] = [a - M[i][c] * b for a, b in zip(M[i], M[rk])]
+        piv.append(c); rk += 1
+    B = []
+    for f in (c for c in range(n) if c not in piv): v = [Fr(0)] * n; v[f] = Fr(1); [v.__setitem__(c, -M[i][f]) for i, c in enumerate(piv)]; B.append(v)
+    return B
+vz = {(0, 5): 1, (1, 4): -1, (2, 3): 1}; keil = lambda x, y: sum(s * (x[a] * y[b] + x[b] * y[a]) for (a, b), s in vz.items())
+def traegheit(G):                                             # Zahl der positiven und negativen Richtungen einer Form, durch Diagonalisieren
+    G = [r[:] for r in G]; n = len(G); pos = neg_ = 0
+    for i in range(n):
+        if G[i][i] == 0:
+            k = next((k for k in range(i + 1, n) if G[k][k] != 0), None)
+            if k is not None: G[i], G[k] = G[k], G[i]; [r.__setitem__(slice(None), [r[k] if c == i else r[i] if c == k else r[c] for c in range(n)]) for r in G]
+            else:
+                k = next((k for k in range(i + 1, n) if G[i][k] != 0), None)
+                if k is None: continue
+                G[i] = [a + b for a, b in zip(G[i], G[k])]
+                for r in G: r[i] += r[k]
+        pos += G[i][i] > 0; neg_ += G[i][i] < 0
+        for r in range(i + 1, n):
+            f = G[r][i] / G[i][i]; G[r] = [a - f * b for a, b in zip(G[r], G[i])]
+            for z in G: z[r] -= f * z[i]
+    return pos, neg_
+LA = L2(am); K_ = kern([[LA[i][j] - (i == j) for j in range(6)] for i in range(6)]); tg = traegheit([[keil(x, y) for y in K_] for x in K_])
+p("die Haendigkeit: von je drei Achsen laesst die Dreiheit in der einen Haendigkeit drei stehen, in der anderen eine, Ueberschuss 3 - 1 = 2", len(K_) == 4 and sorted(tg) == [1, 3], tg)
+hf = Fr(1, 2); um = lambda x: quat(quat(qd, x), (-hf, -hf, -hf, -hf))   # q x q^-1
+p("dasselbe mit Quaternionen: links i -> k -> j -> i (nur i+j+k bleibt), rechts bleiben alle drei", [um(x) for x in ((0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))] == [(0, 0, 0, 1), (0, 1, 0, 0), (0, 0, 1, 0)] and all(dreh(quat(v, x)) == quat(dreh(v), x) for v in wz for x in ((0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))))
+sp2 = sum(LA[i][i] for i in range(6)); je = Fr(1, 3) * (Fr(3, 9) + Fr(3, 9))
+p("je Fixpunkt 1/3 (3/9 + 3/9) = 2/9, alle neun zusammen 2; ebenso zwei Enden von neun Fixpunkten", sp2 == 3 and je == Fr(2, 9) == Fr(len(paar), len(fixA)) and 9 * je == abs(tg[0] - tg[1]) == 2)
+aq = zmul((0, 1), (0, 1)); x2_ = zmul(aq, aq)                  # a^2 = 3 (a/|a|)^2
+p("kein Winkel: alle Phasen loesen Gleichungen mit ganzen Zahlen (w^2+w+1 = 0; Takt 3v^4+5v^2+3 = 0 mit v = a/Wurzel 3); e^(2i/9) loest keine (Lindemann)", tuple(3 * Fr(r, 9) + 5 * Fr(s, 3) + 3 * int(c == 0) for c, (r, s) in enumerate(zip(x2_, aq))) == (0, 0) and tuple(map(sum, zip(*wp))) == (0, 0))
+p("2/9 im Bogenmass sind 12,7 Grad, 2/9 des Vollkreises 80 Grad", abs(degrees(2 / 9) - 12.732) < 1e-3 and Fr(2, 9) * 360 == 80)
+p("Rechnungen von Hand: a^3 = -2a-3, a^4 = -5a+6, |a-1|^2 = 3, 2g-2 = 2, P_2 = 6-1", zpot(3) == (-3, -2) and zpot(4) == (6, -5) and norm((-1, 1)) == 3 and 3 * (-2) + 2 * 4 == 2 and V[2] == (6, 1, 1) and P_[2] == 5)
+print("== Teil 8: Verhaeltnisse der Massen, alpha und G")
+wu = sorted((1 + sqrt(2) * cos(2 / 9 + 2 * pi * k / 3))**2 for k in range(3))
+p("Massenformel mit Wurzel 2 und 2/9 im Bogenmass: 0,001628; 0,33665; 5,6617, also 1 : 206,77 : 3477,5", all(abs(x - y) < 5e-5 * y + 5e-7 for x, y in zip(wu, (0.001628, 0.33665, 5.6617))) and abs(wu[1] / wu[0] - 206.77) < 0.005 and abs(wu[2] / wu[0] - 3477.5) < 0.05, [round(x / wu[0], 3) for x in wu])
+gr_ = sorted((1 + sqrt(2) * cos(2 * pi * (2 / 9 + k / 3)))**2 for k in range(3))
+p("mit 2/9 des Vollkreises statt 2/9 im Bogenmass: rund 1 : 14 : 40", [round(x / gr_[0]) for x in gr_] == [1, 14, 40])
+p("Leiter: (m_mu/m_e)^2 = 12^3 5^2 = (12/5)^2 7500 = 43200, Wurzel 207,85", 12**3 * 5**2 == Fr(12, 5)**2 * 7500 == 43200 and abs(sqrt(43200) - 207.85) < 0.005)
+sp = Counter(W[4].spur(a) for a in range(81))
+p("81 Zahlen mit vier Ziffern: 27 haben die Spur 0 und zeigen aussen nichts, 54 = 2 * 3^3 zeigen etwas", (sp[0], sp[1], sp[2]) == (27, 27, 27) and 81 - sp[0] == 54 == 2 * 3**3)
+K = Fr(N[4] - 1, N[4]); x_ = Fr(1, 7500); al = 54 * x_ / K
+p("1/alpha = 74/75 * 7500/54 = 7400/54 = 3700/27 = 137,037", 1 / al == K * 7500 / 54 == Fr(7400, 54) == Fr(3700, 27) and abs(float(1 / al) - 137.037) < 5e-5, float(1 / al))
+p("andere Wahl: Paare, deren Summe aussen etwas zeigt, sind 29 + 29 = 58; das gaebe 127,6", V[4][1] + V[4][2] == 58 and abs(7400 / 58 - 127.6) < 0.05)
+kr = K * 7500**11; aG = 54 * x_**12 / K**2
+p("elektrische Kraft durch Schwerkraft zwischen zwei Elektronen: 74/75 * 7500^11 = 4,167e42; zusammen mit alpha ist G m_e^2/(hbar c) = 54 xi^12/K^2", al / aG == kr and abs(float(kr) / 4.167e42 - 1) < 1e-4 and abs(7500**11 / 4.2235e42 - 1) < 1e-5, f"{float(kr):.4e}")
+p("11 = 12 - 1 (Symmetrien ohne die, die nichts bewegt) = 4*3 - 1^2 (Takt: a^2 - a + 3 = 0 hat 1 - 12 = -11) = 2*(4 + 3/2) (Leiter, Dok. 045)", len(bild) - 1 == 11 == 4 * 3 - 1**2 == 2 * (4 + Fr(3, 2)))
+p("Dok. 045 hat statt 54 xi/K^2 die Zahl 64/(9 pi^6); beide unterscheiden sich um ein Zehntausendstel", abs(64 / (9 * pi**6) / float(54 * x_ / K**2) - 1 - 1.07e-4) < 1e-6, f"{64 / (9 * pi**6):.7f} und {float(54 * x_ / K**2):.7f}")
+E_ = lambda *v: tuple(map(sum, zip(*v))); J_, hb, c_, G_, kg = (1, 2, -2), (1, 2, -1), (0, 1, -1), (-1, 3, -2), (1, 0, 0)
+p("Einheiten (kg, m, s): alpha hbar c und G m_e^2 beide J m; hbar c/m_e^2 hat m^3 kg^-1 s^-2; m c^2 T/hbar ist eine reine Zahl", E_(hb, c_) == E_(G_, kg, kg) == E_(J_, (0, 1, 0)) and E_(hb, c_, (-2, 0, 0)) == G_ and E_(kg, c_, c_, (0, 0, 1)) == hb)
+# Ab hier Messwerte (CODATA 2022), nur zum Vergleich.
+h_, cc, Gm, me, alm, mumu = 1.054571817e-34, 299792458.0, 6.67430e-11, 9.1093837139e-31, 7.2973525643e-3, 206.7682827
+km = alm * h_ * cc / (Gm * me**2); ab = (float(1 / al) * alm - 1, float(kr) / km - 1, wu[1] / wu[0] / mumu - 1)
+p("Abstand von der Messung: 1/alpha 8 Millionstel, Kraefte 0,04 %, m_mu/m_e 1 Hunderttausendstel", abs(ab[0] - 7.6e-6) < 1e-7 and abs(ab[1] - 3.8e-4) < 1e-5 and abs(ab[2] - 9.8e-6) < 3e-7, ["%.1e" % x for x in ab])
+p("mit der Masse des Elektrons in kg als Anker: G = 6,672e-11 (0,04 % unter dem Messwert)", abs(float(aG) * h_ * cc / me**2 - 6.672e-11) < 5e-15 and abs(float(aG) * h_ * cc / me**2 / Gm - 1 + 3.9e-4) < 1e-5, f"{float(aG) * h_ * cc / me**2:.5e}")
+nz = 7400 * alm; ng = 2 * abs(nz - round(nz))
+p("Zufall bei alpha: 7400 alpha = 54,0004 liegt so nahe an einer ganzen Zahl wie etwa eine von tausend Zahlen", round(nz) == 54 and 7e-4 < ng < 1e-3, f"{nz:.5f}, Anteil {ng:.1e}")
+zf = 5 * 2 * 2 * abs(ab[1]) / log(7500)                       # 74/75 hoch -2 bis 2, 7500 hoch ganz- oder halbzahlig
+p("Zufall bei den Kraeften: je Ziel etwa 1 zu 1000, bei acht moeglichen Zielen (vier Teilchen, mit und ohne alpha) etwa 1 zu 100; mit 54, 12, 5 als Faktor oder Teiler etwa 1 zu 20, mit 13 Zahlen von hier etwa 1 zu 5", 1 / zf > 1000 and 100 < 1 / (8 * zf) < 200 and 15 < 1 / (8 * 7 * zf) < 30 and 4 < 1 / (8 * 27 * zf) < 8, [round(1 / (f * zf)) for f in (1, 8, 56, 216)])
 print(f"\n{ok}/{n_} bestanden, {time.time() - T0:.0f} s"); sys.exit(ok < n_)

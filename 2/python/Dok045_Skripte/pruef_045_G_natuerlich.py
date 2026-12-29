@@ -107,5 +107,17 @@ check("nacktes v mit pi^2: 248,9 GeV; mal 74/75: -0,26 %", abs(2*xi**4/pi**3*mP/
 check("G = 64/(9 pi^6) xi^11 hbar c/m_e^2 = 6,672e-11",
       abs(64/(9*pi**6)*xi**11*hbar*c/(mess['e']*kg)**2 - 6.672e-11) < 5e-15)
 
+print("Einheiten: Exponenten von (kg, m, s)")
+J, hq, cq, G_, kg_, eins_ = (1, 2, -2), (1, 2, -1), (0, 1, -1), (-1, 3, -2), (1, 0, 0), (0, 0, 0)
+mal = lambda *v: tuple(map(sum, zip(*v)))
+hoch = lambda v, k: tuple(x * k for x in v)
+check("hbar c/m^2: J s * m/s / kg^2 = m^3 kg^-1 s^-2", mal(J, (0, 0, 1)) == hq and mal(hq, cq, hoch(kg_, -2)) == G_)
+check("Planck-Masse sqrt(hbar c/G) in kg", hoch(mal(hq, cq, hoch(G_, -1)), 0.5) == kg_)
+check("xi = 2 m sqrt(G/(hbar c)) ist eine reine Zahl", mal(kg_, hoch(mal(G_, hoch(mal(hq, cq), -1)), 0.5)) == eins_)
+check("C_conv K = hbar c f_e^2/m_e in m^3 s^-2, geteilt durch m_e in kg wieder G", mal(hq, cq, hoch(kg_, -1)) == (0, 3, -2) and mal((0, 3, -2), hoch(kg_, -1)) == G_)
+u1, u2, u3 = xi**11, 64 / (9 * pi**6), hbar * c / (mess['e'] * kg)**2
+check("Schritte: xi^11 = 2,368e-43; 64/(9 pi^6) = 7,397e-3; Produkt 1,751e-45", abs(u1/2.368e-43 - 1) < 3e-4 and abs(u2/7.397e-3 - 1) < 1e-4 and abs(u1*u2/1.751e-45 - 1) < 3e-4, f"{u1:.4e}, {u2:.4e}, {u1*u2:.4e}")
+check("hbar c = 3,1615e-26 J m, m_e = 9,1094e-31 kg, hbar c/m_e^2 = 3,8100e34; mal 1,751e-45 = 6,672e-11", abs(hbar*c/3.1615e-26 - 1) < 2e-5 and abs(mess['e']*kg/9.1094e-31 - 1) < 1e-5 and abs(u3/3.8100e34 - 1) < 2e-5 and abs(u1*u2*u3 - 6.672e-11) < 5e-15, f"{hbar*c:.5e}, {mess['e']*kg:.5e}, {u3:.5e}")
+
 print(f"\nErgebnis: {ok}/{n}")
 raise SystemExit(ok != n)

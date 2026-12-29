@@ -66,14 +66,23 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 
 ## Pure FFGFT (Doc. 431) · 29 December 2026
 
-An experiment on ten pages: what arises if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed, without measured values,
+A short experiment: what arises if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed, without measured values,
 without comparisons and without ξ? If only the sum of each pair of time and mass is passed to the outside, the torus T⁴ and the triad
 follow, which until now were posited [B]. The lattice D₄ fits them exactly, but it is selected only by the densest packing [SETZUNG].
 
 The sum over a round of four beats is multiplication by −5, and only for four beats does a whole number come out [B]. To this round
 belong 75 places, hence the 74/75 of K_frak. From outside, in general 12 · 5⁴ = 7500 points look the same, and that is 1/ξ. Twelve, five and four
 all come from the three [B]. That these numbers mean the same as in the rest of the corpus is a reading [S]; the target was known when
-the counting was done. Mass values, G and the fine-structure constant do not come out of this beginning.
+the counting was done.
+
+The numbers for the mass ratios of the leptons, for α and for G arise here as well; their place in the formulas is posited [SETZUNG]. The
+2/3 of the mass formula is the share of the places without the start for one beat, just as 74/75 is for four beats, and the 2/9 is the share
+of the two ends of the duality in the nine fixed points of the triad [B]. Of the 81 numbers with four digits, 54 show something to the
+outside, and 74/75 · 7500/54 = 137.037 is 1/α; the MeV of Doc. 338 is not needed for this. How much stronger the electric force between two
+electrons is than gravity is given by 74/75 · 7500¹¹ = 4.167 · 10⁴², which is 0.04 % off the measurement [K]. None of these formulas is
+exact, and the document works out how easily such a match occurs by chance. Mass values do not arise, because they need a measured anchor.
+
+The most important calculations are set out for checking by hand in Section 14, the unit check is in Section 15.
 
 [English PDF](2/pdf/431_FFGFT_pur_En.pdf) ·
 [German PDF](2/pdf/431_FFGFT_pur_De.pdf) ·

@@ -68,14 +68,24 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 
 ## FFGFT pur (Dok. 431) · 29. Dezember 2026
 
-Ein Experiment auf zehn Seiten: Was entsteht, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt, ohne Messwerte, ohne
+Ein kurzes Experiment: Was entsteht, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt, ohne Messwerte, ohne
 Vergleiche und ohne ξ? Gibt man von jedem Paar aus Zeit und Masse nur die Summe nach außen, so folgen der Torus T⁴ und die Dreiheit,
 die bisher gesetzt waren [B]. Das Gitter D₄ passt genau darauf, ausgewählt wird es aber erst durch die dichteste Packung [SETZUNG].
 
 Die Summe über eine Runde aus vier Takten ist das Malnehmen mit −5, und nur bei vier Takten kommt eine ganze Zahl heraus [B]. Zu dieser
 Runde gehören 75 Plätze, daher die 74/75 von K_frak. Von außen sehen im Allgemeinen 12 · 5⁴ = 7500 Punkte gleich aus, und das ist 1/ξ. Zwölf, fünf
 und vier kommen alle aus der Drei [B]. Dass diese Zahlen dasselbe bedeuten wie im übrigen Korpus, ist eine Lesart [S]; das Ziel war
-bekannt, als gezählt wurde. Massenwerte, G und die Feinstrukturkonstante kommen aus diesem Anfang nicht heraus.
+bekannt, als gezählt wurde.
+
+Auch die Zahlen für die Massenverhältnisse der Leptonen, für α und für G entstehen hier; ihr Platz in den Formeln ist gesetzt [SETZUNG].
+Die 2/3 aus der Massenformel ist der Anteil der Plätze ohne den Start bei einem Takt, so wie 74/75 bei vier Takten, und die 2/9 ist der
+Anteil der beiden Enden der Dualität an den neun Fixpunkten der Dreiheit [B]. Von den 81 Zahlen mit vier Ziffern zeigen 54 nach außen
+etwas, und 74/75 · 7500/54 = 137,037 ist 1/α; das MeV aus Dok. 338 braucht man dafür nicht. Wie viel stärker die elektrische Kraft
+zwischen zwei Elektronen ist als die Schwerkraft, sagt 74/75 · 7500¹¹ = 4,167 · 10⁴², das liegt 0,04 % neben der Messung [K]. Exakt ist
+keine dieser Formeln, und wie leicht man so etwas zufällig trifft, rechnet das Dokument vor. Massenwerte entstehen nicht, dafür braucht
+man einen gemessenen Anker.
+
+Die wichtigsten Rechnungen stehen zum Nachrechnen in Abschnitt 14, die Einheitenprüfung in Abschnitt 15.
 
 [PDF auf Deutsch](2/pdf/431_FFGFT_pur_De.pdf) ·
 [PDF auf Englisch](2/pdf/431_FFGFT_pur_En.pdf) ·

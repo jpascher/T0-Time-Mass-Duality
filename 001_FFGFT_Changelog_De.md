@@ -2868,12 +2868,28 @@ Register: kein Eintrag.
 
 ## 29. Dezember 2026 — Dok. 431: FFGFT pur
 
-### Dok. 431 — Was allein aus T·m = 1 entsteht (De/En, je 10 Seiten)
+### Dok. 431 — Was allein aus T·m = 1 entsteht (De/En, je 12 Seiten)
 
 Ein Experiment neben dem Korpus: Aufbau nur aus T̃·m = 1 und den Ziffern 0, +1, −1 [SETZUNG], ohne Messwerte, ohne Vergleiche und ohne ξ als Eingang. Keine Abbildung nach außen erhält Plus und Mal zugleich, Massenwerte gibt es innen nicht (Satz 1) [B]. Gibt man von jedem Paar nur T̃+m als Drittelphase nach außen [SETZUNG], so entsteht die Grundgleichung z³−z = T̃+m mit genau zwölf Symmetrien; zu ihr gehört T⁴ mit der Dreiheit aus Dok. 407 (Satz 2) [B]. Die Zahl der Plätze innen ist das Quadrat der Lücke außen (Satz 3) [B]. ℝ⁴/D₄ trägt Dreiheit und Takt zugleich (Satz 4) [B], ausgewählt wird D₄ weiter durch die dichteste Packung [SETZUNG]. Das Umkehren aller Vorzeichen ändert im Maß von D₄ Längen; das einzige Maß mit allen zwölf Symmetrien ist ein anderes [B].
 
-Nur bei vier Takten ist die Summe über die Runde eine ganze Zahl, nämlich −5 (Satz 5) [B]. Dazu gehören 75 Plätze, daher 74/75. Von außen sehen im Allgemeinen 12·5⁴ = 7500 = 1/ξ Punkte gleich aus (Satz 6) [B], und zwölf, fünf und vier kommen aus den drei Ziffern. Das gilt für den Torus außen; für die Plätze der Viererrunde selbst sind es nur 625, 1250 oder 3750 [B]. Dieselbe Zählung steht in Dok. 009 und 364; der Faktor 5⁴ ist dort nicht hergeleitet (P33), hier hat er einen Grund. Dass 75 und 7500 dasselbe bedeuten wie im Korpus, ist eine Lesart [S], das Ziel war beim Zählen bekannt. Massenwerte, G und die Feinstrukturkonstante kommen nicht heraus. Offen bleiben die Bedeutung von ξ als Anteil eines einzelnen Punktes, der Zusammenhang mit dem Fehlbetrag je Umlauf und die Wahl des Maßes [S].
+Nur bei vier Takten ist die Summe über die Runde eine ganze Zahl, nämlich −5 (Satz 5) [B]. Dazu gehören 75 Plätze, daher 74/75. Von außen sehen im Allgemeinen 12·5⁴ = 7500 = 1/ξ Punkte gleich aus (Satz 6) [B], und zwölf, fünf und vier kommen aus den drei Ziffern. Das gilt für den Torus außen; für die Plätze der Viererrunde selbst sind es nur 625, 1250 oder 3750 [B]. Dieselbe Zählung steht in Dok. 009 und 364; der Faktor 5⁴ ist dort nicht hergeleitet (P33), hier hat er einen Grund. Dass 75 und 7500 dasselbe bedeuten wie im Korpus, ist eine Lesart [S], das Ziel war beim Zählen bekannt. Offen bleiben die Bedeutung von ξ als Anteil eines einzelnen Punktes, der Zusammenhang mit dem Fehlbetrag je Umlauf und die Wahl des Maßes [S].
 
-Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (67/67).
+Zur Massenformel der Leptonen (Abschnitt 10): Ihre Form, drei Werte a + b·cos(φ + 2πk/3), sagt für sich allein nichts, denn je drei Zahlen lassen sich so schreiben. Ihre beiden Zahlen kommen aber vor [B]. Die Koide-Zahl 2/3 = (3 − 1)/3 ist der Anteil der Plätze ohne den Start bei einem Takt, dieselbe Regel wie 74/75 bei vier Takten. Die 2/9 = (3 − 1)/9 steht an zwei Stellen: Drei der neun Fixpunkte der Dreiheit lässt auch der Takt stehen, den Start und zwei, die zu den Enden T̃ = 0 und m = 0 gehören, und der Überschuss 3 − 1 = 2 der Händigkeit (Dok. 349) gibt 2/9 je Fixpunkt. Dass es dieselben Zahlen sind wie in der Massenformel, ist eine Lesart [S]. Der Winkel 2/9 im Bogenmaß folgt nicht. Alle Phasen des Aufbaus lösen Gleichungen mit ganzen Zahlen, e^(2i/9) löst nach Lindemann keine [B]. Ein Bogenmaß kommt erst herein, wenn man T̃·m = 1 außen als Phase liest [S]; warum es zwei Neuntel davon sind, bleibt offen. Mit √2, 2/9 und dem Bogenmaß an diesen Stellen [SETZUNG] stehen die Massen wie 1 : 206,77 : 3477,5; auch die Zuordnung zu Elektron, Myon und Tau ist gesetzt. Der zweite Weg ist die Leiter, (12/5)·√7500 = 207,85 mit gesetzten Exponenten.
+
+Zu α und G (Abschnitt 11): Von den 81 Zahlen mit vier Ziffern haben 27 die Spur null, 54 zeigen nach außen etwas [B]. Damit ist 1/α = (74/75)·7500/54 = 3700/27 = 137,037 [SETZUNG]. Dok. 338 hat dieselbe Rechnung mit 54 als m_e·m_μ in MeV²; als Anzahl gelesen braucht sie kein MeV. Für G steht die reine Zahl αħc/(G·m_e²), das Verhältnis der elektrischen Kraft zur Schwerkraft zwischen zwei Elektronen: (74/75)·7500¹¹ = 4,167·10⁴² [SETZUNG], 0,04 % neben der Messung [K]. Zusammen ist α = 54·ξ/K_frak und G·m_e²/(ħc) = 54·ξ¹²/K_frak². Dass 11 = 12 − 1 die Symmetrien ohne die Ruhe zählt, ist eine Lesart [S]. Exakt ist keine der Formeln. Das Verhältnis der Kräfte trifft man mit Potenzen von 7500 und 74/75 zufällig etwa einmal in hundert Fällen so gut, mit weiteren Zahlen von dort als Faktor schnell einmal in zehn [K]. Massenwerte und der SI-Wert von G brauchen einen gemessenen Anker.
+
+Berichtigt gegenüber der ersten Fassung vom selben Tag: Dort stand, G und die Feinstrukturkonstante kämen nicht heraus, und Massenwerte und Verhältnisse waren nicht getrennt. Dort stand auch, die Zahl 11 komme im Korpus nicht vor. Sie ist in Dok. 045 der Exponent von ξ in G und steht in Dok. 340 bei den Neutrinos.
+
+Neu sind auch eine Tabelle mit den Rechnungen zum Nachrechnen (Abschnitt 14) und mehr Zeilen in der Einheitenprüfung (Abschnitt 15).
+
+Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (93/93).
+
+### Dok. 045 — Einheitenprüfung für G (De/En, je 6 Seiten)
+
+Dok. 045 hatte noch keine Einheitenprüfung. Sie steht jetzt in Abschnitt 6, dazu die Rechnung Schritt für Schritt: ξ¹¹ mal 64/(9π⁶) ist eine reine Zahl, ħc/m_e² trägt die Einheit m³ kg⁻¹ s⁻², das Produkt ist 6,672·10⁻¹¹ [K]. An den Ergebnissen ändert sich nichts. Prüfskript: `2/python/Dok045_Skripte/pruef_045_G_natuerlich.py` (45/45).
+
+### Dok. 341 — Polynom des 5-Blade-Elements (De/En)
+
+Das charakteristische Polynom (x³+2x+1)²(x+1)² gehört zur Konstruktion aus zwei Companion-Matrizen und nicht zum 5-Blade-Element. Dessen eigenes Polynom (x²−1)(x⁶−x²−1) steht jetzt dabei [B]; auch seine Eigenwerte liegen in GF(27), die Aussage von Satz C bleibt. Prüfskript: `2/python/Dok341_Skripte/pruef_341_5blade_polynom.py` (5/5). Der Vermerk im Dokument genügt.
 
 Register: kein Eintrag.
