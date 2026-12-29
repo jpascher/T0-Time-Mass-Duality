@@ -120,6 +120,7 @@ norm = lambda u, t=1: u[0]**2 + t * u[0] * u[1] + 3 * u[1]**2
 luecke = lambda n, t=1: norm((zpot(n, t)[0] - 1, zpot(n, t)[1]), t)
 N = {n: plaetze(F) for n, F in W.items()}
 p("Satz 3: Plaetze auf E = 3^n + 1 + P_n = |a^n - 1|^2", all(N[n] == 3**n + 1 + P_[n] == luecke(n) for n in W) and list(N.values()) == [3, 15, 36, 75, 213, 720], list(N.values()))
+p("mit x = z^2 - 1 und y = T - m liegt jede Loesung der Grundgleichung auf E (3^4 Zahlen)", all(F4.mul(y, y) == F4.add(F4.add(F4.takt(x), F4.mul(x, x)), 2) for F4 in (W[4],) for T, m, z in C for x, y in ((F4.add(F4.mul(z, z), 2), F4.add(T, F4.neg(m))),)))
 class E:
     """y^2 = x^3 + x^2 - 1; None ist der Start."""
     def __init__(s, F): s.F = F
@@ -210,10 +211,10 @@ assert all(plus(*[mal(c, w) for c, w in zip(koord(v), Bd)]) == v for v in wz)
 mitTakt = [b for b in iso if all(bild4(b, takt4(Bd[k])) == takt4(b[k]) for k in range(4))]
 kehrt = [b for b in mitTakt if all(dreh(bild4(b, dreh(Bd[k]))) == b[k] for k in range(4))]
 p("D4 hat 1152 laengentreue Abbildungen, 24 vertauschen mit dem Takt, keine davon kehrt die Dreiheit um: das Umkehren aller Vorzeichen aendert dort Laengen", (len(iso), len(mitTakt), len(kehrt)) == (1152, 24, 0))
-# Das Umkehren aller Vorzeichen auf dem Gitter Z[w] x Z[l]: vertauscht mit dem Takt, kehrt die Dreiheit um, zweimal ist nichts.
+# Das Umkehren aller Vorzeichen auf dem Gitter Z[w] x Z[l]: vertauscht mit dem Takt, kehrt die Dreiheit um, zweimal ist nichts, und laesst den Abstand der beiden Enden stehen (Teil 7).
 mm4 = lambda X, Y: [[sum(a * b for a, b in zip(r, s)) for s in zip(*Y)] for r in X]; tr = lambda X: [list(r) for r in zip(*X)]
 lk = lambda *w: [[sum(c * M[i][j] for c, M in w) for j in range(4)] for i in range(4)]
-sg = mm4(lk((-4, K4[0]), (-3, K4[1]), (2, K4[3])), kron(I2, [[1, -1], [0, -1]]))
+sg = mm4(lk((4, K4[0]), (3, K4[1]), (-2, K4[3])), kron(I2, [[1, -1], [0, -1]]))
 B0 = [[8, -4, 4, 9], [-4, 8, -13, 4], [4, -13, 24, -12], [9, 4, -12, 24]]
 zw = {tuple(map(tuple, mm4(lk((v, M)), g))) for v in (1, -1) for M in (e4, am, mm4(am, am)) for g in (e4, sg)}
 p("die zwoelf Symmetrien auf T^4: zwoelf verschiedene ganzzahlige Matrizen, alle vertauschen mit dem Takt, abgeschlossen", len(zw) == 12 and all(mm4(g, fm) == mm4(fm, g) for g in zw) and all(tuple(map(tuple, mm4(g, h))) in zw for g in zw for h in zw) and mm4(mm4(sg, am), sg) == mm4(am, am))
@@ -301,6 +302,7 @@ pl1 = [x for x in dr if mod3(fm, x) == x]; ba = Counter(len({mod3(g, x) for g in
 p("die zwei Enden: unter den neun Plaetzen mit einer Ziffer sind der Start, ein Paar x, -x und eine Sechsergruppe; genau Start und Paar laesst auch die Dreiheit stehen", len(pl1) == 9 and ba == {1: 1, 2: 2, 6: 6} and sorted(x for x in pl1 if mod3(am, x) == x) == sorted(paar + [(0, 0, 0, 0)]) and set(paar) <= set(fixA) and len(fixA) == 9)
 # Das Paar ist der Abstand der beiden Enden, hin und zurueck: Dreiheit und Takt lassen jedes Ende stehen, also ist ihr Abstand einer dieser drei Punkte. Der Start ist er nicht, denn auf einer
 # Flaeche mit Loechern sind verschiedene Punkte auch auf dem Torus verschieden. Probe der Ordnung: T hat ueber jedem Wert drei Loesungen, ist also am einen Ende dreifach null, am anderen dreifach unendlich.
+p("das Umkehren aller Vorzeichen laesst beide Enden stehen und deshalb auch das Paar, der Tausch vertauscht die Enden und das Paar", all(mod3(sg, x) == x and mod3(lk((-1, e4)), x) != x for x in paar))
 p("dreimal der Abstand der Enden ist der Start: T nimmt jeden Wert dreimal an oder gar nicht (3^4 Zahlen)", set(Counter(c[0] for c in C).values()) == {3})
 # Haendigkeit ohne Laengenmass: Ebenen (2-Formen) auf dem Torus, die A stehen laesst, und ihre Schnittform
 e2 = [(i, j) for i in range(4) for j in range(i + 1, 4)]; L2 = lambda M: [[M[i][k] * M[j][l] - M[i][l] * M[j][k] for k, l in e2] for i, j in e2]

@@ -64,6 +64,35 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The Particle Zoo (Doc. 432) · 29 December 2026
+
+Which kinds of things exist if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed? A thing here is a round, a group of numbers
+that the beat carries into one another in turn. With four digits there are eight kinds of them, each in three copies [B]. To the outside
+they show only a sign and a third. Whatever shows no third stands free; the rest occurs only in twos or threes.
+
+Inside, three times one is nothing; outside it is three. If one counts in whole numbers outside, exactly the free things remain at zero [B].
+Only two things are posited: outside, the charge is counted in whole numbers, and inside, time and mass each keep a counter of their own
+[SETZUNG]. Because the quarks have third-charges, the proton then cannot decay [B]. No separate rule for the baryon number is needed.
+
+Only at the end is there a comparison with the known particles. Three of the four kinds of matter have the charges of the neutrinos, the
+charged leptons and the quarks, 24 states in all. The charge formula for this is chosen [SETZUNG], so the thirds of the quarks are not a
+prediction. The three generations are waves across the three copies. Among the free kinds of force, exactly three waves treat all
+generations alike, one uncharged and two charged. They can be read as photon, W⁺ and W⁻ [S].
+
+If the masses respected the exchange of T̃ and m, the quarks u, c, t would have the same masses as d, s, b [B]. In nature they do not. So
+the masses distinguish time and mass, and the counting alone does not. Where the difference comes from is open.
+
+In the inner world the root of an electron is always the same one of the two neutrinos [B]. So the two already belong together inside. And
+if the force particles are to form a closed set [SETZUNG], the W and the third-charges of the quarks call for a second uncharged force
+particle [B]. That is a reason for the Z. The counting has no place of its own for it.
+
+Quarks with the charges 5/3 and −4/3 and several force particles are entered as unknown [S]. For the Higgs there is neither a place nor a
+reason. Masses, the size of the forces and handedness do not come out.
+
+[English PDF](2/pdf/432_Teilchenzoo_En.pdf) ·
+[German PDF](2/pdf/432_Teilchenzoo_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_En.tex) · [Python](2/python/Dok432_Skripte/)
+
 ## Pure FFGFT (Doc. 431) · 29 December 2026
 
 A short experiment: what arises if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed, without measured values,
@@ -82,11 +111,12 @@ outside, and 74/75 · 7500/54 = 137.037 is 1/α; the MeV of Doc. 338 is not need
 electrons is than gravity is given by 74/75 · 7500¹¹ = 4.167 · 10⁴², which is 0.04 % off the measurement [K]. None of these formulas is
 exact, and the document works out how easily such a match occurs by chance. Mass values do not arise, because they need a measured anchor.
 
-The most important calculations are set out for checking by hand in Section 14, the unit check is in Section 15.
+That only a round of four beats gives a whole number is also proved in the proof assistant Lean, for every length of round, and so are the
+counts of 75 and 7500 [L]. The most important calculations are set out for checking by hand in Section 14, the unit check is in Section 15.
 
 [English PDF](2/pdf/431_FFGFT_pur_En.pdf) ·
 [German PDF](2/pdf/431_FFGFT_pur_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_En.tex) · [Python](2/python/Dok431_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_En.tex) · [Python](2/python/Dok431_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok431Takt.lean)
 
 ## The common action (Doc. 430) · 28 December 2026
 

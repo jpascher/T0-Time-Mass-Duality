@@ -369,3 +369,4 @@
 | 429 | Farbe als Phase — Was Masse, Verdrehung und 2/9 verbindet | [PDF](2/pdf/429_Farbe_als_Phase_De.pdf) |
 | 430 | Die gemeinsame Wirkung — Was folgt und was gesetzt bleibt | [PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) |
 | 431 | FFGFT pur — Was allein aus T̃·m = 1 entsteht | [PDF](2/pdf/431_FFGFT_pur_De.pdf) |
+| 432 | Der Teilchenzoo — Welche Sorten und Ladungen aus T̃·m = 1 entstehen | [PDF](2/pdf/432_Teilchenzoo_De.pdf) |

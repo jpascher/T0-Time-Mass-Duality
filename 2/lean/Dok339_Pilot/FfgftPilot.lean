@@ -22,3 +22,6 @@ import FfgftPilot.GF9
 import FfgftPilot.ZweiHaelften
 import FfgftPilot.FarbeFixpunkte
 import FfgftPilot.Dok423
+import FfgftPilot.Dok431Takt
+import FfgftPilot.Dok431Innen
+import FfgftPilot.Dok431Torus

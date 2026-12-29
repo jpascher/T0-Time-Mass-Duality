@@ -241,5 +241,23 @@ for i in range(1,m2+1):
 k = (1/y-u1-(m2-m1))/np.log((m2+75)/(m1+75))
 check("Rekursion: zweites Glied mit dem Schritt Wurzel 3 um 30 % zu gross gegen 51/121", abs(k-1) < .01 and round(100*(np.log(3)/2/(51/121)-1)) == 30)
 
+# Dok. 432: ein Farbschritt allein ist nicht geschlossen; Dreierstruktur je Zelle und Kette; Takt der Innenwelt
+X3 = np.roll(np.eye(3), 1, axis=0); Z3 = np.diag([1, w, w**2]); St = {(a, b): np.linalg.matrix_power(X3, a)@np.linalg.matrix_power(Z3, b) for a in range(3) for b in range(3)}
+prop = lambda M: np.allclose(M, M[0,0]*np.eye(3))
+check("kein einzelner der acht Farbschritte ist geschlossen, zu jedem gibt es genau einen, der ihn aufhebt", all(not prop(St[k]) and [l for l in St if prop(St[k]@St[l])] == [(-k[0] % 3, -k[1] % 3)] for k in St if k != (0, 0)))
+def kette(N, g):                          # je Zelle [[2,-1,-1],[-1,2,-1],[-1,-1,2]], Nachbarn mit -g(Z Z'+ + konj.), Kette geschlossen
+    d = 3**N; z = np.arange(d); s = [(z//3**i) % 3 for i in range(N)]; M = np.zeros((d, d))
+    M[z, z] = 2*N-g*sum(np.where(s[i] == s[(i+1) % N], 2., -1.) for i in range(N))
+    for i in range(N):
+        for k in (1, 2): M[z, z+((s[i]+k) % 3-s[i])*3**i] -= 1
+    e = np.linalg.eigvalsh(M); return e[1]-e[0]
+schw = [kette(N, .25) for N in (3, 4, 5, 6)]; krit = [N*kette(N, 1.) for N in (3, 4, 5, 6)]
+print("     Kette aus Dreierzellen, Luecke je Zelle 3: bei g = 0,25 " + ", ".join(f"{x:.3f}" for x in schw) + "; bei g = 1 Luecke mal N " + ", ".join(f"{x:.3f}" for x in krit))
+check("Dreierzelle: Luecke 3; in der Kette bleibt sie bei schwacher Kopplung, bei g = 1 faellt sie wie 1/N", np.allclose(np.linalg.eigvalsh(3*np.eye(3)-1), [0, 3, 3]) and max(schw)-min(schw) < .01 and all(2.2 < x < 2.3 for x in krit))
+P = np.zeros((81, 81)); P[0, 0] = 1       # Takt x -> x^3 auf 81 Zahlen: 0 und g^k -> g^(3k)
+for k in range(80): P[1+3*k % 80, 1+k] = 1
+ev = np.rint(np.linalg.eigvalsh((np.eye(81)-P).T@(np.eye(81)-P)), ).astype(int)
+check("Takt der Innenwelt: Stufen 0, 2, 4; auf der untersten 24 Zustaende (23 Runden und die Null); bei n Takten liegt die naechste bei 4 sin^2(pi/n)", {x: list(ev).count(x) for x in (0, 2, 4)} == {0: 24, 2: 36, 4: 21} and all(abs(min(x for x in abs(1-np.exp(2j*np.pi*np.arange(n)/n))**2 if x > 1e-9)-4*np.sin(np.pi/n)**2) < 1e-9 for n in range(2, 40)))
+
 print(f"\n{n_ok}/{n_all} Pruefungen bestanden")
 sys.exit(n_ok != n_all)

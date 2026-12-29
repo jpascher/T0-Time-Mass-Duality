@@ -368,3 +368,4 @@
 | 429 | Colour as a Phase — What connects mass, twist and 2/9 | [PDF](2/pdf/429_Farbe_als_Phase_En.pdf) |
 | 430 | The Common Action — What follows and what remains posited | [PDF](2/pdf/430_Gemeinsame_Wirkung_En.pdf) |
 | 431 | Pure FFGFT — What follows from T̃·m = 1 alone | [PDF](2/pdf/431_FFGFT_pur_En.pdf) |
+| 432 | The Particle Zoo — Which kinds and charges arise from T̃·m = 1 | [PDF](2/pdf/432_Teilchenzoo_En.pdf) |

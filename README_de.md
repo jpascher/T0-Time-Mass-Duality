@@ -66,6 +66,35 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Der Teilchenzoo (Dok. 432) · 29. Dezember 2026
+
+Welche Arten von Dingen gibt es, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt? Ein Ding ist hier eine Runde, eine
+Gruppe von Zahlen, die der Takt reihum ineinander überführt. Mit vier Ziffern gibt es acht Sorten davon, jede in drei Kopien [B]. Nach
+außen zeigen sie nur ein Vorzeichen und ein Drittel. Was kein Drittel zeigt, steht frei, das andere tritt nur zu zweit oder zu dritt auf.
+
+Drinnen ist dreimal eins nichts, draußen ist es drei. Zählt man außen ganz, so bleiben genau die freien Dinge bei null [B]. Gesetzt wird
+nur, dass außen die Ladung ganz gezählt wird und dass innen Zeit und Masse je ihren eigenen Zähler behalten [SETZUNG]. Weil die Quarks
+Drittelladungen haben, kann das Proton dann nicht zerfallen [B]. Eine eigene Regel für die Baryonenzahl braucht es nicht.
+
+Erst am Schluss wird mit den bekannten Teilchen verglichen. Drei der vier Materiesorten haben die Ladungen der Neutrinos, der geladenen
+Leptonen und der Quarks, zusammen 24 Zustände. Die Ladungsformel dafür ist gewählt [SETZUNG], die Drittel der Quarks sind also keine
+Vorhersage. Die drei Generationen sind Wellen über die drei Kopien. Unter den freien Kraftsorten behandeln genau drei Wellen alle
+Generationen gleich, eine ungeladene und zwei geladene. Sie lassen sich als Photon, W⁺ und W⁻ lesen [S].
+
+Achteten die Massen den Tausch von T̃ und m, so hätten die Quarks u, c, t dieselben Massen wie d, s, b [B]. In der Natur ist es nicht so.
+Die Massen unterscheiden also Zeit und Masse, das Zählen allein tut es nicht. Woher der Unterschied kommt, ist offen.
+
+Die Wurzel eines Elektrons ist in der Innenwelt immer dasselbe der beiden Neutrinos [B]. So gehören die beiden schon drinnen zusammen.
+Und wenn die Kraftteilchen unter sich bleiben sollen [SETZUNG], dann verlangen das W und die Drittelladungen der Quarks ein zweites
+ungeladenes Kraftteilchen [B]. Das ist ein Grund für das Z. Einen eigenen Platz hat die Zählung dafür nicht.
+
+Als unbekannt eingetragen sind Quarks mit den Ladungen 5/3 und −4/3 und mehrere Kraftteilchen [S]. Für das Higgs gibt es weder Platz noch
+Grund. Massen, die Größe der Kräfte und die Händigkeit kommen nicht heraus.
+
+[PDF auf Deutsch](2/pdf/432_Teilchenzoo_De.pdf) ·
+[PDF auf Englisch](2/pdf/432_Teilchenzoo_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_De.tex) · [Python](2/python/Dok432_Skripte/)
+
 ## FFGFT pur (Dok. 431) · 29. Dezember 2026
 
 Ein kurzes Experiment: Was entsteht, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt, ohne Messwerte, ohne
@@ -85,11 +114,12 @@ zwischen zwei Elektronen ist als die Schwerkraft, sagt 74/75 · 7500¹¹ = 4,167
 keine dieser Formeln, und wie leicht man so etwas zufällig trifft, rechnet das Dokument vor. Massenwerte entstehen nicht, dafür braucht
 man einen gemessenen Anker.
 
-Die wichtigsten Rechnungen stehen zum Nachrechnen in Abschnitt 14, die Einheitenprüfung in Abschnitt 15.
+Dass nur eine Runde aus vier Takten eine ganze Zahl gibt, ist für jede Rundenlänge auch im Beweisassistenten Lean bewiesen, ebenso die
+Zählungen zu 75 und 7500 [L]. Die wichtigsten Rechnungen stehen zum Nachrechnen in Abschnitt 14, die Einheitenprüfung in Abschnitt 15.
 
 [PDF auf Deutsch](2/pdf/431_FFGFT_pur_De.pdf) ·
 [PDF auf Englisch](2/pdf/431_FFGFT_pur_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_De.tex) · [Python](2/python/Dok431_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_De.tex) · [Python](2/python/Dok431_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok431Takt.lean)
 
 ## Die gemeinsame Wirkung (Dok. 430) · 28. Dezember 2026
 

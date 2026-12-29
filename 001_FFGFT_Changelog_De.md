@@ -2650,7 +2650,7 @@ Der Kasten wird etwas kleiner, rund 0,8 statt 0,93 fm in der Zeitseite [S]. Mehr
 
 Die Bedingung lässt sich auf zwei weitere Arten lesen. Die Zahl x, an der sie hängt, ist eine Entropie [B]: Es genügt, dass Gluonfeld im Kasten bei der Temperatur ħc/(k_B·L) weniger als 0,2 k_B Entropie hat. Zugleich misst x den Überschuss, den ein geschlossener Kasten über ein gleich großes Stück des unendlichen Raums hat, eine Größe von der Art der Casimir-Energie [B]. An der kleinsten Länge müssen sich dafür zwei Zahlen über 10⁹⁵ bis auf ein Zehntel aufheben [K]; deshalb muss man den Überschuss von Anfang an selbst verfolgen. Der Beweisweg für die starke Kraft endet aus einem genauen Grund bei 6/g² ≈ 2 [B], Zahl [K].
 
-Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (82/82). Im selben Ordner liegen der Rechenbeweis zur starken Kraft (`beweis_*`), die Zellrechnung (`zelle_428.c`), die Gitterprogramme mit ihren Ergebnissen (`gitter_*`), die Abbildungen und eine `LIESMICH.md`. Register: kein Eintrag.
+Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (83/83). Im selben Ordner liegen der Rechenbeweis zur starken Kraft (`beweis_*`), die Zellrechnung (`zelle_428.c`), die Gitterprogramme mit ihren Ergebnissen (`gitter_*`), die Abbildungen und eine `LIESMICH.md`. Register: kein Eintrag.
 
 ### Dok. 425, 421 und A230 (De/En)
 
@@ -2870,7 +2870,7 @@ Register: kein Eintrag.
 
 ### Dok. 431 — Was allein aus T·m = 1 entsteht (De/En, je 12 Seiten)
 
-Ein Experiment neben dem Korpus: Aufbau nur aus T̃·m = 1 und den Ziffern 0, +1, −1 [SETZUNG], ohne Messwerte, ohne Vergleiche und ohne ξ als Eingang. Keine Abbildung nach außen erhält Plus und Mal zugleich, Massenwerte gibt es innen nicht (Satz 1) [B]. Gibt man von jedem Paar nur T̃+m als Drittelphase nach außen [SETZUNG], so entsteht die Grundgleichung z³−z = T̃+m mit genau zwölf Symmetrien; zu ihr gehört T⁴ mit der Dreiheit aus Dok. 407 (Satz 2) [B]. Die Zahl der Plätze innen ist das Quadrat der Lücke außen (Satz 3) [B]. ℝ⁴/D₄ trägt Dreiheit und Takt zugleich (Satz 4) [B], ausgewählt wird D₄ weiter durch die dichteste Packung [SETZUNG]. Das Umkehren aller Vorzeichen ändert im Maß von D₄ Längen; das einzige Maß mit allen zwölf Symmetrien ist ein anderes [B].
+Ein Experiment neben dem Korpus: Aufbau nur aus T̃·m = 1 und den Ziffern 0, +1, −1 [SETZUNG], ohne Messwerte, ohne Vergleiche und ohne ξ als Eingang. Keine Abbildung nach außen erhält Plus und Mal zugleich, Massenwerte gibt es innen nicht (Satz 1) [B]. Gibt man von jedem Paar nur T̃+m als Drittelphase nach außen [SETZUNG], so entsteht die Grundgleichung z³−z = T̃+m, die vom Takt abgesehen genau zwölf Symmetrien hat; zu ihr gehört T⁴ mit der Dreiheit aus Dok. 407 (Satz 2) [B]. Die Zahl der Plätze innen ist das Quadrat der Lücke außen (Satz 3) [E], bis sechs Ziffern abgezählt [B]. ℝ⁴/D₄ trägt Dreiheit und Takt zugleich (Satz 4) [B], ausgewählt wird D₄ weiter durch die dichteste Packung [SETZUNG]. Das Umkehren aller Vorzeichen ändert im Maß von D₄ Längen; das einzige Maß mit allen zwölf Symmetrien ist ein anderes [B].
 
 Nur bei vier Takten ist die Summe über die Runde eine ganze Zahl, nämlich −5 (Satz 5) [B]. Dazu gehören 75 Plätze, daher 74/75. Von außen sehen im Allgemeinen 12·5⁴ = 7500 = 1/ξ Punkte gleich aus (Satz 6) [B], und zwölf, fünf und vier kommen aus den drei Ziffern. Das gilt für den Torus außen; für die Plätze der Viererrunde selbst sind es nur 625, 1250 oder 3750 [B]. Dieselbe Zählung steht in Dok. 009 und 364; der Faktor 5⁴ ist dort nicht hergeleitet (P33), hier hat er einen Grund. Dass 75 und 7500 dasselbe bedeuten wie im Korpus, ist eine Lesart [S], das Ziel war beim Zählen bekannt. Offen bleiben die Bedeutung von ξ als Anteil eines einzelnen Punktes, der Zusammenhang mit dem Fehlbetrag je Umlauf und die Wahl des Maßes [S].
 
@@ -2882,7 +2882,11 @@ Berichtigt gegenüber der ersten Fassung vom selben Tag: Dort stand, G und die F
 
 Neu sind auch eine Tabelle mit den Rechnungen zum Nachrechnen (Abschnitt 14) und mehr Zeilen in der Einheitenprüfung (Abschnitt 15).
 
-Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (93/93).
+In Lean bewiesen [L]: Satz 5 für jede Rundenlänge, Satz 1 für jede Zahl von Ziffern, die Platzzahlen 3, 15, 36, 75, 213, 720, D₄ mit Dreiheit und Takt und Satz 6 für Punkte mit Brüchen als Koordinaten. Die drei Module `Dok431Takt`, `Dok431Innen` und `Dok431Torus` in `2/lean/Dok339_Pilot/FfgftPilot/` haben zusammen 124 Sätze. Nicht in Lean steht der Übergang von der Grundgleichung zum Torus [E].
+
+Beim Formalisieren genauer gefasst: „Genau zwölf Symmetrien“ gilt nur, wenn man den Takt nicht mitzählt. Satz 3 ist für alle n ein bekannter Satz [E] und nur bis sechs Ziffern hier gezählt [B]. Im Prüfskript hieß eine Matrix „alle Vorzeichen umkehren“, war aber Umkehren und Tausch zusammen; am Ergebnis ändert das nichts. Neu ist die Verbindung zum Ring E: Mit x = z² − 1 und y = T̃ − m liegt jede Lösung der Grundgleichung auf ihm [B].
+
+Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (95/95).
 
 ### Dok. 045 — Einheitenprüfung für G (De/En, je 6 Seiten)
 
@@ -2891,5 +2895,39 @@ Dok. 045 hatte noch keine Einheitenprüfung. Sie steht jetzt in Abschnitt 6, daz
 ### Dok. 341 — Polynom des 5-Blade-Elements (De/En)
 
 Das charakteristische Polynom (x³+2x+1)²(x+1)² gehört zur Konstruktion aus zwei Companion-Matrizen und nicht zum 5-Blade-Element. Dessen eigenes Polynom (x²−1)(x⁶−x²−1) steht jetzt dabei [B]; auch seine Eigenwerte liegen in GF(27), die Aussage von Satz C bleibt. Prüfskript: `2/python/Dok341_Skripte/pruef_341_5blade_polynom.py` (5/5). Der Vermerk im Dokument genügt.
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 432: Der Teilchenzoo
+
+### Dok. 432 — Welche Sorten und Ladungen aus T·m = 1 entstehen (De 21, En 20 Seiten)
+
+Fortsetzung von Dok. 431 mit derselben Regel: nur T̃·m = 1, die Ziffern 0, +1, −1 und die Summe T̃+m nach außen, kein Messwert und kein etabliertes Teilchenmodell als Eingabe. Ein Ding ist eine Runde unter dem Takt [SETZUNG]. Nach außen zeigt eine Runde nur ein Vorzeichen, das Produkt ihrer Massen, und ein Drittel (Satz 1) [B]. Mit vier Ziffern gibt es 23 Runden: zwei Ziffern und 21 Runden in acht Sorten, jede Runde mit einer eigenen Gleichung (Satz 2) [B]. Frei stehen L, E, N und K, gebunden sind D, X, S und P. Sie treten nur zu zweit oder zu dritt auf, und jede gibt es in drei Kopien (Satz 3) [B]. Auf der Fläche z³−z = T̃+m bleiben genau die Zahl der Paare, das Produkt und zwei Ladungen q und k erhalten (Satz 4) [B]. Die Kopien von N gehen von selbst ineinander über, die von E nie.
+
+Der zweite halbe Weg nach außen aus Dok. 431, der über das Malnehmen, wird hier zum ersten Mal gebraucht. Bei vier Takten ist die Summe der T̃+m außen genau dann null, wenn die Runde frei ist (Satz 5) [B]. Bei drei, fünf, sechs, sieben und acht Takten stimmt das nicht. Zu jeder Runde gehören zwei kleinste ganze Zahlen a und b (Satz 6) [B]. Gesetzt wird zweierlei: Außen wird eine Ladung ganz gezählt und bleibt genau erhalten, und innen zählen die Zähler von T̃ und von m jeder für sich [SETZUNG]. Daraus folgt, dass sich a+b nur um Vielfache von neun ändert (Satz 6 b) [B]. Ein Dreier aus D und X kann sich dann nicht in freie Dinge auflösen.
+
+Dürfen sich Kopien überlagern [SETZUNG], so gibt es neben den drei Kopien drei Wellen mit r = 0, +1 und −1. Geladenes hat nie zugleich ein festes k und ein festes r. Ein geladenes Kraftteilchen, das alle drei Kopien gleich behandelt, muss alle drei enthalten (Satz 7) [B]. Drei Kopien gibt es, weil 1+1+1 = 0 ist; darum kann k nur ein Rest sein. Beim Dreier ist es umgekehrt, er ist nur bei ganzem Zählen geschützt. Die Wurzel jedes Dings mit Produkt − ist frei, mit ΣT̃ = Σm = 0; bei E ist sie ein N, und zwar das mit k_N = q_E (Satz 8) [B].
+
+Der Vergleich mit den bekannten Teilchen steht getrennt am Schluss. N, E und D haben mit der gewählten Formel Q = (2b−a)/3 [SETZUNG] die Ladungen der Neutrinos, der geladenen Leptonen und der Quarks, zusammen 24 Zustände wie in Dok. 423. Die Drittelladungen sind damit keine Vorhersage. Aus ihnen folgt aber, dass das Proton nicht zerfallen kann; mit ganzen Quarkladungen gälte das nicht [B]. Die Baryonenzahl kann sich nur um Vielfache von drei ändern, wie im bekannten Modell [E]. Eine der drei Fragen, nach denen die Sorten geordnet sind, Σ(T̃−m), ist der Rest von B−2Q [B]; in der Literatur heißt eine solche Ladung Baryon-Trialität [E]. Die Generationen sind wie in Dok. 411 die drei Wellen und nicht die Kopien [SETZUNG]. Die Wellen r = 0 von L und K lassen sich als Photon, W⁺ und W⁻ lesen [S], und der Zerfall des Myons geht damit auf [B]. Sollen die Vermittler unter sich bleiben [SETZUNG], so verlangen das W und die Drittelladungen der Quarks ein zweites neutrales Kraftteilchen (Satz 9) [B]. Zwei Messungen entscheiden den Rest: Neutrinos spüren es, und das W zerfällt in jedes der drei Leptonen zu rund 10,8 % [Q]. Damit gibt es eine Leptonenzahl und die Formel Q = I_W + (B−ℓ)/2 aus Dok. 427. Mit den acht Farbschritten aus Dok. 429 sind es zwölf Vermittler. Eine zweite Welle von K als Vermittler würde alle drei verlangen und zehn statt vier [B]. Bei den Quarks verbindet das W die Welle r des einen D nur mit der Welle −r des anderen, wenn es das Weiterrücken auf beiden Zählern achtet [B]; die kleine gemessene Mischung folgt daraus nicht.
+
+Achteten die Massen auch den Tausch von T̃ und m, so hätten u, c, t dieselben Massen wie d, s, b (Satz 10) [B]. In der Natur ist es nicht so. Die Massen unterscheiden also Zeit und Masse, das Zählen tut es nicht, und in der Innenwelt bricht nichts den Tausch von selbst [B]. Für Elektron, Myon und Tau folgt nur dann etwas, wenn der Tausch bei Überlagerungen die Phasen stehen lässt. Als Lage kleinster Energie kann der Winkel θ aus Dok. 411 nicht genau 2/9 im Bogenmaß sein, solange nur endlich viele Potenzen der Massen eingehen [B].
+
+Als unbekannt eingetragen sind X (Ladungen 5/3 und −4/3), S, P und die Wellen r = ±1 von L und K [S]. Bleibt r erhalten, so sind von den Zerfällen des Tau in drei geladene Leptonen nur zwei erlaubt, τ⁻→μ⁻μ⁻e⁺ und τ⁻→e⁻e⁻μ⁺ [B]; dieselbe Auswahl ist als Lepton-Flavour-Triality bekannt.
+
+Was nicht herauskommt: ein eigener Platz für Z und Higgs, Massen, die Größe der Kräfte, Spin und Händigkeit. Geprüft und verworfen sind vier Lesarten [X]: die Generationen als Kopien, das W als einzelne Kopie von K, K und L als zweite Hälfte von E und N, und die drei Schritte und der eine auf dem zweiten Zähler als schwache Kraft. Die Zuordnung ist eine andere als in Dok. 346 und 423, wo mit drei Ziffern und nur nach m geordnet wird; beide zugleich können nicht stimmen [S].
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_teilchenzoo.py` (118/118).
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 421: Warum Licht allein läuft und ein Gluon nicht
+
+### Dok. 421 — Die Massenlücke der starken Kraft (De 13, En 12 Seiten)
+
+Dok. 421 erklärt jetzt auch mit dem Zählen aus Dok. 432, woher die Lücke kommt. Licht ist in der Innenwelt ein eigenes Ding, eine geschlossene Runde [S]. Ein Gluon ist nur ein Schritt in den Farben, und nach einem einzelnen Schritt ist nichts geschlossen [B]. Es braucht mindestens zwei, die sich aufheben und beisammen bleiben, und das kostet eine kleinste Energie [E]. Ein Beweis ist das nicht. Im Zählen kommen keine Massen vor, und warum die Schritte nicht beliebig weit auseinandergehen, bleibt die offene Frage aus Dok. 425.
+
+Zwei weitere Wege sind geprüft und verworfen [X]. Die Dreierstruktur gibt jeder Zelle eine eigene Lücke, in einer Kette gekoppelter Zellen schließt sie sich aber bei einer bestimmten Stärke der Kopplung. Der Takt aus Dok. 431 hat feste Stufen, sie sinken aber mit der Zahl der Takte wie beim Licht. Eine Lücke in jeder einzelnen Zelle genügt also nicht.
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (54/54).
 
 Register: kein Eintrag.
