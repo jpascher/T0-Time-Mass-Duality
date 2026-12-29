@@ -2865,3 +2865,15 @@ Register: R216.
 Release Notes: [RELEASE_NOTES_v1_5_5_De.md](RELEASE_NOTES_v1_5_5_De.md). Umfasst Dok. 404 bis 430, das neu gefasste Dok. 045, R179 bis R216 und Teil 9 der Gesamtserie. Die Webseiten „Kosmische Beziehungen“, „Teilchenphysik“, die Kaskade und die Startseite verweisen jetzt auch auf die neuen Dokumente bis 430.
 
 Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 431: FFGFT pur
+
+### Dok. 431 — Was allein aus T·m = 1 entsteht (De/En, je 10 Seiten)
+
+Ein Experiment neben dem Korpus: Aufbau nur aus T̃·m = 1 und den Ziffern 0, +1, −1 [SETZUNG], ohne Messwerte, ohne Vergleiche und ohne ξ als Eingang. Keine Abbildung nach außen erhält Plus und Mal zugleich, Massenwerte gibt es innen nicht (Satz 1) [B]. Gibt man von jedem Paar nur T̃+m als Drittelphase nach außen [SETZUNG], so entsteht die Grundgleichung z³−z = T̃+m mit genau zwölf Symmetrien; zu ihr gehört T⁴ mit der Dreiheit aus Dok. 407 (Satz 2) [B]. Die Zahl der Plätze innen ist das Quadrat der Lücke außen (Satz 3) [B]. ℝ⁴/D₄ trägt Dreiheit und Takt zugleich (Satz 4) [B], ausgewählt wird D₄ weiter durch die dichteste Packung [SETZUNG]. Das Umkehren aller Vorzeichen ändert im Maß von D₄ Längen; das einzige Maß mit allen zwölf Symmetrien ist ein anderes [B].
+
+Nur bei vier Takten ist die Summe über die Runde eine ganze Zahl, nämlich −5 (Satz 5) [B]. Dazu gehören 75 Plätze, daher 74/75. Von außen sehen im Allgemeinen 12·5⁴ = 7500 = 1/ξ Punkte gleich aus (Satz 6) [B], und zwölf, fünf und vier kommen aus den drei Ziffern. Das gilt für den Torus außen; für die Plätze der Viererrunde selbst sind es nur 625, 1250 oder 3750 [B]. Dieselbe Zählung steht in Dok. 009 und 364; der Faktor 5⁴ ist dort nicht hergeleitet (P33), hier hat er einen Grund. Dass 75 und 7500 dasselbe bedeuten wie im Korpus, ist eine Lesart [S], das Ziel war beim Zählen bekannt. Massenwerte, G und die Feinstrukturkonstante kommen nicht heraus. Offen bleiben die Bedeutung von ξ als Anteil eines einzelnen Punktes, der Zusammenhang mit dem Fehlbetrag je Umlauf und die Wahl des Maßes [S].
+
+Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (67/67).
+
+Register: kein Eintrag.

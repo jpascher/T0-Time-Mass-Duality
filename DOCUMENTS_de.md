@@ -368,3 +368,4 @@
 | 428 | Ein Zehntel genügt — Eine schwächere Bedingung für die Massenlücke, und wo sie schon bewiesen ist | [PDF](2/pdf/428_Ein_Zehntel_De.pdf) |
 | 429 | Farbe als Phase — Was Masse, Verdrehung und 2/9 verbindet | [PDF](2/pdf/429_Farbe_als_Phase_De.pdf) |
 | 430 | Die gemeinsame Wirkung — Was folgt und was gesetzt bleibt | [PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) |
+| 431 | FFGFT pur — Was allein aus T̃·m = 1 entsteht | [PDF](2/pdf/431_FFGFT_pur_De.pdf) |

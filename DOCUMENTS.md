@@ -367,3 +367,4 @@
 | 428 | One Tenth Is Enough — A weaker condition for the mass gap, and where it is already proved | [PDF](2/pdf/428_Ein_Zehntel_En.pdf) |
 | 429 | Colour as a Phase — What connects mass, twist and 2/9 | [PDF](2/pdf/429_Farbe_als_Phase_En.pdf) |
 | 430 | The Common Action — What follows and what remains posited | [PDF](2/pdf/430_Gemeinsame_Wirkung_En.pdf) |
+| 431 | Pure FFGFT — What follows from T̃·m = 1 alone | [PDF](2/pdf/431_FFGFT_pur_En.pdf) |

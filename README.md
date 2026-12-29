@@ -64,6 +64,21 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Pure FFGFT (Doc. 431) · 29 December 2026
+
+An experiment on ten pages: what arises if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed, without measured values,
+without comparisons and without ξ? If only the sum of each pair of time and mass is passed to the outside, the torus T⁴ and the triad
+follow, which until now were posited [B]. The lattice D₄ fits them exactly, but it is selected only by the densest packing [SETZUNG].
+
+The sum over a round of four beats is multiplication by −5, and only for four beats does a whole number come out [B]. To this round
+belong 75 places, hence the 74/75 of K_frak. From outside, in general 12 · 5⁴ = 7500 points look the same, and that is 1/ξ. Twelve, five and four
+all come from the three [B]. That these numbers mean the same as in the rest of the corpus is a reading [S]; the target was known when
+the counting was done. Mass values, G and the fine-structure constant do not come out of this beginning.
+
+[English PDF](2/pdf/431_FFGFT_pur_En.pdf) ·
+[German PDF](2/pdf/431_FFGFT_pur_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_En.tex) · [Python](2/python/Dok431_Skripte/)
+
 ## The common action (Doc. 430) · 28 December 2026
 
 How masses attract one another, how all masses grow in the course of time, that the cycle charge is conserved and how gravitational
@@ -558,7 +573,7 @@ The full list of open bridges is kept in [Doc. 190](2/pdf/190_T0_Korrekturen_En.
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.5.5 | DOI assigned on deposit (previous v1.5.4: [DOI 10.5281/zenodo.25137925](https://doi.org/10.5281/zenodo.25137925)) (all versions: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
+| 📦 Zenodo v1.5.5 | [DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710) (all versions: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 

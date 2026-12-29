@@ -66,6 +66,21 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## FFGFT pur (Dok. 431) · 29. Dezember 2026
+
+Ein Experiment auf zehn Seiten: Was entsteht, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt, ohne Messwerte, ohne
+Vergleiche und ohne ξ? Gibt man von jedem Paar aus Zeit und Masse nur die Summe nach außen, so folgen der Torus T⁴ und die Dreiheit,
+die bisher gesetzt waren [B]. Das Gitter D₄ passt genau darauf, ausgewählt wird es aber erst durch die dichteste Packung [SETZUNG].
+
+Die Summe über eine Runde aus vier Takten ist das Malnehmen mit −5, und nur bei vier Takten kommt eine ganze Zahl heraus [B]. Zu dieser
+Runde gehören 75 Plätze, daher die 74/75 von K_frak. Von außen sehen im Allgemeinen 12 · 5⁴ = 7500 Punkte gleich aus, und das ist 1/ξ. Zwölf, fünf
+und vier kommen alle aus der Drei [B]. Dass diese Zahlen dasselbe bedeuten wie im übrigen Korpus, ist eine Lesart [S]; das Ziel war
+bekannt, als gezählt wurde. Massenwerte, G und die Feinstrukturkonstante kommen aus diesem Anfang nicht heraus.
+
+[PDF auf Deutsch](2/pdf/431_FFGFT_pur_De.pdf) ·
+[PDF auf Englisch](2/pdf/431_FFGFT_pur_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/431_FFGFT_pur_De.tex) · [Python](2/python/Dok431_Skripte/)
+
 ## Die gemeinsame Wirkung (Dok. 430) · 28. Dezember 2026
 
 Wie Massen einander anziehen, wie alle Massen im Lauf der Zeit wachsen, dass die Zyklusladung erhalten bleibt und wie sich
@@ -569,7 +584,7 @@ Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korr
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.5.5 | DOI folgt beim Deposit (Vorgänger v1.5.4: [DOI 10.5281/zenodo.25137925](https://doi.org/10.5281/zenodo.25137925)) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
+| 📦 Zenodo v1.5.5 | [DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 

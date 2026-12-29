@@ -1,6 +1,6 @@
 # Release Notes — v1.5.5 (28 December 2026)
 
-**DOI:** assigned on Zenodo deposit — supersedes v1.5.4 ([DOI 10.5281/zenodo.25137925](https://doi.org/10.5281/zenodo.25137925))
+**DOI:** [DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710) — supersedes v1.5.4 ([DOI 10.5281/zenodo.25137925](https://doi.org/10.5281/zenodo.25137925))
 Running corrections: **[2/pdf/190_T0_Korrekturen_En.pdf](2/pdf/190_T0_Korrekturen_En.pdf)**
 Changelog (German): **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**
 Summary of the corpus: **[2/pdf/384_FFGFT_Kurzfassung_En.pdf](2/pdf/384_FFGFT_Kurzfassung_En.pdf)** (also as [HTML](2/html/384_FFGFT_Kurzfassung_En.html))
