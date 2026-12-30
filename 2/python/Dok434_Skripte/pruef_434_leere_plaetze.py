@@ -473,19 +473,196 @@ for r_ in (1, 2):
         ok10 &= min(abs(q_ - om), abs(q_ - om.conjugate())) < .02 and abs(d_[2] / d_[0] - q_.conjugate()) < .02
 check("gleiche Lage: Beitraege im Verhaeltnis 1 : w : w^2, die Form aus Satz 4", ok10)
 
-# Satz 11: farbneutral = Malnehmen von rechts mit X^a Z^b; Phase je Kopienschritt ist w^b
-ok11 = True
-for a_, b_ in pk:
+# Satz 9, beide Wege: mit der symmetrischen Phase w^(2mn) bleibt nur ein Paar, ohne sie nicht
+WS = lambda m, n: om ** (2 * m * n) * WM(m, n)
+wegs = FW.conj().T @ sum(WS(k, 1) + WS(k, 2) for k in range(3)) @ FW
+wego = FW.conj().T @ sum(WM(k, 1) + WM(k, 2) for k in range(3)) @ FW
+paare = lambda M_: {tuple(sorted(x_)) for x_ in np.argwhere(np.abs(M_) > 1e-9).tolist()}
+check("Satz 9 mit Hin- und Rueckweg: ein Paar; ohne die symmetrische Phase waeren es zwei", len(paare(wegs)) == 1 and len(paare(wego)) == 2)
+
+# Satz 11: jede farbneutrale Kopplung ist auf einer Dreiergruppe zirkulant, also in den Wellen diagonal
+rg = np.random.default_rng(11)
+WB = np.array([WS(*p_).ravel() for p_ in pk]).T / np.sqrt(3)
+ok11 = np.allclose(WB.conj().T @ WB, np.eye(9))
+for _ in range(50):
+    NN = rg.normal(size=(3, 3)) + 1j * rg.normal(size=(3, 3))
+    MM = WB.conj().T @ np.kron(np.eye(3), NN) @ WB
+    for n_ in range(3):
+        ix = [pk.index((m_, n_)) for m_ in range(3)]
+        BL = FW.conj().T @ MM[np.ix_(ix, ix)] @ FW
+        ok11 &= np.allclose(BL, np.diag(np.diag(BL)), atol=1e-9)
+check("Satz 11: 50 beliebige farbneutrale Kopplungen, auf jeder Dreiergruppe ohne Mischung", ok11)
+
+# Satz 12: Feld mit der Umlaufphase zum Schritt a p + b q, b = +-1
+qq = np.array([2, 1, -1, 0]) / 3
+ganz = lambda x_: np.abs(x_ - np.rint(x_)) < 1e-8
+erg12, ok12 = {}, True
+for a_, b_ in ((0, 1), (1, 1), (1, -1)):
+    sx = a_ * pp + b_ * qq
+    kx = gk + Mf @ sx
+    kx = kx[ganz(kx @ pp - b_ / 3) & ganz(kx @ qq + a_ / 3)]
+    n2 = (kx ** 2).sum(1)
+    k0 = kx[n2.argmin()]
+    erg12[a_, b_] = (n2.min(), np.exp(-np.pi / 2 * k0 @ np.linalg.inv(Gf) @ k0))
+    ok12 &= not any(np.all(ganz(tf.Bm.T @ (Mf @ (sx - j_ * pp)))) for j_ in range(3))        # kein Paar von Leptonen
+    NW = np.abs(FW.conj().T @ WS(a_ % 3, b_ % 3).T @ FW)
+    ok12 &= np.allclose(np.diag(NW), 0, atol=1e-9) and np.allclose(NW[NW > 1e-9], 1) and (NW > 1e-9).sum() == 3
+    ok12 &= bool(np.all(ganz((kx - k0) @ pp)) and np.all(ganz((kx - k0) @ qq)))               # |phi|^2 ueberall gleich
+check("Satz 12: farbtreu, verbindet die drei Paare gleich stark, Leptonen spueren es nicht, |phi|^2 gleich", ok12)
+check("Kopplungen 0,532 (|k|^2 = 1/3), 0,388 und 0,206 (2/3)", np.allclose([erg12[0, 1], erg12[1, 1], erg12[1, -1]],
+      [(1 / 3, .5318), (2 / 3, .3878), (2 / 3, .2062)], atol=1e-4))
+cs = np.array([erg12[0, 1][1], erg12[1, 1][1], erg12[1, -1][1]])
+kk = np.array([1, 2, 2]) / 3
+def Rdrei(z_):
+    l_ = [abs(z_[0] + z_[1] * om ** r_ + z_[2] * om ** -r_) for r_ in range(3)]
+    return max(l_) / min(l_)
+andere = [Rdrei(z_) for z_ in (cs ** 2, cs / kk, cs ** 2 / kk, cs / kk ** .5)]
+check("drei Schritte gleich stark: R = 3,98; andere Gewichte 1,6 bis 2,8", abs(Rdrei(cs) - 3.984) < 2e-3 and 1.55 < min(andere) and max(andere) < 2.85)
+SP = np.eye(3)[[0, 2, 1]]
+Hs = []
+for _ in range(2):
+    A_ = rg.normal(size=(3, 3)) + 1j * rg.normal(size=(3, 3))
+    A_ = A_ @ A_.conj().T
+    Hs.append(A_ + SP @ A_ @ SP)
+Vs = [np.linalg.eigh(x_) for x_ in Hs]
+Vm = np.abs(Vs[0][1].conj().T @ Vs[1][1])
+Km = Hs[0] @ Hs[1] - Hs[1] @ Hs[0]
+check("gemeinsame Spiegelung zweier Kopien: ein Zustand bleibt unvermischt, keine CP-Verletzung",
+      (np.abs(Vm - 1) < 1e-9).sum() == 1 and abs(np.trace(Km @ Km @ Km)) < 1e-8 * np.linalg.norm(Km) ** 3 and np.linalg.norm(Km) > 1e-3)
+check("det X = 1; der Takt macht aus q einen Gittervektor und laesst p stehen", abs(np.linalg.det(XX) - 1) < 1e-9 and drittel(tf.T @ qq) and drittel(tf.T @ pp - pp))
+lam2 = 4 * np.pi * np.sqrt(ev_)[0]
+ant = lambda N_, c_, k2: N_ * c_ ** 2 * lam2 / (8 * np.pi ** 2 * 4 * np.pi ** 2 * k2)
+check("Vakuum: Gewinn zu Kosten 0,024 y^2 (Quarkfeld) und 0,0009 y^2 (gewoehnlich); noetig y > 6 und y > 30",
+      abs(ant(18, .5318, 1 / 3) - .0244) < 2e-4 and abs(ant(24, .1504, 1) - .00087) < 1e-5 and ant(18, .5318, 1 / 3) ** -.5 > 6 and ant(24, .1504, 1) ** -.5 > 30)
+
+# Satz 13: Dreiheit auf den neun Quarkwellen
+bild = True
+for a_, b_ in ((0, 1), (1, 1), (1, -1)):
+    sx = a_ * pp + b_ * qq
+    kx = gk + Mf @ sx
+    kx = kx[ganz(kx @ pp - b_ / 3) & ganz(kx @ qq + a_ / 3)]
+    k1 = tf.A @ kx[(kx ** 2).sum(1).argmin()]
+    bild &= bool(np.all(ganz(tf.Bm.T @ (k1 - Mf @ sx)))) and not bool(ganz(k1 @ pp - b_ / 3) and ganz(k1 @ qq + a_ / 3))
+check("die Dreiheit macht aus der farbtreuen Welle eine, die die Farbe nicht achtet", bild)
+fq = tf.Feld(Fl_, (tf.Bm.T @ (Mf.T @ (np.array([1, 0, -2, 1]) / 3))) % 1)
+xq = (np.random.default_rng(0).random((8, 4)) - .5) @ tf.Bm.T * .8
+g0 = lambda Y: fq.psi(np.array([.11, .07, -.13, .05]), Y)
+sch = lambda s_, h_: (lambda Y: np.exp(1j * np.pi * (Y @ Mf @ s_)) * h_(Y - s_))
+def norm3(s_):
+    return np.exp(-1j * np.angle((sch(s_, sch(s_, sch(s_, g0)))(xq) / g0(xq))[0]) / 3)
+zp, zq = norm3(pp), norm3(qq)
+def wq(m_, n_):
+    h_ = g0
+    for _ in range(n_):
+        h_ = (lambda k_: (lambda Y: zq * sch(qq, k_)(Y)))(h_)
+    for _ in range(m_):
+        h_ = (lambda k_: (lambda Y: zp * sch(pp, k_)(Y)))(h_)
+    return h_
+wert = {mn: wq(*mn)(xq) for mn in pk}
+PA, einz = np.zeros((9, 9), complex), True
+for j_, mn in enumerate(pk):
+    y_ = wq(*mn)(xq @ np.linalg.inv(tf.A).T)
+    tr = [(np.std(y_ / wert[z_]), i_) for i_, z_ in enumerate(pk)]
+    s0, i0 = min(tr)
+    einz &= s0 < 1e-6
+    PA[i0, j_] = (y_ / wert[pk[i0]]).mean()
+PA = PA / np.linalg.det(PA) ** (1 / 9)
+z3 = np.trace(PA @ PA @ PA) / 9
+ew = np.linalg.eigvals(PA / z3 ** (1 / 3))
+viel = sorted(int((np.abs(ew - om ** r_) < 1e-6).sum()) for r_ in range(3))
+ph = lambda m_, n_: PA[:, pk.index((m_, n_))].sum()
+gem = ph(1, 1) * ph(0, 0) / (ph(1, 0) * ph(0, 1))
+check("Dreiheit auf den neun Quarkwellen: drei Dreierzyklen, Wellen 3, 3, 3, Phase haengt von m*n ab", einz and viel == [3, 3, 3] and abs(gem - 1) > .5, f"{viel}")
+# dieselbe Rechnung fuer beliebige Umlaufphasen al
+AD, HD = (np.rint(tf.Bi @ x_ @ tf.Bm).astype(int) for x_ in (tf.A, tf.T))
+def neun(al_):
+    """Matrizen von Dreiheit und Schritt p auf den neun Wellen."""
+    f_ = tf.Feld(Fl_, al_)
+    g_ = lambda Y: f_.psi(np.array([.11, .07, -.13, .05]), Y)
+    wl = []
     for m_, n_ in pk:
-        P1, P2 = WM(m_, n_) @ WM(a_, b_), WM((m_ + 1) % 3, n_) @ WM(a_, b_)
-        Q1, Q2 = WM((m_ + a_) % 3, (n_ + b_) % 3), WM((m_ + 1 + a_) % 3, (n_ + b_) % 3)
-        f1, f2 = np.vdot(Q1, P1) / 3, np.vdot(Q2, P2) / 3
-        ok11 &= abs(abs(f1) - 1) < 1e-9
-        u1 = np.vdot(om ** (2 * m_ * n_) * om ** (2 * a_ * b_) * P1, om ** (2 * ((m_ + a_) % 3) * ((n_ + b_) % 3)) * Q1) / 3
-        m2 = (m_ + 1) % 3
-        u2 = np.vdot(om ** (2 * m2 * n_) * om ** (2 * a_ * b_) * P2, om ** (2 * ((m2 + a_) % 3) * ((n_ + b_) % 3)) * Q2) / 3
-        ok11 &= abs((u2 / u1).conjugate() - om ** b_) < 1e-9
-check("Satz 11: farbneutraler Schritt a p + b q hat r = b; Leptonen (b = 0) also r = 0", ok11)
+        h_ = g_
+        for _ in range(n_):
+            h_ = (lambda k_: (lambda Y: sch(qq, k_)(Y)))(h_)
+        for _ in range(m_):
+            h_ = (lambda k_: (lambda Y: sch(pp, k_)(Y)))(h_)
+        wl.append(h_)
+    M_ = np.array([h_(xq) for h_ in wl])
+    aus = []
+    for bild_ in (lambda h_: h_(xq @ np.linalg.inv(tf.A).T), lambda h_: sch(pp, h_)(xq)):
+        P_ = np.zeros((9, 9), complex)
+        for j_, h_ in enumerate(wl):
+            y_ = bild_(h_)
+            s0, i0 = min((np.std(y_ / M_[i_]), i_) for i_ in range(9))
+            assert s0 < 1e-6
+            P_[i0, j_] = (y_ / M_[i0]).mean()
+        aus.append(P_ / (np.trace(P_ @ P_ @ P_) / 9) ** (1 / 3))
+    return aus
+def vielf(P_):
+    return sorted(int((np.abs(np.linalg.eigvals(P_) - om ** r_) < 1e-5).sum()) for r_ in range(3))
+festl = [np.array(a_) / 3 for a_ in itertools.product(range(3), repeat=4) if np.all(ganz((AD.T - np.eye(4)) @ np.array(a_) / 3))]
+v0 = [vielf(neun(a_)[0]) for a_ in festl]
+check("Feld an einem der neun Fixpunkte der Dreiheit: immer 2, 2, 5 statt 3, 3, 3", len(festl) == 9 and all(v_ == [2, 2, 5] for v_ in v0))
+
+# Satz 14: Dreiheit D und Phase S = omega^m (m zaehlt die Schritte p) als Generation, der Rest als Farbe
+def kommutant(*Ms):
+    K_ = np.vstack([np.kron(np.eye(9), M_) - np.kron(M_.T, np.eye(9)) for M_ in Ms])
+    u_, s_, vh = np.linalg.svd(K_)
+    return [v_.conj().reshape(9, 9).T for v_ in vh[s_ < 1e-8]]
+D14 = neun((tf.Bm.T @ (Mf.T @ (np.array([1, 0, -2, 1]) / 3))) % 1)[0]
+S14 = Sn = np.diag([om ** m_ for m_, n_ in pk])
+ver = np.trace(D14 @ S14 @ np.linalg.inv(D14) @ np.linalg.inv(S14)) / 9
+Dn = neun(np.zeros(4))[0]
+check("Satz 14: D S = w S D mit einer dritten Einheitswurzel w; an einem Fixpunkt vertauschen D und S",
+      abs(ver ** 3 - 1) < 1e-6 and abs(ver - 1) > 1 and np.allclose(D14 @ S14, ver * S14 @ D14) and np.allclose(Dn @ Sn, Sn @ Dn), f"{ver:.3f}")
+k1_, k2_ = kommutant(D14), kommutant(D14, S14)
+zent = kommutant(D14, S14, *k2_)
+check("Satz 14: mit der Dreiheit vertauschen 27, mit beiden 9 unabhaengige Matrizen, ihr Zentrum ist die Eins", (len(k1_), len(k2_), len(zent)) == (27, 9, 1))
+taktfest = []
+for a_, b_ in pk[1:]:
+    ks = gk + Mf @ (np.array([0., 0., 0., 0.]))
+    ks = ks[ganz(3 * ks @ pp) & ganz(3 * ks @ qq)]
+    ks = ks[ganz(ks @ pp - a_ / 3) & ganz(ks @ qq - b_ / 3)]
+    k0 = ks[(ks ** 2).sum(1).argmin()]
+    taktfest.append(bool(ganz(tf.T.T @ k0 @ pp - a_ / 3) and ganz(tf.T.T @ k0 @ qq - b_ / 3)))
+check("Satz 14: von den Phasen w^(am+bn) laesst der Takt nur die mit b = 0 stehen", [z_ for z_, t_ in zip(pk[1:], taktfest) if t_] == [(1, 0), (2, 0)])
+k3_ = kommutant(D14, *k2_)
+pot = np.array([np.linalg.matrix_power(D14, k_).ravel() for k_ in range(3)] + [m_.ravel() for m_ in k3_])
+check("Satz 14: farbtreu und dreiheitstreu sind nur 1, D, D^2", len(k3_) == 3 and np.linalg.matrix_rank(pot, tol=1e-6) == 3)
+V4 = list(itertools.product(range(3), repeat=4))
+J4 = np.rint(tf.Bm.T @ Mf @ tf.Bm).astype(int) % 3
+A4, H4 = (np.rint(tf.Bi @ x_ @ tf.Bm).astype(int) % 3 for x_ in (tf.A, tf.T))
+eb = set()
+for x_ in V4:
+    for y_ in V4:
+        if (np.array(x_) @ J4 @ np.array(y_)) % 3:
+            eb.add(frozenset(tuple((s_ * np.array(x_) + t_ * np.array(y_)) % 3) for s_ in range(3) for t_ in range(3)))
+trf = lambda M_, U_: frozenset(tuple(M_ @ np.array(u_) % 3) for u_ in U_)
+eA, eH = {U_ for U_ in eb if trf(A4, U_) == U_}, {U_ for U_ in eb if trf(H4, U_) <= U_}
+check("81 Elemente: 45 Zerlegungen, 3 bestehen unter der Dreiheit, 6 unter dem Takt, keine unter beiden",
+      (len(eb), len(eA), len(eH), len(eA & eH)) == (90, 6, 12, 0))
+fest = [np.array(u_) for u_ in V4 if any(u_) and tuple(A4 @ np.array(u_) % 3) == u_]
+pg, qg = np.rint(3 * tf.Bi @ pp).astype(int) % 3, np.rint(3 * tf.Bi @ qq).astype(int) % 3
+klasse = lambda u_: (int(np.array(u_) @ J4 @ pg) % 3, int(np.array(u_) @ J4 @ qg) % 3)
+check("in keiner der drei tragen alle neun Schritte Farbe", all(len({klasse(u_) for u_ in U_}) == 3 for U_ in eA))
+
+# Feld aus den Wellen der Leptonen in der Gegenrichtung
+vg = np.array([1, 0, -2, 1]) / 3
+kor = lambda s_: wk @ np.cos(2 * np.pi * gk @ s_)
+richt = drittel(tf.A @ vg - vg - pp) and drittel(tf.A @ (-vg) + vg + pp)
+KQ = np.array([[kor(vg + i_ * pp + n_ * qq + vg - j_ * pp) for j_ in range(3)] for n_ in range(3) for i_ in range(3)])
+KL = np.array([[kor((i_ - j_) * pp) for j_ in range(3)] for i_ in range(3)])
+check("Leptonfeld: Mittel bei den Quarks null, bei den Leptonen 0,276 mal 2 : -1 : -1",
+      richt and np.abs(KQ @ DD).max() < 1e-9 and np.allclose(KL @ DD, .27556566 * DD, atol=1e-6))
+def dichte(s_):
+    z_ = tf.Feld(Fl_, (tf.Bm.T @ (Mf.T @ s_)) % 1).psi(np.array([.11, .07, -.13, .05]), netz)
+    return abs(z_) ** 2 / (abs(z_) ** 2).mean()
+Phi2 = sum(d_ * dichte(-vg + j_ * pp) for j_, d_ in enumerate(DD)) ** 2
+q2 = [(dichte(vg + n_ * qq) * Phi2).mean() for n_ in range(3)]
+check("zweimal angewandt: 1,751 / 1,761 / 1,435 je Dreiergruppe, die Farbe wird nicht geachtet", np.allclose(q2, [1.75097, 1.76111, 1.43463], atol=1e-4))
+qz = {"e": (1, -1), "d": (1, 0), "u": (0, 1), "nu": (0, 0)}
+check("Ziffer q: e und d beide +1, nu und u beide 0",
+      [(2 * b_ - a_) / 3 for a_, b_ in qz.values()] == [-1, -1 / 3, 2 / 3, 0] and [a_ for a_, _ in qz.values()] == [1, 1, 0, 0])
 
 # Feste Loesungen bei R = 4: Quarks mit CP-Verletzung, Neutrinos mit den Massen aus Dok. 340
 BR = lambda R_: np.array([[0, 1, 1], [1, 0, R_], [1, R_, 0.]])
