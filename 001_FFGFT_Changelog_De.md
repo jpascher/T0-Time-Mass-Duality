@@ -3161,3 +3161,19 @@ Prüfskript: `2/python/Dok432_Skripte/pruef_432_torus_feld.py` (54/54).
 Die Bände der Gesamtserie enthalten diese Änderungen noch nicht; sie folgen beim nächsten Neubau.
 
 Register: kein Eintrag.
+
+## 30. Dezember 2026 — Dok. 433: Das Feld des Torus
+
+### Dok. 433 — Ein gemeinsames Feld ohne eigene Ladung als neue Setzung (De 12, En 12 Seiten)
+
+Aufgenommen sind drei Setzungen [SETZUNG]: Die Schnittzahl der Schleifen der Fläche aus Dok. 431 wirkt auf dem inneren Torus als Feld, jede Sorte Materie koppelt gleich stark daran, und das Feld hat drei Lagen, die die Dreiheit reihum führt. Daraus folgt: Die Stärke 1 kommt, bis auf Abbildungen, die mit Dreiheit und Takt vertauschen, nur in einer Klasse vor, die Stärke −1 gar nicht [B]. Jede Sorte hat an jeder Lage genau einen Zustand ohne Masse, immer in der Hälfte, die die Dreiheit in Ruhe lässt, und in jeder der drei Wellen einen [B]. Damit hätten alle drei Generationen dieselbe Händigkeit. Farbe, die acht Gluonen und das überall gleiche Higgs-Feld bleiben [B].
+
+Was es kostet: Die drei Wellen einer Sorte bleiben gleich schwer. In der Lesart aus Dok. 349 hat ein leichter Zustand nur noch eine Spinrichtung [S]. Links als Paar und rechts einzeln erklärt das Feld nicht. Offen ist, ob es den Tausch von T̃ und m achtet oder die Verschiebung um p; beides zugleich geht nicht [B]. Der Majorana-Term der Neutrinos ist verboten, solange kein geladenes Feld im Vakuum steht [B]; das folgt schon aus Dok. 427.
+
+Prüfskript: `2/python/Dok433_Skripte/pruef_433_feld_des_torus.py` (50/50).
+
+### Verweise in Dok. 349, 409, 411, 427, 429, 431 und 432 (De und En)
+
+Die Stellen, die ein Feld auf dem Torus ausschließen oder offen lassen, nennen jetzt Dok. 433.
+
+Register: kein Eintrag.

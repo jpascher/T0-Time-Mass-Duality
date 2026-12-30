@@ -66,6 +66,27 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Das Feld des Torus (Dok. 433) · 30. Dezember 2026
+
+Warum haben alle drei Generationen dieselbe Händigkeit? Aus dem Zählen in Dok. 432 kommt das nicht heraus: Ohne ein Feld auf dem inneren
+Torus haben die drei Wellen einer Sorte den Überschuss +2, −1 und −1, zusammen null [B]. Dok. 433 nimmt deshalb ein gemeinsames Feld des
+Torus als neue Annahme auf [SETZUNG]. Es hat keine eigene Ladung, und jede Sorte Materie spürt es gleich stark. Dann hat jede der drei Wellen
+genau einen Zustand ohne Masse, alle auf derselben Seite [B].
+
+Die Stärke des Felds ist nicht gesetzt, sie folgt. Unter den Feldern, die zu Dreiheit und Takt passen, gibt es bis auf Gitterabbildungen
+nur eines mit der Stärke eins [B]. Es ist die Zahl, mit der sich die Schleifen auf der Fläche aus Dok. 431 kreuzen, und diese Fläche entsteht
+aus T̃ · m = 1. Welche der gleichwertigen Lösungen auf dem Gitter gilt, die mit den kleinsten Feldstärken, bleibt gesetzt. Farbe und
+Higgs-Feld bleiben, wie sie sind.
+
+Die Annahme hat einen Preis. Die drei Generationen bleiben gleich schwer, und eine leichte Welle hat auf dem Torus nur noch eine
+Spinrichtung. Ob das Zweite stört, hängt davon ab, ob der Spin auf dem Torus der Spin im Raum ist, wie Dok. 349 es liest [S]. Dass gerade
+links Paare stehen und rechts einzelne Zustände, erklärt das Feld nicht. Neutrinos dürfen nicht ihre eigenen Antiteilchen sein, solange im
+Vakuum kein Feld steht, das die gemeinsame Ladung trägt [B]. Das folgt aber schon aus Dok. 427 und unterscheidet die Annahme nicht.
+
+[PDF auf Deutsch](2/pdf/433_Feld_des_Torus_De.pdf) ·
+[PDF auf Englisch](2/pdf/433_Feld_des_Torus_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/433_Feld_des_Torus_De.tex) · [Python](2/python/Dok433_Skripte/)
+
 ## Der Teilchenzoo (Dok. 432) · 29. Dezember 2026
 
 Welche Arten von Dingen gibt es, wenn man nur T̃ · m = 1 und die drei Ziffern 0, +1 und −1 zulässt? Ein Ding ist hier eine Runde, eine

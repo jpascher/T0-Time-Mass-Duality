@@ -64,6 +64,27 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The Field of the Torus (Doc. 433) · 30 December 2026
+
+Why do all three generations have the same handedness? The counting in Doc. 432 does not give this: without a field on the inner torus the
+three waves of a kind have the surplus +2, −1 and −1, together zero [B]. Doc. 433 therefore adopts a common field of the torus as a new
+assumption [SETZUNG]. It has no charge of its own, and every kind of matter feels it equally strongly. Each of the three waves then has exactly
+one massless state, all on the same side [B].
+
+The strength of the field is not assumed, it follows. Among the fields that fit the triad and the beat there is, up to lattice maps, only one
+of strength one [B]. It is the number that counts how the loops on the surface of Doc. 431 cross each other, and this surface arises from
+T̃ · m = 1. Which of the equivalent solutions holds on the lattice, the one with the smallest field strengths, remains assumed. Colour and the
+Higgs field stay as they are.
+
+The assumption has a price. The three generations stay equally heavy, and a light wave has only one spin direction left on the torus. Whether
+the second point is a problem depends on whether the spin on the torus is the spin in space, as Doc. 349 reads it [S]. Why there are pairs on
+the left and single states on the right is not explained by the field. Neutrinos must not be their own antiparticles as long as no field that
+carries the common charge stands in the vacuum [B]. But this already follows from Doc. 427 and does not set the assumption apart.
+
+[English PDF](2/pdf/433_Feld_des_Torus_En.pdf) ·
+[German PDF](2/pdf/433_Feld_des_Torus_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/433_Feld_des_Torus_En.tex) · [Python](2/python/Dok433_Skripte/)
+
 ## The Particle Zoo (Doc. 432) · 29 December 2026
 
 Which kinds of things exist if only T̃ · m = 1 and the three digits 0, +1 and −1 are allowed? A thing here is a round, a group of numbers

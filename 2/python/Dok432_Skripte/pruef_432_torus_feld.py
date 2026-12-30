@@ -248,8 +248,9 @@ w1min = min(wirk(forms[k]) for k in byP[1])
 chk("D4 die Wirkung eines festen Felds auf T^4 haengt nicht von L_T ab: (2 pi^2/g^2) * N. N = 3.5 fuer F_theta (kleinstes mit Pfaffscher 1: 2), 43.5 fuer F_3 mit Takt; kleinstes mit Pfaffscher 3: 7.5 (Typ I) und 6 (Typ II)",
     abs(wirk(Fth)-3.5) < 1e-9 and abs(wirk(F3t)-43.5) < 1e-9 and abs(w1min-2) < 1e-9 and abs(w3min[True]-7.5) < 1e-9 and abs(w3min[False]-6) < 1e-9, (wirk(Fth), wirk(F3t), w1min, w3min))
 gap = sorted(abs(np.linalg.eigvals(Bi.T@Fth@Bi).imag))[::2]
-chk("D5 die Nullmoden sind genau masselos; der erste angeregte Zustand liegt bei D^2 = 4 pi f mit f = 0.40 und 1.26, gegen (2 pi)^2/2 = 19.7 ohne Feld: dieselbe Groessenordnung 1/L_T",
-    abs(gap[0]-(math.sqrt(11)-math.sqrt(3))/4) < 1e-9 and abs(gap[1]-(math.sqrt(11)+math.sqrt(3))/4) < 1e-9, [round(4*math.pi*g, 2) for g in gap])
+k2min = min(float(np.sum((Bi.T@np.array(m_))**2)) for m_ in itertools.product(range(-3, 4), repeat=4) if any(m_))   # kuerzester Vektor des dualen Gitters
+chk("D5 die Nullmoden sind genau masselos; der erste angeregte Zustand liegt bei D^2 = 4 pi f mit f = 0.40 und 1.26, gegen (2 pi)^2 |k|^2 = 39.5 ohne Feld (kuerzester dualer Vektor, |k|^2 = 1): dieselbe Groessenordnung 1/L_T^2",
+    abs(gap[0]-(math.sqrt(11)-math.sqrt(3))/4) < 1e-9 and abs(gap[1]-(math.sqrt(11)+math.sqrt(3))/4) < 1e-9 and abs(k2min-1) < 1e-9 and abs((2*math.pi)**2*k2min-39.48) < 0.01, [round(4*math.pi*g, 2) for g in gap]+[round((2*math.pi)**2*k2min, 1)])
 
 # =====================================================================================
 print("TEIL E  Fremdmaterial (material/punkte.md), selbst nachgerechnet")

@@ -369,3 +369,4 @@
 | 430 | Die gemeinsame Wirkung — Was folgt und was gesetzt bleibt | [PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) |
 | 431 | FFGFT pur — Was allein aus T̃·m = 1 entsteht | [PDF](2/pdf/431_FFGFT_pur_De.pdf) |
 | 432 | Der Teilchenzoo — Welche Sorten und Ladungen aus T̃·m = 1 entstehen | [PDF](2/pdf/432_Teilchenzoo_De.pdf) |
+| 433 | Das Feld des Torus — Ein gemeinsames Feld ohne eigene Ladung als neue Setzung | [PDF](2/pdf/433_Feld_des_Torus_De.pdf) |
