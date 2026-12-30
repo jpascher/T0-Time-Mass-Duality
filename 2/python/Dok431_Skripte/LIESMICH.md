@@ -2,7 +2,7 @@
 
 | Datei | Zweck | Laufzeit |
 |---|---|---|
-| `pruef_431_ffgft_pur.py` | zählt die Sätze 1 bis 6, die Verhältnisse der Massen, α und G und alle Zahlen des Dokuments nach (95/95) | wenige Sekunden |
+| `pruef_431_ffgft_pur.py` | zählt die Sätze 1 bis 6, die Verhältnisse der Massen, α und G und alle Zahlen des Dokuments nach (96/96) | wenige Sekunden |
 
 Benötigt wird nur Python, keine zusätzlichen Pakete.
 

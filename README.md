@@ -80,7 +80,8 @@ prediction. The three generations are waves across the three copies. Among the f
 generations alike, one uncharged and two charged. They can be read as photon, W⁺ and W⁻ [S].
 
 If the masses respected the exchange of T̃ and m, the quarks u, c, t would have the same masses as d, s, b [B]. In nature they do not. So
-the masses distinguish time and mass, and the counting alone does not. Where the difference comes from is open.
+the masses distinguish time and mass, and the counting inside does not. Outside, the charge already does: the exchange turns +2/3 not into
+−2/3 but into −1/3 [B]. How large the difference of the masses is does not follow from this.
 
 In the inner world the root of an electron is always the same one of the two neutrinos [B]. So the two already belong together inside. And
 if the force particles are to form a closed set [SETZUNG], the W and the third-charges of the quarks call for a second uncharged force
@@ -91,7 +92,9 @@ length, because with their large charges one of the forces would become infinite
 turns leptons into quarks, as if leptons were a fourth colour. Exactly one new uncharged force particle arises in this way [B], and that
 could be the reason why the second one needs no place [S].
 
-For the Higgs there is neither a place nor a reason. Masses, the size of the forces and handedness do not come out.
+The Higgs has no place of its own either. Its field has four parts, and they have exactly the numbers of W⁺, W⁻ and twice those of light [B].
+That it is a pair follows only with handedness, and handedness does not come out of the counting. The triad does distinguish two halves, but
+across the three generations together this cancels [B]. The masses and the size of the forces also remain open.
 
 [English PDF](2/pdf/432_Teilchenzoo_En.pdf) ·
 [German PDF](2/pdf/432_Teilchenzoo_De.pdf) ·

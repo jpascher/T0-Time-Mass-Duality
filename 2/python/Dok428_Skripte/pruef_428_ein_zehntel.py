@@ -4,6 +4,7 @@ Teil 1  Satz 1: kleine Schritte, x < 0,059.             Teil 2  Satz 2: verschob
 Teil 3  Wie hoch eine Schwelle liegen kann (Anhang B).  Teil 4  Was es bringt: Zahlen.
 Teil 5  Starke Kraft (Satz 3, Anhang C).                Teil 6  Rechnung auf groben Gittern (Anhang D, liest gitter_ergebnisse.txt).
 Teil 7  Zwei Wege, die nicht genuegen (Satz 4, Anhang E).  Teil 8  Was x misst (Saetze 5 und 6, Anhang F).
+Teil 9  Glattheit und der fehlende Satz (Saetze 10 und 11, Anhang H).
 Aufruf: python3 pruef_428_ein_zehntel.py   (numpy, scipy; unter zwei Minuten; mit gcc laeuft zusaetzlich die Intervallrechnung zelle_428.c)"""
 import itertools, math, os, shutil, subprocess, sys, tempfile, time
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
@@ -428,4 +429,26 @@ N8=8*(.8e-15/L0)**4; p("an der kleinsten Laenge hat der Kasten 1,5 10^95 Plaetze
 ub=lambda b_: float(cr((1,0),Fr(b_).limit_denominator(10**6))); g1=brentq(lambda b_:384*ub(b_)**4-math.sqrt(math.expm1(XS/2)),1,3); g2=brentq(lambda b_:(384*9*ub(b_)**6)**2-math.expm1(XS/2),1,4)
 p("Spur A >= 384 u^4 erreicht 0,1078 bei 6/g^2 = 2,01; (384 mal 9 u^6)^2 erreicht 0,0116 bei rund 2,7",abs(g1-2.01)<.005 and abs(g2-2.7)<.06 and abs(math.expm1(XS/2)-.0116)<5e-5,f"{g1:.3f}, {g2:.3f}")
 f8=lambda b_: (bes((1,1),b_)/8/bes((0,0),b_)); p("Spiegelungspositivitaet braucht c_r >= 0: Durchlaesse aller Ladungen bis (4,4) nicht negativ; einzelne Flaeche: |tr U|^2 im Mittel 1 + 8 c_8 >= 1",all(bes((q,r_),b_)>=-1e-13 for q in range(5) for r_ in range(5) for b_ in (.5,1.48,2.,2.7)) and 1+8*f8(2.)>1,f"1 + 8 c_8 = {1+8*f8(2.)*1:.3f} bei 2")
+print("== Teil 9: Glattheit und der fehlende Satz (Saetze 10 und 11, Anhang H)")
+Q9=lambda D_: 2*l1(qx(D_)**2); h9=lambda D_: 2*D_+Q9(D_); h3=lambda y: h9(h9(h9(y)))
+p("Satz 11 (a): h(h(h(y))) < x* fuer y = 0,12 x*; die Grenze liegt bei 0,124 x*; theta <= 1/3 genuegt ab 2L; Q(h(h(h(x*)))) = x*",h3(.12*XS)<XS and abs(brentq(lambda c_:h3(c_*XS)-XS,.05,.2)-.1244)<2e-4 and (1/3)**2<.12 and abs(Q9(h3(XS))-XS)<2e-6)
+def ising(M_,N_,K_):                                               # Gegenprobe: Pfeile auf dem Quadratgitter, Z(M,N) aus der Matrix von Zeile zu Zeile
+    S_=np.array(list(itertools.product([1,-1],repeat=M_))); E_=K_*(S_*np.roll(S_,1,1)).sum(1); e_=np.linalg.eigvalsh(np.exp(E_/2)[:,None]*np.exp(K_*(S_@S_.T))*np.exp(E_/2)[None,:]); return N_*ln(e_.max())+ln(((e_/e_.max())**N_).sum())
+xi_=lambda L_,K_: 2*ising(2*L_,L_,K_)-ising(2*L_,2*L_,K_); x1_=brentq(lambda x_:Q9(h9(x_))-x_,.05,.3); Kc_=.5*ln(1+math.sqrt(2)); g9=[]
+for K_ in np.linspace(.05,.6,45):
+    u_=[xi_(L_,K_)<x1_ for L_ in (1,2,3,4,5)]; i_=next((i for i,b_ in enumerate(u_) if b_),9); th_=xi_(i_+1,K_)/x1_ if i_<9 else 1
+    if i_<9: m_9=next(k for k in range(9) if h9(x1_*th_**(2**k))<x1_); g9+=[u_[M_-1] for M_ in range(2**m_9*(i_+1),6)]
+p("Gegenprobe am loesbaren Modell (Pfeile in zwei Richtungen, Schwelle 0,2236): einmal darunter, dann in jedem genuegend grossen Kasten; am Uebergang in keinem",abs(x1_-.2236)<1e-4 and len(g9)>=10 and all(g9) and min(xi_(L_,Kc_) for L_ in (1,2,3,4,5))>.7,f"{len(g9)} Faelle, x am Uebergang >= {min(xi_(L_,Kc_) for L_ in (1,2,3,4,5)):.3f}")
+z9=np.exp(1j*np.linspace(0,2*PI,4001)); w9=0
+for _ in range(3000):
+    k_=rng.integers(2,7); s_9=rng.uniform(-1,1,k_); p_9=rng.dirichlet(np.ones(k_)*rng.uniform(.05,2)); w9=max(w9,abs(np.log((p_9[:,None]*np.exp(np.outer(s_9,z9[::40]))).sum(0))).max())
+p("Satz 10, Schritt 2: |ln<e^(zS)>| <= 1 fuer |z| max|S| = 1; das Bild der Einheitskreisscheibe unter exp ist konvex: Re(1 + z) >= 0 am Rand",w9<=1+1e-12 and (1+z9).real.min()>-1e-12,f"groesster Wert {w9:.3f}")
+v9=[]
+for _ in range(400):                                              # g = Summe aus Schwingungen auf [0,1]; Schranken aus den Vorzahlen bzw. dichtem Gitter
+    a_=rng.normal(size=4); w_=rng.uniform(1,30,4); f_=rng.uniform(0,7,4); u=np.linspace(0,1,1500); abl=lambda j_: abs((a_*w_**j_*np.sin(np.outer(u,w_)+f_+j_*PI/2)).sum(1)).max()
+    for j_ in (1,2,3):
+        de=rng.uniform(.01,1/j_); v9.append(abl(j_)<=(2/de)**j_*abl(0)*1.001+j_*de*abl(j_+1)*1.001)
+p("Satz 10, Schritt 3: Ungleichung fuer die j-te Ableitung aus j-ten Differenzen, auch am Rand des Intervalls",all(v9),f"{len(v9)} Faelle")
+lg=lambda n_,j_,th_=.9: j_*ln(2)+j_*(j_+1)*(n_+2)*ln(16)+ln(XS)+2**(n_+1)*ln(th_)
+p("Satz 10, Schritt 4: 2^j |Lambda|^(j(j+1)) eps_n geht fuer jedes j gegen null, auch bei theta = 0,9 (j bis 6)",all(lg(n_,j_)<-1000 and lg(n_+1,j_)<lg(n_,j_) for j_ in range(1,7) for n_ in range(14,22)))
 print(f"\n{ok}/{n} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok<n)

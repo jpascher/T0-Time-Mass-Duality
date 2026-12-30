@@ -82,7 +82,8 @@ Vorhersage. Die drei Generationen sind Wellen über die drei Kopien. Unter den f
 Generationen gleich, eine ungeladene und zwei geladene. Sie lassen sich als Photon, W⁺ und W⁻ lesen [S].
 
 Achteten die Massen den Tausch von T̃ und m, so hätten die Quarks u, c, t dieselben Massen wie d, s, b [B]. In der Natur ist es nicht so.
-Die Massen unterscheiden also Zeit und Masse, das Zählen allein tut es nicht. Woher der Unterschied kommt, ist offen.
+Die Massen unterscheiden also Zeit und Masse, das Zählen innen tut es nicht. Außen tut es schon die Ladung: Der Tausch macht aus +2/3 nicht
+−2/3, sondern −1/3 [B]. Wie groß der Unterschied der Massen ist, folgt daraus nicht.
 
 Die Wurzel eines Elektrons ist in der Innenwelt immer dasselbe der beiden Neutrinos [B]. So gehören die beiden schon drinnen zusammen.
 Und wenn die Kraftteilchen unter sich bleiben sollen [SETZUNG], dann verlangen das W und die Drittelladungen der Quarks ein zweites
@@ -93,7 +94,9 @@ der kleinsten Länge, denn mit ihren großen Ladungen würde eine der Kräfte un
 macht aus Leptonen Quarks, als wären Leptonen eine vierte Farbe. Dabei entsteht genau ein neues ungeladenes Kraftteilchen [B], und das
 könnte der Grund sein, warum das zweite keinen Platz braucht [S].
 
-Für das Higgs gibt es weder Platz noch Grund. Massen, die Größe der Kräfte und die Händigkeit kommen nicht heraus.
+Auch das Higgs hat keinen eigenen Platz. Sein Feld hat vier Teile, und die haben genau die Zahlen von W⁺, W⁻ und zweimal denen des Lichts [B].
+Dass es ein Paar ist, folgt erst mit der Händigkeit, und die kommt aus dem Zählen nicht heraus. Die Dreiheit unterscheidet zwar zwei Hälften,
+über die drei Generationen zusammen hebt sich das aber auf [B]. Auch die Massen und die Größe der Kräfte bleiben offen.
 
 [PDF auf Deutsch](2/pdf/432_Teilchenzoo_De.pdf) ·
 [PDF auf Englisch](2/pdf/432_Teilchenzoo_En.pdf) ·

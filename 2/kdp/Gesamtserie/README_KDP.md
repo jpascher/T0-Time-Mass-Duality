@@ -83,7 +83,7 @@ ebenfalls neu gebaut (160/151 Seiten, Umschläge in `2/kdp/QG_Quantengravitation
 
 **Höchste Seitenzahl bei KDP (schwarz-weiß, weißes Papier; KDP-Hilfe, nachgesehen am 26. Dezember 2026):** Hardcover
 in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 × 9 Zoll 828 Seiten. Am nächsten an der
-Grenze liegen das A-Serie-Gesamtbuch De (535) und Teil 1 Hardcover De (509), Stand 29. Dezember. Wachsen sie weiter,
+Grenze liegen das A-Serie-Gesamtbuch De (535) und Teil 1 Hardcover De (514), Stand 30. Dezember. Wachsen sie weiter,
 müssen sie geteilt oder gekürzt werden.
 
 **28. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–430 als neuen
@@ -117,3 +117,14 @@ Seitenzahl geändert hat, muss der Umschlag der Druckausgabe auf KDP mit angepas
 
 Die KPF-Dateien entstehen mit `2/kdp/Kindle_Umwandeln/Kindle_Umwandeln.bat`. Neu in der Liste dort sind Gott würfelt nicht
 und Von α = 1; die bisherige KPF von Von α = 1 war älter als der Text. Der Upload auf KDP steht aus.
+
+**30. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Neu aufgenommen sind Dok. 045 in Teil 1 sowie Dok. 186
+und 254 in Teil 5. Nach Kapitel Z geht es jetzt mit AA, AB weiter, und die Teilseiten nennen ihre Nummer nur noch einmal.
+Diese Zahlen ersetzen die vom 29. Dezember. Seiten De/En:
+eBook 506/493, 457/445, 459/446, 371/360, 458/439, 373/356, 382/368, 455/437, 450/436;
+Paperback 506/493, 459/447, 459/446, 375/364, 473/453, 378/361, 386/372, 460/443, 457/443;
+Hardcover 514/499, 467/452, 464/455, 380/369, 479/461, 383/370, 392/383, 475/454, 468/454.
+Druckumschläge sind neu, wo sich die Seitenzahl geändert hat: Paperback Teil 1 De/En, 5 De/En, 7 De, 9 De/En;
+Hardcover Teil 1 De/En, 4 En, 5 De/En, 9 De/En. Alle anderen passen weiter. „Gott würfelt nicht“ ist ebenfalls neu gebaut,
+die Seitenzahl ist gleich geblieben. Die KPF-Dateien dieser 20 eBooks sind mit `Kindle_Umwandeln.bat` neu zu erzeugen.
+Der Upload auf KDP steht aus; die Beschreibung von Teil 9 ist dabei auf Dok. 396–432 anzupassen.

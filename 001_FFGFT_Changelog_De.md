@@ -3097,3 +3097,43 @@ Neu gebaut sind alle Bücher, in denen sich seit dem 28. Dezember ein Kapitel ge
 `2/kdp/Kindle_Umwandeln/Kindle_Umwandeln.bat` läuft jetzt ohne Auswahl und ohne weiteren Klick durch. Es startet Kindle Create selbst, versucht es bei einem Fehler bis zu dreimal und kann vorher auf neue PDFs warten. Das frühere Menü liegt als `Kindle_Einzelschritte.bat` daneben. Neu in der Bücherliste sind „Gott würfelt nicht“ und „Von α = 1“. Beschreibung: `2/kdp/Kindle_Umwandeln/ANLEITUNG.md`.
 
 Register: kein Eintrag.
+
+## 30. Dezember 2026 — Dok. 427, 428, 431 und 432: Higgs, Händigkeit und der fehlende Satz zur Massenlücke
+
+### Dok. 432 — Der Teilchenzoo (De 25, En 24 Seiten)
+
+Bisher stand hier, für das Higgs gebe es weder Platz noch Grund. Das ist jetzt genauer. Das Higgs-Feld aus Dok. 424 hat vier Teile, und die haben die Zahlen von K, seinem Gegenstück und zweimal L, alle mit r = 0 [B]. Einen eigenen Platz hat es also nicht. Einen Grund für ein Feld im Vakuum geben die Massen, aber ohne Händigkeit wäre es das mittlere Glied einer Leiter aus drei. Dann hätte das W eine Masse und das Z keine [X]. Verworfen ist auch, dass das Higgs ein Schritt zwischen den Sorten ist oder L und K mit r = ±1: Sie passen zwar zu einem Kraftfeld längs der eingerollten Richtungen [B], sind unter dem W aber Leitern aus drei [B].
+
+Den Tausch von T̃ und m bricht außen schon die Ladung. Er macht aus +2/3 nicht −2/3, sondern −1/3, und keine zulässige Ladung achtet ihn [B]. Wie verschieden die Massen sind, folgt daraus nicht.
+
+Händigkeit: Die Wurzel legt die Leptonenzahl fest, keine Händigkeit [B]. Zählt man auf dem Torus nur, was unter der Dreiheit fest bleibt, so haben die drei Wellen den Überschuss 2, −1, −1, zusammen null [B]. Links und rechts bleiben gesetzt.
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_teilchenzoo.py` (147/147, zehn Prüfungen neu).
+
+### Dok. 428 — Ein Zehntel genügt (De 26, En 26 Seiten)
+
+Neu sind Satz 10 und Satz 11 mit Beweisen in Anhang H [B]. Satz 10: Wo die Bedingung in irgendeinem Kasten erfüllt ist, lässt sich die freie Energie beliebig oft ableiten. Wo irgendeine Ableitung springt, ist sie also nie erfüllt; Satz 4 sagte das nur für die Energie selbst. Satz 11: Ist die Bedingung in einem Kasten erfüllt, so in jedem genügend großen. Und sie gilt genau dann auf dem ganzen Weg von starker Kraft bis 6/g² = 50, wenn der nötige Kasten dabei nirgends über alle Grenzen wächst. Damit ist der Satz, der zur Massenlücke fehlt, genau benannt. Bewiesen ist er nicht [S].
+
+Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (90/90, fünf Prüfungen neu).
+
+### Dok. 427 und 431
+
+Dok. 427: Ein weiterer Grund, warum ein gedrehter Ort ein anderer ist. Sonst behielte jede Generation andere Zustände, eine zwei linke und einen rechten, eine nur einen rechten und eine keinen [B]. Dok. 431: Von den sechs Drehungen vertauschen vier mit der Dreiheit, vier mit dem Takt und nur zwei mit beiden [B]. Dass für die Kräfte nur die Dreiheit zählt, ist gesetzt. Prüfskript: `2/python/Dok431_Skripte/pruef_431_ffgft_pur.py` (96/96).
+
+Register: kein Eintrag.
+
+## 30. Dezember 2026 — Bücher: drei Dokumente aufgenommen, Zählung der Kapitel
+
+### Gesamtserie, Teil 1 bis 9 (De und En)
+
+Drei Dokumente standen in keinem Band und sind aufgenommen: Dok. 045 (G aus ξ in natürlichen Einheiten) in Teil 1, Dok. 186 (FFGFT-Analytik) und Dok. 254 (Zwei Ordnungsprinzipien) in Teil 5. Nach Kapitel Z zählen die Kapitel jetzt mit AA, AB weiter; vorher stand dort aa, ab. Auf den Teilseiten stand die Teilnummer doppelt, das ist behoben. Alle neun Teile sind in den drei Formaten neu gebaut.
+
+### Dok. 201 und „Gott würfelt nicht“ (De und En)
+
+Im Literaturverzeichnis stand ein Absatz einer Zusammenfassung als eigener Eintrag. Er ist entfernt; die Einträge danach haben jetzt eine um eins kleinere Nummer.
+
+### Dokumentlisten
+
+`DOCUMENTS.md` und `DOCUMENTS_de.md` verwiesen noch auf Dok. 186a, das am 27. Dezember als Doppel gelöscht wurde. Die Zeilen sind entfernt.
+
+Register: kein Eintrag.

@@ -2,7 +2,7 @@
 
 | Datei | Zweck | Laufzeit |
 |---|---|---|
-| `pruef_432_teilchenzoo.py` | zählt und rechnet die Sätze 1 bis 10, die Knoten, den Vergleich mit den bekannten Teilchen, die leeren Plätze und die Gegenproben nach (134/134) | unter einer Minute |
+| `pruef_432_teilchenzoo.py` | zählt und rechnet die Sätze 1 bis 10, die Knoten, den Vergleich mit den bekannten Teilchen, die leeren Plätze und die Gegenproben nach (147/147) | unter einer Minute |
 
 Benötigt wird nur Python, keine zusätzlichen Pakete.
 
@@ -24,3 +24,4 @@ Was das Prüfskript rechnet:
 8. **Gegenproben:** T − m statt T + m, zwei und drei Ziffern, die verworfene Lesart „zwei Hälften“.
 9. **Was den Dreier schützt, die strengere Regel, der Tausch:** warum die Reste von ΣT und Σm nur dann einzeln bleiben, wenn jedes Ende für sich geprüft wird, mit Gegenbeispiel; eine Ladung ganz gezählt gibt a+b bis auf Vielfache von neun (Satz 6 b); ΣT + Q bei Elektron, Proton und Paaren; bekannte erlaubte und verbotene Zerfälle; ab wie vielen Teilnehmern ein Unterschied zu „a und b ganz“ entsteht; die Summe außen genau erhalten; der Tausch verträgt sich mit allen Bewegungen der Innenwelt (Satz 10); die Summen der Massenpotenzen.
 10. **Die leeren Plätze:** S mit 2/3 führt N in u und E in d mit demselben Schritt über; acht Farbschritte und dieses S geben zusammen 15 Schritte, der neue ist 3(B−ℓ), und alle vertragen sich mit dem W; mit drei Kopien von S sind es 45. Alle vier Kraftsorten zusammen geben 39 Schritte, wenn das W beide Händigkeiten gleich behandelt, und dabei bleiben B und ℓ einzeln erhalten; wirkt das W nur auf eine Hälfte, so verlangt es mit dem S mit −1/3 einen Schritt mit der Ladung −4/3. Wie S die Kopien mitnehmen muss. Lauf der starken Kraft und der Hyperladung mit X, S und P in einer Schleife bis zur kleinsten Länge, zum Vergleich mit zwei Schleifen, mit den gemessenen Stärken als Eingabe. P und das Gegenstück von S unterscheiden sich nur durch die Ziffer; Lebensdauer des Protons, wenn sie sich mischten.
+12. **Higgs-Feld, Händigkeit, der Tausch außen:** keine zulässige Ladung achtet den Tausch; die Zahlen des Higgs-Felds; Leitern aus drei bei K mit r = 0 und ±1; kein Schritt bildet unter dem W ein Paar; die Phasen der eingerollten Richtungen; Überschuss 2, −1, −1 der drei Wellen; die drei festen Paare (q,k); warum ein gemeinsames Verhältnis nicht zu den Quarkmassen passt.

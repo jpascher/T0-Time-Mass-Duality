@@ -155,7 +155,6 @@
 | 185 | T0 Theory: Document 185 — Time as the Embedding Price of Mathematics — Factorisation, Quantum Computers, and the Physical Limit of RSA Decomposition | [PDF](2/pdf/185_T0_Zeit_Einbettungspreis_En.pdf) |
 | 186 | FFGFT Analytics: Mathematical Foundations | [PDF](2/pdf/186_FFGFT_Photonik_Analyse_En.pdf) |
 | 186 | FFGFT Analytics: Mathematical Foundations | [PDF](2/pdf/186_FFGFT_Photonik_En.pdf) |
-| 186a | FFGFT Photonik Hardware | [PDF](2/pdf/186a_FFGFT_Photonik_Hardware_En.pdf) |
 | 187 | FFGFT: Photonics, Matrix Space and B-Meson Anomalies | [PDF](2/pdf/187_T0_FFGFT_Photonik_En.pdf) |
 | 188 | Geometric Foundations of FFGFT | [PDF](2/pdf/188_T0_Geometrie_Grundlagen_En.pdf) |
 | 189 | 189 TorusAbleitung | [PDF](2/pdf/189_TorusAbleitung_En.pdf) |

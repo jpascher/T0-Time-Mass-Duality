@@ -7,6 +7,7 @@ Teil 7  Vergleich mit den bekannten Teilchen                               Teil 
 Teil 9  Was den Dreier schuetzt, die strengere Regel und was den Tausch von T und m bricht
 Teil 10 Die leeren Plaetze: S als vierte Farbe, Lauf der Kraefte bis zur kleinsten Laenge, S und P und das Proton (hier mit gemessenen Staerken)
 Teil 11 Nachtraege aus einer getrennten Gegenpruefung
+Teil 12 Higgs-Feld, Haendigkeit und was den Tausch aussen bricht
 Aufruf: python3 pruef_432_teilchenzoo.py  (nur Standardbibliothek, unter einer Minute)"""
 import sys, time
 from collections import Counter, defaultdict
@@ -714,5 +715,40 @@ p("Beweis von Satz 4: an den Enden bleibt von T und m^2 - zm nur h^3 - h und etw
 uud, epl = (1, 2), (-1, 1)
 p("die Ladung allein genuegt nicht: u, u, d und das Gegenstueck von E haben gleiche Ladung und gleiches Produkt, aber verschiedene Summe T", Q(uud) == Q(epl) == 1 and (-1)**3 == -1 and (uud[0] - epl[0]) % 3 != 0)
 p("nicht jeder gebundene Dreier ist geschuetzt: die beiden D und das Gegenstueck von P haben a = b = 0 und Produkt +", tuple(map(sum, zip((1, 0), (0, 1), (-1, -1)))) == (0, 0) and (-1) * (-1) * 1 == 1)
+
+print("== Teil 12: Higgs-Feld, Haendigkeit und was den Tausch aussen bricht")
+from math import gcd
+zul = [(al, be) for al in range(-20, 21) for be in range(-20, 21) if gcd(al, be) == 1 and (al - be) % 3 == 0 and al != be]
+p("keine Ladung nach Satz 6 (b), bei der E geladen ist, bleibt beim Tausch gleich oder wird genau umgekehrt", len(zul) > 80 and all(al != be and al != -be for al, be in zul), f"{len(zul)} Ladungen")
+QQ = lambda a, b: Fr(2 * b - a, 3); II = lambda a, b: Fr(b - a, 2); BB = lambda a, b: Fr(a + b, 3)
+p("Q = I + B/2; der Tausch kehrt I um und laesst B stehen: aus 2/3 wird -1/3, aus der Ladung von E das Gegenteil", all(QQ(a, b) == II(a, b) + BB(a, b) / 2 and II(b, a) == -II(a, b) and BB(b, a) == BB(a, b) for a in range(-3, 4) for b in range(-3, 4))
+  and (QQ(0, 1), QQ(1, 0)) == (Fr(2, 3), Fr(-1, 3)) and QQ(1, -1) == -QQ(-1, 1) == -1)
+hf = sorted((a, b) for a in range(-4, 5) for b in range(-4, 5) if BB(a, b) == 0 and QQ(a, b) in (-1, 0, 1))
+p("Higgs-Feld: Q = -1, 0, 0, 1 mit B = 0 gibt (1,-1), (0,0), (0,0), (-1,1), also K, zweimal L und das Gegenstueck von K; Q = B = 0 gibt nur (0,0)", hf == [(-1, 1), (0, 0), (1, -1)] and [(a, b) for a in range(-9, 10) for b in range(-9, 10) if QQ(a, b) == 0 == BB(a, b)] == [(0, 0)])
+mm = lambda A_, B_: [[sum(A_[i][k] * B_[k][j] for k in range(len(B_))) for j in range(len(B_[0]))] for i in range(len(A_))]
+kom = lambda A_, B_: [[x - y for x, y in zip(u, v)] for u, v in zip(mm(A_, B_), mm(B_, A_))]
+kron = lambda A_, B_: [[A_[i][j] * B_[k][l] for j in range(len(A_)) for l in range(len(B_))] for i in range(len(A_)) for k in range(len(B_))]
+E3, X3, sp_, sm_, s3_ = [[int(i == j) for j in range(3)] for i in range(3)], [[int(i == (j + 1) % 3) for j in range(3)] for i in range(3)], [[0, 1], [0, 0]], [[0, 0], [1, 0]], [[1, 0], [0, -1]]
+null = lambda A_: not any(any(z) for z in A_); W_ = kron(sp_, E3); lt = []
+for U_ in (E3, X3, mm(X3, X3)):
+    g_ = [kron(sm_, U_)]
+    while not null(g_[-1]): g_.append(kom(W_, g_[-1]))
+    lt.append(len(g_) - 1)
+p("K mit r = 0, 1, -1 bildet unter dem W Leitern aus drei; ebenso der Unterschied zweier Sorten (mittleres Glied), der gemeinsame Teil vertauscht mit dem W", lt == [3, 3, 3] and null(kom(W_, kron([[1, 0], [0, 1]], E3))) and kom(W_, kom(W_, kron(s3_, E3))) == [[0] * 6] * 6 and not null(kom(W_, kron(s3_, E3))))
+iw = [Fr(1, 2), Fr(-1, 2)]
+p("alle Zustaende einer Leiter haben I_W = +-1/2, jeder Schritt zwischen ihnen aendert I_W um eine ganze Zahl, nie um 1/2", {x - y for x in iw for y in iw} == {-1, 0, 1})
+ri = [1, 2, 2, 1]; gew = [(s1, s2) for s1 in (1, -1) for s2 in (1, -1)]                       # Drittelphasen: eingerollte Richtungen; Gewichte der Spinoren
+p("eingerollte Richtungen haben die Phasen w, w^2, w^2, w; nur r = +-1 gleicht aus, nie r = 0", all(any((s_ + r_) % 3 == 0 for r_ in (1, 2)) and s_ % 3 != 0 for s_ in ri))
+ue = [sum((1 if s1 == s2 else -1) for s1, s2 in gew if (r_ + (s1 - s2) // 2) % 3 == 0) for r_ in (0, 1, -1)]
+p("Ueberschuss der drei Wellen, wenn nur zaehlt, was unter der Dreiheit fest bleibt: 2, -1, -1, zusammen null", ue == [2, -1, -1] and sum(ue) == 0, ue)
+def rest409(r_):                                                 # Dok. 427, Satz 2: links Phasen 1, 1; rechts w, w^2 mal w oder w^-1 je nach rechtem Index
+    return 2 * (r_ % 3 == 0), [sum((r_ + a_ + t_) % 3 == 0 for a_ in (1, 2)) for t_ in (1, -1)]
+p("mit der Regel aus Dok. 427: gelten gedrehte Orte als derselbe, so behaelt eine Generation zwei linke und einen rechten Zustand, eine nur einen rechten, eine keinen", all(sorted((rest409(r_)[0], rest409(r_)[1][i_]) for r_ in (0, 1, -1)) == [(0, 0), (0, 1), (2, 1)] for i_ in (0, 1)))
+fest = [(q_, k_) for q_ in range(3) for k_ in range(3) if (k_ + q_) % 3 == k_]
+p("unter dem Weiterruecken bleiben von neun Paaren (q,k) genau die drei mit q = 0 stehen; bei q = +-1 haben die drei Kopien drei verschiedene k", fest == [(0, 0), (0, 1), (0, 2)] and all(len({(q_ * j_) % 3 for j_ in range(3)}) == 3 for q_ in (1, 2)))
+from itertools import permutations
+mq = [(2.16e-3, 4.70e-3), (1.273, 93.5e-3), (172.57, 4.183)]     # Quarkmassen in GeV (PDG), nur zum Vergleich
+st = min(max(v_) / min(v_) for pm in permutations(range(3)) for v_ in [[mq[i][0] / mq[pm[i]][1] for i in range(3)]])
+p("ein gemeinsames Verhaeltnis passt nicht: u/d, c/s, t/b = 0,46, 13,6, 41; bei jeder Zuordnung streuen sie um mehr als den Faktor 50", abs(mq[0][0] / mq[0][1] - .46) < .01 and abs(mq[1][0] / mq[1][1] - 13.6) < .1 and 38 < mq[2][0] / mq[2][1] < 42 and st > 50, f"{st:.1f}")
 
 print(f"\n{ok}/{n_} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok < n_)

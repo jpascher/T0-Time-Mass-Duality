@@ -231,6 +231,20 @@ mod3 = lambda M, x: tuple(sum(a * b for a, b in zip(r, x)) % 3 for r in M); dr =
 fixA = [x for x in dr if mod3(am, x) == x]
 p("neun Fixpunkte der Dreiheit aussen, innen drei: der Takt legt aussen je drei davon zusammen, innen ist er umkehrbar (ebenso 81 Drittelpunkte aussen, 9 innen)", (len(fixA), len({mod3(fm, x) for x in fixA}), len({mod3(fm, x) for x in dr})) == (9, 3, 9))
 
+def rang(Z_):
+    Z_ = [list(map(Fr, z_)) for z_ in Z_]; r_ = 0
+    for s_ in range(len(Z_[0])):
+        i_ = next((i for i in range(r_, len(Z_)) if Z_[i][s_]), None)
+        if i_ is None: continue
+        Z_[r_], Z_[i_] = Z_[i_], Z_[r_]
+        for i in range(len(Z_)):
+            if i != r_ and Z_[i][s_]: f_ = Z_[i][s_] / Z_[r_][s_]; Z_[i] = [a_ - f_ * b_ for a_, b_ in zip(Z_[i], Z_[r_])]
+        r_ += 1
+    return r_
+ei = [tuple(int(i == j) for j in range(4)) for i in range(4)]
+ks_ = [lambda v, e=e: quat(e, v) for e in ei[1:]] + [lambda v, e=e: quat(v, e) for e in ei[1:]]      # sechs Drehungen: drei von links, drei von rechts
+frei_ = lambda *Ab: 6 - rang([[x for M_ in Ab for e in ei for x in plus(k_(M_(e)), mal(-1, M_(k_(e))))] for k_ in ks_])
+p("von den sechs Drehungen vertauschen vier mit der Dreiheit, vier mit dem Takt und zwei mit beiden", (frei_(dreh), frei_(takt4), frei_(dreh, takt4)) == (4, 4, 2))
 print("== Teil 5: vier Takte")
 def runde(n, t=1):
     s, q = (0, 0), (1, 0)

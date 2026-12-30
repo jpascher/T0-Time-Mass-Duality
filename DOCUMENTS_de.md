@@ -156,7 +156,6 @@
 | 185 | T0-Theorie: Dokument 185 — Die Zeit als Einbettungspreis der Mathematik — Faktorisierung, Quantencomputer und die physikalische Grenze der RSA-Zerlegung | [PDF](2/pdf/185_T0_Zeit_Einbettungspreis_De.pdf) |
 | 186 | FFGFT-Analytik: Mathematische Fundamente | [PDF](2/pdf/186_FFGFT_Photonik_Analyse_De.pdf) |
 | 186 | FFGFT-Analytik: Mathematische Fundamente | [PDF](2/pdf/186_FFGFT_Photonik_De.pdf) |
-| 186a | FFGFT Photonik Hardware | [PDF](2/pdf/186a_FFGFT_Photonik_Hardware_De.pdf) |
 | 187 | FFGFT: Photonik, Matrixraum und B-Meson-Anomalien | [PDF](2/pdf/187_T0_FFGFT_Photonik_De.pdf) |
 | 188 | Geometrische Grundlagen der FFGFT | [PDF](2/pdf/188_T0_Geometrie_Grundlagen_De.pdf) |
 | 189 | 189 TorusAbleitung | [PDF](2/pdf/189_TorusAbleitung_De.pdf) |
