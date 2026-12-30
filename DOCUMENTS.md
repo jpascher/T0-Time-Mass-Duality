@@ -369,3 +369,4 @@
 | 431 | Pure FFGFT — What follows from T̃·m = 1 alone | [PDF](2/pdf/431_FFGFT_pur_En.pdf) |
 | 432 | The Particle Zoo — Which kinds and charges arise from T̃·m = 1 | [PDF](2/pdf/432_Teilchenzoo_En.pdf) |
 | 433 | The Field of the Torus — A common field without a charge of its own as a new choice | [PDF](2/pdf/433_Feld_des_Torus_En.pdf) |
+| 434 | The Empty Places — Which unknown particle would change everything | [PDF](2/pdf/434_Leere_Plaetze_En.pdf) |

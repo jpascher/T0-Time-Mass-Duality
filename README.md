@@ -64,6 +64,23 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The Empty Places (Doc. 434) · 30 December 2026
+
+The particle zoo of Doc. 432 has 36 empty places. Which unknown particle would change the whole situation, and why would it need exactly its
+properties? The place fixes charge, colour and type; nothing can be chosen [B]. Only one of the empty particles may stand in empty space without
+disturbing charge or colour: a neutral one that changes the generation [B]. Something of exactly this kind is missing, because as long as
+everything treats the three copies alike, the generations do not mix, and measurements show that they do.
+
+If this field exists and treats all copies alike [SETZUNG], the three neutrinos together must weigh at least about 118 meV, and exactly 127 meV
+in the simplest case [K]. This contradicts the 64 meV of Doc. 340, and measurement will decide between the two.
+
+For the quarks the field is not enough in this simple form. The mixing with the third generation would then be at most 0.024, whereas 0.042 is
+measured [B]. Whether the particle exists is open [S]. The document says how one would recognise it and how one can rule it out.
+
+[English PDF](2/pdf/434_Leere_Plaetze_En.pdf) ·
+[German PDF](2/pdf/434_Leere_Plaetze_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/434_Leere_Plaetze_En.tex) · [Python](2/python/Dok434_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok434Leer.lean)
+
 ## The Field of the Torus (Doc. 433) · 30 December 2026
 
 Why do all three generations have the same handedness? The counting in Doc. 432 does not give this: without a field on the inner torus the

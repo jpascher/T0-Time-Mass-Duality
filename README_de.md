@@ -66,6 +66,23 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Die leeren Plätze (Dok. 434) · 30. Dezember 2026
+
+Der Teilchenzoo aus Dok. 432 hat 36 leere Plätze. Welches unbekannte Teilchen würde die Lage ganz ändern, und warum müsste es genau seine
+Eigenschaften haben? Der Platz legt Ladung, Farbe und Art fest, wählen lässt sich nichts [B]. Nur eines der leeren Teilchen darf im leeren
+Raum stehen, ohne Ladung oder Farbe zu stören: ein neutrales, das die Generation wechselt [B]. Genau so etwas fehlt, denn solange alles die drei
+Kopien gleich behandelt, mischen die Generationen nicht, und gemessen ist, dass sie es tun.
+
+Gibt es dieses Feld und behandelt es alle Kopien gleich [SETZUNG], so müssen die drei Neutrinos zusammen mindestens rund 118 meV wiegen, im
+einfachsten Fall genau 127 meV [K]. Das widerspricht den 64 meV aus Dok. 340, und die Messung wird zwischen beiden entscheiden.
+
+Bei den Quarks genügt das Feld in dieser einfachen Form nicht. Die Mischung mit der dritten Generation wäre dann höchstens 0,024, gemessen
+sind 0,042 [B]. Ob es das Teilchen gibt, ist offen [S]. Das Dokument sagt, woran man es erkennen und womit man es ausschließen kann.
+
+[PDF auf Deutsch](2/pdf/434_Leere_Plaetze_De.pdf) ·
+[PDF auf Englisch](2/pdf/434_Leere_Plaetze_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/434_Leere_Plaetze_De.tex) · [Python](2/python/Dok434_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok434Leer.lean)
+
 ## Das Feld des Torus (Dok. 433) · 30. Dezember 2026
 
 Warum haben alle drei Generationen dieselbe Händigkeit? Aus dem Zählen in Dok. 432 kommt das nicht heraus: Ohne ein Feld auf dem inneren

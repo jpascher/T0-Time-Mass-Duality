@@ -3183,3 +3183,19 @@ Register: kein Eintrag.
 Zwei neue Module, 92 Sätze, ohne `sorry` und ohne eigene Axiome [L]. `Dok433Feld.lean`: Satz 1, 4 und 5 aus Dok. 433, dazu die Rechnungen aus Satz 2 und 3 und zur gemeinsamen Ladung. Der Ausschluss in Satz 5 gilt für jeden Punkt des Torus, nicht nur für die ausgezählten. Dass alle ganzzahligen Felder der Stärke 1 aus einem einzigen entstehen, ist jetzt ohne Schranke bewiesen. `Dok432Spin.lean`: die eine Regel für Materie und Kraft, der nicht herleitbare Spinwert, die 16 Vorzeichenwahlen und die Zustandszahlen aus Dok. 429. Vorausgesetzt ist, dass die Zahl der Zustände ohne Masse Ladung zum Quadrat mal Stärke ist. In Dok. 433, Satz 1 sind zwei Angaben ergänzt: wann das Feld ganzzahlig ist und auf welche Orientierung sich das Vorzeichen der Stärke bezieht.
 
 Register: kein Eintrag.
+
+## 30. Dezember 2026 — Dok. 434: Die leeren Plätze
+
+### Dok. 434 — Welches unbekannte Teilchen alles ändern würde (De 13, En 13 Seiten)
+
+Der Platz im Teilchenzoo legt Ladung, Farbe und Art eines unbekannten Teilchens fest [B], [L]. Von den 36 leeren Plätzen kann nur einer im Vakuum stehen: L mit r = ±1, neutral, ohne Farbe, die Generation wechselnd [B]. Ohne etwas mit r ≠ 0 im Vakuum mischen die Generationen nicht, solange die Massen das Weiterrücken achten [B], Weiterrücken [SETZUNG]. Behandelt das Feld alle Kopien gleich und lässt es die Kopie stehen [SETZUNG], so wiegt das leichteste Neutrino mindestens 29,2 meV und alle drei zusammen mindestens rund 118 meV; im einfachsten Fall sind es 33,0, 34,2 und 60,0 meV, zusammen 127 meV [K]. Das verträgt sich nicht mit Dok. 340 [X]. Bei den Quarks genügt diese Form nicht: Die Mischung mit der dritten Generation wäre höchstens 0,024, gemessen sind 0,042 [B], [X]. Eine vierte Farbe mit nur einem Higgs-Feld trifft die Massen nicht [X]. Ob es das Teilchen gibt, ist offen [S].
+
+Prüfskript: `2/python/Dok434_Skripte/pruef_434_leere_plaetze.py` (44/44). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok434Leer.lean` (20 Sätze, ohne `sorry` und ohne eigene Axiome); ganz bewiesen sind die Sätze 1, 4 und 7, von den Sätzen 2, 3, 5 und 6 der algebraische Kern.
+
+### Verweise in Dok. 340, 411, 412 und 432 (De und En)
+
+Dok. 340 nennt den Gegenentwurf zu seinen Neutrinomassen, Dok. 411 und 412 den Beweis zu den Quarks, Dok. 432 das neue Dokument bei den leeren Plätzen.
+
+Die Bände der Gesamtserie enthalten diese Änderungen noch nicht; sie folgen beim nächsten Neubau.
+
+Register: kein Eintrag.
