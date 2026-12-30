@@ -3168,9 +3168,9 @@ Register: kein Eintrag.
 
 Aufgenommen sind drei Setzungen [SETZUNG]: Die Schnittzahl der Schleifen der Fläche aus Dok. 431 wirkt auf dem inneren Torus als Feld, jede Sorte Materie koppelt gleich stark daran, und das Feld hat drei Lagen, die die Dreiheit reihum führt. Daraus folgt: Die Stärke 1 kommt, bis auf Abbildungen, die mit Dreiheit und Takt vertauschen, nur in einer Klasse vor, die Stärke −1 gar nicht [B]. Jede Sorte hat an jeder Lage genau einen Zustand ohne Masse, immer in der Hälfte, die die Dreiheit in Ruhe lässt, und in jeder der drei Wellen einen [B]. Damit hätten alle drei Generationen dieselbe Händigkeit. Farbe, die acht Gluonen und das überall gleiche Higgs-Feld bleiben [B].
 
-Was es kostet: Die drei Wellen einer Sorte bleiben gleich schwer. In der Lesart aus Dok. 349 hat ein leichter Zustand nur noch eine Spinrichtung [S]. Links als Paar und rechts einzeln erklärt das Feld nicht. Offen ist, ob es den Tausch von T̃ und m achtet oder die Verschiebung um p; beides zugleich geht nicht [B]. Der Majorana-Term der Neutrinos ist verboten, solange kein geladenes Feld im Vakuum steht [B]; das folgt schon aus Dok. 427.
+Was es kostet: Die drei Wellen einer Sorte bleiben gleich schwer. In der Lesart aus Dok. 349 hat ein leichter Zustand nur noch eine Spinrichtung [S]. Links als Paar und rechts einzeln erklärt das Feld nicht. Das Feld kann den Tausch von T̃ und m achten oder die Verschiebung um p, nie beides [B]. Tragen die Verschiebungen Farbe wie in Dok. 410, so bleibt nur die zweite Möglichkeit, denn sonst hätte ein Quark neun Zustände je Farbe statt drei (Satz 5) [B]. Der Takt lässt davon zwei spiegelbildliche Dreiergruppen fest [B]. Der Majorana-Term der Neutrinos ist verboten, solange kein geladenes Feld im Vakuum steht [B]; das folgt schon aus Dok. 427.
 
-Prüfskript: `2/python/Dok433_Skripte/pruef_433_feld_des_torus.py` (50/50).
+Prüfskripte: `2/python/Dok433_Skripte/pruef_433_feld_des_torus.py` (50/50) und `pruef_433_lage.py` (42/42).
 
 ### Verweise in Dok. 349, 409, 411, 427, 429, 431 und 432 (De und En)
 

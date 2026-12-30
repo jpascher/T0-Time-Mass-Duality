@@ -169,7 +169,7 @@ for s, v in tripel:
 chk("C5 in jeder der 27 Lagen genau eine Nullmode; auf jeder Dreiergruppe ist A^3 = 1 und X^3 = 1 (X: Verschiebung um p mit Umeichung)",
     all(e["rk"] == [1, 1, 1] and e["A3"] and e["X3"] for e in erg))
 chk("C6 unter der Verschiebung um p hat JEDE der neun Dreiergruppen die Wellen 1, 1, 1 (jede Phase einmal, wie 411 Satz A)", all(e["wX"] == (1, 1, 1) for e in erg))
-chk("C7 Dreiheit und Verschiebung vertauschen auf einer Dreiergruppe bis auf ein festes Drittel w^kappa; in jeder der drei Familien kommt kappa = 0, 1, 2 je einmal vor",
+chk("C7 Dreiheit und Verschiebung vertauschen auf einer Dreiergruppe bis auf ein festes Drittel w^kappa; in jeder der drei Familien kommt kappa = 0, 1, 2 je einmal vor (fuer den festen Vektor p; mit p plus Gittervektor aendert sich kappa, siehe pruef_433_lage.py)",
     all(e["skal"] and e["kap"] is not None for e in erg) and all(sorted(e["kap"] for e in erg if e["s"] == s) == [0, 1, 2] for s in (0, 1, -1)),
     [(e["s"], e["kap"]) for e in erg])
 chk("C8 fuehrt die Dreiheit die drei Lagen reihum, so hat jede Welle der Dreiheit genau einen Zustand: 1, 1, 1 (sechs Dreiergruppen)", all(e["wA"] == (1, 1, 1) for e in erg if e["s"] != 0))
@@ -179,7 +179,7 @@ chk("C9 laesst die Dreiheit jede der drei Lagen fest: 3, 0, 0 bei kappa = 0 und 
     tuple(sorted(fest[0])) == (0, 0, 3) and fest[1] == (1, 1, 1) and fest[2] == (1, 1, 1) and e0p["kap"] == 0, {k: fest[k] for k in sorted(fest)})
 k0 = [e for e in erg if e["s"] != 0 and e["kap"] == 0]
 def prop(P_, Q_): return np.allclose(P_, (np.trace(P_@np.linalg.inv(Q_))/3)*Q_, atol=1e-5)
-chk("C10 reihum und kappa = 0: genau zwei Dreiergruppen (eine je Richtung); dort ist die Dreiheit auf den Kopien die Verschiebung selbst, bis auf eine feste Phase",
+chk("C10 reihum und kappa = 0: genau zwei Dreiergruppen (eine je Richtung); dort ist die Dreiheit auf den Kopien die Verschiebung selbst, bis auf eine feste Phase (fuer den festen Vektor p; mit p plus Gittervektor aendert sich kappa, siehe pruef_433_lage.py)",
     len(k0) == 2 and sorted(e["s"] for e in k0) == [-1, 1] and all(prop(e["Ah"], e["Xh"]) or prop(e["Ah"], np.linalg.inv(e["Xh"])) for e in k0))
 # Tausch = Punktspiegelung (431 Satz 2): Lage al -> -al, Zentrum v -> -v
 chk("C11 der Tausch von T und m (Punktspiegelung) fuehrt jede reihum gefuehrte Dreiergruppe in eine der Gegenrichtung ueber, kappa in -kappa; keine dieser 18 Lagen laesst er fest",
