@@ -115,7 +115,7 @@ check("m2 = 9,81, m3 = 49,96, Summe 64,3 meV", abs(m2 - 9.81) < 0.01 and abs(m3 
 check("Dm2_atm = 120 m_nu^2 = 2,476e-3 eV^2", abs(120 * (mnu*1e-3)**2 - 2.476e-3) < 0.001e-3)
 check("Dm2_sol = 11/3 m_nu^2 = 7,565e-5 eV^2", abs(11/3 * (mnu*1e-3)**2 - 7.565e-5) < 0.002e-5)
 rq = 120 / (11/3)
-check("Verhältnis Dm2_atm/Dm2_sol = 120/(11/3) = 32,7, gegen 2,500e-3/7,53e-5: -1,4 %", abs(rq - 32.727) < 0.001 and abs(rq / (2.500e-3/7.53e-5) - 1 + 0.0143) < 0.001)
+check("Verhältnis Dm2_atm/Dm2_sol = 120/(11/3) = 32,7, gegen 2,506e-3/7,42e-5: -3,1 %", abs(rq - 32.727) < 0.001 and abs(rq / (2.506e-3/7.42e-5) - 1 + 0.0310) < 0.001)
 check("Verhältnisse m_h/M_Z = 11/8 (+0,15 %), m_t/M_Z = (11/8)^2 (-0,10 %)", abs(11/8*91.1876/125.20 - 1 - 0.0014) < 0.0003 and abs((11/8)**2*91.1876/172.57 - 1 + 0.0010) < 0.0003)
 check("sin^2 theta13 = (25 xi)^(2/3) = 0,0223", abs((25*xi) ** (2/3) - 0.02231) < 1e-5)
 s12, s13 = 0.307, 0.0220
@@ -178,7 +178,7 @@ check("IBM: 2,7396/2,7016/2,7244 = 96,9/95,5/96,3 % von 2 sqrt2", all(abs(x/(2*m
 print("\n10. Nach unabhängiger Prüfung ergänzt")
 Q24 = (me + mmu + mtau) / (math.sqrt(me) + math.sqrt(mmu) + math.sqrt(mtau)) ** 2
 check("Koide mit PDG 2024 (1776,93): Q - 2/3 = -0,017 xi", abs((Q24 - 2/3) / xi + 0.017) < 0.002, f"{(Q24-2/3)/xi:+.3f} xi")
-check("Dm2_atm gegen 2,500e-3 (Dok. 340): -1,0 %", abs(rel(120 * (mnu*1e-3)**2, 2.500e-3) + 0.96) < 0.05)
+check("Dm2_atm gegen 2,506e-3 (Dok. 340): -1,2 %", abs(rel(120 * (mnu*1e-3)**2, 2.506e-3) + 1.20) < 0.05)
 check("Formabstand |(1-100xi) - (1-xi)^100| = 8,8e-5", abs(abs((1 - 100*xi) - (1 - xi)**100) - 8.76e-5) < 0.01e-5)
 check("Lücke gepoolt 2 sqrt2 - 2,7244 = 0,104", abs(2*math.sqrt(2) - 2.7244 - 0.104) < 0.001)
 check("G mit 74/75 und C_conv = 7,7777e-3: +0,003 %", abs(((4/3e4)**2/(4*0.511)*7.7777e-3*74/75/6.6743e-11 - 1)*100 - 0.003) < 0.001)

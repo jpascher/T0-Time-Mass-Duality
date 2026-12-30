@@ -106,8 +106,8 @@ U3 = F@np.eye(3)[:, [1,2,0]]       # nu3 im Ursprung (Lesart Dok. 409)
 check("nu3 im Ursprung gaebe sin^2 13 = 1/3: durch Messung ausgeschlossen", np.isclose(ang(U3)[2],1/3))
 wahl = [round(float(abs((np.roll(F,j,axis=0)@R)[0,2])**2),3) for j in range(3)]
 check("welche Generation der Spiegelung zugeordnet ist, entscheidet die Messung: nur Elektron gibt 0", wahl.count(0.0) == 1, wahl)
-# Messwerte [Q]: JUNO 2026 0,3092(87); NuFIT 6.0 NO mit SK theta13 = 8,56(11), theta23 = 43,3(+1,0-0,8)
-j,dj = .3092,.0087; m13 = np.sin(np.radians(8.56))**2; dm13 = np.sin(2*np.radians(8.56))*np.radians(.11)
+# Messwerte [Q]: JUNO September 2026 0,3036(64), vorher 0,3092(87); NuFIT 6.0 NO mit SK theta13 = 8,56(11), theta23 = 43,3(+1,0-0,8)
+j,dj = .3036,.0064; m13 = np.sin(np.radians(8.56))**2; dm13 = np.sin(2*np.radians(8.56))*np.radians(.11)
 check("theta13 ungleich 0: Grundform nur naeherungsweise", m13/dm13 > 30, f"{m13:.4f} +- {dm13:.4f}")
 print(f"     sin^2 12: 1/3 liegt {(1/3-j)/dj:.1f} sigma ueber JUNO")
 def bruch(t, phi, wer):   # Drehung zwischen ungerader Kombination und Ort 0 (wer=0) oder gerader Kombination (wer=1)
@@ -122,7 +122,7 @@ a0 = ang(bruch(t0,ph0,0)); a1 = ang(bruch(t1,ph0,1))
 check("beide Brechungen treffen theta13", np.isclose(a0[2],m13) and np.isclose(a1[2],m13))
 print(f"     Ort 0 bleibt getrennt:   sin^2 12 = {a1[0]:.4f}, {(a1[0]-j)/dj:+.1f} sigma")
 print(f"     gerade Kombination bleibt: sin^2 12 = {a0[0]:.4f}, {(a0[0]-j)/dj:+.1f} sigma, Drehung {np.degrees(t0):.2f} Grad")
-check("Ort 0 getrennt ist ausgeschlossen (> 3 sigma), gerade Kombination passt (< 1,5 sigma)", (a1[0]-j)/dj > 3 and abs(a0[0]-j)/dj < 1.5)
+check("Ort 0 getrennt ist ausgeschlossen (> 3 sigma), gerade Kombination nicht (2,3 sigma)", (a1[0]-j)/dj > 3 and abs(a0[0]-j)/dj < 3)
 check("geschlossen: 1-2/(3 cos^2 13) und 1/(3 cos^2 13)", np.isclose(a0[0],1-2/(3*(1-m13))) and np.isclose(a1[0],1/(3*(1-m13))))
 def delta(U):
     s12,s23,s13=ang(U); J=(U[0,0]*U[1,1]*U[0,1].conjugate()*U[1,0].conjugate()).imag
@@ -137,7 +137,7 @@ check("Vorhersage: theta23 = 43,3 Grad verlangt delta nahe 97 oder 263 Grad", le
 # Zusammen mit Dok. 340 und 372
 c13=(25*4/30000)**(2/3); c12=1-2/(3*(1-c13)); t0=np.arcsin(np.sqrt(3*c13))
 check("sin^2 13 = (25 xi)^(2/3) aus Dok. 340 trifft", abs(c13-m13)/dm13 < 1, f"{c13:.4f} gegen {m13:.4f}")
-check("daraus sin^2 12 = 0,3181, JUNO 0,3092(87)", abs(c12-.3181)<1e-4 and abs(c12-j)/dj<1.2, f"{c12:.4f}, {(c12-j)/dj:+.1f} sigma")
+check("daraus sin^2 12 = 0,3181, JUNO 0,3036(64), +2,3 sigma", abs(c12-.3181)<1e-4 and abs((c12-j)/dj-2.27)<.05, f"{c12:.4f}, {(c12-j)/dj:+.1f} sigma")
 def cosd(s23): return -(1-2*s23)/(2*np.sqrt(s23*(1-s23)))*(1-5*c13)/(2*np.sqrt(2*c13*(1-3*c13)))
 tab=[(ang(bruch(t0,f,0))[1],delta(bruch(t0,f,0))) for f in np.linspace(0,2*np.pi,20001)]
 for s23,ziel in ((4/9,(104,256)),(5/9,(76,284))):

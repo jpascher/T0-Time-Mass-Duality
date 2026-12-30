@@ -54,6 +54,16 @@ theorem Inversen_Tabelle :
      O4.all (fun k => O2.contains (inv13 k))) = true := by
   decide +kernel
 
+/-- Fixpunkte des Frobenius (Dok. 340, Berichtigung vom 30.12.2026): In ℤ₁₃
+    ist unter k ↦ 3k nur 0 fest, 12 Elemente werden bewegt; auf den Exponenten
+    von GF(27)* (ℤ₂₆) sind 0 und 13 fest, also +1 und −1, 24 werden bewegt. -/
+theorem Fixpunkte_Frobenius :
+    ((List.range 13).filter (fun k => 3 * k % 13 == k) == [0] &&
+     ((List.range 13).filter (fun k => 3 * k % 13 != k)).length == 12 &&
+     (List.range 26).filter (fun k => 3 * k % 26 == k) == [0, 13] &&
+     ((List.range 26).filter (fun k => 3 * k % 26 != k)).length == 24) = true := by
+  decide +kernel
+
 /-! ## Dok. 343, Satz D‴: Abhängigkeit vom Erzeuger -/
 
 /-- Diskreter Logarithmus von a zur Basis g in GF(27)*. -/

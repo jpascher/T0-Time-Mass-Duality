@@ -245,6 +245,27 @@ su = lambda m: m + np.sqrt(m ** 2 + D21) + np.sqrt(m ** 2 + D31)
 check("Summe dort mindestens rund 118 meV", abs(su(29.23) - 117.7) < .1, f"{su(29.23):.1f}")
 check("und 4,54 meV geht auch dort nicht", b45 > 100, f"{b45:.0f}")
 
+# Gegenbeispiel ohne grosse atmosphaerische Mischung und direkte Schranke (Zusatz zu Satz 5)
+G = np.array([[5.4713, -2.0740, 7.9827], [7.9827, 2.9347, -2.0740], [-2.0740, 7.9827, 48.6901]])
+gw, gv = np.linalg.eigh(G @ G.T)
+gA = gv ** 2
+check("allgemeine Form erreicht die Massen aus Dok. 340, aber nur mit sin2 th23 = 0,0014",
+      np.allclose(np.sqrt(gw), [4.542, 9.812, 49.964], atol=.002) and abs(gA[0, 2] - .022) < 1e-4
+      and abs(gA[0, 1] / (1 - gA[0, 2]) - .309) < 1e-4 and abs(gA[1, 2] / (1 - gA[0, 2]) - .0014) < 1e-4)
+schl = 0
+rg = np.random.default_rng(5)
+for _ in range(20000):
+    a_, b_, c_, u_, v_ = (rg.normal(size=5) + 1j * rg.normal(size=5)) * 10 ** rg.uniform(-1.5, 1, 5)
+    Z_ = np.array([[a_, u_, v_], [v_, b_, u_], [u_, v_, c_]])
+    H_ = Z_ @ Z_.conj().T
+    he = H_[0, 0].real
+    schl = max(schl, abs(H_[1, 2]) / (he / 2 + np.sqrt(he * (np.trace(H_).real - he))))
+check("Schranke |H_mutau| <= H_ee/2 + sqrt(H_ee (Sp H - H_ee)) an 20000 Zufallsmatrizen", schl <= 1, f"groesster Quotient {schl:.3f}")
+q4 = np.array([4.54221, 9.81230, 49.96434]) ** 2
+he = (1 - .022) * (.691 * q4[0] + .309 * q4[1]) + .022 * q4[2]
+ob, un = he / 2 + np.sqrt(he * (q4.sum() - he)), (q4[2] - q4[0]) * .978 * np.sqrt(.24) - (q4[1] - q4[0]) / 2
+check("Massen aus Dok. 340: hoechstens 545, noetig mindestens 1148 meV^2", abs(ob - 545.4) < .5 and abs(un - 1148.4) < .5, f"{ob:.1f}, {un:.1f}")
+
 # ---------------------------------------------------------------- Teil 5
 print("Teil 5  Quarks (Massen bei M_Z in GeV)")
 mu, md = np.array([.00123, .62, 168.]), np.array([.00267, .0532, 2.839])

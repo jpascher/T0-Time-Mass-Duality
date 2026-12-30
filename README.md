@@ -1085,7 +1085,7 @@ of the fourth Frobenius orbit in ℤ₁₃:
 
 **Falsifiable predictions:** m₁=4.54, m₂=9.81, m₃=49.96 meV (CMB-S4, Euclid);
 Δm²_atm/Δm²_sol = 32.73; the algebra has no room for sterile neutrinos (Doc. 423).  
-Check script: `pruef_340_neutrino_galois.py` (13/13 assertions).  
+Check script: `pruef_340_neutrino_galois.py` (15/15 assertions).  
 → [DE](2/pdf/340_Neutrino_Galois_De.pdf) · [EN](2/pdf/340_Neutrino_Galois_En.pdf)
 
 ### Doc. 341 — GF(27) in GALG: algebraic bridge FFGFT↔GALG (DE+EN, 14 pp. each)

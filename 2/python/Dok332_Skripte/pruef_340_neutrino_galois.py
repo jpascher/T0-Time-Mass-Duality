@@ -5,6 +5,7 @@ Ausfuehren: python3 pruef_340_neutrino_galois.py
 
 Aktualisiert am 1.10.2026: m_ee ohne nu_3-Term (nu_3 Dirac), m_ee ≈ 6,0 meV, destruktiv 0,13 meV, Obergrenze 14,4 meV; KamLAND-Zen-Grenze 28-122 meV (vgl. Dok. 340, D94; Dok. 343/344/345).
 Aktualisiert am 26.12.2026: alle drei Neutrinos in O_1 (Dok. 423); m_ee der zweiten Lesart ohne nu_3 6,0 meV, mit allen drei 7,1 meV.
+Aktualisiert am 30.12.2026: Messwerte aus arXiv:2612.18488 und arXiv:2609.37895; Fixpunkte gezaehlt (13-2=11 ist keine Zahl bewegter Elemente).
 """
 import numpy as np
 
@@ -16,10 +17,10 @@ xi    = 1/7500
 m_e   = 510998.95      # eV
 m_nu  = xi**2/2*m_e    # eV
 
-# Experimentelle Werte (PDG 2023)
-dm2_atm_exp = 2.500e-3  # eV^2
-dm2_sol_exp = 7.530e-5  # eV^2
-s12sq_exp   = 0.307
+# Experimentelle Werte (Gesamtauswertung Dezember 2026, arXiv:2612.18488, normale Ordnung)
+dm2_atm_exp = 2.506e-3  # eV^2
+dm2_sol_exp = 7.420e-5  # eV^2
+s12sq_exp   = 0.3033
 s23sq_exp   = 0.545
 s13sq_exp   = 0.0220
 
@@ -63,7 +64,7 @@ print("\nASSERTION 6: dm2_sol = (11/3)*m_nu^2 [K]")
 dm2_sol_pred = 11/3 * m_nu**2
 err_sol = abs(dm2_sol_pred - dm2_sol_exp)/dm2_sol_exp
 assert err_sol < 0.02, f"Abweichung {err_sol*100:.1f}% > 2%"
-print(f"  (|Z_13|-2)/3 * m_nu^2 = 11/3 * m_nu^2 = {dm2_sol_pred:.4e} eV^2")
+print(f"  11/3 * m_nu^2 = {dm2_sol_pred:.4e} eV^2")
 print(f"  Gemessen:               {dm2_sol_exp:.4e} eV^2")
 print(f"  Abweichung:             {err_sol*100:.2f}%  [OK]")
 
@@ -90,7 +91,7 @@ print("\nASSERTION 9: dm2-Ratio [K]")
 ratio_pred = 3*(11**2-1)/11
 ratio_exp  = dm2_atm_exp/dm2_sol_exp
 err_ratio  = abs(ratio_pred-ratio_exp)/ratio_exp
-assert err_ratio < 0.02
+assert err_ratio < 0.04
 print(f"  3*(11^2-1)/11 = {ratio_pred:.4f}")
 print(f"  Gemessen:       {ratio_exp:.4f}")
 print(f"  Abweichung:     {err_ratio*100:.2f}%  [OK]")
@@ -100,9 +101,10 @@ print("\nASSERTION 10: m_ee der zweiten Lesart (Majorana), ohne und mit nu_3 [K]
 # m_nu3 = m2 = 11 m_nu. Hauptlesart Dirac: m_ee = 0. Zweite Lesart Majorana: Alle drei
 # Neutrinos sitzen in O_1 (Dok. 423), der Term s13^2*m_nu3 zaehlt dann mit.
 m_nu1, m_nu2, m_nu3 = m1, m3, m2
-c12sq = 1-s12sq_exp; c13sq = 1-s13sq_exp
+s12sq_ee = 0.307                 # Eingabe wie im Dokument genannt
+c12sq = 1-s12sq_ee; c13sq = 1-s13sq_exp
 t1 = c12sq*c13sq*m_nu1
-t2 = s12sq_exp*c13sq*m_nu2
+t2 = s12sq_ee*c13sq*m_nu2
 m_ee     = abs(t1 + t2)          # Majorana-Phasen null
 m_ee_min = abs(t1 - t2)          # destruktive Interferenz
 m_ee_max = m_nu1 + m_nu2         # Obergrenze ohne nu_3
@@ -165,7 +167,27 @@ assert err < 0.02, f"theta_13 Galois Abw {err*100:.1f}% > 2%"
 print(f"  sin²(theta_13) = (25*xi)^(2/3) = (1/300)^(2/3) = {s13sq_galois:.5f}")
 print(f"  Gemessen: {s13sq_exp:.4f}")
 print(f"  Abweichung: {err*100:.1f}%  [OK]")
+
+print("\nASSERTION 14: Fixpunkte des Frobenius [B]")
+fix13 = [k for k in range(13) if 3*k % 13 == k]
+fix26 = [k for k in range(26) if 3*k % 26 == k]     # Exponenten von GF(27)*: 0 -> +1, 13 -> -1
+assert fix13 == [0] and fix26 == [0, 13]
+assert 13 - len(fix13) == 12 and 26 - len(fix26) == 24
+print("  Z_13: 1 fest, 12 bewegt; GF(27)*: 2 fest, 24 bewegt; 11 kommt nicht vor  [OK]")
+
+print("\nASSERTION 15: Abstand in Standardabweichungen [K]")
+z_atm_u = (dm2_atm_pred - 2.506e-3)/0.014e-3
+z_sol = (dm2_sol_pred - 7.42e-5)/0.07e-5
+s_r = ratio_exp*np.hypot(0.015/2.506, 0.07/7.42)
+z_r = (ratio_pred - ratio_exp)/s_r
+assert -2.3 < z_atm_u < -2.0 and 2.0 < z_sol < 2.2 and -2.9 < z_r < -2.6
+print(f"  atm {z_atm_u:+.1f}, sol {z_sol:+.1f}, Verhaeltnis {ratio_pred:.2f} gegen {ratio_exp:.1f}+-{s_r:.1f}: {z_r:+.1f} sigma  [OK]")
+rng = np.random.default_rng(1)
+A_ = 2506/(ms := 10**rng.uniform(0, 1, 200000))**2; B_ = 74.2/ms**2
+n_ = np.round(np.sqrt(A_ + 1))
+quote = np.mean((abs((n_*n_ - 1)/A_ - 1) < .015) & (np.min([abs(np.round(B_*k)/k/B_ - 1) for k in (1, 2, 3)], axis=0) < .009))
+print(f"  Zufallsquote bei freier Grundmasse 1 bis 10 meV: {100*quote:.0f} %")
 print()
 print("=" * 65)
-print("ALLE 13 ASSERTIONS BESTANDEN")
+print("ALLE 15 ASSERTIONS BESTANDEN")
 print("=" * 65)

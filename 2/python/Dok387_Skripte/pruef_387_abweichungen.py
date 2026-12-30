@@ -21,7 +21,7 @@ ai = 137.035999177; a = 1 / ai
 mh, dmh = 125.20, 0.11; MZ, dMZ = 91.1876, 0.0021; MW, dMW = 80.3692, 0.0133
 mt, dmt = 172.57, 0.29; v = 246.21965; EP = 1.220890e19   # GeV
 lam, dlam = 0.22501, 0.00068; s13, ds13 = 0.0220, 0.0007
-atm, datm = 2.500e-3, 0.028e-3; sol, dsol = 7.53e-5, 0.18e-5
+atm, datm = 2.506e-3, 0.0145e-3; sol, dsol = 7.42e-5, 0.07e-5   # Dezember 2026, arXiv:2612.18488
 
 print("1. Verhältnisse der Grundform")
 r1 = 12/5 * xi**-0.5
@@ -36,7 +36,7 @@ check("v/E_P = xi^4/(5 pi), -0,23 % (Messfehler G: 1e-5)", abs(vEP/vEPm - 1 + 0.
 bT = mh**2/(64*pi**3*v**2)/xi
 check("Higgs: beta_T = xi_EFT/xi = 0,977 (-2,3 %), Messfehler m_h 0,18 %", abs(bT - 0.9772) < 0.0002 and abs(2*dmh/mh - 0.00176) < 0.00002)
 rq = 120/(11/3)
-check("Dm2_atm/Dm2_sol = 32,7 gegen 33,2, -1,4 % (Messfehler 2,6 %)", abs(rq/(atm/sol) - 1 + 0.0143) < 0.001 and abs(math.hypot(datm/atm, dsol/sol) - 0.026) < 0.002)
+check("Dm2_atm/Dm2_sol = 32,7 gegen 33,8, -3,1 % (Messfehler 1,1 %, 2,7 sigma)", abs(rq/(atm/sol) - 1 + 0.0310) < 0.001 and abs(math.hypot(datm/atm, dsol/sol) - 0.011) < 0.001)
 s13f = (25*xi)**(2/3)
 check("sin^2 theta13 = 0,0223, +1,4 % (0,4 sigma)", abs(s13f/s13 - 1 - 0.014) < 0.002 and abs((s13f-s13)/ds13 - 0.44) < 0.05)
 MWf = MZ*math.sqrt(7/9)
@@ -58,7 +58,7 @@ vl = me*1e-3/((4/3)*xi**1.5)
 check("v aus der Leiter mit m_e: 248,93 GeV (+1,10 %); mit K: 245,61 GeV (-0,25 %)", abs(vl - 248.928) < 0.005 and abs(vl*K/v - 1 + 0.00248) < 0.0001)
 mnu = xi**2/2*me*1e6          # eV
 A, S = 120*mnu**2, 11/3*mnu**2
-check("Dm2_atm = 2,476e-3: -1,0 % (-0,9 sigma); Dm2_sol = 7,565e-5: +0,46 % (0,2 sigma)", abs(A/atm-1+0.0096) < 0.0005 and abs((A-atm)/datm+0.86) < 0.03 and abs(S/sol-1-0.0046) < 0.0005 and abs((S-sol)/dsol-0.19) < 0.03)
+check("Dm2_atm = 2,476e-3: -1,2 % (-2,1 sigma); Dm2_sol = 7,565e-5: +2,0 % (2,1 sigma)", abs(A/atm-1+0.0120) < 0.0005 and abs((A-atm)/datm+2.1) < 0.06 and abs(S/sol-1-0.0195) < 0.0005 and abs((S-sol)/dsol-2.07) < 0.03)
 
 print("\n3. Korrekturgrößen")
 for name, vv, target in (("v gemessen", v, 0.9772), ("v Leiter nackt", vl, 0.9561), ("v Kette xi^4 E_P/(5pi)", xi**4*EP/(5*pi), 0.9818)):
