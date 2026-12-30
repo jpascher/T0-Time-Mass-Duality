@@ -27,3 +27,5 @@ Was das Prüfskript rechnet:
 12. **Higgs-Feld, Händigkeit, der Tausch außen:** keine zulässige Ladung achtet den Tausch; die Zahlen des Higgs-Felds; Leitern aus drei bei K mit r = 0 und ±1; kein Schritt bildet unter dem W ein Paar; die Phasen der eingerollten Richtungen; Überschuss 2, −1, −1 der drei Wellen; die drei festen Paare (q,k); warum ein gemeinsames Verhältnis nicht zu den Quarkmassen passt.
 
 Zweites Programm: `pruef_432_spin_umlauf.py` (71/71, braucht numpy). Es rechnet, was „zwei Umrundungen“ heißt, vergleicht die Zählungen aus Dok. 051/189/210 und 145, prüft die Regeln für Materie und Kraft an den acht Sorten und zählt die Spinstrukturen des Torus unter der Dreiheit mit Überschuss, ohne und mit Fluss.
+
+Drittes Programm: `pruef_432_torus_feld.py` (54/54, braucht numpy und sympy, rund 80 Sekunden, dazu `lib_torus_feld.py` im selben Ordner). Es sucht die Flüsse auf ℝ⁴/D₄, die Dreiheit und Takt achten, zählt den Überschuss je Welle mit der Fixpunktformel und direkt mit Gittersummen und prüft, ob eine Ladung alle Sorten gleich ansprechen kann.

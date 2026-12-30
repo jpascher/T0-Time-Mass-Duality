@@ -3152,6 +3152,12 @@ Dok. 432: Ob ein Ding Materie oder Kraft ist, folgt aus der Zählung; das ist di
 
 Prüfskript: `2/python/Dok432_Skripte/pruef_432_spin_umlauf.py` (71/71).
 
+### Dok. 432 und 429 — Ein Feld auf dem Torus (De und En)
+
+Mit einem Fluss der Stärke 1, der Dreiheit und Takt achtet, bekommt jede der drei Wellen genau einen Zustand, wenn die Dreiheit seine Lage nicht fest lässt [B]. Alle drei Generationen hätten dann dieselbe Händigkeit. Dafür müsste jede Sorte gleich stark an das Feld koppeln. Die Zahl der Zustände wächst mit dem Quadrat der Ladung, und keine Ladung, die sich mit der linken Drehung verträgt, ist bei allen Sorten gleich groß [X]. Ein gemeinsames Feld ohne eigene Ladung wäre eine neue Setzung. Dok. 429: Die Regel mit dem Drittel ist ein Fluss ohne Feldstärke, und auch ein Feld der Hyperladung gibt keine drei gleichen Generationen [B].
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_torus_feld.py` (54/54).
+
 Die Bände der Gesamtserie enthalten diese Änderungen noch nicht; sie folgen beim nächsten Neubau.
 
 Register: kein Eintrag.
