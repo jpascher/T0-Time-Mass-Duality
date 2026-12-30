@@ -382,5 +382,134 @@ GF, BRmu = 1.1664e-5, .1739
 Cmax = 2 * GF * np.sqrt(2.5e-8 / BRmu)
 check("tau -> mu mu anti-e unter 2,5e-8: M/g über 10,6 TeV", abs(Cmax ** -.5 / 1000 - 10.6) < .1, f"{Cmax**-.5/1000:.1f} TeV")
 
+# ---------------------------------------------------------------- Teil 8
+print("Teil 8  Kopplung mit Kopienwechsel (Saetze 8 und 9)")
+om = np.exp(2j * np.pi / 3)
+FW = np.array([[om ** (r * j) for r in range(3)] for j in range(3)]) / np.sqrt(3)   # Spalten: Wellen 0, 1, 2 = -1
+DD = np.array([2., -1., -1.])
+EE = np.array([[0 if i == j else DD[3 - i - j] for j in range(3)] for i in range(3)])
+gut = True
+for ka in (0., .25, .366, .5, .6):
+    W_ = FW.conj().T @ (np.diag(DD) + ka * EE) @ FW
+    gut &= np.allclose(W_, [[0, 1 - ka, 1 - ka], [1 - ka, 0, 1 + 2 * ka], [1 - ka, 1 + 2 * ka, 0]])
+check("Satz 8: Verbindungen 1-k, 1-k, 1+2k", gut)
+Rk = lambda k: (1 + 2 * k) / (1 - k)
+
+# Ueberdeckung an den neun Fixpunkten des Hurwitz-Gitters, A = Linksmultiplikation mit (-1+i+j+k)/2
+BH = np.array([[.5, .5, .5, .5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]).T
+LA = np.array([[-.5, -.5, -.5, -.5], [.5, -.5, -.5, .5], [.5, .5, -.5, -.5], [.5, -.5, .5, -.5]])
+inv = np.linalg.inv(np.eye(4) - LA)
+fp = []
+for c_ in itertools.product(range(3), repeat=4):
+    x_ = np.linalg.solve(BH, inv @ BH @ np.array(c_)) % 1
+    if not any(np.allclose((x_ - y_ + .5) % 1, .5) for y_ in fp):
+        fp.append(x_)
+gi = np.array(list(itertools.product(range(-4, 5), repeat=4)))
+def ueber(t_):
+    s_ = np.array([np.exp(-np.pi * t_ * (((gi + ((x_ + .5) % 1 - .5)) @ BH.T) ** 2).sum(1)).sum() for x_ in fp])
+    return np.sort(s_ / s_.max())[:-1]
+b1, b2 = ueber(6 ** .5), ueber(2 ** .5)
+check("neun Fixpunkte; Ueberdeckung 1/4 (Gitter gegen Fixpunktgitter) und 3/4 (gegen duales Gitter)",
+      len(fp) == 9 and np.allclose(b1, .25, atol=1e-6) and np.allclose(b2, .75, atol=1e-4))
+kg = lambda b_: 3 * b_ / (1 + 2 * b_)
+check("je drei Fixpunkte zusammengefasst: R = 4 und R = 28", abs(Rk(kg(.25)) - 4) < 1e-12 and abs(Rk(kg(.75)) - 28) < 1e-9)
+
+# Farbe mal Kopie: Matrix aus X^m Z^n, Farbe links, Kopie rechts
+XX, ZZ = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], complex), np.diag([1, om, om ** 2])
+WM = lambda m, n: np.linalg.matrix_power(XX, m) @ np.linalg.matrix_power(ZZ, n)
+pk = list(itertools.product(range(3), repeat=2))
+Bas = np.array([WM(*p_).ravel() for p_ in pk]).T
+Pd = sum(np.linalg.matrix_power(ZZ, k) for k in range(3)) / 3
+def wirk(zust, b_):
+    f_ = [np.linalg.solve(Bas, s_.ravel()) for s_ in zust]
+    M_ = np.zeros((3, 3), complex)
+    for i, x_ in enumerate(pk):
+        for k, y_ in enumerate(pk):
+            g_ = (1 if x_ == y_ else b_) * DD[(-x_[0] - y_[0]) % 3]
+            for j in range(3):
+                for l in range(3):
+                    M_[j, l] += f_[j][i] * f_[l][k] * g_
+    return M_ / M_[0, 0] * 2
+farben, kopien = wirk([WM(r, 0) @ Pd for r in range(3)], .25), wirk([Pd @ WM(r, 0) for r in range(3)], .25)
+check("Gruppensummen sind drei Farben einer Kopie (Projektor vom Rang 1)", np.linalg.matrix_rank(Pd, tol=1e-9) == 1 and abs(abs(farben[1, 2]) - 1) < 1e-9)
+check("drei Kopien einer Farbe: keine Verbindung, R = 1", np.allclose(kopien - np.diag(np.diag(kopien)), 0, atol=1e-9))
+Y_ = FW.conj().T @ sum(np.linalg.matrix_power(XX, k) @ ZZ for k in range(3)) @ FW
+ne = np.sort(np.abs(Y_[np.abs(Y_) > 1e-9]))
+check("Satz 9: Spur X^m Z^n nur fuer die Eins; gleiche Schritte geben 0:0:1", all(abs(np.trace(WM(*p_))) < 1e-9 for p_ in pk[1:]) and len(ne) == 1)
+
+# Satz 10: Kopien an drei Lagen des Felds aus Dok. 433
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Dok432_Skripte"))
+import lib_torus_feld as tf
+Fl_ = tf.form(-1, (3, 1, 1))
+Mf = tf.Bi.T @ Fl_ @ tf.Bi
+pp = np.array([2, -1, 0, 1]) / 3
+drittel = lambda x_: np.allclose(tf.Bi @ x_, np.rint(tf.Bi @ x_), atol=1e-8)
+lage = next(v_ for v_ in (tf.Bm @ (np.array(n_) / 3) for n_ in itertools.product(range(3), repeat=4))
+            if drittel(tf.A @ v_ - v_ - pp) and drittel(tf.T @ v_ - v_))
+rand = (tf.Bm.T @ (Mf.T @ pp)) % 1
+check("Umlaufphase zwischen zwei Lagen ist nicht eins: kein periodisches Feld wechselt die Kopie",
+      round(np.linalg.det(Fl_)) == 1 and np.abs(np.exp(2j * np.pi * rand) - 1).max() > 1, str(np.round(rand, 3)))
+ev_, Ve_ = np.linalg.eigh(-Mf @ Mf)
+Gf = (Ve_ * np.sqrt(ev_)) @ Ve_.T
+br = 1 / np.sqrt(2 * np.pi * np.sqrt(ev_))
+check("Breiten 0,634 und 0,355 L_T", np.allclose(br[[0, 3]], [.6338, .3551], atol=1e-4))
+gk = np.array(list(itertools.product(range(-6, 7), repeat=4))) @ tf.Bi
+wk = np.exp(-np.pi * np.einsum("ij,jk,ik->i", gk, np.linalg.inv(Gf), gk))
+check("Dichten zweier Kopien ueberdecken sich zu 79 %", abs(wk @ np.cos(2 * np.pi * gk @ pp) / wk.sum() - .7912) < 1e-3)
+rw = np.rint(np.angle(np.exp(2j * np.pi * (gk @ pp))) / (2 * np.pi / 3)).astype(int) % 3
+check("laengste Welle mit r = +-1 hat |k| = 1/L_T, je neun", all(abs(((gk[rw == r_] ** 2).sum(1)).min() - 1) < 1e-9
+      and ((gk[rw == r_] ** 2).sum(1) < 1 + 1e-9).sum() == 9 for r_ in (1, 2)))
+netz = (np.array(list(itertools.product(range(7), repeat=4))) / 7) @ tf.Bm.T
+wel = []
+for v_ in (lage, lage + pp, lage - pp):
+    z_ = tf.Feld(Fl_, (tf.Bm.T @ (Mf.T @ v_)) % 1).psi(np.array([.11, .07, -.13, .05]), netz)
+    wel.append(z_ / np.sqrt((abs(z_) ** 2).mean()))
+ok10 = True
+for r_ in (1, 2):
+    for k_ in gk[(rw == r_) & ((gk ** 2).sum(1) < 1 + 1e-9)][:3]:
+        d_ = [(abs(z_) ** 2 * np.exp(2j * np.pi * (netz @ k_))).mean() for z_ in wel]
+        q_ = d_[1] / d_[0]
+        ok10 &= min(abs(q_ - om), abs(q_ - om.conjugate())) < .02 and abs(d_[2] / d_[0] - q_.conjugate()) < .02
+check("gleiche Lage: Beitraege im Verhaeltnis 1 : w : w^2, die Form aus Satz 4", ok10)
+
+# Satz 11: farbneutral = Malnehmen von rechts mit X^a Z^b; Phase je Kopienschritt ist w^b
+ok11 = True
+for a_, b_ in pk:
+    for m_, n_ in pk:
+        P1, P2 = WM(m_, n_) @ WM(a_, b_), WM((m_ + 1) % 3, n_) @ WM(a_, b_)
+        Q1, Q2 = WM((m_ + a_) % 3, (n_ + b_) % 3), WM((m_ + 1 + a_) % 3, (n_ + b_) % 3)
+        f1, f2 = np.vdot(Q1, P1) / 3, np.vdot(Q2, P2) / 3
+        ok11 &= abs(abs(f1) - 1) < 1e-9
+        u1 = np.vdot(om ** (2 * m_ * n_) * om ** (2 * a_ * b_) * P1, om ** (2 * ((m_ + a_) % 3) * ((n_ + b_) % 3)) * Q1) / 3
+        m2 = (m_ + 1) % 3
+        u2 = np.vdot(om ** (2 * m2 * n_) * om ** (2 * a_ * b_) * P2, om ** (2 * ((m2 + a_) % 3) * ((n_ + b_) % 3)) * Q2) / 3
+        ok11 &= abs((u2 / u1).conjugate() - om ** b_) < 1e-9
+check("Satz 11: farbneutraler Schritt a p + b q hat r = b; Leptonen (b = 0) also r = 0", ok11)
+
+# Feste Loesungen bei R = 4: Quarks mit CP-Verletzung, Neutrinos mit den Massen aus Dok. 340
+BR = lambda R_: np.array([[0, 1, 1], [1, 0, R_], [1, R_, 0.]])
+def links4(d_, h_):
+    U_, s_, _ = np.linalg.svd(np.diag(d_) + h_ * BR(4.))
+    return U_[:, ::-1], s_[::-1]
+QU = [15.765947442791218, 0.8767856680483281, -0.9999574023301243, 3.3795919914823926, -0.188410228996936, 0.006210478760198462, 6.661909071531256, -1.4543009126331394, -0.8128176593580444, -0.9984832083472984, 0.0788864281151858, -0.041355618472255294, 0.006164353760967129, -2.1271404730368957]
+mq = np.array([[1.23, 620, 168260], [2.67, 53.16, 2839]])
+fq = np.array([[.21, 17, 750], [.19, 4.61, 26]])
+UU, chi = [], 0.
+for k in (0, 1):
+    y_, sk = np.array(QU[7 * k:7 * k + 7]), mq[k] * [3, 1, 1]
+    U_, s_ = links4(y_[:3] * sk + 1j * y_[3:6] * sk, y_[6] * np.sqrt(mq[k][0] * mq[k][1]))
+    UU.append(U_)
+    chi += (((s_ - mq[k]) / fq[k]) ** 2).sum()
+Vq = UU[0].conj().T @ UU[1]
+Jq = abs((Vq[0, 1] * Vq[1, 2] * np.conj(Vq[0, 2] * Vq[1, 1])).imag)
+chi += sum(((a_ - b_) / c_) ** 2 for a_, b_, c_ in ((abs(Vq[0, 1]), .22501, .00068), (abs(Vq[1, 2]), .04183, .00079), (abs(Vq[0, 2]), .003732, .00009), (Jq, 3.12e-5, .13e-5)))
+check("R = 4: Quarkmassen, Mischung und CP-Verletzung zugleich", chi < .1, f"chi2 = {chi:.3f}")
+NL = [1.1745040546642689, -7.982300540129321, -2.1670003726712617, -2.067857004633409, 22.702176269189504, -19.096807433028573, -6.788885541435119]
+Un, mn = links4(np.array(NL[:3]) + 1j * np.array(NL[3:6]), NL[6])
+An = abs(Un) ** 2
+check("R = 4: Neutrinos mit den Massen aus Dok. 340 und den gemessenen Winkeln", np.allclose(mn, [4.54221, 9.8123, 49.96434], atol=1e-4)
+      and abs(An[0, 2] - .02212) < 1e-5 and abs(An[0, 1] / (1 - An[0, 2]) - .3033) < 1e-5 and abs(An[1, 2] / (1 - An[0, 2]) - .546) < 1e-5)
+
 print(f"\nErgebnis: {N_OK}/{N_ALL}")
 raise SystemExit(N_OK != N_ALL)
