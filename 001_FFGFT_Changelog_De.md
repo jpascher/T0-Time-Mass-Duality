@@ -3177,3 +3177,9 @@ Prüfskripte: `2/python/Dok433_Skripte/pruef_433_feld_des_torus.py` (50/50) und 
 Die Stellen, die ein Feld auf dem Torus ausschließen oder offen lassen, nennen jetzt Dok. 433.
 
 Register: kein Eintrag.
+
+## 30. Dezember 2026 — Lean-Beweise zu Dok. 429, 432 und 433
+
+Zwei neue Module, 92 Sätze, ohne `sorry` und ohne eigene Axiome [L]. `Dok433Feld.lean`: Satz 1, 4 und 5 aus Dok. 433, dazu die Rechnungen aus Satz 2 und 3 und zur gemeinsamen Ladung. Der Ausschluss in Satz 5 gilt für jeden Punkt des Torus, nicht nur für die ausgezählten. Dass alle ganzzahligen Felder der Stärke 1 aus einem einzigen entstehen, ist jetzt ohne Schranke bewiesen. `Dok432Spin.lean`: die eine Regel für Materie und Kraft, der nicht herleitbare Spinwert, die 16 Vorzeichenwahlen und die Zustandszahlen aus Dok. 429. Vorausgesetzt ist, dass die Zahl der Zustände ohne Masse Ladung zum Quadrat mal Stärke ist. In Dok. 433, Satz 1 sind zwei Angaben ergänzt: wann das Feld ganzzahlig ist und auf welche Orientierung sich das Vorzeichen der Stärke bezieht.
+
+Register: kein Eintrag.
