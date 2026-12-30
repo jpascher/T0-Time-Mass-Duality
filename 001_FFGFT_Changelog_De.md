@@ -3137,3 +3137,21 @@ Im Literaturverzeichnis stand ein Absatz einer Zusammenfassung als eigener Eintr
 `DOCUMENTS.md` und `DOCUMENTS_de.md` verwiesen noch auf Dok. 186a, das am 27. Dezember als Doppel gelöscht wurde. Die Zeilen sind entfernt.
 
 Register: kein Eintrag.
+
+## 30. Dezember 2026 — Higgs als zweite Schwingung des Zeitfelds, Spin und zwei Umrundungen
+
+### Dok. 424, 427 und 354 (De und En)
+
+Dok. 424: Die vier Teile des Higgs-Felds sind eine Länge und drei Verhältnisse [B]. Die Länge ist der gemeinsame Maßstab der Eigenzeiten und schwingt als Higgs-Teilchen, getrennt vom Zeitfeld der Schwerkraft, das alle Energien gemeinsam verstellt [S]. Eine einzige gemeinsame Änderung schließen die gemessenen Gluonenkopplungen aus [X]. Berichtigt: Mit dem Higgs ändern sich nicht alle Massen gleich, sondern nur die der Form y·v; das Proton folgt zu rund 30 %. Dok. 427: Eine Form mit linearem Glied hätte keine Selbstkopplung, der Higgs-Weg zu ξ verlangt die übliche; gemessen ist bisher nur −0,71 < κ_λ < 6,1 [Q]. Dok. 354 sagt jetzt, welcher Anteil des Zeitfelds gemeint ist.
+
+Prüfskript: `2/python/Dok424_Skripte/pruef_424_zeitfeld_moden.py` (43/43).
+
+### Dok. 432, dazu 051, 145 und 189 (De und En)
+
+Dok. 432: Ob ein Ding Materie oder Kraft ist, folgt aus der Zählung; das ist dieselbe Aussage wie die zwei Umrundungen am Torus in Dok. 051 und 210. Der Spinwert folgt nicht, weil Photon, Z und Higgs denselben Platz haben [B]. Auch die 16 Möglichkeiten für den Vorzeichenwechsel am Torus geben ohne ein Feld keinen gemeinsamen Überschuss der Händigkeit [B]. In Dok. 051 heißt es jetzt „längs der Wicklung (1,1)“ statt „um den poloidalen Kreis“. Dok. 145 erklärt, warum dort das Verhältnis ½ steht und in Dok. 051 das Verhältnis 1. Dok. 189 verweist für die Trennung von Spin- und Massen-Wicklung auf Dok. 210.
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_spin_umlauf.py` (71/71).
+
+Die Bände der Gesamtserie enthalten diese Änderungen noch nicht; sie folgen beim nächsten Neubau.
+
+Register: kein Eintrag.
