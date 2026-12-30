@@ -1,6 +1,7 @@
 ﻿# Wandelt alle PDFs dieses Ordners (mit Unterordnern) der Reihe nach in Kindle Create in KPF um.
-# Voraussetzung: Kindle Create laeuft (Startseite oder ein fertiges, gespeichertes Projekt).
+# Laeuft Kindle Create nicht, wird es gestartet. Laeuft es, muss die Startseite oder ein gespeichertes Projekt zu sehen sein.
 # Abbruch: Esc gedrueckt halten. Fertige Buecher (KPF vorhanden und neuer als das PDF) werden uebersprungen.
+# Rueckgabe: 0 = alles erledigt, 1 = angehalten, 2 = mit Esc abgebrochen.
 param([int]$Anzahl = 0, [string]$Ordner = '')
 $ErrorActionPreference = 'Stop'
 if (-not $Ordner) { $Ordner = Split-Path -Parent $MyInvocation.MyCommand.Path }
@@ -32,6 +33,7 @@ public static class W {
   public static uint PidAn(int x, int y) { PT p; p.X = x; p.Y = y; uint q; GetWindowThreadProcessId(WindowFromPoint(p), out q); return q; }
   public static void Klick() { mouse_event(2, 0, 0, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(60); mouse_event(4, 0, 0, 0, UIntPtr.Zero); }
   public static bool Esc() { return (GetAsyncKeyState(27) & 0x8000) != 0; }
+  [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);
 }
 '@
 [void][W]::SetProcessDPIAware()
@@ -136,7 +138,10 @@ function Buch($pdf, $kpf) {
     if ($s -eq 'Datei') { break }
     if ($n -ge 12) { throw ('Seite "Datei auswaehlen" nicht erreicht: ' + ($weg -join ', ')) }
     switch ($s) {
-      'Start'   { Klick-Start $start 733 79 }    # Neu erstellen
+      'Start'   {                                # Neu erstellen markieren, dann "Waehlen Sie"; hilft das nicht, Doppelklick
+        Klick-Start $start 733 79; Warte 0.6
+        if ((Seite $start) -eq 'Start') { if ($n % 2 -eq 0) { Klick-Start $start 973 616 } else { Klick-Start $start 733 79; [W]::Klick() } }
+      }
       'Auswahl' { Klick-Start $start 48 540 }    # Print Replica
       'Replica' { Klick-Start $start 886 616 }   # Fortfahren
     }
@@ -175,17 +180,31 @@ function Buch($pdf, $kpf) {
   if (-not (Test-Path -LiteralPath $kpf) -or (Get-Item -LiteralPath $kpf).Length -lt 50000) { throw 'KPF fehlt oder ist zu klein' }
 }
 
-$proz = Get-Process | Where-Object { $_.ProcessName -eq 'Kindle Create' -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-if (-not $proz) { Write-Host 'Kindle Create laeuft nicht. Bitte starten und das Skript noch einmal starten.' -ForegroundColor Yellow; exit 1 }
-$script:Kpid = [uint32]$proz.Id
 $alle = Get-ChildItem -LiteralPath $Ordner -Recurse -Filter *.pdf | Where-Object { $_.FullName -notmatch '_KC\\' } | Sort-Object FullName
 $offen = @($alle | Where-Object { $k = [IO.Path]::ChangeExtension($_.FullName, '.kpf'); -not (Test-Path -LiteralPath $k) -or (Get-Item -LiteralPath $k).LastWriteTime -lt $_.LastWriteTime })
 Sag "$($alle.Count) PDFs, davon $($offen.Count) noch offen"
+if ($offen.Count -eq 0) { exit 0 }
 if ($Anzahl -gt 0) { $offen = @($offen | Select-Object -First $Anzahl) }
+
+# Kindle Create suchen, sonst starten
+function Kindle { Get-Process | Where-Object { $_.ProcessName -eq 'Kindle Create' -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1 }
+$proz = Kindle
+if (-not $proz) {
+  $exe = Join-Path $env:LOCALAPPDATA 'Amazon\Kindle Create\Kindle Create.exe'
+  if (-not (Test-Path -LiteralPath $exe)) { Sag "Kindle Create nicht gefunden: $exe"; exit 1 }
+  Sag 'Kindle Create wird gestartet'; Start-Process -FilePath $exe
+  $e = (Get-Date).AddSeconds(180)
+  while (-not $proz -and (Get-Date) -lt $e) { Start-Sleep -Seconds 1; $proz = Kindle }
+  if (-not $proz) { Sag 'Kindle Create ist nach drei Minuten nicht da'; exit 1 }
+}
+$script:Kpid = [uint32]$proz.Id
 Write-Host 'Start in 5 Sekunden. Bitte Maus und Tastatur nicht benutzen. Abbruch: Esc gedrueckt halten.' -ForegroundColor Cyan
 $i = 0
+[void][W]::SetThreadExecutionState([uint32]2147483651)   # Bildschirm bleibt an, solange das Skript laeuft
 try {
   Warte 5
+  $e = (Get-Date).AddSeconds(120)
+  while (-not (Fenster 'QtWelcomeScreen' $null) -and -not (Fenster 'QtMainWindow' $null)) { if ((Get-Date) -gt $e) { throw 'Kindle Create zeigt weder die Startseite noch ein Projekt' }; Warte 0.5 }
   foreach ($d in $offen) {
     $i++; $t0 = Get-Date; Sag "[$i/$($offen.Count)] $($d.Name)"
     # Reste einer frueheren Umwandlung im Arbeitsordner entfernen, sonst fragt Kindle Create nach dem Ueberschreiben
@@ -196,6 +215,7 @@ try {
   }
   Sag "Alles erledigt: $i"
 } catch {
+  $code = 1; if ($_.Exception.Message -eq 'Abbruch mit Esc') { $code = 2 }
   Sag "ANGEHALTEN: $($_.Exception.Message)  (Zeile $($_.InvocationInfo.ScriptLineNumber))"
   try {
     $h = [W]::GetForegroundWindow(); $q = [uint32]0; [void][W]::GetWindowThreadProcessId($h, [ref]$q)
@@ -204,5 +224,5 @@ try {
       $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $b.Size); $b.Save((Join-Path $Ordner 'umwandeln_fehler.png')); Sag 'Bild gespeichert: umwandeln_fehler.png'
     }
   } catch { }
-  exit 1
+  exit $code
 }

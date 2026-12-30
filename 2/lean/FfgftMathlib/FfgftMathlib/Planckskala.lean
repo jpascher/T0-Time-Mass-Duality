@@ -1,5 +1,5 @@
 /-
-  Planckskala und Schwellen: Dok. 012, 045, 325, 329, 350, 374, 376, A140, A150
+  Planckskala und Schwellen: Dok. 012, 045, 325, 329, 350, 374, 376, A140, A145
 
   Planckeinheiten über ħ, c, G > 0: m_P² = ħc/G, l_P² = ħG/c³.
   Bewiesen wird:

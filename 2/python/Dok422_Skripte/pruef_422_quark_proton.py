@@ -4,7 +4,7 @@
 4 Top und Vorfaktoren, 5 gemessenes Tripel, 6 Zufallsprobe, 7 Proton und Lambda_QCD, 8 Groesse, 9 up und down,
 10 Mittel ueber die Farbdrehungen, 11 gemeinsame Energie,
 12 vom Proton zum Atomkern.
-Benoetigt nur numpy. Messwerte und Gitterwerte (PDG 2026, FLAG 2024, Yang 2018, Shanahan 2014, Alexandrou 2010)
+Benoetigt nur numpy. Messwerte und Gitterwerte (PDG 2026, FLAG 2024, RQCD 2023, ALPHA 2026, Yang 2018, Shanahan 2014, Alexandrou 2010)
 dienen dem Vergleich. Die PDG gibt bei den Quarks ausser dem Top 90-%-Bereiche an; durch 1,645 geteilt sind es
 Standardabweichungen. Lambda_QCD kommt aus dem Pruefskript zu Dok. 421. Laufzeit etwa eine Minute."""
 import contextlib, io, itertools, os, sys
@@ -146,7 +146,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     except SystemExit: pass
 Lam = lambda x: 1000*G["hinauf"](3*x**.25)[0]; L3 = Lam(xi); v0, dv = mp/338, mp/338*10/338
 print(f"     Lambda = {L3:.1f} MeV; 3M/Lambda = {P/L3:.3f}; gemessenes Proton zu Gitterwert 338(10): {v0:.2f} +- {dv:.2f} ({(P/L3-v0)/dv:+.1f} sigma)")
-check("Verhaeltnis 2,70 gegen 2,78 +- 0,08", round(P/L3,2) == 2.70 and round(v0,2) == 2.78 and round(dv,2) == .08 and abs(P/L3-v0) < dv)
+check("Verhaeltnis 2,70 nach der Regel; mit dem Mittel der Gitterrechnungen von 2024 (338 +- 10) sind es 2,78 +- 0,08", round(P/L3,2) == 2.70 and round(v0,2) == 2.78 and round(dv,2) == .08 and abs(P/L3-v0) < dv)
 def xi_aus(ziel):
     lo, hi = .5*xi, 2*xi
     for _ in range(50):
@@ -155,6 +155,17 @@ def xi_aus(ziel):
 x0, xm, xp = (xi_aus(P/(v0+k*dv)) for k in (0,1,-1))
 print(f"     rueckwaerts gelesen: xi = {1e4*x0:.2f} (+{1e4*(xp-x0):.2f} -{1e4*(x0-xm):.2f}) x 10^-4, gesetzt 1,33")
 check("daraus folgt xi auf etwa 7 % genau, vertraeglich mit 4/30000", xm < xi < xp and .05 < (xp-xm)/2/x0 < .09)
+mN, dN, t1, d1, LA, dA, t2 = 941.7, 7.6, .1449, .0009, 344.4, 8.7, .1434          # RQCD 2023: Nukleon in MeV, Wurzel t0 in fm; ALPHA 2026: Lambda in MeV, Wurzel t0 in fm
+cg = mN*t1/(LA*t2); dc = cg*((dN/mN)**2+(d1/t1)**2+(dA/LA)**2)**.5                 # beide Massen im jeweils eigenen Laengenmass t0, ohne gemessene Protonmasse
+print(f"     m_N Wurzel(t0) = {mN*t1/hc:.4f}, Lambda Wurzel(t0) = {LA*t2/hc:.4f}; m_N/Lambda = {cg:.3f} +- {dc:.3f}")
+check("Zahl vom Gitter, ohne die gemessene Protonmasse: 2,76 +- 0,08; die 2,70 der Regel liegen innerhalb", round(cg,2) == 2.76 and round(dc,2) == .08 and abs(P/L3-cg) < dc)
+check("Masse des Protons ohne die Regel: 964 +- 26 MeV, eine Standardabweichung ueber dem Messwert", round(cg*L3) == 964 and round(dc*L3) == 26 and round((cg*L3-mp)/(dc*L3),1) == 1.0)
+v1, d_1 = mp/LA, mp/LA*dA/LA; y0, ym, yp = (xi_aus(P/(v1+k*d_1)) for k in (0,1,-1))
+check("mit der gemessenen Protonmasse und der Rechnung von 2026: 2,72 +- 0,07", round(v1,2) == 2.72 and round(d_1,2) == .07 and abs(P/L3-v1) < d_1)
+check("rueckwaerts gelesen: xi = (1,30 +- 0,08) 10^-4, vertraeglich mit 1,33", round(1e4*y0,2) == 1.30 and round(1e4*(yp-ym)/2,2) == .08 and ym < xi < yp)
+check("Lambda = 349 MeV liegt 1,1 Standardabweichungen ueber dem Mittel von 2024 und 0,5 ueber der Rechnung von 2026", round((L3-338)/10,1) == 1.1 and round((L3-LA)/dA,1) == .5)
+check("9 % der Protonmasse sind rund 85 MeV, das Neunfache der 9 MeV von up, up und down (Messwerte)", abs(.09*mp-85) < 1 and round(2*mu+md) == 9 and round(.09*mp/(2*mu+md)) == 9)
+check("Delta+(1232) wiegt fast ein Drittel mehr als das Proton, das ist fast das Hundertfache des Abstands der Regel", .30 < 1232/mp-1 < 1/3 and 80 < (1232-mp)/(P-mp) < 100)
 
 print("--- 8 Groesse")
 a_, b_ = 3.0, .7; r = np.linspace(.3,4,400001); E = a_/r+b_*r**3; r0 = r[E.argmin()]

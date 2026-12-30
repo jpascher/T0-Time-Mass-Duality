@@ -305,7 +305,7 @@ for m in (2, 3, 5, 8):
         H = fkt(zufall(m)); a, u, v = rng.uniform(size=(3, 120000)); k = 30000; v[:k] = 0; u[k:2*k] = 0; u[2*k:3*k] = 1; e = np.ones_like(a)
         eps = np.abs(H(a, u)+H(e, v)-H(a, v)-H(e, a*u+(1-a)*v)).max(); vh.append((np.abs(H(e, u)-u).max()/eps, np.abs(H(a, u)-a*u).max()/eps)); kl = min(kl, eps)
 vh = np.array(vh); g, h = lp(6, .01, True)
-p("Satz 7: Abweichung hoechstens 4 mal, gemeinsam hoechstens 5 mal so gross wie das Signal", vh[:, 0].max() <= 4 and vh[:, 1].max() <= 5 and .005 < g <= .04 and .01 < h <= .05, f"40 Zufallsverteilungen: {vh[:, 0].max():.2f} und {vh[:, 1].max():.2f}; ungünstigste auf dem Gitter: {g/.01:.2f} und {h/.01:.2f}")
+p("Satz 7: Abweichung bei B hoechstens 2 mal, gemeinsam hoechstens 3 mal so gross wie das Signal", vh[:, 0].max() <= 2 and vh[:, 1].max() <= 3 and .005 < g <= .04 and .01 < h <= .05, f"40 Zufallsverteilungen: {vh[:, 0].max():.2f} und {vh[:, 1].max():.2f}; auf einem Gitter, das das Signal nur an wenigen Stellen begrenzt, sind es hoechstens {g/.01:.2f} und {h/.01:.2f}")
 p("jede dieser 40 Verteilungen gibt ein Signal", kl > .005, f"kleinstes groesstes Signal {kl:.3f}")
 m = 1e-3; Fm = lambda z: (1+z)/2+.75*m*(z*z-1); p("eine Vorliebe mit mittlerer Lage m gibt beim voll verschraenkten Paar ein Signal 1,5 m bei A oder 0,75 m bei B", abs(hub(0., Fm, gl)/m-1.5) < 2e-3 and abs(hub(0., gl, Fm)/m-.75) < 2e-3, f"{hub(0., Fm, gl)/m:.3f} m und {hub(0., gl, Fm)/m:.3f} m")
 def zugleich(E0, m=90, dt=.1, T=150):                                                     # beide Kugeln rollen zugleich, jede kippt die Tafel: p_ij ~ p_ij(0) exp(i x + j y)

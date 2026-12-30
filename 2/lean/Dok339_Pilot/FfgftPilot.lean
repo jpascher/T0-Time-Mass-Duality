@@ -25,3 +25,15 @@ import FfgftPilot.Dok423
 import FfgftPilot.Dok431Takt
 import FfgftPilot.Dok431Innen
 import FfgftPilot.Dok431Torus
+import FfgftPilot.Determinante
+import FfgftPilot.Dok421Winkel
+import FfgftPilot.Dok429
+import FfgftPilot.Ordnung
+import FfgftPilot.Dok425
+import FfgftPilot.Dok427
+import FfgftPilot.Dok430
+import FfgftPilot.Dok424
+import FfgftPilot.Dok432Runden
+import FfgftPilot.Dok432Schritte
+import FfgftPilot.Dok426
+import FfgftPilot.Dok428

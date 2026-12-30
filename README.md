@@ -95,7 +95,7 @@ For the Higgs there is neither a place nor a reason. Masses, the size of the for
 
 [English PDF](2/pdf/432_Teilchenzoo_En.pdf) ·
 [German PDF](2/pdf/432_Teilchenzoo_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_En.tex) · [Python](2/python/Dok432_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_En.tex) · [Python](2/python/Dok432_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok432Runden.lean)
 
 ## Pure FFGFT (Doc. 431) · 29 December 2026
 
@@ -136,7 +136,7 @@ carrier. Curvature, windings, the defect 1/75 and further candidates from the cl
 
 [English PDF](2/pdf/430_Gemeinsame_Wirkung_En.pdf) ·
 [German PDF](2/pdf/430_Gemeinsame_Wirkung_De.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_En.tex) · [Python](2/python/Dok430_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_En.tex) · [Python](2/python/Dok430_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok430.lean)
 
 ## Strong force, Higgs field and measurement (Docs. 421–429) · 29 December 2026
 
@@ -161,6 +161,10 @@ tau alone, strange, bottom, the top and the proton come out to within less than 
 approximation and not an exact law; why precisely these quarks belong together is open. The three neutrinos belong to the one orbit
 that lies on the nine fixed points (Doc. 423).
 
+The mass of the proton also follows without this rule. ξ and the tau mass give the scale of the strong force, 349 MeV. The most precise
+lattice calculation, from April 2026, gives 344 ± 9 MeV. How much the proton weighs in this measure is fixed by the strong force itself;
+on the lattice it is 2.76 ± 0.08. Together this gives 964 ± 26 MeV, against 938 measured [K] (Docs. 421, 422).
+
 Quarks and charged leptons can have mass only if the vacuum distinguishes a direction. This direction is the Higgs field, and that is
 why it is not zero in the vacuum (Doc. 424). On the rolled-up carrier it may be the same everywhere. The triad rotates every place there by
 a third, but a rotated place is another place; only in this way does a wave keep its four winding numbers (Doc. 427). The size of the
@@ -184,6 +188,9 @@ gluons and leptons.
 
 English PDF: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf) · [429](2/pdf/429_Farbe_als_Phase_En.pdf)\
 German PDF: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf) · [429](2/pdf/429_Farbe_als_Phase_De.pdf)
+
+Many statements in Docs. 421 and 424 to 429 are also proved in the proof assistant Lean [L]. Which ones, and what they assume, is listed in the
+[overview of the Lean proofs](2/lean/README.md) (in German).
 
 ## Gas and galaxies (Doc. 420) · 23 December 2026
 
@@ -832,7 +839,7 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
 | Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
-| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–430) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–432) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained

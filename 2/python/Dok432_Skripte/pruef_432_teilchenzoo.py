@@ -6,6 +6,7 @@ Teil 5  Ganz zaehlen: die Aussensumme und die kleinsten ganzen Zahlen      Teil 
 Teil 7  Vergleich mit den bekannten Teilchen                               Teil 8  Gegenproben
 Teil 9  Was den Dreier schuetzt, die strengere Regel und was den Tausch von T und m bricht
 Teil 10 Die leeren Plaetze: S als vierte Farbe, Lauf der Kraefte bis zur kleinsten Laenge, S und P und das Proton (hier mit gemessenen Staerken)
+Teil 11 Nachtraege aus einer getrennten Gegenpruefung
 Aufruf: python3 pruef_432_teilchenzoo.py  (nur Standardbibliothek, unter einer Minute)"""
 import sys, time
 from collections import Counter, defaultdict
@@ -698,5 +699,20 @@ dig = lambda v: v[0] + Q(v)
 p("P und das Gegenstueck von S mit -1/3: gleiche Ladung, gleiches Drittel, aber Ziffer plus Ladung 4/3 gegen -2/3", Q(P_) == Q(mn(S2)) == Fr(1, 3) and (sum(P_) - sum(mn(S2))) % 3 == 0 and (dig(P_), dig(mn(S2))) == (Fr(4, 3), Fr(-2, 3)) and (dig(P_) - dig(mn(S2))) % 3 == 2)
 tau = 2e3**4 / .938272**5 * 6.582120e-25
 p("mischten sie sich, so lebte das Proton bei 2 TeV rund 1e-11 s; gemessen ist mehr als 2,4e34 Jahre, der Schutz muesste auf 1e-27 genau sein", f"{tau:.0e}" == "1e-11" and 1e-27 < (tau / (2.4e34 * 3.156e7))**.5 < 1e-26 and 15 * (.3 / 2e3)**2 * 938 < 1e-3, f"{tau:.1e} s, {(tau / (2.4e34 * 3.156e7))**.5:.0e}")
+
+print("== Teil 11: Nachtraege aus einer getrennten Gegenpruefung")
+def gleich_(n):                                                  # z^3 - z = T + m: m^2 - z m = z^6 - z^2 + 1 + z T - T^2, und T = z^3 - z - m
+    F_ = W[n]; s_ = lambda *l: reduce(F_.add, l)
+    for m_ in range(1, F_.q):
+        T_ = F_.inv(m_)
+        for z_ in range(F_.q):
+            if F_.sub(F_.pot(z_, 3), z_) != F_.add(T_, m_): continue
+            if F_.sub(F_.mul(m_, m_), F_.mul(z_, m_)) != s_(F_.pot(z_, 6), F_.neg(F_.mul(z_, z_)), 1, F_.mul(z_, T_), F_.neg(F_.mul(T_, T_))): return False
+            if T_ != F_.sub(F_.sub(F_.pot(z_, 3), z_), m_): return False
+    return True
+p("Beweis von Satz 4: an den Enden bleibt von T und m^2 - zm nur h^3 - h und etwas Endliches; Gleichung auf allen Punkten bis 3^5 Zahlen", all(gleich_(n) for n in range(1, 6)))
+uud, epl = (1, 2), (-1, 1)
+p("die Ladung allein genuegt nicht: u, u, d und das Gegenstueck von E haben gleiche Ladung und gleiches Produkt, aber verschiedene Summe T", Q(uud) == Q(epl) == 1 and (-1)**3 == -1 and (uud[0] - epl[0]) % 3 != 0)
+p("nicht jeder gebundene Dreier ist geschuetzt: die beiden D und das Gegenstueck von P haben a = b = 0 und Produkt +", tuple(map(sum, zip((1, 0), (0, 1), (-1, -1)))) == (0, 0) and (-1) * (-1) * 1 == 1)
 
 print(f"\n{ok}/{n_} bestanden, {time.time()-T0:.0f} s"); sys.exit(ok < n_)

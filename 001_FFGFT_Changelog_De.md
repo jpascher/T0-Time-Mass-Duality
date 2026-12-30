@@ -2995,3 +2995,105 @@ Neu ist Satz 9 in Anhang F [B]. Er sagt anschaulich, was die Bedingung verlangt.
 Neuer Absatz „Warum gerade ein Drittel“ mit Verweis auf Satz C in Dok. 421. Prüfskript: `2/python/Dok429_Skripte/pruef_429_farbe_als_phase.py` (72/72).
 
 Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 422: Die Masse des Protons auch ohne die Regel
+
+### Dok. 422 — Vom Quark zum Proton (De 17, En 17 Seiten)
+
+Zur Masse des Protons führen jetzt zwei Wege. Der neue geht über die starke Kraft und braucht die Setzung „das Proton wiegt 3M“ nicht. Das Verhältnis der Protonmasse zur Skala Λ legt die starke Kraft selbst fest, nur die Massen von up, down und strange gehen noch ein. Zwei Gitterrechnungen zusammen geben 2,76 ± 0,08 [Q], ohne die gemessene Protonmasse einzusetzen. Mit Λ = 349 MeV aus ξ und der Tau-Masse sind das 964 ± 26 MeV [K]. Gemessen sind 938,27. Eine Formel für die 2,76 ist nicht bekannt.
+
+Der Weg über die Leptonen bleibt daneben stehen: 941,55 MeV [SETZUNG], [K]. Neu eingeordnet ist, wie genau er sein kann. Auf die Massen der Quarks entfallen rund 85 MeV der Protonmasse [Q], und in der Regel kommen sie nicht vor. Dass nur gut 3 MeV fehlen, kann deshalb zum Teil Zufall sein [S]. Prüfskript: `2/python/Dok422_Skripte/pruef_422_quark_proton.py` (86/86).
+
+### Dok. 421 — Die Massenlücke der starken Kraft (De 21, En 20 Seiten)
+
+Eine genauere Gitterrechnung vom April 2026 (Nature 652, 328) gibt Λ = 344 ± 9 MeV und α_s(M_Z) = 0,1188 ± 0,0006 [Q]. Beide Werte liegen näher an denen aus ξ (349 MeV und 0,1191) als das Mittel von 2024. Rückwärts gelesen verlangt die starke Kraft damit ξ = (1,29 ± 0,08)·10⁻⁴, gesetzt sind 1,33·10⁻⁴ [K]. Auch der Vorfaktor in α_s(m_τ) = 3 ξ^(1/4) lässt sich so prüfen: Zurückgerechnet sind es 2,98 ± 0,04. Die 3 passt, die in Dok. 160 genannte Alternative π liegt fast vier Standardabweichungen daneben [K]. Prüfskript: `2/python/Dok421_Skripte/pruef_421_massenluecke.py` (57/57).
+
+### Dok. 160, 318, 384 und A155 — Nachträge (De und En)
+
+Der neue Gitterwert und der zweite Weg zur Protonmasse sind auch hier eingetragen, in Dok. 160 als vierter Grund für die 3 statt π.
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Lean-Vermerke [L] in älteren Dokumenten
+
+### Dok. 003 bis 405 (54 Dokumente, De und En)
+
+Viele Aussagen aus älteren Dokumenten sind in den Lean-Modulen des Repos längst formal bewiesen, in den Dokumenten selbst stand das aber nicht. In 54 Dokumenten steht jetzt [L] an der bewiesenen Aussage, beim ersten Mal mit dem Namen des Moduls. Wo Lean nur einen Teil beweist, steht dabei, welchen. Ohne Vermerk bleiben Dok. 124, 182 und 376, denn aus ihnen ist keine Aussage bewiesen.
+
+### A015 bis A284 (29 Dokumente der A-Serie, De und En)
+
+Dasselbe gilt jetzt für die A-Serie. An jeder Stelle steht dabei, was bewiesen ist: eine ganze Aussage, nur eine Gleichung daraus oder dass ein Zahlenwert zwischen zwei Schranken liegt. A010 erklärt [L] jetzt auch als Zusatz zu [K].
+
+### Berichtigt (De und En)
+
+Beim Vergleich mit den Beweisen sind Fehler in den Texten aufgefallen. Sie sind an Ort und Stelle berichtigt.
+
+Dok. 008: Die erweiterte Euler-Beziehung heißt jetzt e^(iπ(1−100ξ)) + 1 = 1 − e^(−iπ/75) [L]; vorher stand dort ein Ausdruck ohne Wert. Dok. 011: Der Vorfaktor im Massenverhältnis von Elektron und Myon ist 5/12, das Verhältnis der Vorfaktoren aus Dok. 006, und das Ergebnis 5√3/18·10⁻² folgt daraus ohne Näherung [L]. Die alte Herleitung verfehlte es um den Faktor 1,44. Dok. 175: Das Hadamard-Gatter bildet (x, y, z) auf (z, −y, x) ab; ein Tausch von z und r allein wäre nicht umkehrbar [L]. Dok. 398: |α|² ist der Anteil der Achse unterhalb des Punkts, nicht oberhalb.
+
+Dok. 341 und 363: Bewiesen ist, dass die Drehung σ die drei geraden Vakua festhält und die drei ungeraden vertauscht. Dass dies dieselbe Trennung wie beim Frobenius ist, ist eine Lesart [S] (Dok. 344). Mit den neun Fixpunkten des Torus haben die sechs Vakua nichts zu tun. Dok. 399: Zwei der drei Punkte, die Dok. 320 den Neutrinos zuordnet, sind keine Fixpunkte der Dreiheit [L].
+
+Dok. 313: Die einfachste glatte Schließung ist nur am Antipoden geprüft; beim Beobachter hat sie einen Knick, und das ist offen [S]. Dok. 308: Ein Term, der wie eine Konstante wirkt, ist in jeder Lesart nötig [L]; ein Stoff muss er nicht sein. Dok. 312: Die vier Prüfungen der Massen-Lesart sind kein offenes Programm mehr, Dok. 392 rechnet sie nach. Dok. 392: Die exponentielle Form folgt aus der Dualität (Dok. 389, 409) und ist keine Setzung.
+
+Kleinere Stellen: Dok. 328 (Ausnahmepunkt nur bei gleicher Lage), 333 (Binomialterm in führender Ordnung), 367 (0,0403 statt 0,0404), 371 ((3,4,5) ist bis auf Vielfache einzig), 394 (−2,62 %, nur ungefähr das Doppelte). In Dok. 003, 116, 124 und 137 steht jetzt dabei, dass 1/α = 137,04 vom gerundeten Anker 7,398 MeV kommt; ohne Rundung sind es 137,06.
+
+A150 und A190: GF(27)* hat acht Orbits zu je drei Elementen [L]. Vier sind es nur, wenn man vom Vorzeichen absieht; die anderen vier gehören zu den Antiteilchen. Vorher stand dort „genau vier“. A125: Die Form 1/α = 3700/27 steht in Dok. 338, nicht in A130. A165: Der Vermerk [L] steht jetzt nur noch an den Teilen, die Lean wirklich prüft.
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Lean-Beweise zu Dok. 421 und 424 bis 432
+
+### Dok. 421, 424 bis 430 und 432 (De und En)
+
+Die Sätze dieser Dokumente sind jetzt auch in Lean bewiesen, soweit das ging. Zwölf neue Module in `2/lean/Dok339_Pilot/FfgftPilot/` enthalten zusammen 739 Sätze. Keiner benutzt `sorry` oder ein eigenes Axiom, 74 kommen ganz ohne Axiom aus. 82 absichtlich falsche Varianten hat Lean abgelehnt. In den Dokumenten steht [L] an jeder bewiesenen Stelle, und am Anfang steht, was dabei vorausgesetzt ist. Was die Module im Einzelnen zeigen, steht in `2/lean/README.md`.
+
+Ganz bewiesen sind Satz C in Dok. 421 (Winkel und Farbfaktor), die drei Sätze in Dok. 424, Satz 1 und 3 in Dok. 425 (ein Kasten genügt), die Sätze 2, 5, 6 und 7 in Dok. 426, Satz 4 und 7 in Dok. 427, die Sätze 1 und 5 bis 8 in Dok. 428, die drei Sätze in Dok. 429, die Sätze 5 und 6 in Dok. 430 und alle Sätze außer Satz 4 in Dok. 432. Satz 1 und der Hauptsatz in Dok. 426 sind es für Messungen mit zwei Ausgängen. Satz 4 in Dok. 428 ist für endlich viele Einstellungen des Felds bewiesen.
+
+Offen bleibt, was vorher offen war. Für die Massenlücke fehlt weiter der Beweis, dass es den fast leeren Kasten an der kleinsten Länge gibt [S].
+
+### Beim Beweisen berichtigt (De und En)
+
+Dok. 426 (23 Seiten): Satz 7 ist schärfer geworden. Ein Signal der Größe ε lässt bei B nur Abweichungen bis 2ε zu, bei A und bei Paaren bis 3ε [B] [L]. Vorher standen dort 4ε und 5ε, und für A reichte der Beweis nicht. Im Beweis von Satz 1 steht jetzt, warum die richtige Häufigkeit bei jedem Ausgang verlangt sein muss. Satz 5 hat einen zweiten, kürzeren Beweis mit nur zwei Tafeln. Für die Kurve E = −cos θ braucht man nicht, dass das Paar keine Richtung bevorzugt. Prüfskript: `2/python/Dok426_Skripte/pruef_426_zwei_geraete.py` (68/68).
+
+Dok. 428 (De 25, En 24 Seiten): Die Formel für die Lücke in Satz 1 enthält jetzt 0,03042 statt der zu stark gerundeten 0,0304. In Satz 7 fehlte die Bedingung, dass es die gemeinten Würfel in beliebiger Größe gibt. Bei zwei gleich schweren Vakua ist x mindestens ln 2, genau ln 2 nur, wenn sonst nichts übrig bleibt. Prüfskript: `2/python/Dok428_Skripte/pruef_428_ein_zehntel.py` (85/85).
+
+Dok. 430: Satz 6 gilt nur, wenn auch c₃ positiv ist; das steht jetzt dabei.
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Dok. 432: Berichtigungen nach einer Gegenprüfung
+
+### Dok. 432 — Der Teilchenzoo (De 24, En 23 Seiten)
+
+Eine getrennte Gegenprüfung hat alle 23 Runden, die acht Sorten und die Tabellen nachgerechnet und keinen Zahlenfehler gefunden. Zehn Stellen sagten aber mehr, als bewiesen ist, oder ließen eine Annahme weg. Sie sind berichtigt.
+
+Satz 4: Der Beweis zeigt jetzt auch, dass keine Umwandlung die beiden Ladungen q und k ändert [B]; vorher stand das nur da. Satz 6: Gemessen wird das kleinste Paar (a, b) an a² + b².
+
+Warum das Proton hält: Die ganz gezählte Ladung allein genügt nicht, auch die Ziffer ΣT̃ muss erhalten bleiben. Drei Quarks u, u, d und das Positron haben dieselbe Ladung, aber verschiedene Ziffern. Beides ist gesetzt.
+
+Neutrinos: Sind sie in den drei Kopien verschieden schwer, wie Dok. 411 es setzt, so achten ihre Massen das Weiterrücken nicht. Die Setzung zu den Generationen gilt dann nur für die geladenen Teilchen. Warum die Neutrinos eine Ausnahme machen, ist offen.
+
+Kleinere Stellen: Das W erreicht die X nicht, weil es als Welle r = 0 alle Generationen gleich behandelt. B und ℓ bleiben bei den 39 Schritten einzeln erhalten, wenn man mitzählt, was die Schritte selbst tragen. Die Grenze von CMS für Quarks mit 5/3 gilt bei paarweiser Entstehung und Zerfall nur in Top-Quark und W. Bei der Hyperladung stehen die Annahmen dabei: eine Schleife, gemessene Stärken, keine weiteren Kräfte. Rechnungen mit gemessenen Werten ohne ξ tragen jetzt [E] statt [K].
+
+Prüfskript: `2/python/Dok432_Skripte/pruef_432_teilchenzoo.py` (137/137, drei Prüfungen neu).
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Nachträge in Dok. 045, 189, 338, 391 und 392
+
+### Dok. 045, 189, 338, 391 und 392 (De und En)
+
+Dok. 189 nannte die Bestimmung von K_frak durch zwei Herleitungen einen Beweis der Einzigkeit. Eindeutig wird K_frak dadurch erst, wenn die Funktion f(ξ) ausgeschrieben ist; ohne sie passt zu jedem Wert eine solche Funktion [L]. Dok. 391 und 392: Zur kosmologischen Konstante gehört in der Massenlesart kein eigener Stoff, ein Glied, das wie eine Konstante wirkt, braucht der Lauf der Massen aber auch dort. Seine Größe folgt nicht (Dok. 430). Dok. 045 und 338 verweisen jetzt auf Dok. 431, das die Zahl für G und die 54 ohne Anker und ohne MeV zählt.
+
+Register: kein Eintrag.
+
+## 29. Dezember 2026 — Bücher, Teil 9 mit Dok. 431 und 432, Kindle-Skripte
+
+### Bücher (De und En)
+
+Neu gebaut sind alle Bücher, in denen sich seit dem 28. Dezember ein Kapitel geändert hat: Teil 1 und 3 bis 9 der Gesamtserie in allen drei Formaten, das Gesamtbuch der A-Serie, „Dunkle Materie“, „Bits, Hyperbits und Landauer“, „Quantenmechanik ist deterministisch“ und „Gott würfelt nicht“. Auf der Titelseite von „Gott würfelt nicht“ lagen zwei Zeilen übereinander; das ist behoben. Teil 9 umfasst jetzt die Dokumente 396 bis 432. Neu ist Teil VII mit Dok. 431 („FFGFT pur“) und Dok. 432 („Der Teilchenzoo“); Einleitung und Rückseitentext sind angepasst. Seitenzahlen und Umschläge: `2/kdp/Gesamtserie/README_KDP.md`.
+
+### Kindle-Skripte
+
+`2/kdp/Kindle_Umwandeln/Kindle_Umwandeln.bat` läuft jetzt ohne Auswahl und ohne weiteren Klick durch. Es startet Kindle Create selbst, versucht es bei einem Fehler bis zu dreimal und kann vorher auf neue PDFs warten. Das frühere Menü liegt als `Kindle_Einzelschritte.bat` daneben. Neu in der Bücherliste sind „Gott würfelt nicht“ und „Von α = 1“. Beschreibung: `2/kdp/Kindle_Umwandeln/ANLEITUNG.md`.
+
+Register: kein Eintrag.

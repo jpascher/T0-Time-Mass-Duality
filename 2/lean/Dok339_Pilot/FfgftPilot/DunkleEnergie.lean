@@ -63,8 +63,8 @@ def q0 (k : Int × Int) : Int × Int := (k.2 - k.1, 2 * k.2)
 /-- Gleichheit von Brüchen über Kreuzmultiplikation. -/
 def gleich (x y : Int × Int) : Bool := x.1 * y.2 == y.1 * x.2
 
-/-- Abschlussskala Λ* = 1/R_H² mit κ = 1 (Dok. 312, Einstein-statische Lesung):
-    q₀ = 0 — weder beschleunigt noch gebremst. -/
+/-- Abschlussskala Λ* = 1/R_H² mit κ = 1: q₀ = 0 — weder beschleunigt noch gebremst.
+    κ = 1 ist der Wert für Staub in Einsteins ruhendem Raum; für Licht ist es 3/2 (Dok. 312, 419). -/
 theorem kappa_eins_q0_null : gleich (q0 (1, 1)) (0, 1) = true := by decide
 
 /-- κ = 2,12 (Dok. 312, Gl. kappa): q₀ = −0,56. -/

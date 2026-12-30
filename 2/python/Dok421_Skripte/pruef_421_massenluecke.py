@@ -161,6 +161,13 @@ check("Lambda = 349 MeV, 1,1 Standardabweichungen ueber 338 +- 10", round(1000*L
 L5 = hinunter(aZ)[2]
 check("Lambda fuer fuenf Quarksorten = 222 MeV, 1,1 Standardabweichungen ueber 213 +- 8 (Dok. 318, 372)", round(1000*L5) == 222 and round((1000*L5-213)/8,1) == 1.1)
 check("alpha_s(M_Z) = 0,1191 gegen 0,1183 +- 0,0007", round(aZ,4) == .1191)
+check("genauere Gitterrechnung von 2026 (ALPHA): 344,4 +- 8,7 MeV und 0,11876 +- 0,00058; beide Abstaende sind rund eine halbe Standardabweichung", .4 < (1000*L3-344.4)/8.7 < .65 and .4 < (aZ-.11876)/.00058 < .65)
+def xi_aus(z):                                                                   # xi, das ein gegebenes Lambda verlangt
+    lo,hi = .5*xi,2*xi
+    for _ in range(50): mi = (lo+hi)/2; lo,hi = (mi,hi) if 1000*Lam(3*mi**.25,mtau,3) < z else (lo,mi)
+    return 1e4*lo
+xa,xb,xc = (xi_aus(344.4+k*8.7) for k in (-1,0,1)); print(f"     rueckwaerts gelesen: xi = {xb:.3f} ({xa:.3f} bis {xc:.3f}) x 10^-4, gesetzt 1,333")
+check("rueckwaerts gelesen: xi = (1,29 +- 0,08) 10^-4, vertraeglich mit 1,33", round(xb,2) == 1.29 and round((xc-xa)/2,2) in (.07,.08) and xa < 1e4*xi < xc)
 ein = lambda x: mtau*np.exp(-2*np.pi/(27*x**.25))
 check("einfachste Naeherung: m_tau exp(-2pi/(9 alpha_s)) = m_tau exp(-2pi/(27 xi^(1/4))) = 204 MeV",
       np.isclose(ein(xi), mtau*np.exp(-2*np.pi/(9*al))) and round(1000*ein(xi)) == 204)
@@ -169,6 +176,12 @@ check("keine Potenz von xi: der oertliche Exponent haengt von xi ab", ex(xi)/ex(
 s = np.log(hinauf(1.01*al)[0]/hinauf(.99*al)[0])/np.log(1.01/.99); alt = hinauf(np.pi*xi**.25)[0]/L3-1
 print(f"     1 % mehr alpha_s gibt {s:.2f} % mehr Lambda; mit pi statt 3: {100*alt:+.1f} %")
 check("1 % in alpha_s sind 1,7 % in Lambda; mit pi xi^(1/4) waere Lambda 8 % groesser", round(s,1) == 1.7 and round(100*alt) == 8)
+def vor(z):                                                                      # Vorfaktor in alpha_s(m_tau) = Vorfaktor mal xi^(1/4), den ein gegebenes Lambda verlangt
+    lo,hi = 2.,4.
+    for _ in range(50): mi = (lo+hi)/2; lo,hi = (mi,hi) if 1000*Lam(mi*xi**.25,mtau,3) < z else (lo,mi)
+    return lo
+va,vb,vc = (vor(344.4+k*8.7) for k in (-1,0,1)); Lpi = 1000*Lam(np.pi*xi**.25,mtau,3); print(f"     Vorfaktor aus der Gitterrechnung von 2026: {vb:.3f} ({va:.3f} bis {vc:.3f}); mit pi waere Lambda {Lpi:.0f} MeV")
+check("Vorfaktor aus der Gitterrechnung von 2026: 2,98 +- 0,04; mit pi waeren es 377 MeV, 3,7 Standardabweichungen darueber", round(vb,2) == 2.98 and round((vc-va)/2,2) == .04 and va < 3 < vc and round(Lpi) == 377 and round((Lpi-344.4)/8.7,1) == 3.7)
 check("m_tau aus der Leiter (Dok. 006) statt gemessen aendert Lambda um weniger als 0,5 %", abs(hinauf(al, 25/9*xi**(2/3)*246.22)[0]/L3-1) < .005)
 
 print("--- 5 Groesse der Luecke und uebrige Zahlen")

@@ -35,7 +35,7 @@ g=np.geomspace(1e-9,.2,3000); Mg=np.array([M(q) for q in g]); dq=lambda q: 2/(1+
 p("M(q) = (D+sigma)/(q dD/dq) wie angegeben und wachsend; q dD/dq waechst bis 0,3",all(abs(M(q)-(d(q)+sig(q))/(q*dq(q)))<1e-9*M(q) for q in g[::97]) and np.all(np.diff(Mg)>0) and np.all(np.diff([q*dq(q) for q in np.linspace(1e-6,.3,2000)])>0))
 qs=brentq(lambda q:3*M(q)-ln(1/q),.01,.1); q1=qx(.059); qh=q1*math.exp(2e-3*M(q1*1.01))
 p("3M(q) = ln(1/q) bei q = 0,0306, x = 0,0594 (Lanciano, Bemerkung 3)",abs(qs-.0306)<5e-5 and abs(d(qs)-.0594)<5e-5,f"{qs:.5f}, {d(qs):.5f}")
-p("x = 0,059: q = 0,0304, 3M = 3,482 gegen ln(1/q) = 3,493; fuer h <= 1/1000 deckt der Abstand alle Glieder mit h^2",abs(q1-.0304)<5e-5 and abs(3*M(q1)-3.482)<1e-3 and abs(ln(1/q1)-3.493)<1e-3 and 1.001*3*M(qh)<ln(1/q1),f"{1.001*3*M(qh):.4f} < {ln(1/q1):.4f}")
+p("x = 0,059: q = 0,03042, 3M = 3,482 gegen ln(1/q) = 3,493; fuer h <= 1/1000 deckt der Abstand alle Glieder mit h^2",abs(q1-.03042)<5e-6 and abs(3*M(q1)-3.482)<1e-3 and abs(ln(1/q1)-3.493)<1e-3 and 1.001*3*M(qh)<ln(1/q1),f"{1.001*3*M(qh):.4f} < {ln(1/q1):.4f}")
 p("in Gewichten: 2,9 % genuegen immer; eine Raumseite verkleinert ln(1/q) bei 3 % um hoechstens 1,16 h",2*l1(.029)<.059 and abs(M(.03)-1.16)<.005,f"x <= {2*l1(.029):.4f}, M = {M(.03):.3f}")
 def lnZ(T,S,m2,J=()):                                             # freies Gitterfeld in vier Dimensionen; J nicht leer: halbe Zeit T/2 und halbe Verschiebung in den Richtungen J
     k=[4*np.sin(PI*np.arange(s)/s)**2 for s in S]; E=2*np.arcsinh(np.sqrt(m2+np.add.outer(np.add.outer(k[0],k[1]),k[2]))/2); t=T if J==() else T//2; ph=np.ones(E.shape)

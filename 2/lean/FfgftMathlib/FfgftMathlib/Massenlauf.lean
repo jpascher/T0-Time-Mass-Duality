@@ -124,7 +124,7 @@ theorem materie_steigung : HasDerivAt materie 0 1 := by
 theorem abschluss_haelfte (x r : ℝ) : (3 / 2) / 3 * (1 : ℝ) ^ 2 = F x r 1 / 2 := by
   unfold F materie; norm_num
 
-/-- Mit κ = 1 wie in Dok. 312 wäre es ein Drittel, Λ* = 1/R_H² mit R_H = c/H. -/
+/-- Mit κ = 1, dem Wert für Staub (Dok. 312), wäre es ein Drittel, Λ* = 1/R_H² mit R_H = c/H. -/
 theorem anteil_ein_drittel (c H : ℝ) (hc : 0 < c) (hH : 0 < H) :
     1 / (c / H) ^ 2 * c ^ 2 / (3 * H ^ 2) = 1 / 3 := by
   field_simp; ring

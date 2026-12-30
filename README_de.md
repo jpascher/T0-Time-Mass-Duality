@@ -97,7 +97,7 @@ Für das Higgs gibt es weder Platz noch Grund. Massen, die Größe der Kräfte u
 
 [PDF auf Deutsch](2/pdf/432_Teilchenzoo_De.pdf) ·
 [PDF auf Englisch](2/pdf/432_Teilchenzoo_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_De.tex) · [Python](2/python/Dok432_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/432_Teilchenzoo_De.tex) · [Python](2/python/Dok432_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok432Runden.lean)
 
 ## FFGFT pur (Dok. 431) · 29. Dezember 2026
 
@@ -139,7 +139,7 @@ trägt es [X]. Dieser Teil des Verlaufs bleibt gesetzt.
 
 [PDF auf Deutsch](2/pdf/430_Gemeinsame_Wirkung_De.pdf) ·
 [PDF auf Englisch](2/pdf/430_Gemeinsame_Wirkung_En.pdf) ·
-[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_De.tex) · [Python](2/python/Dok430_Skripte/)
+[LaTeX](2/Sources/wr_standalone_A4/430_Gemeinsame_Wirkung_De.tex) · [Python](2/python/Dok430_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok430.lean)
 
 ## Starke Kraft, Higgs-Feld und Messung (Dok. 421–429) · 29. Dezember 2026
 
@@ -163,6 +163,10 @@ Ein Quark ist ein Drittel eines Umlaufs, und erst drei zusammen schließen sich 
 Elektron, Myon und Tau kommen strange, bottom, das Top und das Proton auf weniger als ein Prozent heraus, charm auf sieben. Das ist
 eine Näherung und kein genaues Gesetz; warum gerade diese Quarks zusammengehören, ist offen. Die drei Neutrinos gehören zu dem einen
 Orbit, der auf den neun Fixpunkten liegt (Dok. 423).
+
+Die Masse des Protons folgt auch ohne diese Regel. Aus ξ und der Tau-Masse kommt die Skala der starken Kraft, 349 MeV. Die genaueste
+Gitterrechnung, vom April 2026, gibt 344 ± 9 MeV. Wie viel das Proton in diesem Maß wiegt, legt die starke Kraft selbst fest; auf dem
+Gitter sind es 2,76 ± 0,08. Zusammen sind das 964 ± 26 MeV, gemessen sind 938 [K] (Dok. 421, 422).
 
 Quarks und geladene Leptonen können nur Masse haben, wenn das Vakuum eine Richtung auszeichnet. Diese Richtung ist das Higgs-Feld,
 und deshalb ist es im Vakuum nicht null (Dok. 424). Auf dem eingerollten Träger darf sie überall dieselbe sein. Die Dreiheit dreht dort
@@ -188,6 +192,9 @@ Kapiteln über Gluonen und Leptonen.
 
 PDF auf Deutsch: [421](2/pdf/421_Massenluecke_De.pdf) · [422](2/pdf/422_Quark_Proton_De.pdf) · [423](2/pdf/423_Neutrino_Orbit_De.pdf) · [424](2/pdf/424_Vakuum_Richtung_De.pdf) · [425](2/pdf/425_Ein_Kasten_De.pdf) · [426](2/pdf/426_Zwei_Geraete_De.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_De.pdf) · [428](2/pdf/428_Ein_Zehntel_De.pdf) · [429](2/pdf/429_Farbe_als_Phase_De.pdf)\
 PDF auf Englisch: [421](2/pdf/421_Massenluecke_En.pdf) · [422](2/pdf/422_Quark_Proton_En.pdf) · [423](2/pdf/423_Neutrino_Orbit_En.pdf) · [424](2/pdf/424_Vakuum_Richtung_En.pdf) · [425](2/pdf/425_Ein_Kasten_En.pdf) · [426](2/pdf/426_Zwei_Geraete_En.pdf) · [427](2/pdf/427_Higgs_Richtung_Groesse_En.pdf) · [428](2/pdf/428_Ein_Zehntel_En.pdf) · [429](2/pdf/429_Farbe_als_Phase_En.pdf)
+
+Viele Sätze aus Dok. 421 und 424 bis 429 sind auch im Beweisassistenten Lean bewiesen [L]. Welche, und was dabei vorausgesetzt ist, steht in der
+[Übersicht der Lean-Beweise](2/lean/README.md).
 
 ## Gas und Galaxien (Dok. 420) · 23. Dezember 2026
 
@@ -856,7 +863,7 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
 | Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
-| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–430) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–432) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht
