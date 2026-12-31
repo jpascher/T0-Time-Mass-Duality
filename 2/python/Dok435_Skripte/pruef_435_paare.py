@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Dok. 435, Abschnitt "Warum das Pion so leicht ist": U(3) bei unendlich starker Kopplung ohne weitere Näherung.
 Wurmverfahren in wurm_435.c (wird mit gcc übersetzt). Braucht numpy, scipy, gcc; rund drei Minuten.
-Aufruf mit "lang": 2 x 9 Minuten, genauere Masse des rho (im Dokument: 2,16 +- 0,14)."""
+Aufruf mit "lang": 2 x 9 Minuten, Masse des rho für U(3)."""
 import numpy as np, itertools as it, subprocess, os, sys, tempfile
 from scipy.integrate import solve_ivp
-ok=[]
+ok=[]; hc_=197.327
 def check(t,b,w=""): ok.append(bool(b)); print("  [OK]  " if b else "  [FEHLER]",t,w)
 hier=os.path.dirname(os.path.abspath(__file__)); tmp=tempfile.mkdtemp(); prog=os.path.join(tmp,"wurm")
 subprocess.run(["gcc","-O3","-o",prog,os.path.join(hier,"wurm_435.c"),"-lm"],check=True)
@@ -43,8 +43,14 @@ check("Kasten mit 6 Punkten verträglich",abs(werte(A[6])[0]-Y)<4*werte(A[6])[1]
 if "lang" in sys.argv:
     a=np.vstack([lauf(4,8,1200000,s) for s in(11,12)]); R=a[:,11:19]; R=(R+np.roll(R[:,::-1],1,1))/2; m=R.mean(0); e=R.std(0,ddof=1)/len(R)**.5
     mr=np.log(m[1]/m[2]); d=np.hypot(e[1]/m[1],e[2]/m[2]); check("m_rho a",abs(mr-2.16)<3*d,(mr,d))
-mr,d=2.16,.14; mq=(2.272+4.734)/2; inv=775/mr; mp=(4.53*mq*inv)**.5; F=.466*inv
-check("mit dem rho als Maßstab: 1/a = 359 MeV, Pion 75 MeV, F_pi 167 MeV (gemessen 138 und 92)",abs(inv-359)<1 and abs(mp-75.5)<1 and abs(F-167)<1,(inv,mp,mp*d/mr/2,F,F*d/mr))
+# SU(3) mit Quarks bei endlicher Kopplung: gespeicherte Mittelwerte aus gitter_435.c, dazu ein kurzer Probelauf
+mq=(2.272+4.734)/2; W=np.loadtxt(os.path.join(hier,"gitter_435_messwerte.txt")); inv=775/W[:,9]; mp=(W[:,3]*mq*inv)**.5; F=W[:,5]*inv
+for a,b_,c_ in zip(W,mp,F): print("     beta=%g: a = %.2f fm, Pion %.0f MeV, F_pi %.0f MeV, Y/r^2 = %.3f (Ziel 0,028)"%(a[0],hc_/775*a[9],b_,c_,2*(a[5]/a[9])**2))
+check("Pion 82, 88, 94, 103 MeV und F_pi 193, 192, 179, 157 MeV bei beta = 0, 2, 4, 5",np.allclose(mp[[0,1,3,4]],(82.5,88.2,94.4,102.6),atol=1) and np.allclose(F[[0,1,3,4]],(193,192,179,157),atol=1.5))
+check("Tabelle in sich stimmig: F_pi aus m_pi^2 F^2 = m <chi^chi>/2; bei beta = 0 passt dazu die getrennt gemessene Steifigkeit",np.allclose(W[:,3]*W[:,5]**2,W[:,7]/2,rtol=.01) and abs((Y/2)**.5/W[0,5]-1)<.04,W[:,3]*W[:,5]**2/(W[:,7]/2))
+p2=os.path.join(tmp,"gitter"); subprocess.run(["gcc","-O3","-ffast-math","-o",p2,os.path.join(hier,"gitter_435.c"),"-lm"],check=True)
+z=np.array([[float(x) for x in l.split()] for l in subprocess.run([p2,"4","4","5","0.1","40","25","16","3"],capture_output=True,text=True).stdout.splitlines()])
+check("Probelauf: Mittel von exp(-dH) = 1",abs(z[:,1].mean()-1)<.1,(z[:,1].mean(),z[:,0].mean()))
 # Laufen der Quarkmasse mit alpha_s(m_tau) = 3 xi^(1/4) (Dok. 421), vier Schleifen, drei Sorten
 z3,z4,z5=1.2020569,1.0823232,1.0369278; n=3
 b=[(11-2*n/3)/4,(102-38*n/3)/16,(2857/2-5033*n/18+325*n*n/54)/64,(149753/6+3564*z3-(1078361/162+6508*z3/27)*n+(50065/162+6472*z3/81)*n*n+1093*n**3/729)/256]

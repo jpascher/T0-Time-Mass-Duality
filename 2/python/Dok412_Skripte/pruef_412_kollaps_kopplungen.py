@@ -184,4 +184,20 @@ check("bis 20 Grad erreicht sie den Messwert nicht, mit groesserer Verdrehung sc
       eng > 3 and weit < .1 and round(np.degrees(np.arcsin(ziel[1])),1) == 2.4, f"groesste Abweichung {eng:.1f} gegen {weit:.2f} sigma")
 check("Zahlennaehe: sin^2(15 Grad)/3 = 0,02233 gegen (25 xi)^(2/3) = 0,02231", abs(np.sin(np.pi/12)**2/3/(25*xi)**(2/3)-1) < 1e-3)
 check("15 Grad ist die Koide-Phase bei masseloser erster Generation", abs(1+np.sqrt(2)*np.cos(np.pi/12+2*np.pi/3)) < 1e-12)
+
+print("--- 5 Warum die Kraefte verschieden stark sind (eine Schleife)")
+from scipy.optimize import brentq as bq
+mz=91.188; ia=np.array([1/.1180,127.93*.23122,127.93*(1-.23122)*.6]); p2=2*np.pi
+def g5(z):
+    R,U,a=z; t1,t2=R-log(mz),U-R; r=ia[1]+19/6/p2*t1; return [ia[0]+7/p2*(t1+t2)-a, r+3/p2*t2-a, (ia[2]-4.1/p2*t1-.6*r)/.4-4/p2*t2-a]
+R5,U5,a5=fsolve(g5,(24,38,46)); t1,t2=R5-log(mz),U5-R5
+eig=-11/3/p2*np.array([3*(t1+t2),2*(t1+t2),.6*2*t2]); mat=4/p2*(t1+t2); hig=np.array([0,t1/6+t2/3,.1*t1+.2*t2])/p2
+check("Zerlegung von 1/alpha bei M_Z: 46,3; Materie 21,6; Eigenwirkung -59,5/-39,7/-9,7; Higgs 0/1,3/0,8", np.allclose(a5+mat+eig+hig,ia,atol=1e-6) and abs(a5-46.3)<.1 and abs(mat-21.6)<.1 and np.allclose(eig,(-59.5,-39.7,-9.7),atol=.1) and np.allclose(hig,(0,1.3,.8),atol=.05), f"{a5:.2f}")
+# Materie: 2/3 * Summe der Ladungsquadrate je Generation (Weyl-Felder), normiert wie die Spur
+check("Materie gleich fuer alle drei: 4/3 je Generation", all(abs(2/3*x-4/3)<1e-12 for x in (.5*(2+1+1), .5*(3+1), .6*(6/36+3*4/9+3/9+2/4+1))))
+Hm_=np.random.default_rng(1).normal(size=(3,3)); Hm_=Hm_@Hm_.T; Xm=np.roll(np.eye(3),1,axis=0); Zm=np.diag(np.exp(2j*np.pi/3*np.arange(3)))
+mit=sum(np.linalg.matrix_power(Zm,b).conj().T@np.linalg.matrix_power(Xm,a).T@Hm_@np.linalg.matrix_power(Xm,a)@np.linalg.matrix_power(Zm,b) for a in range(3) for b in range(3))/9
+check("Mass im Farbraum, vertraeglich mit X und Z: ein Vielfaches der Eins", np.allclose(mit,np.trace(Hm_)/3*np.eye(3)))
+def as_(E): return solve_ivp(lambda t,y:[-y[0]**2*((33-2*(4 if np.exp(t)<4.18 else 5))/6/np.pi+(153-19*(4 if np.exp(t)<4.18 else 5))/12/np.pi**2*y[0])],(log(1.777),log(E)),[3*xi**.25],rtol=1e-9,max_step=.05).y[0,-1]
+E5=bq(lambda E:as_(E)-np.pi/18,3,80); check("alpha_s = pi/18 bei 12 GeV", abs(E5-11.6)<.2, f"{E5:.1f}")
 print(f"\nErgebnis: {n_ok}/{n_all}"); sys.exit(n_ok != n_all)

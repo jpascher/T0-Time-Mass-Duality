@@ -3244,8 +3244,18 @@ Neuer Abschnitt 6. Nimmt man die Phasen der drei Wellen wieder auf [SETZUNG], so
 
 Neuer Abschnitt 7, zwei Gruppen von Strängen. Gleiche Halbmesser sind für jede Zahl von Strängen am günstigsten (Satz 9) [B]. Zusammenlegen senkt die Energie, vor der Berührung wirkt keine Kraft (Satz 10) [B]. Ohne Spin würden zwei Nukleonen mit 299 MeV verschmelzen [X], mit der Spinkraft bleiben 27 oder 5 MeV [K]. Nukleon und Pion ergeben in der Mulde aus der Feldenergie Resonanzen zwischen 1128 und 1415 MeV, aber nicht zugleich mit der gemessenen Breite [K].
 
-Neuer Abschnitt 8, warum das Pion so leicht ist. Sind die sechs Ladungen erhalten und lässt der leere Raum sie gelten, so hätte das Proton einen gleich schweren Partner umgekehrter Parität (Satz 11) [B]; den gibt es nicht, also müssen die Pionen fast masselos sein [E]. Mit den Quarkmassen aus Dok. 006 folgt aus dem Pion ein Kaon von 517 MeV, gemessen 496 [K]. Bilden sich im leeren Raum Paare aus linken und rechten Quarks, so ist das Pion ohne Quarkmassen genau masselos (Satz 12) [B]. Für starke Kopplung auf dem Gitter ist die Paarbildung bei U(2) bis U(4) bewiesen (Salmhofer und Seiler 1991) [Q]; für SU(3) und kleine Längen ist sie offen. In der niedrigsten Ordnung bei starker Kopplung bilden sich die Paare auch mit drei Farben; mit den Quarkmassen aus Dok. 006 und dem ρ als Maßstab wiegt das Pion dort 93 MeV, gemessen 138 [K]. Ohne die Näherung sind es 75 ± 3 MeV, und F_π kommt mit 167 statt 92 MeV heraus [K]; die unendlich starke Kopplung gibt also den Mechanismus, aber nicht die Zahl [X]. Die Zeit-Masse-Dualität allein erzwingt kein masseloses Pion [B].
+Neuer Abschnitt 8, warum das Pion so leicht ist. Sind die sechs Ladungen erhalten und lässt der leere Raum sie gelten, so hätte das Proton einen gleich schweren Partner umgekehrter Parität (Satz 11) [B]; den gibt es nicht, also müssen die Pionen fast masselos sein [E]. Mit den Quarkmassen aus Dok. 006 folgt aus dem Pion ein Kaon von 517 MeV, gemessen 496 [K]. Bilden sich im leeren Raum Paare aus linken und rechten Quarks, so ist das Pion ohne Quarkmassen genau masselos (Satz 12) [B]. Für starke Kopplung auf dem Gitter ist die Paarbildung bei U(2) bis U(4) bewiesen (Salmhofer und Seiler 1991) [Q]; für SU(3) und kleine Längen ist sie offen. In der niedrigsten Ordnung bei starker Kopplung bilden sich die Paare auch mit drei Farben; mit den Quarkmassen aus Dok. 006 und dem ρ als Maßstab wiegt das Pion dort 93 MeV, gemessen 138 [K]. Ohne die Näherung sind es 82 MeV, und F_π kommt mit 193 statt 92 MeV heraus; die unendlich starke Kopplung gibt also den Mechanismus, aber nicht die Zahl [X]. Bei endlicher Kopplung (β = 5) sind es 103 und 157 MeV, beides rückt in die richtige Richtung [K]. Die Zeit-Masse-Dualität allein erzwingt kein masseloses Pion [B].
 
-Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (20/20), `2/python/Dok435_Skripte/pruef_435_gruppen.py` (14/14), `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (19/19), `2/python/Dok435_Skripte/pruef_435_paare.py` (5/5).
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (20/20), `2/python/Dok435_Skripte/pruef_435_gruppen.py` (14/14), `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (19/19), `2/python/Dok435_Skripte/pruef_435_paare.py` (7/7).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 412: Warum die Kräfte verschieden stark sind
+
+### Dok. 412 — Ergänzung zum Treffpunkt der Kopplungen (De/En, 9/8 Seiten)
+
+Am Treffpunkt sind alle Kräfte gleich stark. Die Unterschiede entstehen auf dem Weg zu kleinen Energien. Die Materie schwächt alle gleich [B], den Unterschied macht die Wirkung der Kraftfelder auf sich selbst, und die hängt daran, wie viele Richtungen einer Kraft nicht vertauschen: drei bei der Farbe, zwei bei der schwachen Kraft, keine beim Licht [K]. Die gemeinsame Stärke 1/α ≈ 46 folgt nicht aus der Algebra allein [B]; woher sie kommt, ist offen [S].
+
+Prüfskript: `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (37/37).
 
 Register: kein Eintrag.
