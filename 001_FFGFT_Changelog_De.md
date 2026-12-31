@@ -3293,3 +3293,33 @@ Ein neutrales Feld, das nach jedem Umlauf unverändert zurückkommt, wirkt nur a
 Prüfskript: `2/python/Dok412_Skripte/pruef_412_kette.py` (17/17), `2/python/Dok423_Skripte/pruef_423_volumen.py` (5/5), `2/python/Dok433_Skripte/pruef_433_neutral.py` (8/8). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok423Volumen.lean` (6 Sätze).
 
 Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 428: In welchem Schritt die Schwierigkeit sitzt
+
+### Dok. 428 — Ein Schritt statt neunundneunzig, und ein Ausschluss (De/En, 28/27 Seiten)
+
+Mit Druckwerten aus Gitterrechnungen abgeschätzt, fällt x fast ganz auf dem letzten Schritt der Dreiheit, von 0,54 auf 0,93 fm: von 6,4 auf 0,023. Die ersten 95 Schritte senken es zusammen nur um ein Zehntel [K]. Es ist ein starker Übergang; dass er in einem endlichen Kasten ein Sprung wäre, folgt daraus nicht.
+
+Satz 12: Jeder Farbfluss, der die Dreiheit achtet, ist nach einem Schritt der Dreiheit null [B]. Der Schutz, den er im kleinsten Kasten gibt, hält also nicht bis zu dem entscheidenden Schritt [X]. Das stetige Feld aus Dok. 433 ist davon nicht betroffen. Die Massenlücke bleibt unbewiesen; das Thema ist vorläufig abgeschlossen.
+
+Prüfskript: `2/python/Dok428_Skripte/pruef_428_schritt.py` (12/12).
+
+Register: kein Eintrag.
+
+### Dok. 421 — Die übrigen Wellen, und was der Umfang des Torus nicht zeigt (De/En, 22/21 Seiten)
+
+Alle Wellen des Gluonfelds zusammen heben die flachen Richtungen in der Ein-Schleifen-Näherung um höchstens 11,5 ħc/L an [K]; für die volle Theorie ist das keine Schranke. Bei festgehaltener Kopplung sinkt jede Energie mit 1/L, weil der Kasten die einzige Länge ist [B]; erst die mit der Länge wachsende Kopplung bringt ein eigenes Maß [E]. Der Umfang des Torus ist aus der Masse der Lücke berechnet und bestätigt sie deshalb nicht; seine Nähe zu ħc/Λ gilt außerdem nur in einem Rechenschema [B].
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_wellen.py` (6/6).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 422: Das Proton am Neutron geprüft
+
+### Dok. 422 — Wo das Bild der drei umlaufenden Wellen versagt (De/En, 18/18 Seiten)
+
+Drei umlaufende Wellen und das Feld geben Masse mal Ladungsradius = 4, wie gemessen. Dasselbe Bild macht das Neutron aber um 0,48 MeV leichter als das Proton, gemessen ist es um 1,29 MeV schwerer [X]. Kehren die Wellen am Rand um, so geht die Quarkmasse unmittelbar ein [B], und das Vorzeichen stimmt (+0,87 MeV); dafür wird das Proton anderthalbmal zu groß [K]. Die Vier ist deshalb kein Beleg für das Bild [S]. Die Kopplung der Spins gibt mit α_s = 3 ξ^(1/4) nur 27 statt 294 MeV zum Δ [K]. In Verhältnissen, in denen die Stärke herausfällt, stimmt die Form der Kopplung auf rund 15 % [K]. Der Einschluss der Quarks und der Rand sind vorausgesetzt, nicht hergeleitet [SETZUNG].
+
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_neutron.py` (10/10).
+
+Register: kein Eintrag.
