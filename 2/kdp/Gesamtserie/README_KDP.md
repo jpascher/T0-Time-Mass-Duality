@@ -101,11 +101,17 @@ Dunkle Materie und Kein Anfang. Teil 7 bis 9, das Narrativ, die A-Serie, die bei
 Quantenrechner“ folgen, sobald ihre neuen Dateien im Repo stehen.
 
 **31. Dezember 2026:** Teil 1, 3, 5, 7, 8 und 9 neu gebaut (nur dort hat sich seit dem 30. Dezember ein Kapitel geändert),
-Ränder geprüft. Teil 9 enthält jetzt auch Dok. 433–435; Einleitung und Rückseitentext nennen Dok. 396–435, und die
-Beschreibung auf KDP ist beim nächsten Upload darauf anzupassen. Seiten De/En, in der Reihenfolge 1, 3, 5, 7, 8, 9:
+Ränder geprüft. Teil 9 enthält jetzt auch Dok. 433–435; Einleitung, Rückseitentext und
+die Beschreibung auf KDP nennen Dok. 396–435. Seiten De/En, in der Reihenfolge 1, 3, 5, 7, 8, 9:
 eBook 506/493, 459/446, 458/439, 382/369, 455/437, 529/518;
 Paperback 506/493, 459/446, 473/453, 386/373, 460/443, 536/525;
 Hardcover 514/499, 464/455, 479/461, 393/384, 476/454, 549/530.
 Die Druckumschläge dieser sechs Teile passen dazu. Teil 9 Hardcover De liegt mit 549 Seiten an der Grenze von 550;
-weitere Dokumente gehören in einen Teil 10, und Dok. 396–435 dürfen vorher nicht mehr wachsen. Die KPF-Dateien der zwölf eBooks sind in Kindle Create neu zu erzeugen,
-der Upload auf KDP steht aus.
+weitere Dokumente gehören in einen Teil 10, und Dok. 396–435 dürfen vorher nicht mehr wachsen. 
+Alle 36 Ausgaben dieser sechs Teile (eBook, Paperback, Hardcover, De/En) sind am 31. Dezember 2026 auf KDP eingereicht,
+Preise unverändert.
+
+**Beim Ersetzen von Innenteilen prüfen:** Die Seitenzahl allein beweist nicht, dass der neue Innenteil angekommen ist, denn sie
+bleibt oft gleich. In der Druckvorschau immer eine Seite mit geändertem Text ansehen. Den Umschlag erst hochladen, wenn der
+Innenteil fertig übertragen ist, sonst kann der alte Innenteil stehen bleiben (so geschehen bei Teil 9 Paperback De, vor der
+Freigabe bemerkt und behoben).
