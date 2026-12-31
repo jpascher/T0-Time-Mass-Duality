@@ -88,4 +88,9 @@ if __name__=='__main__':
     y,r_,E_,V_=W; g=lambda o: np.array([(V_[:,0]*V_[:,i])@o for i in (0,1)]); g1,g2=g(y-1/y),g(y+1/y)
     check("A-1/A trifft fast nur den Uebergang, A+1/A fast nur die Ruhe",abs(g1[0])<.005 and abs(abs(g1[1])-.718)<2e-3 and abs(g2[1])<.006 and abs(g2[0]-2.12)<5e-3,(g1,g2))
     r=[lauf("1/A","gauss",n,n) for n in (2,3,4,6,8)]; r2=lauf("1/A","gauss",8,8,delta=1210-938.3); check("Quelle 1/A: fest bei 1265 MeV, Breite 9; mit Delta 1258 MeV",abs(r[-1][0]-r[1][0])<1 and abs(r[-1][0]-1265)<1.5 and abs(r[-1][1]-9.3)<.3 and abs(r2[0]-1258)<1.5,"  ".join("%.0f/%.1f"%x[:2] for x in r+[r2]))
+    print("7  Mit 8, 12 und 16 Stufen")
+    W16=wellen(8000,.01,20.,K=18)
+    for q,l,b in (("VA2",1232,9.4),("1/A",1265,9.3)):
+        r=[lauf(q,"gauss",n,n,W=W16) for n in (8,12,16)]; check(f"Quelle {q}: unveraendert {l} MeV und {b} MeV Breite",all(abs(x[0]-l)<1 and abs(x[1]-b)<.2 for x in r),"  ".join("%.1f/%.2f"%x[:2] for x in r))
+    r=[lauf("1","gauss",n,n,W=W16) for n in (4,6,8,12,16)]; check("Quelle 1 (feste Staerke): kein festes Ergebnis",max(x[0] for x in r)-min(x[0] for x in r)>200,"  ".join("%.0f/%.0f"%x[:2] for x in r))
     print(f"\n{sum(ok)}/{len(ok)}")

@@ -3202,7 +3202,7 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 435: Das schwingende Proton
 
-### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 12/12 Seiten)
+### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 14/14 Seiten)
 
 Entstehen die schwereren Verwandten des Protons als Schwingungen seiner drei Stränge, so wie zwei gekoppelte Schwingkreise zwei Höcker zeigen? Die Rückstellkraft gegen gemeinsames Aufweiten folgt aus der Energie in Dok. 422 ohne freie Zahl, die gegen Gegenbewegungen nicht [B], [L]. Mit drei umlaufenden Wellen als Trägheit [SETZUNG] kostet das Atmen √2/4 der Ruheenergie, der Zustand läge bei 1270 MeV [B], [K]. Zwischen 1270 und 1407 MeV hat ein Proton, das ohne Verlust und nur für sich schwingt, keinen Zustand, gleich welche Trägheit die Halbmesser haben (Satz 4) [B], [L]. Das Δ⁺ ist keine solche Schwingung, weil sich der Spin beim Atmen nicht ändert [X]. Beim N(1440) passen Spin und Parität, sein Pol liegt aber in der Lücke; ohne Verluste geht das nur, wenn etwas tiefer Liegendes mitschwingt, und Proton mit Pion ab 1073 MeV kommt dafür in Frage [S]. Seine Lage ist nicht hergeleitet. Beim Δ(1600) liegt das Atmen mit 1515 bis 1542 MeV im gemessenen Bereich, wenn man die Masse des Δ(1232) einsetzt [K]. Die Zahl der Höcker ist nicht die Zahl der Schwingungen [K]. Eine Gegenprobe mit eigenem Impuls je Strang scheidet an der Größe des Protons aus [X].
 
@@ -3228,12 +3228,20 @@ Prüfskript: `2/python/Dok428_Skripte/beweis_b150.py`.
 
 ### Dok. 435 — Was das Pion dazu tut (De/En)
 
-Neuer Abschnitt 5. Eine einzelne Kopplungszahl legt Lage und Breite einer Resonanz nicht zugleich fest [B]. Atmet nur die Größe der Quelle, so ist die Kopplung höchstens 0,20 g_A und die Breite für Nukleon und Pion höchstens 36 MeV statt rund 124 MeV [X]. Eine Quelle proportional zur Amplitude der Wellen gibt 98 MeV, ohne Anpassung, aber aus vier Versuchen ausgewählt [K]. Bei schwacher Kopplung ist die Verschiebung in allen 16 gerechneten Fällen negativ, gebraucht würde eine nach oben [K]. Mit voller Rückwirkung trifft ein Modell aus nur zwei Zuständen die Lage (1374 MeV), aber nicht die Breite (2,5 MeV), und mit weiteren Stufen hält beides nicht [X]. Ein festes Ergebnis gibt es nur für die Quellen VA² und 1/A: 1200 bis 1270 MeV, zu tief und zu schmal, auch mit Δ und Pion als zweitem Kanal [K]. Ein Pionenpaar, an die Rückstellkraft gekoppelt [SETZUNG], gibt genug Breite, hebt den Zustand mit drei bis fünf Stufen aber bei keiner gerechneten Stärke über 1330 MeV [K]. Hängen die Abgabeorte der beiden Pionen zusammen, bleibt es unter 1350 MeV; aus genau demselben Punkt abgegeben, gibt die Rechnung ohne weitere Annahme kein Ergebnis [K]. Zwei Zustände an einem einzigen Zerfallskanal haben immer eine Überlagerung ohne Verlust [B]. Mit dem Pion allein ist das N(1440) damit nicht als atmendes Proton erklärt. Die Vermutung vom Morgen, das Pion könne die Lage erklären, ist zurückgenommen.
+Neuer Abschnitt 5. Eine einzelne Kopplungszahl legt Lage und Breite einer Resonanz nicht zugleich fest [B]. Atmet nur die Größe der Quelle, so ist die Kopplung höchstens 0,20 g_A und die Breite für Nukleon und Pion höchstens 36 MeV statt rund 124 MeV [X]. Eine Quelle proportional zur Amplitude der Wellen gibt 98 MeV, ohne Anpassung, aber aus vier Versuchen ausgewählt [K]. Bei schwacher Kopplung ist die Verschiebung in allen 16 gerechneten Fällen negativ, gebraucht würde eine nach oben [K]. Mit voller Rückwirkung trifft ein Modell aus nur zwei Zuständen die Lage (1374 MeV), aber nicht die Breite (2,5 MeV), und mit weiteren Stufen hält beides nicht [X]. Ein festes Ergebnis gibt es nur für die Quellen VA² und 1/A: 1200 bis 1270 MeV, zu tief und zu schmal, auch mit Δ und Pion als zweitem Kanal [K]. Ein Pionenpaar, an die Rückstellkraft gekoppelt [SETZUNG], gibt genug Breite, hebt den Zustand mit drei bis fünf Stufen aber bei keiner gerechneten Stärke über 1330 MeV [K]. Hängen die Abgabeorte der beiden Pionen zusammen, bleibt es unter 1350 MeV; aus genau demselben Punkt abgegeben, gibt die Rechnung ohne weitere Annahme kein Ergebnis [K]. Satz 6: Aus der Wirkung in Dok. 403 und 430 folgt keine Pionenquelle, weil sie weder Pion noch Quarks mit Spin enthält; die naheliegende Quelle, der Spinstrom der drei Stränge, hat bei jedem Halbmesser dieselbe Gesamtstärke [B] und ist mit höchstens 36 MeV zu schwach [X]. Ein atmendes N(1440) ist damit weder gezeigt noch ausgeschlossen. Zwei Zustände an einem einzigen Zerfallskanal haben immer eine Überlagerung ohne Verlust [B]. Mit dem Pion allein ist das N(1440) damit nicht als atmendes Proton erklärt. Die Vermutung vom Morgen, das Pion könne die Lage erklären, ist zurückgenommen.
 
-Prüfskript: `2/python/Dok435_Skripte/pruef_435_pion.py` (17/17), `2/python/Dok435_Skripte/pruef_435_pol.py` (15/15), `2/python/Dok435_Skripte/pruef_435_zweipion.py` (11/11), `2/python/Dok435_Skripte/pruef_435_orte.py` (8/8).
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_pion.py` (17/17), `2/python/Dok435_Skripte/pruef_435_pol.py` (18/18), `2/python/Dok435_Skripte/pruef_435_zweipion.py` (11/11), `2/python/Dok435_Skripte/pruef_435_orte.py` (8/8).
 
 ### Dok. 421 — Satz D genauer gefasst (De/En)
 
 g·√(C_A/2) ist die Kraft im Vergleichsfeld, das die Energie nach unten abschätzt, nicht die wahre Kraft an jeder Stelle. Der Wert bei 0,93 fm ist 0,944 GeV.
+
+Register: kein Eintrag.
+
+### Dok. 435 — Die Phasen der Stränge (De/En)
+
+Neuer Abschnitt 6. Nimmt man die Phasen der drei Wellen wieder auf [SETZUNG], so lassen sie sich bei gleichen Halbmessern beliebig ineinander drehen, aber nur die drei einzelnen Wirkungen bleiben dabei fest (Satz 7) [B]. Aus Wellen gleicher Parität lässt sich kein Strom bilden, an den ein einzelnes Pion koppelt [B]; die Phasen allein geben die Pionenquelle also nicht [X]. Mit z Strängen wächst die Energie wie (z/3)^(3/4) [B]. Fünf Stränge, drei Quarks und ein Paar [SETZUNG], liegen ohne freie Zahl bei 1376 MeV, der gemessene Pol des N(1440) bei 1360 bis 1380 [K]. Dagegen sprechen die Parität und der Vergleich mit dem Δ(1600) und den Mesonen; es ist eine Spur und kein Ergebnis [S].
+
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (11/11).
 
 Register: kein Eintrag.
