@@ -47,4 +47,8 @@ f=lambda m:(lambda s_:s_*mes(m/s_)[0])(brentq(lambda s_:s_*mes(m/s_)[1]-775,200,
 check("fuer 138 MeV noetig: m = 7,7 MeV, das 2,2-Fache",abs(mn-7.7)<.1 and abs(mn/mq-2.2)<.05,mn)
 q1,q2=sy.symbols("q1 q2"); HA=sy.hessian(sy.cosh(q1+q2),(q1,q2)).subs({q1:0,q2:0}); HB=sy.hessian(sy.cosh(q1)+sy.cosh(q2),(q1,q2)).subs({q1:0,q2:0})
 check("Dualitaet: beide Energien gerade in q, Steifigkeiten 0;2 und 1;1; Exponent von xi 0,18",sorted(HA.eigenvals())==[0,2] and HB.eigenvals()=={1:2} and abs(np.log(138.04/692)/np.log(4/3e4)-.18)<.002)
+mpi,mrho,mN,mD=138.04,775.3,938.92,1232.; mit=(mpi+3*mrho)/4
+# Spinsummen: Baryon Summe s_i.s_j = -3/4 (N), +3/4 (Delta); Meson s.s = -3/4, +1/4; Farbkraft im Meson doppelt
+fak=2*sy.Rational(1)/(sy.Rational(3,2)); auf=float(fak)*(mD-mN)
+check("Spinkraft allein: Mittel 616, Faktor 4/3, Aufspaltung 391 bis 392, Pion 322 bis 323 MeV",abs(mit-616)<1 and fak==sy.Rational(4,3) and abs(auf-391.5)<1 and abs(mit-.75*auf-322.5)<1,(mit,auf,mit-.75*auf))
 print(f"\n{sum(ok)}/{len(ok)}")

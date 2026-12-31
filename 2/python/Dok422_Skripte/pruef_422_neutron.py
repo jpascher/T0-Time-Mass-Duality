@@ -73,4 +73,20 @@ def II(p, q): return quad(r*r*(p[0]*q[0]+(p[0]*q[1]+p[1]*q[0]+p[1]*q[1])/3), r)
 L0 = mom(0); ba = lambda ms, R: II(L0, mom(ms*R/HC))/II(L0, L0)
 g = {R: ba(MS, R) for R in (1.41, 1.73)}; ms_ = nst(lambda q: ba(q, 1.41)-(SS-SI)/(DD-NN), 50, 900)
 chk("E3 am Rand umkehrende Wellen mit m_s = 93,5 MeV: b/a = 0,89 bis 0,91, gemessen 0,65; noetig waeren rund 370 MeV", .88 < min(g.values()) and max(g.values()) < .912 and abs((SS-SI)/(DD-NN)-.653) < .003 and 360 < ms_ < 385, f"{[round(x, 3) for x in g.values()]}; {ms_:.0f} MeV")
+def mini3(ms, b):                                                                   # Ruhelage dreier umkehrender Wellen
+    f_ = lambda R: sum(ek(m*R/HC) for m in ms)*HC/R+b*R**3; lo, hi = .3, 4.; g_ = (sqrt(5)-1)/2
+    for _ in range(60):
+        c, q = hi-g_*(hi-lo), lo+g_*(hi-lo)
+        if f_(c) < f_(q): hi = q
+        else: lo = c
+    return lo
+kop = lambda m1, m2, R: II(mom(m1*R/HC), mom(m2*R/HC))/R
+erg = {}
+for R0 in (1.72, 1.41):
+    b_ = x0*HC/R0**4
+    for m_s in (93.5, 279., 372.):
+        R1, R2, R3 = [mini3(q, b_) for q in ((0, 0, 0), (0, 0, m_s), (0, m_s, m_s))]
+        erg[R0, m_s] = (kop(0, m_s, R3)/kop(0, m_s, R2), kop(0, m_s, R2)/kop(0, 0, R1), 2/3*(kop(0, 0, R2)-kop(0, m_s, R2))/kop(0, 0, R1))
+chk("E4 drittes Quark: der gemeinsame Raum schrumpft, b(Xi)/b(Sigma) steigt nur bis 1,03 statt 1,12", all(1 < v[0] < 1.035 for v in erg.values()), {k_: round(v[0], 3) for k_, v in erg.items()})
+chk("E5 b/a = 0,65 und (Sigma-Lambda)/(Delta-N) = 0,26 kommen erst mit wirksamen 300 bis 370 MeV fuer strange heraus", all(erg[R0, 93.5][1] > .88 and erg[R0, 279.][1] > .65 and erg[R0, 372.][1] < .68 and erg[R0, 93.5][2] < .1 and .22 < erg[R0, 372.][2] < .28 for R0 in (1.72, 1.41)), {k_: (round(v[1], 2), round(v[2], 2)) for k_, v in erg.items()})
 print(f"\nErgebnis: {ok}/{n_}")

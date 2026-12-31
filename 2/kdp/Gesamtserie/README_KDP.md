@@ -1,4 +1,4 @@
-# KDP-Gesamtserie — Stand 29. Dezember 2026
+# KDP-Gesamtserie — Stand 23. Dezember 2026
 
 Serie „FFGFT oder T0-Theorie: Zeit-Masse-Dualität – Gesamtwerk" (KDP-Serie 6485K6G2SSF).
 
@@ -8,7 +8,7 @@ Einstellungen wie Teil 1: eBook $9,99 / 70 %, DRM ja, nicht KDP Select; Paperbac
 
 Hardcover wie Teil 1: 8,25 × 11 in, s/w weißes Papier, kein Beschnitt, matt, $70,00, freie KDP-ISBN. Umschlag mit `… hc` erzeugt (Umschlag 0,591 in, Falz 0,197 in, Rücken = Seiten × 0,002252 + 0,189 in).
 
-Vor dem Hochladen jedes Innenteil-PDF auf KDP-Ränder prüfen (Bundsteg ≥ 0,625 in ab 301 Seiten und ≥ 0,75 in ab 501 Seiten, außen/oben/unten ≥ 0,25 in). Die am 7. Oktober neu gebauten PDFs sind randfrei; in Teil 4 meldet die Textextraktion nur noch Scheinbefunde aus den TikZ-Grafiken von Dok. 164, die im Seitenbild korrekt sitzen.
+Vor dem Hochladen jedes Innenteil-PDF auf KDP-Ränder prüfen (Bundsteg ≥ 0,625 in ab 301 Seiten, außen/oben/unten ≥ 0,25 in). Die am 7. Oktober neu gebauten PDFs sind randfrei; in Teil 4 meldet die Textextraktion nur noch Scheinbefunde aus den TikZ-Grafiken von Dok. 164, die im Seitenbild korrekt sitzen.
 
 Dateien: Innenteil `2/pdf/buecher/TeilN_paperback_{De,En}.pdf`, eBook `…​.kpf`, Kindle-Cover `cover/TeilN_Cover_{De,En}.jpg`, Druckumschlag `paperback/TeilN_Paperback_Cover_{De,En}.pdf` bzw. `hardcover/TeilN_Hardcover_Cover_{De,En}.pdf`, erzeugt mit `tools/make_wrap_cover_teil.py <teil> <de|en> <seiten> <ausgabe.pdf> [pb|hc]` (Rückenbreite aus der Seitenzahl, weißes Papier). Die Rückseitentexte stehen im Skript und dienen zugleich als Grundlage der KDP-Beschreibungen.
 
@@ -83,8 +83,8 @@ ebenfalls neu gebaut (160/151 Seiten, Umschläge in `2/kdp/QG_Quantengravitation
 
 **Höchste Seitenzahl bei KDP (schwarz-weiß, weißes Papier; KDP-Hilfe, nachgesehen am 26. Dezember 2026):** Hardcover
 in jeder Größe 550 Seiten, Paperback 8,5 × 11 Zoll 590 Seiten, Paperback 6 × 9 Zoll 828 Seiten. Am nächsten an der
-Grenze liegen das A-Serie-Gesamtbuch De (535) und Teil 1 Hardcover De (514), Stand 30. Dezember. Wachsen sie weiter,
-müssen sie geteilt oder gekürzt werden.
+Grenze liegen Teil 1 Hardcover De (507) und das A-Serie-Gesamtbuch De (528). Wächst Teil 1 weiter, muss er geteilt
+oder gekürzt werden.
 
 **28. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Teil 9 enthält jetzt auch Dok. 421–430 als neuen
 Teil VI; der Rückseitentext ist ergänzt. Die Beschreibung auf KDP nennt noch Dok. 396–420 und ist beim nächsten Upload
@@ -100,31 +100,12 @@ Die Druckausgaben werden seit dem Abend des 27. Dezember 2026 auf KDP ersetzt, z
 Dunkle Materie und Kein Anfang. Teil 7 bis 9, das Narrativ, die A-Serie, die beiden Hyperbit-Bände und „Quanten, Bell und
 Quantenrechner“ folgen, sobald ihre neuen Dateien im Repo stehen.
 
-**29. Dezember 2026:** Teil 1 und Teil 3 bis 9 neu gebaut (Changelog 001, Einträge 29. Dez.), Ränder geprüft; Teil 2 ist
-unverändert. Teil 9 enthält jetzt auch Dok. 431 und 432 als neuen Teil VII; der Rückseitentext ist ergänzt. Die Beschreibung
-auf KDP ist beim nächsten Upload auf 396–432 anzupassen (De/En, alle Formate). Diese Zahlen ersetzen die vom 28. Dezember.
-Seiten De/En:
-eBook 501/488, 457/445, 459/446, 371/360, 440/422, 373/356, 381/368, 454/437, 446/433;
-Paperback 501/488, 459/447, 459/446, 375/364, 455/436, 378/361, 385/372, 460/443, 453/440;
-Hardcover 509/494, 467/452, 464/455, 380/368, 461/443, 383/370, 392/383, 475/454, 465/450.
-Druckumschläge sind neu, wo sich die Seitenzahl geändert hat: Paperback Teil 1 De, 4 En, 5 De, 6 De/En, 7 De, 8 De/En,
-9 De/En; Hardcover Teil 1 De, 6 De/En, 7 De/En, 8 De/En, 9 De/En. Alle anderen passen weiter.
-
-Neu gebaut sind auch fünf Einzelbücher, Seiten De/En: Dunkle Materie 60/59, Bits, Hyperbits und Landauer 98/97,
-Quantenmechanik ist deterministisch 156/148, das A-Serie-Gesamtbuch 535/514 und Gott würfelt nicht (Druck 413/400,
-eBook 384/367). Auf der Titelseite von Gott würfelt nicht lagen zwei Zeilen übereinander; das ist behoben. Wo sich die
-Seitenzahl geändert hat, muss der Umschlag der Druckausgabe auf KDP mit angepasst werden.
-
-Die KPF-Dateien entstehen mit `2/kdp/Kindle_Umwandeln/Kindle_Umwandeln.bat`. Neu in der Liste dort sind Gott würfelt nicht
-und Von α = 1; die bisherige KPF von Von α = 1 war älter als der Text. Der Upload auf KDP steht aus.
-
-**30. Dezember 2026:** Alle neun Teile neu gebaut, Ränder geprüft. Neu aufgenommen sind Dok. 045 in Teil 1 sowie Dok. 186
-und 254 in Teil 5. Nach Kapitel Z geht es jetzt mit AA, AB weiter, und die Teilseiten nennen ihre Nummer nur noch einmal.
-Diese Zahlen ersetzen die vom 29. Dezember. Seiten De/En:
-eBook 506/493, 457/445, 459/446, 371/360, 458/439, 373/356, 382/368, 455/437, 450/436;
-Paperback 506/493, 459/447, 459/446, 375/364, 473/453, 378/361, 386/372, 460/443, 457/443;
-Hardcover 514/499, 467/452, 464/455, 380/369, 479/461, 383/370, 392/383, 475/454, 468/454.
-Druckumschläge sind neu, wo sich die Seitenzahl geändert hat: Paperback Teil 1 De/En, 5 De/En, 7 De, 9 De/En;
-Hardcover Teil 1 De/En, 4 En, 5 De/En, 9 De/En. Alle anderen passen weiter. „Gott würfelt nicht“ ist ebenfalls neu gebaut,
-die Seitenzahl ist gleich geblieben. Die KPF-Dateien dieser 20 eBooks sind mit `Kindle_Umwandeln.bat` neu zu erzeugen.
-Der Upload auf KDP steht aus; die Beschreibung von Teil 9 ist dabei auf Dok. 396–432 anzupassen.
+**31. Dezember 2026:** Teil 1, 3, 5, 7, 8 und 9 neu gebaut (nur dort hat sich seit dem 30. Dezember ein Kapitel geändert),
+Ränder geprüft. Teil 9 enthält jetzt auch Dok. 433–435; Einleitung und Rückseitentext nennen Dok. 396–435, und die
+Beschreibung auf KDP ist beim nächsten Upload darauf anzupassen. Seiten De/En, in der Reihenfolge 1, 3, 5, 7, 8, 9:
+eBook 506/493, 459/446, 458/439, 382/369, 455/437, 523/511;
+Paperback 506/493, 459/446, 473/453, 386/373, 460/443, 530/518;
+Hardcover 514/499, 464/455, 479/461, 393/384, 476/454, 543/524.
+Die Druckumschläge dieser sechs Teile passen dazu. Teil 9 Hardcover De liegt mit 543 Seiten dicht an der Grenze von 550;
+weitere Dokumente gehören in einen Teil 10. Die KPF-Dateien der zwölf eBooks sind in Kindle Create neu zu erzeugen,
+der Upload auf KDP steht aus.

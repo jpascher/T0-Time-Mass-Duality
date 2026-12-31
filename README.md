@@ -894,7 +894,7 @@ paperback (8.5 × 11 in) and hardcover (8.25 × 11 in), in German and English.
 | Part 6 | Holography, HLV bridge and the structure of time (Docs. 263–310) |
 | Part 7 | Lattice in Hilbert space, spectral theory and Galois structure (Docs. 311–343) |
 | Part 8 | Standard Model from GF(27), lepton masses and interfaces (Docs. 344–395) |
-| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–432) |
+| Part 9 | Quantum gravity, the time cycle and dark matter (Docs. 396–435) |
 
 The interior PDFs are in `2/pdf/buecher/`, the covers in `2/kdp/Gesamtserie/`. The
 correction register Doc. 190 is not printed in the books; it is maintained

@@ -3318,8 +3318,26 @@ Register: kein Eintrag.
 
 ### Dok. 422 — Wo das Bild der drei umlaufenden Wellen versagt (De/En, 18/18 Seiten)
 
-Drei umlaufende Wellen und das Feld geben Masse mal Ladungsradius = 4, wie gemessen. Dasselbe Bild macht das Neutron aber um 0,48 MeV leichter als das Proton, gemessen ist es um 1,29 MeV schwerer [X]. Kehren die Wellen am Rand um, so geht die Quarkmasse unmittelbar ein [B], und das Vorzeichen stimmt (+0,87 MeV); dafür wird das Proton anderthalbmal zu groß [K]. Die Vier ist deshalb kein Beleg für das Bild [S]. Die Kopplung der Spins gibt mit α_s = 3 ξ^(1/4) nur 27 statt 294 MeV zum Δ [K]. In Verhältnissen, in denen die Stärke herausfällt, stimmt die Form der Kopplung auf rund 15 % [K]. Der Einschluss der Quarks und der Rand sind vorausgesetzt, nicht hergeleitet [SETZUNG].
+Drei umlaufende Wellen und das Feld geben Masse mal Ladungsradius = 4, wie gemessen. Dasselbe Bild macht das Neutron aber um 0,48 MeV leichter als das Proton, gemessen ist es um 1,29 MeV schwerer [X]. Kehren die Wellen am Rand um, so geht die Quarkmasse unmittelbar ein [B], und das Vorzeichen stimmt (+0,87 MeV); dafür wird das Proton anderthalbmal zu groß [K]. Die Vier ist deshalb kein Beleg für das Bild [S]. Die Kopplung der Spins gibt mit α_s = 3 ξ^(1/4) nur 27 statt 294 MeV zum Δ [K]. In Verhältnissen, in denen die Stärke herausfällt, stimmt die Form der Kopplung auf rund 15 % [K]. Beim strange-Quark passt sie erst mit einer wirksamen Masse von 300 bis 370 MeV [K]; der gemeinsame Raum erklärt nur 3 der 12 % Unterschied zwischen Ξ und Σ [K]. Der Einschluss der Quarks und der Rand sind vorausgesetzt, nicht hergeleitet [SETZUNG].
 
-Prüfskript: `2/python/Dok422_Skripte/pruef_422_neutron.py` (10/10).
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_neutron.py` (12/12).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 421 und 435, Bücher mit Dok. 433 bis 435
+
+### Dok. 421 — Wem die Masse gehört (De/En, 23/21 Seiten)
+
+Die Massenlücke ist keine Masse des Gluons, sondern die Ruheenergie des geschlossenen Musters, dessen Wellen bei E = pc bleiben [B] für das Beispiel zweier Lichtwellen. Was in manchen Rechnungen dynamische Gluonmasse heißt, beschreibt die Ausbreitung des Feldes und hängt vom Rechenverfahren ab [E]; das Dokument braucht sie nicht. Bewiesen ist die Lücke damit nicht.
+
+### Dok. 435 — Wie weit die Spinkraft beim Pion reicht (De/En, 20/19 Seiten)
+
+Aus dem Mittel von Pion und ρ (616 MeV) und der Spinkraft des Protons, umgerechnet mit dem Farbfaktor 4/3, folgt ein Pion bei rund 323 MeV [K], gemessen sind 138 MeV. Den Rest erklärt erst die gebrochene Symmetrie (Satz 11).
+
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (20/20).
+
+### Bücher (De und En)
+
+Neu gebaut sind Teil 1, 3, 5, 7, 8 und 9 der Gesamtserie in allen drei Formaten, mit passenden Umschlägen. Teil 9 umfasst jetzt die Dokumente 396 bis 435. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`.
 
 Register: kein Eintrag.

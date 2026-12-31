@@ -918,7 +918,7 @@ Taschenbuch (8,5 × 11 in) und Hardcover (8,25 × 11 in), auf Deutsch und Englis
 | Teil 6 | Holografie, HLV-Brücke und die Struktur der Zeit (Dok. 263–310) |
 | Teil 7 | Gitter im Hilbertraum, Spektraltheorie und Galois-Struktur (Dok. 311–343) |
 | Teil 8 | Standardmodell aus GF(27), Leptonmassen und Schnittstellen (Dok. 344–395) |
-| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–432) |
+| Teil 9 | Quantengravitation, Zeitzyklus und Dunkle Materie (Dok. 396–435) |
 
 Die Innenteile liegen unter `2/pdf/buecher/`, die Umschläge unter
 `2/kdp/Gesamtserie/`. Das Korrekturregister Dok. 190 ist in den Büchern nicht
