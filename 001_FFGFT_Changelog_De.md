@@ -3341,3 +3341,23 @@ Prüfskript: `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (20/20).
 Neu gebaut sind Teil 1, 3, 5, 7, 8 und 9 der Gesamtserie in allen drei Formaten, mit passenden Umschlägen. Teil 9 umfasst jetzt die Dokumente 396 bis 435. Seitenzahlen: `2/kdp/Gesamtserie/README_KDP.md`.
 
 Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 421: Der Vergleich mit dem Magneten
+
+### Dok. 421 — Gleiches Feldgesetz, anderer leerer Raum (De/En, 23/22 Seiten)
+
+Magnet und starke Kraft haben dasselbe Gesetz für die Feldenergie, Φ²/2A je Länge [E]. Beim Magneten wächst der Querschnitt mit dem Abstand, und die Kraft fällt ab. Kostet auch der Raum, den das Feld einnimmt, Energie [SETZUNG], so stellt sich ein fester Querschnitt ein, und die Kraft bleibt gleich [B]. Warum der leere Raum das Feld zusammendrückt, bleibt offen. Mit der Energiedichte aus der Protonmasse wäre der Strang dicker als das Proton [X].
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_wellen.py` (8/8).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 422: Warum Baryonen je Quark schwerer sind als Mesonen
+
+### Dok. 422 — Zwei Quarks und drei Quarks (De/En, 18/18 Seiten)
+
+Die Farbkopplung je Quark ist in jedem farblosen Zustand gleich [B]. Ohne Spinkraft sind Baryonen je Quark trotzdem um 54 bis 61 MeV schwerer als Mesonen gleicher Zusammensetzung, und ein strange-Quark macht beide fast gleich viel schwerer, 168 und 175 MeV [K]. Die Größenordnung kommt aus der Bewegung zu dritt: 45 bis 50 MeV bei halber Paarstärke, 76 bis 85 mit Knoten; mit der Anziehung bei kleinem Abstand in der Stärke α_s = 3 ξ^(1/4) sind es 56 und 88 MeV [K]. Eine besondere Verstärkung bei drei Quarks und eine Gluonmasse braucht es dafür nicht. Die Energie selbst trifft die Rechnung nicht, sie liegt um rund 290 MeV je Quark zu hoch [X].
+
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_mesonen.py` (10/10).
+
+Register: kein Eintrag.

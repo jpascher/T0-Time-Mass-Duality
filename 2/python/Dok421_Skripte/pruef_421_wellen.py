@@ -35,4 +35,8 @@ chk("B1 E ~ alpha^(1/3)/L: Stillstand bei alpha = 1,71 in erster, 0,99 in zweite
 M = 3.405*1.160                                                                 # M r0, Athenodorou/Teper 2020
 chk("C1 reines Gluonfeld, MS-quer: M/Lambda = 6,0 bis 6,5; 2 pi liegt darin", [round(M/x, 1) for x in (.660, .647, .605)] == [6.0, 6.1, 6.5], [round(M/x, 2) for x in (.660, .647, .605)])
 chk("C2 im Schema des Gradientenflusses ist Lambda 1,87-mal so gross, M/Lambda = 3,2", abs(1.164/.6227-1.87) < .01 and abs(M/.660/(1.164/.6227)-3.2) < .05, round(M/.660/(1.164/.6227), 2))
+phi, eps = 1.7, .094                                                              # beliebiger Fluss; eps in GeV/fm^3 aus der Protonmasse
+A = np.linspace(.05, 30, 2000001); e = phi**2/(2*A)+eps*A; i = e.argmin()
+chk("D1 Strang: A = Phi/sqrt(2 eps), sigma = Phi sqrt(2 eps) = 2 eps A", abs(A[i]-phi/sqrt(2*eps)) < 1e-3 and abs(e[i]-phi*sqrt(2*eps)) < 1e-9 and abs(e[i]-2*eps*phi/sqrt(2*eps)) < 1e-9)
+chk("D2 sigma = 1,2 GeV/fm mit eps aus dem Proton: Halbmesser 1,4 fm, dicker als das Proton (0,84 fm)", abs(sqrt(1.2/(2*eps)/pi)-1.43) < .01, round(sqrt(1.2/(2*eps)/pi), 2))
 print(f"\nErgebnis: {ok}/{n_}")
