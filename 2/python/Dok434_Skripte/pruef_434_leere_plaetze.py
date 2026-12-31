@@ -669,19 +669,29 @@ BR = lambda R_: np.array([[0, 1, 1], [1, 0, R_], [1, R_, 0.]])
 def links4(d_, h_):
     U_, s_, _ = np.linalg.svd(np.diag(d_) + h_ * BR(4.))
     return U_[:, ::-1], s_[::-1]
-QU = [15.765947442791218, 0.8767856680483281, -0.9999574023301243, 3.3795919914823926, -0.188410228996936, 0.006210478760198462, 6.661909071531256, -1.4543009126331394, -0.8128176593580444, -0.9984832083472984, 0.0788864281151858, -0.041355618472255294, 0.006164353760967129, -2.1271404730368957]
-mq = np.array([[1.23, 620, 168260], [2.67, 53.16, 2839]])
-fq = np.array([[.21, 17, 750], [.19, 4.61, 26]])
-UU, chi = [], 0.
-for k in (0, 1):
-    y_, sk = np.array(QU[7 * k:7 * k + 7]), mq[k] * [3, 1, 1]
-    U_, s_ = links4(y_[:3] * sk + 1j * y_[3:6] * sk, y_[6] * np.sqrt(mq[k][0] * mq[k][1]))
-    UU.append(U_)
-    chi += (((s_ - mq[k]) / fq[k]) ** 2).sum()
-Vq = UU[0].conj().T @ UU[1]
-Jq = abs((Vq[0, 1] * Vq[1, 2] * np.conj(Vq[0, 2] * Vq[1, 1])).imag)
-chi += sum(((a_ - b_) / c_) ** 2 for a_, b_, c_ in ((abs(Vq[0, 1]), .22501, .00068), (abs(Vq[1, 2]), .04183, .00079), (abs(Vq[0, 2]), .003732, .00009), (Jq, 3.12e-5, .13e-5)))
-check("R = 4: Quarkmassen, Mischung und CP-Verletzung zugleich", chi < .1, f"chi2 = {chi:.3f}")
+mu4, md4 = np.array([1.25e-3, .62, 168.]), np.array([2.66e-3, .0535, 2.85])      # GeV bei M_Z, nur zum Vergleich
+def quark(z_, R_, voll=False):
+    U_, r_ = [], []
+    for k, m_ in enumerate((mu4, md4)):
+        y_ = z_[8 * k:8 * k + 8]
+        w_, s_, _ = np.linalg.svd(np.diag((y_[:3] + 1j * y_[3:6]) * m_) + (y_[6] + 1j * y_[7]) * m_[1] * BR(R_))
+        U_.append(w_[:, ::-1])
+        r_ += list(np.log(s_[::-1] / m_) / np.array([.06, .03, .01]))
+    V_ = U_[0].conj().T @ U_[1]
+    J_ = np.imag(V_[0, 1] * V_[1, 2] * np.conj(V_[0, 2] * V_[1, 1]))
+    V_ = abs(V_)
+    if voll:
+        return V_, J_
+    return np.array(r_ + [(V_[0, 1] - .225) / .001, (V_[1, 2] - .0418) / .0008, (V_[0, 2] - .00373) / .0001, (V_[2, 0] - .0086) / .0002, (abs(J_) - 3.1e-5) / 1.2e-6])
+from scipy.optimize import least_squares as _ls
+def cpwinkel(V_):
+    s13 = V_[0, 2]; c13 = np.sqrt(1 - s13 ** 2); s12, s23 = V_[0, 1] / c13, V_[1, 2] / c13; c12, c23 = np.sqrt(1 - s12 ** 2), np.sqrt(1 - s23 ** 2)
+    return np.degrees(np.arccos((s12 ** 2 * s23 ** 2 + c12 ** 2 * c23 ** 2 * s13 ** 2 - V_[2, 0] ** 2) / (2 * s12 * s23 * c12 * c23 * s13)))
+Q54 = [-8.86219, -0.845481, 0.99835, 4.70715, -0.486721, -0.0572719, -0.147404, -0.00247655, 1.45138, 0.93409, 0.91832, -1.17492, -0.0119612, -0.392049, 0.350588, -0.122372]
+Q40 = [-1.649506, -0.7126591, 0.4207262, -25.67673, -0.6110157, 0.9063192, -0.1004203, -0.2014824, 2.111048, 0.223867, 0.4535457, -2.744167, -0.8998746, -0.8797044, 0.1992081, -0.4181597]
+r54, r40 = _ls(quark, Q54, args=(5.4,)), _ls(quark, Q40, args=(4.,), max_nfev=200)
+check("R = 5,4: Quarkmassen, Mischung mit V_td und CP-Winkel 66 Grad zugleich", 2 * r54.cost < .1 and abs(cpwinkel(quark(r54.x, 5.4, True)[0]) - 66) < 1.5, f"chi2 = {2 * r54.cost:.3f}")
+check("R = 4: bestes gefundenes chi2 rund 12", 10 < 2 * r40.cost < 14, f"chi2 = {2 * r40.cost:.1f}")
 NL = [1.1745040546642689, -7.982300540129321, -2.1670003726712617, -2.067857004633409, 22.702176269189504, -19.096807433028573, -6.788885541435119]
 Un, mn = links4(np.array(NL[:3]) + 1j * np.array(NL[3:6]), NL[6])
 An = abs(Un) ** 2

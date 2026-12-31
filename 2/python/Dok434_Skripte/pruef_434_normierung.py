@@ -51,19 +51,19 @@ def obs(K,L,Ru,Rd,ret=False):
     C=U[0].conj().T@U[1];J=np.imag(C[0,1]*C[1,2]*np.conj(C[0,2])*np.conj(C[1,1]))
     if ret:return abs(C),J,S
     return np.array([np.log(S[1]/.62)/.03,np.log(S[2]/168)/.01,np.log(S[4]/.0535)/.06,np.log(S[5]/2.85)/.01,np.log(S[4]/S[3]/20.1)/.03,np.log(S[0]/S[3]/.47)/.06,
-        (abs(C[0,1])-.225)/.001,(abs(C[1,2])-.0418)/.0008,(abs(C[0,2])-.00373)/.0001,(abs(J)-J0)/1.2e-6])
+        (abs(C[0,1])-.225)/.001,(abs(C[1,2])-.0418)/.0008,(abs(C[0,2])-.00373)/.0001,(abs(C[2,0])-.0086)/.0002,(abs(J)-J0)/1.2e-6])
 q0=np.sqrt(mu**.5*md**.5)/np.sqrt(168*2.85)**.5
 def gemL(K,z,ret=False):
     L=np.exp(np.r_[z[6:8],0])*q0;return obs(K,(L,L),mu/q0*np.exp(z[:3]),md/q0*np.exp(z[3:6]),ret)
 def glR(z,ret=False):
     su=np.sqrt(mu)*np.exp(z[4:7]);sd=np.sqrt(md)*np.exp(z[7:10]);return obs(I+(z[0]+1j*z[1])*X+(z[2]+1j*z[3])*X.T,(su,sd),su,sd,ret)
-z_ex=[-0.314626,-0.795688,-2.6615,-1.97038,-2.55563,-0.851409,-1.25625,-5.08002,7.39917,2.54677]
-z_lr=[0.461771,-0.636162,0.0836105,-0.0346291,0.216919,0.0253334,-0.0025171,0.250212,-0.153197,0.00118505]
+z_ex=[-0.555362,0.9164,4.5724,-4.0271,-0.129726,1.81391,0.987473,-2.38597,2.4106,1.67576]
+z_lr=[0.509993,0.69773,0.0528287,0.137109,0.135643,-0.0131557,-0.00305523,0.167866,-0.217526,0.00164835]
 z_ko=[-3.09909,-2.3275,-2.83036,-0.671155,-2.34264,-5.34598,4.69702,5.56415]
 z_ei=[0.185851,-0.982983,0.0011425,0.892348,-4.2894e-05,2.01303,-0.677826,-0.441835,1.37777,-2.29137]
 r=least_squares(lambda z:gemL(Kh(z[0]+1j*z[1]),z[2:]),z_ex);uu=r.x[0]+1j*r.x[1]
-check("ein reelles Feld, gemeinsame linke Normierung: 10 Messwerte exakt mit 10 Zahlen",2*r.cost<1e-6,f"(|u| = {abs(uu):.3f}, chi2 = {2*r.cost:.1e})")
-r=least_squares(glR,z_lr);check("links und rechts gleich normiert: chi2 = 24",abs(2*r.cost-24.05)<.1,f"({2*r.cost:.2f})")
+check("ein reelles Feld, gemeinsame linke Normierung: Massen, Mischung mit V_td und CP-Groesse passen mit 10 Zahlen",2*r.cost<.05,f"(|u| = {abs(uu):.3f}, chi2 = {2*r.cost:.1e})")
+r=least_squares(glR,z_lr);check("links und rechts gleich normiert: chi2 = 32",abs(2*r.cost-32.4)<.2,f"({2*r.cost:.2f})")
 r=least_squares(lambda z:gemL(I+(z[0]+1j*z[1])*X,z[2:]),z_ei,max_nfev=200);check("Feld nur in einer Richtung: chi2 rund 1500",2*r.cost>1000,f"({2*r.cost:.0f})")
 Kk=Kh(2**-.5*np.exp(2j/9));r=least_squares(lambda z:gemL(Kk,z),z_ko);r2=least_squares(lambda z:gemL(Kh(2**-.5*np.exp(-2j/9)),z),z_ko)
 b=r if r.cost<r2.cost else r2;C,J,S=gemL(Kk if b is r else Kk.conj(),b.x,True)
@@ -78,5 +78,24 @@ def lep(uc,z,ret=False):
     return np.r_[np.log(sa/me)/.01,np.log((m[1]**2-m[0]**2)/74.2)/.01,np.log((m[2]**2-m[0]**2)/2506.)/.01,(s12-.3033)/.006,(s13-.02212)/.0006,(s23-.546)/.03,max(0,sd-.43)*10]
 z_al=[-0.0251095, 1.45064, -0.3413, 2.83269, -2.72884, 1.69149, -1.79773, -0.497922, 1.2835, -3.02522, 0.499501, -1.44474, -3.03505, 0.659969, -2.96165, 2.95668, -69.1616, 2.34683]
 r=least_squares(lambda z:np.r_[gemL(Kh(z[0]+1j*z[1]),z[2:10]),lep(z[0]+1j*z[1],z[10:])],z_al,max_nfev=100);m,s23=lep(r.x[0]+1j*r.x[1],r.x[10:],True)
-check("dasselbe Feld fuer Quarks und Leptonen: bestes gefundenes chi2 rund 87",80<2*r.cost<90,f"({2*r.cost:.1f}, Summe {m.sum():.1f} meV, sin^2 theta23 = {s23:.2f})")
+check("dasselbe Feld fuer Quarks und Leptonen: keine passende Loesung, chi2 ueber 80",2*r.cost>80,f"({2*r.cost:.1f}, Summe {m.sum():.1f} meV, sin^2 theta23 = {s23:.2f})")
+# Satz 20: zwei Bedingungen ohne freie Zahl fuer M_u = K N_u, M_d = K N_d
+def ckm(x,y,z,d):
+    c=np.sqrt(1-z*z);a,b=x/c,y/c;e,g_=np.sqrt(1-a*a),np.sqrt(1-b*b);p=np.exp(1j*d)
+    return np.array([[e*c,x,z/p],[-a*g_-e*b*z*p,e*g_-a*b*z*p,y],[a*b-e*g_*z*p,-e*b-a*g_*z*p,g_*c]])
+def drei(V,A,B):
+    w=np.linalg.svd(V*B/A[:,None])[0];C=A[:,None]*w;C=C/np.linalg.norm(C,axis=0);G=C.conj().T@C;return 1-abs(G[[0,1,2],[1,2,0]])**2
+gut=True
+for _ in range(50):
+    K=I+complex(*rg.normal(size=2))*X+complex(*rg.normal(size=2))*X.T;a_,A,_v=np.linalg.svd(K*rg.uniform(.3,2,3));b_,B,_v=np.linalg.svd(K*rg.uniform(.3,2,3))
+    h=drei(a_.conj().T@b_,A,B);gut&=h.max()/h.min()-1<1e-6
+check("Satz 20: fuer jedes zirkulante K sind die drei Groessen gleich",gut)
+h=drei(ckm(.22501,.04183,.003732,1.147),mu,md);check("aus den Messwerten: Verhaeltnis 2,18 statt 1",abs(h.max()/h.min()-2.18)<.02,f"({h.max()/h.min():.3f})")
+rr=[drei(ckm(.22501*(1+.003*a),.04183*(1+.02*b),.003732*(1+.025*c),1.147+.026*d),mu*np.exp([.2*x1,.03*x2,.01*x3]),md*np.exp([.08*x4,.08*x4+.02*x5,.01*x3])) for a,b,c,d,x1,x2,x3,x4,x5 in rg.normal(size=(4000,9))]
+rr=np.array([x.max()/x.min() for x in rr]);check("mit den Messfehlern verwuerfelt bleibt es ueber 1,6",rr.min()>1.6,f"(kleinster Wert {rr.min():.2f} von 4000)")
+# laufende Massen und Mischungen bei 10^3, 10^9 und 10^16 GeV (arXiv:2510.01312, Tabelle 2)
+rs=[]
+for a,b,c,i_,j_,k_,x,y,z in ((6.15,3.11,.8616,1.35,2.68,1.401,.22704,4.275,3.77),(3.90,1.98,.5838,.87,1.72,.844,.22706,4.560,4.03),(2.87,1.45,.4454,.65,1.29,.606,.22708,4.743,4.19)):
+    h=drei(ckm(np.sin(x),np.sin(y*.01),np.sin(z*.001),1.139),np.array([a*1e-6,b*1e-3,c]),np.array([i_*1e-5,j_*1e-4,k_*1e-2]));rs.append(h.max()/h.min())
+check("bei hoeheren Energien bleibt das Verhaeltnis bei 2,2",all(2.1<x<2.3 for x in rs),str(np.round(rs,2)))
 print(f"\nErgebnis: {sum(ok)}/{len(ok)}")
