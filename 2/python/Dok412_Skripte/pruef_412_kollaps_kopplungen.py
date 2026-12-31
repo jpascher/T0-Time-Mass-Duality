@@ -187,7 +187,7 @@ check("15 Grad ist die Koide-Phase bei masseloser erster Generation", abs(1+np.s
 
 print("--- 5 Warum die Kraefte verschieden stark sind (eine Schleife)")
 from scipy.optimize import brentq as bq
-mz=91.188; ia=np.array([1/.1180,127.93*.23122,127.93*(1-.23122)*.6]); p2=2*np.pi
+mz=mz_=91.188; ia=np.array([1/.1180,127.93*.23122,127.93*(1-.23122)*.6]); p2=2*np.pi
 def g5(z):
     R,U,a=z; t1,t2=R-log(mz),U-R; r=ia[1]+19/6/p2*t1; return [ia[0]+7/p2*(t1+t2)-a, r+3/p2*t2-a, (ia[2]-4.1/p2*t1-.6*r)/.4-4/p2*t2-a]
 R5,U5,a5=fsolve(g5,(24,38,46)); t1,t2=R5-log(mz),U5-R5
@@ -200,4 +200,67 @@ mit=sum(np.linalg.matrix_power(Zm,b).conj().T@np.linalg.matrix_power(Xm,a).T@Hm_
 check("Mass im Farbraum, vertraeglich mit X und Z: ein Vielfaches der Eins", np.allclose(mit,np.trace(Hm_)/3*np.eye(3)))
 def as_(E): return solve_ivp(lambda t,y:[-y[0]**2*((33-2*(4 if np.exp(t)<4.18 else 5))/6/np.pi+(153-19*(4 if np.exp(t)<4.18 else 5))/12/np.pi**2*y[0])],(log(1.777),log(E)),[3*xi**.25],rtol=1e-9,max_step=.05).y[0,-1]
 E5=bq(lambda E:as_(E)-np.pi/18,3,80); check("alpha_s = pi/18 bei 12 GeV", abs(E5-11.6)<.2, f"{E5:.1f}")
+
+print("--- 6 Vier Wege zur gemeinsamen Staerke")
+# Dreiheit auf dem D4-Gitter: ganzzahlige Matrix der Ordnung 3 (Hurwitz-Einheit w=(-1+i+j+k)/2 von links), in der Basis 1,i,j,k orthogonal
+Aq=.5*np.array([[-1,-1,-1,-1],[1,-1,-1,1],[1,1,-1,-1],[1,-1,1,-1]])
+check("Dreiheit: A^3=1, det(1-A)=9, keine feste Richtung", np.allclose(np.linalg.matrix_power(Aq,3),np.eye(4)) and abs(np.linalg.det(np.eye(4)-Aq)-9)<1e-9 and np.linalg.matrix_rank(np.eye(4)-Aq)==4)
+check("Kreis mit R = l_P/xi: 1/alpha = 1/(4 xi^2) = 1,4e7; noetig waeren 13,6 l_P", abs(1/(4*xi**2)/1.406e7-1)<1e-3 and abs((4*46.34)**.5-13.6)<.05)
+ind=2/np.pi*log(1/(2*np.pi*xi**2)); check("aus drei Generationen Materie: 1/alpha_U = 10,2; noetig 14 Generationen", abs(ind-10.19)<.02 and 13.5<3*46.34/ind<13.8, f"{ind:.2f}, {3*46.34/ind:.1f}")
+check("mit Eigenwirkung der Farbe negativ", (4-11)/(2*np.pi)*log(1/(2*np.pi*xi**2))<0)
+def runter(aU):                                                                  # von oben: 1/alpha_U, M_U = 2 pi xi E_P, M_R = xi^2 E_P; Ergebnis 1/alpha (Farbe, schwach, Hyperladung) bei m_t
+    MU_,MR_=2*pi*xi*1.220890e19,xi**2*1.220890e19; b1,b2=koeff(GEN,SKA["ohne"],lambda z:3/8*z*z)
+    u=solve_ivp(lambda t,u:-(b1/(2*pi)+(b2@(1/u))/(8*pi*pi)),(log(MU_),log(MR_)),[aU]*4,rtol=1e-10,atol=1e-10).y[:,-1]; ziel=np.array([.6*u[2]+.4*u[3],u[1],u[0]])
+    inv_=lambda x:4*pi/np.array([5/3*x[0]**2,x[1]**2,x[2]**2]); x0=SM.sol(log(172.57))
+    k=fsolve(lambda k:inv_(solve_ivp(beta_sm,(log(172.57),log(MR_)),[*k,x0[3],x0[4]],rtol=1e-9,atol=1e-11).y[:,-1])-ziel,x0[:3]); return inv_(k)[::-1],inv_(x0)[::-1]
+v1,ms=runter(1/(162*xi)); v2,_=runter(74/75/(162*xi))
+check("1/(162 xi) = 46,30 von oben gerechnet: 10,58/30,88/59,84 gegen 9,26/29,96/58,69", np.allclose(v1,(10.58,30.88,59.84),atol=.02) and np.allclose(ms,(9.26,29.96,58.69),atol=.02))
+check("mit 74/75: 9,95/30,27/59,23", np.allclose(v2,(9.95,30.27,59.23),atol=.02))
+aus=[]
+for sk in SKA:
+    z=fsolve(lambda z:(lambda u:[u[0]-u[1],u[2]-u[1],u[3]-u[1]])(oben(sk,SM,z[0],z[1],z[2])),(log(TR[sk][0]),log(TR[sk][1]),38.)); aus.append(oben(sk,SM,z[0],z[1],z[2])[0])
+gl_=np.sort([log(2**a*3**b) for a in range(12) for b in range(8)]); zi=np.linspace(log(100),log(300),20001); quo=np.mean([min(abs(gl_-x))<.015 for x in zi])
+check("zwei Schleifen: 1/alpha_U = 45,4 bis 45,6; Zahlen 2^a 3^b treffen jedes vierte Ziel auf 1,5 %", 45.4<min(aus) and max(aus)<45.62 and .2<quo<.3, ", ".join("%.2f"%x for x in aus)+f"; {quo:.2f}")
+import itertools as it
+w2=[v for r in (range(-6,7,2),range(-5,6,2)) for v in it.product(r,repeat=4) if 0<sum(x*x for x in v)<=24]     # doppelte Vektoren von D4*
+sch={}
+for v in w2: sch.setdefault(sum(x*x for x in v)//4,[]).append(v)
+check("Schalen des dualen Gitters: 24, 24, 96, 24, 144, 96", [len(sch[q]) for q in range(1,7)]==[24,24,96,24,144,96])
+omg=np.exp(2j*pi/3); gut=True
+for q in sch:
+    ix={v:i for i,v in enumerate(sch[q])}; Pm=np.zeros((len(ix),)*2)
+    for v,i in ix.items(): Pm[ix[tuple(int(round(x)) for x in Aq@np.array(v))],i]=1
+    P2=Pm@Pm; gut&=np.allclose([sum(np.trace(M_)*omg**(-r*j) for j,M_ in enumerate((np.eye(len(ix)),Pm,P2)))/3 for r in range(3)],len(ix)/3)
+check("Satz C: in jeder Schale jede Phase genau ein Drittel", gut)
+bo=koeff(GEN,SKA["ohne"],lambda z:3/8*z*z)[0]; ab=(bo[1]-bo[0])*sum(len(sch[q])/3/(2*pi)*log(q)/2 for q in (1,2,3))
+check("Abstand Farbe gegen schwach bis zur dritten Schale rund 13", 12.5<ab<13.4, f"{ab:.1f}")
+from mpmath import mp, zeta as mz, diff as mdiff
+mp.dps=20; Zf=lambda s:24*mz(s)*mz(s-1)*(1-2**(1-s)); N10=[sum(d for d in range(1,q+1,2) if q%d==0)*24 for q in range(1,7)]; S0=float(-mdiff(Zf,0))
+check("alle Schalen: N_q = 24 mal Summe der ungeraden Teiler; fester Teil von Summe N ln q = 2,44; Farbe +0,45, schwach +0,19", N10==[24,24,96,24,144,96] and abs(S0-2.4366)<1e-3 and np.allclose(-bo[:2]*S0/(12*pi),(.45,.19),atol=.01), f"{S0:.4f}")
+nt=log(1/(2*pi*xi**2))/log(3**.5); check("29 Takte zwischen M_U und E_max; noetig 1,56 je Takt, Materie 0,35", abs(nt-29.1)<.1 and abs(45.5/nt-1.56)<.01 and abs(2/pi*log(3**.5)-.35)<.001)
+# Beitraege zur Eigenwirkung je komplexem Spin-1-Feld (Farbe, schwach, Hyperladung): S-Paar (3,2)1/6, S (3,1)2/3, S und P (3,1)1/3, K (1,1)1, Paar K-L (1,2)1/2
+be_=[]
+for a_,s_,s1_,p_,k_,c_ in it.product(range(4),range(4),range(4),range(4),range(3),range(2)):
+    if a_+s_<=3 and a_+s1_<=3 and k_+c_<=2: t_=(3+2*a_+s_+s1_+p_, 2+3*a_+c_, .2*a_+1.6*s_+.4*(s1_+p_)+1.2*k_+.6*c_); be_.append(max(t_)-min(t_))
+check("Teilchenzoo: 600 Besetzungen, keine mit gleichen Betraegen, kleinster Abstand 1", len(be_)==600 and abs(min(be_)-1)<1e-9)
+check("mit (3,2)5/6 (Ladung 4/3): 8, 8, 8; mit zwei K und einem Paar K-L: 3, 3, 3", np.allclose((3+2+2+1,2+3+3,.2+5+1.6+1.2),8) and np.allclose((3,2+1,2*1.2+.6),3))
+from collections import Counter
+def zerl(gew):                                                                   # Zerlegung unter SU(2) aus den Gewichten 2*T3
+    c_=Counter(gew); o_=[]
+    while any(c_.values()): m_=max(x for x in c_ if c_[x]); o_.append(m_+1); c_.subtract({m_-2*i:1 for i in range(m_+1)})
+    return sorted(o_)
+ein={"Paar":(1,-1,0),"gerade":(2,0,-2)}; pa=lambda t: [t[i]+t[j] for i in range(3) for j in range(i,3)]
+alle6=[zerl(list(t)*2) for t in ein.values()]+[zerl(list(t)+[0]*3) for t in ein.values()]+[zerl(pa(t)) for t in ein.values()]
+check("Satz D: keine sechsdimensionale SU(3)-Darstellung zerfaellt in drei Paare", [2,2,2] not in alle6, str(alle6))
+# SO(10): Vektor 10 = Farbe (3) und zwei weitere komplexe Richtungen; Ladungen von 5 = (-1/3)^3, 1, 0
+from fractions import Fraction as Fr
+q5=[(Fr(-1,3),1)]*3+[(Fr(1),0),(Fr(0),0)]; w10=[(s*q,i) for i,(q,_) in enumerate(q5) for s in (1,-1)]
+wur=[a[0]+b[0] for a,b in it.combinations(w10,2) if a[1]!=b[1]]; c10=Counter(abs(x) for x in wur)
+check("SO(10): 40 Wurzeln und 5 neutrale, sechs mit Ladung 4/3", len(wur)==40 and c10[Fr(4,3)]==6, str({str(k):v for k,v in c10.items()}))
+# ohne die sechs: Kommutator zweier Wurzeln des Rests (6,2,2) fuehrt auf 4/3 zurueck
+v5=[np.eye(5)[i] for i in range(5)]; W_=[s*v5[i]+t*v5[j] for i,j in it.combinations(range(5),2) for s in(1,-1) for t in(1,-1)]
+la=lambda r: float(sum(x*float(q[0]) for x,q in zip(r,q5))); mix=[r for r in W_ if np.count_nonzero(r[:3])==1]; rest=[r for r in W_ if abs(abs(la(r))-4/3)>1e-9]
+offen=any(any(np.array_equal(a+b,r) for r in W_) and abs(abs(la(a+b))-4/3)<1e-9 for a in rest for b in rest)
+check("von den 24 gemischten haben 6 die Ladung 4/3; ohne sie schliesst sich der Rest nicht", len(mix)==24 and sum(abs(abs(la(r))-4/3)<1e-9 for r in mix)==6 and offen)
+lp=(ia[2]-.6*ia[1]-.4*ia[0])/((4.1+.6*19/6+.4*7)/p2); check("vierte Farbe mit links und rechts: 5e13 GeV, 1/alpha 38,6 und 43,2", abs(mz_*np.exp(lp)/5.1e13-1)<.03 and abs(ia[0]+7/p2*lp-38.6)<.1 and abs(ia[1]+19/6/p2*lp-43.2)<.1, f"{mz_*np.exp(lp):.2e}")
 print(f"\nErgebnis: {n_ok}/{n_all}"); sys.exit(n_ok != n_all)

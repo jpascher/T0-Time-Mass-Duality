@@ -3252,10 +3252,10 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 412: Warum die Kräfte verschieden stark sind
 
-### Dok. 412 — Ergänzung zum Treffpunkt der Kopplungen (De/En, 9/8 Seiten)
+### Dok. 412 — Ergänzung zum Treffpunkt der Kopplungen (De/En, 11/11 Seiten)
 
-Am Treffpunkt sind alle Kräfte gleich stark. Die Unterschiede entstehen auf dem Weg zu kleinen Energien. Die Materie schwächt alle gleich [B], den Unterschied macht die Wirkung der Kraftfelder auf sich selbst, und die hängt daran, wie viele Richtungen einer Kraft nicht vertauschen: drei bei der Farbe, zwei bei der schwachen Kraft, keine beim Licht [K]. Die gemeinsame Stärke 1/α ≈ 46 folgt nicht aus der Algebra allein [B]; woher sie kommt, ist offen [S].
+Am Treffpunkt sind alle Kräfte gleich stark. Die Unterschiede entstehen auf dem Weg zu kleinen Energien. Die Materie schwächt alle gleich [B], den Unterschied macht die Wirkung der Kraftfelder auf sich selbst, und die hängt daran, wie viele Richtungen einer Kraft nicht vertauschen: drei bei der Farbe, zwei bei der schwachen Kraft, keine beim Licht [K]. Die gemeinsame Stärke 1/α ≈ 46 folgt nicht aus der Algebra allein [B]; woher sie kommt, ist offen [S]. Vier Wege dorthin sind ausgeschlossen: Aus der Metrik des Trägers kommt kein Kraftfeld, das die Dreiheit übersteht (Satz B) [B], und die Moden zwischen kleinster Länge und erster Welle geben mit drei Generationen nur 10 statt 46 [K]; die abgezählte Zahl 1/(162 ξ) = 46,3 gibt mit zwei Schleifen eine um 13 % zu schwache starke Kraft [X]; und bei den höheren Wellen des Trägers trifft die Dreiheit keine Auswahl, in jeder Schale kommt jede ihrer drei Phasen gleich oft vor (Satz C) [B]. Auch die leeren Plätze des Teilchenzoos ergänzen die Kraftfelder in keiner der 600 Besetzungen so, dass die drei Kräfte oberhalb des Treffpunkts gleich bleiben [K]; der Treffpunkt ist dort ein Schnittpunkt und nicht der Anfang einer gemeinsamen Kraft [S]. Drei gleiche, reihum getauschte Kräfte scheitern an den bekannten Quarks (Satz D) [B]. Zum Zoo passt die vierte Farbe mit links und rechts; ihre zwei Stärken müssen sich nicht treffen.
 
-Prüfskript: `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (37/37).
+Prüfskript: `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (55/55).
 
 Register: kein Eintrag.
