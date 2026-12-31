@@ -1,6 +1,6 @@
 # Release Notes — v1.5.6 (31. Dezember 2026)
 
-**DOI:** alle Versionen [DOI 10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357) — ersetzt v1.5.5 ([DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710))
+**DOI:** [DOI 10.5281/zenodo.25847309](https://doi.org/10.5281/zenodo.25847309) — ersetzt v1.5.5 ([DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710))
 Laufende Korrekturen: **[2/pdf/190_T0_Korrekturen_De.pdf](2/pdf/190_T0_Korrekturen_De.pdf)**
 Änderungsprotokoll: **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**
 Kurzfassung des Korpus: **[2/pdf/384_FFGFT_Kurzfassung_De.pdf](2/pdf/384_FFGFT_Kurzfassung_De.pdf)** (auch als [HTML](2/html/384_FFGFT_Kurzfassung_De.html))

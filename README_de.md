@@ -704,7 +704,7 @@ Die vollständige Liste der offenen Brücken führt [Dok. 190](2/pdf/190_T0_Korr
 |-----------|------|
 | 🔬 Interaktives Portal | [huggingface.co/spaces/jpascher/T0-FFGFT-Portal](https://huggingface.co/spaces/jpascher/T0-FFGFT-Portal) |
 | 📁 GitHub Pages | [jpascher.github.io/T0-Time-Mass-Duality](https://jpascher.github.io/T0-Time-Mass-Duality/) |
-| 📦 Zenodo v1.5.5 | [DOI 10.5281/zenodo.25721710](https://doi.org/10.5281/zenodo.25721710) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
+| 📦 Zenodo v1.5.6 | [DOI 10.5281/zenodo.25847309](https://doi.org/10.5281/zenodo.25847309) (alle Versionen: [10.5281/zenodo.17390357](https://doi.org/10.5281/zenodo.17390357)) |
 | 🎵 Spotify | [T0 Podcast](https://creators.spotify.com/pod/show/0PwnOIqjFepxA7NQ5i3fwR/episodes) |
 | 📺 YouTube | [@Time-MassDuality](https://www.youtube.com/@Time-MassDuality) |
 
