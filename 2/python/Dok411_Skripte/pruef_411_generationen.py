@@ -174,4 +174,29 @@ G4=[np.kron(s[0],s[0]),np.kron(s[0],s[1]),np.kron(s[0],s[2]),np.kron(s[1],np.eye
 check("g5 kehrt alle vier Richtungen um: Spinorform der Spiegelung x -> -x", all(np.allclose(g5@x@np.linalg.inv(g5),-x) for x in G4))
 P3=I3[[0,2,1]].astype(complex)
 check("auf der Farbe ist sie eine gewoehnliche Farbdrehung: W_a -> W_-a durch P", all(np.allclose(P3@mp(X,m)@mp(Z,n)@P3, mp(X,-m%3)@mp(Z,-n%3)) for m in range(3) for n in range(3)))
+
+print("--- Regel der Quarks (Dok. 412, Satz E) auf die Neutrinos uebertragen")
+def pmns(a,b,c,d):                                       # sin^2 von theta12, theta23, theta13
+    s1,s2,s3=np.sqrt([a,b,c]); c1,c2,c3=np.sqrt([1-a,1-b,1-c]); e=np.exp(1j*d)
+    return np.array([[c1*c3,s1*c3,s3/e],[-s1*c2-c1*s2*s3*e,c1*c2-s1*s2*s3*e,s2*c3],[s1*s2-c1*c2*s3*e,-c1*s2-s1*c2*s3*e,c2*c3]])
+m423=np.array([1,np.sqrt(14/3),11.]); x13=(25/7500)**(2/3); t12=1-2/(3*(1-x13))
+def verb(y,vz=(-1,-1,1)):
+    k=(t12-(1-t12)*x13)/(2*np.sqrt(t12*(1-t12)*x13)); d=np.arccos(-k*(1-2*y)/(2*np.sqrt(y*(1-y)))); U=pmns(t12,y,x13,d); M=U@np.diag(m423*vz)@U.conj().T
+    return U,abs(M[0,1]),abs(M[0,2]),np.degrees(d)
+v=[verb(y) for y in (4/9,.5,5/9)]
+check("nu1 unberuehrt: Spalte 2/3, 1/6, 1/6; delta 104, 90, 76 Grad", all(np.allclose(abs(u[0][:,0])**2,(2/3,1/6,1/6)) for u in v) and np.allclose([u[3] for u in v],(104,90,76),atol=.3))
+check("gleich starke Verbindungen nur bei 1/2, sonst 3,7 % Unterschied; fuer alle Vorzeichen", abs(v[1][1]-v[1][2])<1e-12 and all(abs(200*abs(u[1]-u[2])/(u[1]+u[2])-3.674)<.01 for u in (v[0],v[2])) and all(abs(verb(.5,z)[1]-verb(.5,z)[2])<1e-12 for z in ((1,1,1),(1,-1,1),(-1,1,1))))
+aus=[(l[1]-l[0])/(3*(l[1]-l[2])) for z in ((-1,-1,1),(1,1,1),(1,-1,1),(-1,1,1)) for l in [m423*z]]
+check("Ausnahme: anderes sin^2 theta13, bei keinem Vorzeichen im 3-sigma-Bereich 0,0207 bis 0,0240", all(not .0207<a<.0240 for a in aus), ", ".join("%.4f"%a for a in aus))
+from scipy.optimize import brentq
+def dif(a,b,c,d,p=1): U=pmns(a,b,c,d); M=U@np.diag((m423*(-1,-1,1))**p)@U.conj().T; return abs(M[0,1])-abs(M[0,2])
+al=lambda c: 12*c/((np.sqrt(14/3)-1)*(1-c)); zu=np.random.default_rng(411); re=[]
+for _ in range(200):
+    y,c=zu.uniform(.4,.6),zu.uniform(.015,.03); a=al(c); k=(a-(1-a)*c)/(2*np.sqrt(a*(1-a)*c)); z=-k*(1-2*y)/(2*np.sqrt(y*(1-y)))
+    if abs(z)<1: re.append(abs(dif(a,y,c,np.arccos(z))))
+check("gleiche Anteile von Myon und Tau an nu1: zweite Moeglichkeit sin^2 theta12 = 0,237", max(re)<1e-12 and abs(al(.02237)-.2367)<1e-3, f"{al(.02237):.4f}")
+dw=lambda y,p,lo,hi: np.degrees(brentq(lambda d:dif(.3038,y,.02237,d,p),np.radians(lo),np.radians(hi)))
+q=[dw(4/9,1,200,300),dw(5/9,1,250,340)]; U4=pmns(.3038,4/9,.02237,np.radians(q[0]))
+check("nur die Regel der Quarks: delta 260 und 280 Grad, Anteile 0,164 und 0,156", np.allclose(q,(259.8,280.2),atol=.1) and np.allclose(abs(U4[1:,0])**2,(.164,.156),atol=.001), "%.1f, %.1f"%tuple(q))
+q2=[dw(4/9,2,280,350),dw(5/9,2,200,260)]; check("mit den Quadraten der Massen: 306 und 234 Grad", np.allclose(q2,(305.7,234.3),atol=.1), "%.1f, %.1f"%tuple(q2))
 print(f"\nErgebnis: {n_ok}/{n_all}"); sys.exit(n_ok != n_all)

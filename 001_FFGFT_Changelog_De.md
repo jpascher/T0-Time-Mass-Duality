@@ -3252,12 +3252,44 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 412: Warum die Kräfte verschieden stark sind
 
-### Dok. 412 — Ergänzung zum Treffpunkt der Kopplungen (De/En, 12/12 Seiten)
+### Dok. 412 — Ergänzung zum Treffpunkt der Kopplungen (De/En, 15/14 Seiten)
 
 Am Treffpunkt sind alle Kräfte gleich stark. Die Unterschiede entstehen auf dem Weg zu kleinen Energien. Die Materie schwächt alle gleich [B], den Unterschied macht die Wirkung der Kraftfelder auf sich selbst, und die hängt daran, wie viele Richtungen einer Kraft nicht vertauschen: drei bei der Farbe, zwei bei der schwachen Kraft, keine beim Licht [K]. Die gemeinsame Stärke 1/α ≈ 46 folgt nicht aus der Algebra allein [B]; woher sie kommt, ist offen [S]. Vier Wege dorthin sind ausgeschlossen: Aus der Metrik des Trägers kommt kein Kraftfeld, das die Dreiheit übersteht (Satz B) [B], und die Moden zwischen kleinster Länge und erster Welle geben mit drei Generationen nur 10 statt 46 [K]; die abgezählte Zahl 1/(162 ξ) = 46,3 gibt mit zwei Schleifen eine um 13 % zu schwache starke Kraft [X]; und bei den höheren Wellen des Trägers trifft die Dreiheit keine Auswahl, in jeder Schale kommt jede ihrer drei Phasen gleich oft vor (Satz C) [B]. Auch die leeren Plätze des Teilchenzoos ergänzen die Kraftfelder in keiner der 600 Besetzungen so, dass die drei Kräfte oberhalb des Treffpunkts gleich bleiben [K]; der Treffpunkt ist dort ein Schnittpunkt und nicht der Anfang einer gemeinsamen Kraft [S]. Drei gleiche, reihum getauschte Kräfte scheitern an den bekannten Quarks (Satz D) [B]. Zum Zoo passt die vierte Farbe mit links und rechts; ihre zwei Stärken müssen sich nicht treffen. Bei den Massen fehlt ihr noch eine Quelle: Ein weiteres Higgs-Feld hat keinen Platz im Zoo [B], der Austausch von S ist zehnmal zu schwach [K], eine Verbindung aus zwei S bleibt offen [S].
 
 Neu ist auch eine Beziehung für die Quarkmischung: Bricht etwas das Weiterrücken der Kopien und behandelt die Wellen +1 und −1 gleich, so ist die Welle 0 mit beiden gleich stark verbunden (Satz E) [B]. Mit der ersten Generation als Welle 0 folgt |V_ub| = 0,00373 ± 0,00002, gemessen 0,00376 ± 0,00009 [K]; bei freier Wahl der Vorzeichen träfe ein beliebiger Wert in 8 % der Fälle ebenso gut.
 
 Prüfskript: `2/python/Dok412_Skripte/pruef_412_kollaps_kopplungen.py` (63/63).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 340, 372, 411, 412: Zweite Gesamtauswertung der Neutrinos
+
+### Dok. 340, 372, 411, 412 — NuFIT 7.0 ergänzt (De/En)
+
+Neben der bisher angeführten Auswertung vom Dezember 2026 steht jetzt NuFIT 7.0. Die beiden sind sich beim Winkel θ23 nicht einig (0,546 gegen 0,480) [Q]. Dok. 411 vergleicht außerdem mit der Regel der unteren Quarks aus Dok. 412, Satz E: Auf die Neutrinos übertragen verlangt sie sin²θ23 = 1/2 und δ = ±90° und verträgt sich nicht mit 4/9 oder 5/9 aus Dok. 372 [K]; die Übertragung ist gesetzt. Gleiche Anteile von Myon und Tau an der ersten Neutrinowelle genügen dafür schon; gibt man sie auf, sind 4/9 und 5/9 wieder möglich, mit δ = 260° und 280° [K].
+
+Dok. 412 zeigt dazu, was die Anteile von Myon und Tau verschieden machen kann: nur ein Glied, das die beiden Umlaufrichtungen der Kopien unterscheidet [B]. Die Zeit-Masse-Dualität liefert es nicht [B].
+
+Prüfskript: `2/python/Dok411_Skripte/pruef_411_generationen.py` (45/45), `2/python/Dok412_Skripte/pruef_412_spiegelung.py`.
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 412, 423, 433: CP-Phase der Quarks und Umlaufsinn der Generationen
+
+### Dok. 412 — Drei Kreise in einer Kette, zwei versetzte Spiegelungen (De/En, 15/14 Seiten)
+
+Sind zwei Verbindungen gleich stark, so bilden die drei Generationen eine Kette aus drei Kreisen mit einer einzigen freien Phase (Satz F) [B]. Quarks und Neutrinos sind zwei Grenzfälle davon, umlaufende und stehende Wellen [K]. Wirken bei den unteren Quarks zwei um eine Kopie versetzte Beiträge [SETZUNG], so folgt aus den Massen, |V_us| und |V_cb| eine CP-Phase von 64,6° ± 0,1°, gemessen 65,7° ± 1,5° [K]. Eine von vier Vorzeichenwahlen träfe auch zufällig in rund 5 % der Fälle so gut. Vertauschungen der Kopien allein geben keinen Cabibbo-Winkel (Satz G) [B]. Die Stärke der beiden Beiträge und ihr Ursprung sind offen [S]. Bei den Neutrinos geht die Konstruktion mit einem Beitrag auf nur einem Platz nicht [X].
+
+Einfacher als stehende Welle: Der starke Austausch ist eine Welle aus +1 und −1 mit einem Knoten [B], und ein Maß, das Masse und Zeit gleich behandelt [SETZUNG], bevorzugt genau diese Form [K]. Ihr schweres Ende gibt den lokalen Beitrag, der Versatz folgt von selbst; die Welle muss dafür kräftig sein, ε ≈ 4 oder mehr [K]. Mit einer schwächeren Welle passen auch die Neutrinos, dann mit sin²θ23 = 1/2 und δ = ±90° [K]. Was die Welle anregt, steht nicht in der vorhandenen Wirkung [X]; sie ist gesetzt.
+
+### Dok. 423 — Das Volumen der drei Generationen (De/En, 10/10 Seiten)
+
+Das orientierte Volumen aus y, φy und φ²y ist die Spur, also das Vorzeichen der Ladung (Satz D) [B][L]; bei den Neutrinos ist es null. Der Kehrwert ist zweimal verdoppeln und eine Generation weiter (Satz E) [B][L], und daraus entstehen auf dem Orbit des Down-Quarks zwei um eine Kopie versetzte Spiegelungen [B].
+
+### Dok. 433 — Was ein neutrales Feld zwischen den Lagen kann (De/En, 13/13 Seiten)
+
+Ein neutrales Feld, das nach jedem Umlauf unverändert zurückkommt, wirkt nur auf jeder Lage für sich (Satz 6) [B]. Es gibt Punkte, an denen nur einer der drei Zustände lebt [K]. Zwei gleich starke Quellen geben die in Dok. 412 nötigen Stärken nicht: höchstens 5,3 statt 7,7 [X].
+
+Prüfskript: `2/python/Dok412_Skripte/pruef_412_kette.py` (17/17), `2/python/Dok423_Skripte/pruef_423_volumen.py` (5/5), `2/python/Dok433_Skripte/pruef_433_neutral.py` (8/8). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok423Volumen.lean` (6 Sätze).
 
 Register: kein Eintrag.
