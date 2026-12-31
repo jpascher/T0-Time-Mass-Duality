@@ -48,4 +48,23 @@ def lauf(al, mq):
 al = 3*(4/30000)**.25; e1 = {q: lauf(al, q) for q in (0, .0935, .3)}
 chk("D1 mit alpha_s = 3 xi^(1/4) = 0,3224: leichte Quarks 56 MeV Ueberschuss, 600 MeV je Quark im Meson", abs(al-.3224) < 1e-4 and abs(e1[0][1]-56) < 1 and abs(e1[0][0]-600) < 1, {q: [round(z) for z in v] for q, v in e1.items()})
 e2 = lauf(.5, 0); chk("D2 mit alpha_s = 0,5: 60 MeV", abs(e2[1]-60) < 1, [round(z) for z in e2])
+# --- magnetisches Moment des Quarks im schwankenden Vakuumfeld (Simonov 2001): je Quark -f sigma/(pi omega), f = 2 (spaeter 1,5); Meson in 24 Oszillatorzustaenden
+from scipy.special import eval_genlaguerre, gammaln
+X, W = np.polynomial.legendre.leggauss(1500); X = (X+1)*10; W = W*10; K = 24; vz = np.outer((-1.)**np.arange(K), (-1.)**np.arange(K))
+def genau(L, al):
+    U = np.array([np.exp(.5*(np.log(2)+gammaln(n+1)-gammaln(n+L+1.5)))*X**(L+1)*np.exp(-X*X/2)*eval_genlaguerre(n, L+.5, X*X) for n in range(K)])
+    TT = (U*W*X)@U.T*vz; H = lambda b: 2*b*TT+(U*W*(sig*X/b-4/3*al*b/X))@U.T
+    b = minimize_scalar(lambda b: np.linalg.eigvalsh(H(b))[0], bounds=(.2, 1.5), method="bounded").x
+    en, v = np.linalg.eigh(H(b)); v = v[:, 0]; return 1000*en[0], b*(v@TT@v), hc/2*np.sqrt(v@((U*W*(X/b)**2)@U.T)@v)
+def gauss(al):   # Energie und omega je Quark, Meson und Baryon
+    e = lambda s: 2*s/np.pi**.5
+    A = lambda s: 2*e(s)+sig*2/np.pi**.5/s-4/3*al*e(s); C = lambda s: 3*(2/3)**.5*e(s)+sig*h/s-2*al*2**.5*s/np.pi**.5
+    p, q = (minimize_scalar(f, bounds=(.1, 2), method="bounded").x for f in (A, C)); return 1000*A(p)/2, e(p), 1000*C(q)/3, (2/3)**.5*e(q)
+ab = lambda o, f: 1000*f*sig/np.pi/o
+(E0, o0, r0), (E1, o1, _) = genau(0, al), genau(1, al); gm, om, gb, ob = gauss(al)
+v = {f: (E0/2-ab(o0, f), E1-E0+2*ab(o0, f)-2*ab(o1, f), gb-gm+ab(om, f)-ab(ob, f)) for f in (0, 2, 1.5)}
+chk("E1 ohne: 584, 520, 56 MeV", all(abs(a_-b_) < 1.5 for a_, b_ in zip(v[0], (584, 520, 56))), np.round(v[0], 1))
+chk("E2 mit Faktor 2: 288, 630, 72 MeV; mit 1,5: 362 je Quark", all(abs(a_-b_) < 1.5 for a_, b_ in zip(v[2], (288, 630, 72))) and abs(v[1.5][0]-362) < 1.5, (np.round(v[2], 1), np.round(v[1.5], 1)))
+chk("E3 Halbmesser 0,36 fm", abs(r0-.36) < .01, round(r0, 3))
+z = genau(0, .9); chk("E4 selbst alpha_s = 0,9 gibt noch ueber 308 MeV je Quark", z[0]/2 > 308 and lauf(.9, 0)[1] > 70 and genau(1, .9)[0]-z[0] > 750, round(z[0]/2))
 print(f"\nErgebnis: {ok}/{n_}")

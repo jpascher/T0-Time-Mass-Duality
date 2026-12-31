@@ -39,4 +39,8 @@ phi, eps = 1.7, .094                                                            
 A = np.linspace(.05, 30, 2000001); e = phi**2/(2*A)+eps*A; i = e.argmin()
 chk("D1 Strang: A = Phi/sqrt(2 eps), sigma = Phi sqrt(2 eps) = 2 eps A", abs(A[i]-phi/sqrt(2*eps)) < 1e-3 and abs(e[i]-phi*sqrt(2*eps)) < 1e-9 and abs(e[i]-2*eps*phi/sqrt(2*eps)) < 1e-9)
 chk("D2 sigma = 1,2 GeV/fm mit eps aus dem Proton: Halbmesser 1,4 fm, dicker als das Proton (0,84 fm)", abs(sqrt(1.2/(2*eps)/pi)-1.43) < .01, round(sqrt(1.2/(2*eps)/pi), 2))
+b = lambda s: (-1)**round(2*s)*((2*s)**2-1/3)                                     # Spin- und Bahnbeitrag je Sorte (Nielsen 1981)
+chk("D3 Gluonen: 3*(4 - 1/3) = 12 - 1 = 11; drei Quarksorten -2", abs(3*b(1)-11) < 1e-12 and abs(3*b(.5)+2) < 1e-12)
+L0 = 4/30000*1.616255e-35
+chk("D4 L0 = 2,2e-39 m; bis 0,175 fm 23 Groessenordnungen und rund 96 Schritte um Wurzel 3", abs(L0/2.2e-39-1) < .03 and 22.8 < log(.175e-15/L0)/log(10) < 23.1 and abs(log(.175e-15/L0)/log(sqrt(3))-96) < .5, round(log(.175e-15/L0)/log(sqrt(3)), 1))
 print(f"\nErgebnis: {ok}/{n_}")

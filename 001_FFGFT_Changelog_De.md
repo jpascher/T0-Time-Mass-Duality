@@ -3354,10 +3354,48 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 422: Warum Baryonen je Quark schwerer sind als Mesonen
 
-### Dok. 422 — Zwei Quarks und drei Quarks (De/En, 18/18 Seiten)
+### Dok. 422 — Zwei Quarks und drei Quarks (De/En, 19/19 Seiten)
 
-Die Farbkopplung je Quark ist in jedem farblosen Zustand gleich [B]. Ohne Spinkraft sind Baryonen je Quark trotzdem um 54 bis 61 MeV schwerer als Mesonen gleicher Zusammensetzung, und ein strange-Quark macht beide fast gleich viel schwerer, 168 und 175 MeV [K]. Die Größenordnung kommt aus der Bewegung zu dritt: 45 bis 50 MeV bei halber Paarstärke, 76 bis 85 mit Knoten; mit der Anziehung bei kleinem Abstand in der Stärke α_s = 3 ξ^(1/4) sind es 56 und 88 MeV [K]. Eine besondere Verstärkung bei drei Quarks und eine Gluonmasse braucht es dafür nicht. Die Energie selbst trifft die Rechnung nicht, sie liegt um rund 290 MeV je Quark zu hoch [X].
+Die Farbkopplung je Quark ist in jedem farblosen Zustand gleich [B]. Ohne Spinkraft sind Baryonen je Quark trotzdem um 54 bis 61 MeV schwerer als Mesonen gleicher Zusammensetzung, und ein strange-Quark macht beide fast gleich viel schwerer, 168 und 175 MeV [K]. Die Größenordnung kommt aus der Bewegung zu dritt: 45 bis 50 MeV bei halber Paarstärke, 76 bis 85 mit Knoten; mit der Anziehung bei kleinem Abstand in der Stärke α_s = 3 ξ^(1/4) sind es 56 und 88 MeV [K]. Eine besondere Verstärkung bei drei Quarks und eine Gluonmasse braucht es dafür nicht. Die Energie selbst liegt um rund 290 MeV je Quark zu hoch, und eine stärkere Kopplung behebt das nicht [X]. Nimmt man die Wirkung des schwankenden Vakuumfelds auf das magnetische Moment der Quarks dazu (Simonov 2001, übernommen [E], nicht aus ξ hergeleitet [S]), so sind es 288 statt 584 MeV, aus den Massen folgen 308 [K]; der Überschuss der Baryonen wird dabei schlechter (72 MeV), der Halbmesser bleibt zu klein [X]. Eine Masse des Gluons braucht die Protonmasse nicht; die Massenlücke bleibt trotzdem offen.
 
-Prüfskript: `2/python/Dok422_Skripte/pruef_422_mesonen.py` (10/10).
+Prüfskript: `2/python/Dok422_Skripte/pruef_422_mesonen.py` (14/14).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 421: Warum die Feldlinien nach innen biegen, und ob das Feld Quarks braucht
+
+### Dok. 421 — Zwei Ergänzungen (De/En, 23/23 Seiten)
+
+Anders als beim Magneten biegen die Linien des Farbfelds nach innen, weil der leere Raum es schlecht leitet. Der Grund dafür liegt im Gluonfeld: Sein Spin zählt +12, seine Bewegung −1 [E]. Dass keine Linie entkommt, folgt daraus nicht; es ist der eine Schritt aus Dok. 428.
+
+Neu ist eine Setzung, die neben der bisherigen Sicht steht: Farbfeld gibt es nur in einer Anordnung, zu der Quarks gehören [SETZUNG]. Sie widerspricht den Gitterrechnungen, aber bisher keiner eindeutigen Messung, und sie sagt voraus, dass es kein Teilchen allein aus Gluonfeld gibt. Die übrigen Abschnitte benutzen sie nicht.
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_wellen.py` (9/9).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 421: Der umgedrehte Magnet, durchgerechnet
+
+### Dok. 421 — Wie weit der Vergleich trägt, und bis wohin E = pc gilt (De/En, 24/23 Seiten)
+
+Ein Supraleiter mit vertauschten Rollen von elektrischem und magnetischem Feld verdrängt das Farbfeld [E]. Zwei Farbpole darin verhalten sich bis 0,1 fm wie gewöhnliche Pole (92 % Magnetkraft), ab etwa 0,3 fm biegen die Linien um, beim Proton sind es noch 12 % [K]. Die Zahl r₀√σ kommt im Grenzfall mit 1,160 heraus wie am Gitter; die Eindringtiefe passt nicht (0,31 statt 0,175 fm) [X].
+
+E = pc gilt für ein einzelnes Gluon nur weit unter 0,3 fm. Der Satz vom selben Tag, die Wellen im geschlossenen Muster blieben bei E = pc, ist im Dokument berichtigt. Als Grund für die Verdrängung scheiden das Zeitfeld allein, das Vertauschen der Farbschritte allein und eine Verdrehung auf dem inneren Torus aus [B], [E].
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_magnet.py` (6/6).
+
+Register: kein Eintrag.
+
+## 31. Dezember 2026 — Dok. 421 und 422: Abschluss
+
+### Dok. 421 — Zwei Längen, Kurzfassung und Ergebnis (De/En, 24/24 Seiten)
+
+Die Eindringtiefe des Farbfelds ist nicht die kleinste Länge L₀ = ξ·ℓ_P, sondern eine Reichweite; dazwischen liegen 23 Größenordnungen oder rund 96 Schritte der Dreiheit [K]. Aus L₀ und der Stärke der Kraft dort folgt ihre Größenordnung [E]; dass der leere Raum das Feld verdrängt, folgt daraus nicht [S]. „Einfach erklärt“, Ergebnistabelle und offene Punkte nennen jetzt den umgedrehten Magneten, die Grenze von E = pc und die Setzung zum Gluonfeld ohne Quarks.
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_wellen.py` (10/10).
+
+### Dok. 422 — Ergebnis und offene Punkte (De/En, 19/19 Seiten)
+
+Ergebnistabelle und offene Punkte enthalten jetzt den Vergleich von Baryonen und Mesonen je Quark und den Satz, dass das Proton keine Gluonmasse braucht.
 
 Register: kein Eintrag.
