@@ -3211,3 +3211,11 @@ Prüfskript: `2/python/Dok435_Skripte/pruef_435_schwingung.py` (37/37). Lean: `2
 Die Bände der Gesamtserie enthalten Dok. 435 noch nicht.
 
 Register: kein Eintrag.
+
+### Dok. 421 — Satz D: Woher die Kraft kommt, die das Gluonfeld zurückholt (De/En)
+
+Bei einer Kette gleicher Schwingkreise trägt die Kopplung im Gleichtakt nichts bei, die tiefste Frequenz sinkt ohne eigene Rückstellkraft auf null [B], [L]. Beim überall gleichen Gluonfeld in einem Kasten [SETZUNG] holt die Nullpunktsbewegung quer zum Feld jede Komponente mit der festen Kraft g·√(C_A/2) zurück [B], Kern [L]. Die Energien bilden getrennte Stufen und wachsen wie g^(2/3)·ħc/L; beim Licht ist C_A = 0, und die Kraft fehlt. Die tiefste Energie liegt zwischen 10,1 und 13,0 in Einheiten von g^(2/3)·ħc/L [K]. Ein Beweis der Massenlücke ist das nicht, denn die Stufen sinken mit 1/L, solange g gleich bleibt. Für den Kastentest aus Dok. 425 ist notwendig, dass die erste Stufe ΔE·L/(ħc) mindestens 4,45 erreicht [B]. Dok. 435 unterscheidet seine Lücke jetzt ausdrücklich von der Massenlücke.
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_rueckstell.py` (16/16). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok421Rueckstell.lean` (4 Sätze).
+
+Register: kein Eintrag.
