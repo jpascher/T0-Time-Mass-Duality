@@ -41,3 +41,5 @@ import FfgftPilot.Dok433Feld
 import FfgftPilot.Dok432Spin
 import FfgftPilot.Dok434Leer
 import FfgftPilot.Dok434Produkte
+import FfgftPilot.Dok434Auswahl
+import FfgftPilot.Dok435Schwingung

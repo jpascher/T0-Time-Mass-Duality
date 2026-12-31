@@ -66,6 +66,20 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Das schwingende Proton (Dok. 435) · 31. Dezember 2026
+
+Gekoppelte Schwingkreise zeigen zwei Höcker, ohne dass ein Bauteil dazukommt. Entstehen die schwereren Verwandten des Protons genauso, als
+Schwingungen seiner drei Stränge? Die Rückstellkraft steckt schon in der Energie aus Dok. 422 [B]. Mit drei umlaufenden Wellen als Trägheit
+[SETZUNG] kostet das Atmen des Protons ohne freie Zahl √2/4 seiner Ruheenergie, der Zustand läge bei 1270 MeV [K].
+
+Darüber liegt bis 1407 MeV eine Lücke, in der ein Proton für sich allein nicht schwingen kann [B]. Das N(1440) hat den richtigen Spin, sein Pol liegt
+aber in dieser Lücke. Ohne Verluste geht das nur, wenn etwas tiefer Liegendes mitschwingt, und dafür kommt das Pion in Frage [S]. Die Lage des N(1440)
+ist damit nicht hergeleitet. Das Δ⁺ ist keine solche Schwingung, weil sein Spin ein anderer ist [X].
+
+[PDF auf Deutsch](2/pdf/435_Schwingendes_Proton_De.pdf) ·
+[PDF auf Englisch](2/pdf/435_Schwingendes_Proton_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/435_Schwingendes_Proton_De.tex) · [Python](2/python/Dok435_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok435Schwingung.lean)
+
 ## Die leeren Plätze (Dok. 434) · 30. Dezember 2026
 
 Der Teilchenzoo aus Dok. 432 hat 36 leere Plätze. Welches unbekannte Teilchen würde die Lage ganz ändern, und warum müsste es genau seine

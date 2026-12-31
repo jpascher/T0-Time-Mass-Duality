@@ -371,3 +371,4 @@
 | 432 | Der Teilchenzoo — Welche Sorten und Ladungen aus T̃·m = 1 entstehen | [PDF](2/pdf/432_Teilchenzoo_De.pdf) |
 | 433 | Das Feld des Torus — Ein gemeinsames Feld ohne eigene Ladung als neue Setzung | [PDF](2/pdf/433_Feld_des_Torus_De.pdf) |
 | 434 | Die leeren Plätze — Welches unbekannte Teilchen alles ändern würde | [PDF](2/pdf/434_Leere_Plaetze_De.pdf) |
+| 435 | Das schwingende Proton — Woher seine schwereren Verwandten kommen könnten | [PDF](2/pdf/435_Schwingendes_Proton_De.pdf) |

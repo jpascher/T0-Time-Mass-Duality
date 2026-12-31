@@ -1,0 +1,293 @@
+% 435_Schwingendes_Proton_En_ch.tex
+% Johann Pascher, 31 Dec 2026
+% The vibrating proton: restoring force, inertia and damping as in a coupled filter
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\LM}{\textbf{[L]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+
+\chapter*{The Vibrating Proton}
+\addcontentsline{toc}{chapter}{The Vibrating Proton}
+\makeatletter\@beginparpenalty=10000\makeatother
+
+\begin{abstract}
+Coupled resonant circuits have more than one resonance without any component being added. This document asks whether heavier relatives of the proton arise in this way, as vibrations of the three strands of Doc.~422. The restoring force of the common motion follows from the energy already given there. The inertia follows from the wave equation if one assumes three circulating waves. Together, and without any free number, this gives a vibration that costs $\frac{\sqrt2}4$ of the rest energy, that is, a state at $1270\,$MeV. Above it lies a gap up to $1407\,$MeV. Within this gap the proton cannot vibrate on its own, whatever additional inertia one gives to the radius. The $\Delta^+$ is not such a vibration, because its spin is different. For the $N(1440)$ spin and parity fit. But its pole lies in the gap, and without losses that is possible only if something vibrates along that lies lower. A candidate is the proton with a pion, which starts at $1073\,$MeV. The position of the $N(1440)$ is not calculated by this.
+\end{abstract}
+
+\section*{In Simple Terms}
+\addcontentsline{toc}{section}{In Simple Terms}
+
+\textbf{Two circuits, two humps.} Old radios contain filters made of two equal resonant circuits side by side. If one brings them closer together, the one resonance splits into two. The curve shows two humps. Nobody has added a component; the circuits merely influence each other.
+
+\textbf{The same question for the proton.} The proton has heavier relatives made of the same quarks. Are these new things, or is it the same proton, vibrating?
+
+\textbf{What one needs to know.} A pendulum needs two things: something that pulls it back, and something that is inert. What pulls the proton back is already in Doc.~422. The three strands push outwards, the field pushes inwards. What is inert is the field itself, because a wave cannot be made stronger or weaker in an instant.
+
+\textbf{What comes out.} The proton can breathe, that is, grow and shrink as a whole. The calculation says how much energy this costs: about a third of its mass. Just above that comes a range in which it cannot vibrate at all.
+
+\textbf{What has been measured.} One relative does not fit, because it spins differently, and breathing does not change any spin. A second one would fit, but it lies right in the forbidden range. That works only if something else vibrates along. For the proton this suggests itself: this relative quickly decays into a proton and a pion. So a second circuit is attached to it, as in the filter.
+
+\textbf{What else the filter teaches.} The number of humps is not the number of vibrations. With enough loss, two vibrations become a single hump. And it matters where one measures: at one point the signal can vanish completely while it is present at the other.
+
+\section*{Status Markers and Calculations}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+\noindent\textbf{Where the calculations are.} Proofs below the theorems, unit check in Section~\ref{sec:435einheit}. One program recalculates everything (37/37):\\
+\skript{Dok435_Skripte/pruef_435_schwingung.py}\\
+Measured values appear there only in the last part and serve for comparison.
+
+\noindent In addition, the computational part of Theorems~1 to~5 is proved in Lean \LM: \nolinkurl{2/lean/Dok339_Pilot/FfgftPilot/Dok435Schwingung.lean}. Theorem~4 stands there for every ordered number domain and every inertia of the radii. The derivatives of the energy and the averages over the waves are not proved there; they are in the program. That the proton is built as assumed here is a postulate.
+
+\section*{Symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}p{11.3cm}@{}}
+\toprule
+$R$, $R_1,R_2,R_3$ & common radius of the three strands; radii of the individual strands \\
+$R_0$, $E_0$ & radius and energy at rest; $E_0=M_pc^2$ \\
+$b$ & energy of the field per $R^3$, which pushes inwards \\
+$A_1,A_2,A_3$ & amplitudes of the three circulating waves \\
+$\omega$, $\lambda$ & angular frequency of the vibration; $\lambda=(\omega R_0/c)^2$, a pure number \\
+$I$, $J$ & identity matrix and matrix of all ones, each $3\times3$ \\
+$M_R$ & inertia that one can additionally give to the radii \\
+$m$, $d$ & inertia and damping of the common radius in the example of Section~\ref{sec:435hoecker} \\
+$z$ & $\omega R_0/c$, so $z^2=\lambda$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What pulls the proton back}\label{sec:435feder}
+
+Doc.~328 has shown that the rules of the band-pass filter also hold in quantum physics: coupling shifts frequencies and splits them, and whether one sees the splitting is decided by the ratio of coupling to loss. For the proton one needs the same three quantities as for the filter: restoring force, inertia and damping.
+
+The restoring force is contained in the energy of Doc.~422. Three strands circulate, each with a fundamental wave, and the field costs energy per volume \SetzM:
+\begin{equation}
+E(R)=\frac{3\,\hbar c}{R}+b\,R^3 .\label{eq:435E}
+\end{equation}
+
+\textbf{Theorem 1} \BM\,\LM. In equilibrium $b\,R_0^4=\hbar c$ and $E_0=4\hbar c/R_0$. The stiffness against common widening is
+\begin{equation}
+E''(R_0)=\frac{12\,\hbar c}{R_0^3},\qquad\frac{R_0^2\,E''(R_0)}{E_0}=3 .
+\end{equation}
+
+\textit{Proof.} $E'=-3\hbar c/R^2+3bR^2=0$ gives $bR^4=\hbar c$. Inserting this, $E_0=3\hbar c/R_0+\hbar c/R_0$ and $E''=6\hbar c/R_0^3+6bR_0=12\hbar c/R_0^3$. $\square$
+
+The three contains no free number. It holds for the motion in which all strands become wider or narrower together. About the counter-motion, in which one strand widens and another narrows, equation~\eqref{eq:435E} says nothing.
+
+\textbf{Theorem 2} \BM\,\LM. If the energy treats all three strands alike, there are only two stiffnesses: one for the common motion, and one, occurring twice, for the counter-motions. The first is determined by~\eqref{eq:435E}, the second is not. Three field energies that give the same energy for equal radii show this:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Energy of the field & Stiffnesses & Frequencies for equal inertia \\
+\midrule
+$b\,R_1R_2R_3$ & $4:1:1$ & $2:1:1$ \\
+$b\,\bigl(\frac{R_1+R_2+R_3}3\bigr)^3$ & $4:2:2$ & $\sqrt2:1:1$ \\
+$\frac b3\,(R_1^3+R_2^3+R_3^3)$ & $4:4:4$ & $1:1:1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.} A matrix with $p$ on the diagonal and $q$ everywhere else returns $(1,1,1)$ with the factor $p+2q$ and every vector with sum zero with the factor $p-q$. The table follows by differentiating twice; in units of $\hbar c/R_0^3$ one has $(p,q)=(2,1)$, $(\frac83,\frac23)$ and $(4,0)$. $\square$
+
+Anyone who has aligned filters knows one consequence of this. If one excites all three strands equally, the counter-motions remain invisible \BM\,\LM. They are there, but the excitation does not reach them.
+
+\section{What is inert}\label{sec:435traeg}
+
+A stiffness alone does not yet give a frequency. In the simplest case Doc.~403 traces mass back to a wave with the ordinary wave equation; the corrections are of the size of $\xi$ and do not matter here. Such a wave has inertia, because its amplitude can change only at a finite rate.
+
+\textbf{The ansatz} \SetzM. Three waves circulate on the three circles of a torus with radii $R_1,R_2,R_3$, each with the action $\hbar$. Up to a fixed factor the volume is $V=R_1R_2R_3$. The radii themselves have no inertia of their own at first. If one averages over the circles and keeps the action of each wave fixed, then besides $\frac12V\sum_i\dot A_i^2$ the energy
+\begin{equation}
+U=b\,V+\frac12\sum_i\Bigl(\frac{1}{V A_i^2}+\frac{V A_i^2}{R_i^2}\Bigr)\qquad(\hbar=c=1)\label{eq:435U}
+\end{equation}
+remains. If the amplitudes are at rest, then $VA_i^2=R_i$ and $U=\sum_i1/R_i+b\,R_1R_2R_3$ \BM. This is the first row of the table, and for equal radii it is exactly equation~\eqref{eq:435E}.
+
+\textbf{Theorem 3} \BM\,\LM. In units of $\hbar c/R_0$ and with lengths in $R_0$, \eqref{eq:435U} has the following stiffnesses around the rest position:
+\begin{equation}
+\begin{pmatrix}A&B\\B&C\end{pmatrix},\qquad A=2(I+J),\quad B=2(J-I),\quad C=4I,\qquad B^2=2A .
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item If the amplitudes follow the radii instantly, $A-BC^{-1}B=I+J$ remains, that is, $4:1:1$.
+\item If the radii follow the amplitudes instantly, $C-BA^{-1}B=2I$ remains. All three vibrations have the same frequency, $\lambda=2$.
+\item If there is only one common radius, then $\lambda=2,4,4$.
+\end{enumerate}
+
+\textit{Proof.} The blocks follow by differentiating twice. With $J^2=3J$ one has $B^2=4(J^2-2J+I)=4(I+J)=2A$, which gives (a). With $A^{-1}=\frac18(4I-J)$ one has $BA^{-1}B=\frac18(4B^2-BJB)=\frac18(16(I+J)-16J)=2I$, which gives (b). In (c) the stiffness of the single radius is $24$ and its coupling to each amplitude is $4$; what remains is $4I-\frac{16}{24}J$ with the values $2,4,4$. $\square$
+
+So the same energy gives different spectra depending on the inertia. Whoever knows only the forces does not yet know the resonances.
+
+\textbf{Breathing.} The common motion has the same frequency in (b) and (c). It therefore does not depend on whether there is one radius or three:
+\begin{equation}
+\omega=\frac{\sqrt2\,c}{R_0}=\frac{\sqrt2}{R_0\sqrt{\varepsilon_0\mu_0}},\qquad\frac{\hbar\omega}{E_0}=\frac{\sqrt2}4=0.354\qquad\BM .\label{eq:435atem}
+\end{equation}
+There are no free numbers in it, only the ansatz. With the measured proton mass, $R_0=0.841\,$fm and $\omega=5.04\cdot10^{23}\,\mathrm{s^{-1}}$. The vibration costs $332\,$MeV, and the state would lie at $1270\,$MeV \KM. With the rule $M_p=3M=941.55\,$MeV of Doc.~422 it would be $1274\,$MeV \KM.
+
+The values hold for small displacements. A quantum of one third of the rest energy is not small. If one treats the common motion with the full energy~\eqref{eq:435U} as a quantum problem, the state lies between $1239$ and $1299\,$MeV, depending on whether one assigns the proton mass to the lowest level or to the minimum of the energy \KM. The position of the gap in the next section is therefore also to be taken as accurate to about $30\,$MeV.
+
+\section{A gap in the spectrum}\label{sec:435luecke}
+
+That the radii have no inertia of their own is the weakest point of the ansatz. One can give them some. It turns out that one range stays empty all the same.
+
+\textbf{Theorem 4} \BM\,\LM. Let the radii additionally have any inertia $M_R\geq0$. Then there is no vibration with
+\begin{equation}
+2<\lambda<4,\qquad\text{that is,}\qquad\frac{\sqrt2}4<\frac{\hbar\omega}{E_0}<\frac12 .
+\end{equation}
+This also holds if further circuits are attached by springs directly to the radii, not to the amplitudes and not to each other. The springs are to be relaxed at rest, and with the radius held fixed each circuit is to have a higher frequency than the vibration sought.
+
+\textit{Proof.} With the displacements $x$ of the radii and $a$ of the amplitudes the equations are $Ax+Ba=\lambda M_Rx$ and $Bx+4a=\lambda a$. The second gives $(4-\lambda)\,a=-Bx$. The first, multiplied by $4-\lambda$, becomes, because of $B^2=2A$,
+\begin{equation}
+(2-\lambda)\,Ax=\lambda\,(4-\lambda)\,M_Rx .
+\end{equation}
+Now take the scalar product with $x$. One has $x\cdot Ax=2\bigl(\sum_ix_i^2+(\sum_ix_i)^2\bigr)$, which is positive if $x\neq0$. For $2<\lambda<4$ the left-hand side is then negative, but the right-hand side is not. Hence $x=0$, and $(4-\lambda)a=0$ gives $a=0$.
+
+If a circuit with inertia $\mu$ and spring $k$ is attached to the radius, its displacement $y$ obeys $k(y-x)=\lambda\mu y$. Its force on the radius is $k(x-y)=-\lambda\mu y$, exactly like that of an additional inertia. If its own frequency is higher, $k>\lambda\mu$, then $x\,y=(1-\lambda\mu/k)\,y^2\geq0$, and the proof holds unchanged. $\square$
+
+\textbf{Why this is so.} If one holds the radius fixed, the wave vibrates with $\lambda=4$. If one lets it move along freely, the value drops to $\lambda=2$. If one gives the radius an inertia, this vibration moves further down, and a second one comes down from far above, but never below $\lambda=4$. No path leads into the range between them.
+
+\textbf{What does lead into it.} A circuit that lies lower than the vibration sought acts the other way round. It vibrates in opposition and can push a vibration into the gap. A circuit attached to the amplitudes, or a loss (Section~\ref{sec:435hoecker}), can do so too. In $20000$ randomly chosen cases there were $7558$ vibrations in the gap, and every time the attached circuit lay lower \KM.
+
+\begin{center}
+\begin{tikzpicture}[x=22cm,y=1cm,font=\small]
+\fill[gray!25] (0.35355,0) rectangle (0.5,2.75);
+\node[align=center] at (0.427,2.45) {Gap, Theorem~4};
+\draw[->] (0.1,0) -- (0.62,0) node[right] {$\hbar\omega/E_0$};
+\foreach \x in {0.1,0.2,0.3,0.4,0.5,0.6} \draw (\x,0.07)--(\x,-0.07) node[below] {$\x$};
+\draw[very thick,blue!70!black] (0.35355,0) -- (0.35355,1.2);
+\node[left,blue!70!black] at (0.35,1.0) {Breathing, $1270\,$MeV};
+\draw[very thick,densely dashed] (0.1439,0) -- (0.1439,1.2) node[above] {$p+\pi$ from $1073\,$MeV};
+\draw[line width=4pt,red!70!black] (0.2885,0.45) -- (0.2907,0.45);
+\node[left,red!70!black] at (0.286,0.45) {$\Delta(1232)$};
+\draw[line width=4pt,red!70!black] (0.4495,0.55) -- (0.4708,0.55);
+\node[above,red!70!black] at (0.45,0.62) {$N(1440)$, pole};
+\draw[line width=4pt,orange!80!black] (0.5028,1.35) -- (0.5667,1.35);
+\node[above,orange!80!black] at (0.553,1.42) {$N(1440)$, Breit--Wigner};
+\end{tikzpicture}
+
+\small Energy above the proton, divided by the proton mass. Blue: the calculation without a free number. Red and orange: measured \cite{PDG}.
+\end{center}
+
+\section{Comparison with the measured relatives}\label{sec:435mess}
+
+Only now do measured values come in. The position of the pole is given, because it depends less on the method of analysis than the mass in the name of the particle \EM.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+State & Spin, parity & Pole in MeV \QM & above the proton, divided by $M_p$ & Width in MeV \QM \\
+\midrule
+Proton & $\frac12^+$ & $938.3$ & $0$ & stable \\
+$\Delta(1232)$ & $\frac32^+$ & $1209$ to $1211$ & $0.289$ to $0.291$ & about $100$ \\
+$N(1440)$ & $\frac12^+$ & $1360$ to $1380$ & $0.449$ to $0.471$ & $180$ to $205$ \\
+$\Delta(1600)$ & $\frac32^+$ & $1470$ to $1590$ & $0.567$ to $0.695$ & $150$ to $320$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The $\Delta^+$ is not a breathing proton} \XM. Breathing changes only the size, and the size has no direction. The total angular momentum therefore stays as it is \BM. The $\Delta^+$ has spin $\frac32$ instead of $\frac12$. The distance of $294\,$MeV between the particle names must come from the spins of the quarks, and the energy~\eqref{eq:435E} knows nothing about them. Doc.~422 already notes this for its mass rule.
+
+\textbf{For the $N(1440)$ spin and parity fit, the position does not.} Breathing alone would lie about $70$ to $130\,$MeV lower. The measured pole lies in the gap of Theorem~4. The Breit--Wigner analysis gives $1410$ to $1470\,$MeV, which is just above it. This does not rule out the $N(1440)$, because the theorem holds without losses, and the width of about $190\,$MeV is larger than the whole gap. But it says something definite: in this ansatz a proton that vibrates without loss and only on its own has no state there. Something has to vibrate along.
+
+\textbf{What can vibrate along is known} \SM. Proton and pion together start at $1073\,$MeV, that is, at $0.144$ and far below the gap. In more than half of the cases the $N(1440)$ decays precisely into a nucleon and a pion \cite{PDG} \QM. A $\Delta$ with a pion starts at $1345\,$MeV if one takes the pole of the $\Delta$, so it also lies just below the pole of the $N(1440)$ \KM. No new particle is needed for this, which fits the balance in Doc.~434. Unlike a single circuit, proton and pion can have any energy from the threshold upwards, so they bring the loss with them at the same time. The mass of the pion is not yet derived in Doc.~422. Whether the strength of this coupling gives the measured position has not been calculated.
+
+\textbf{The $\Delta$ can breathe too} \KM. The next relative of the $\Delta(1232)$ with the same spin is the $\Delta(1600)$. How far above it should lie depends on how the spin enters the energy. Two simple rules:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The spin only adds a fixed amount. Then breathing again costs $332\,$MeV, and the state would lie at $1542\,$MeV.
+\item The spin increases the circulating action from $\hbar$ to $\kappa\hbar$. Then $E_0\propto\kappa^{3/4}$ and $R_0\propto\kappa^{1/4}$. The pole of the $\Delta(1232)$ gives $\kappa=1.40$. Breathing costs $\sqrt2\,\hbar c/R_0=305\,$MeV, and the state would lie at $1515\,$MeV.
+\end{itemize}
+The measured range is $1470$ to $1590\,$MeV. Both values lie within it. The range is wide, and the mass of the $\Delta(1232)$ has been put in, so this does not prove much. What does not fit is then only the $N(1440)$. Its measured distance from the proton is larger than the one between the two $\Delta$, $422$ to $442$ against $259$ to $381\,$MeV. The first rule demands equal steps and fails here \XM. The second makes the step larger for the proton, but only by $27\,$MeV. For the $N(1440)$ something must be added that is weaker for the $\Delta(1600)$.
+
+\section{Counting humps}\label{sec:435hoecker}
+
+With a filter one reads coupling and loss off the curve. With particles one does the same, and there are three traps. All three already appear in the simplest example: a common radius with inertia $m$ and damping $d$, together with the common amplitude. With $z=\omega R_0/c$ the response at the radius and at the amplitude, when one excites at the radius, is
+\begin{equation}
+H_{11}=\frac{4-z^2}{D},\qquad H_{21}=\frac{-\sqrt2}{D},\qquad D=(1-mz^2-i\,d\,z)(4-z^2)-2 .\label{eq:435H}
+\end{equation}
+
+\textbf{First trap: there are more vibrations than humps} \KM. With $m=1$ and growing loss it looks like this:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$d$ & Vibrations & Humps in $|H_{21}|$ at $z$ \\
+\midrule
+$0.1$ & two & $0.660$ and $2.135$ \\
+$1.2$ & two & $2.095$ \\
+$2.0$ & one & $2.060$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the middle row two are vibrating, and only one hump can be seen. With even more loss one of the two only dies away without vibrating.
+
+\textbf{Second trap: it matters where one measures.}
+
+\textbf{Theorem 5} \BM\,\LM. At $z=2$ the response at the radius is zero and the one at the amplitude is $\frac1{\sqrt2}$, for every inertia $m$ and every damping $d$.
+
+\textit{Proof.} For $z^2=4$ the product in $D$ vanishes, and $D=-2$. $\square$
+
+At one point nothing can be seen, at the other there is a signal. For particles this corresponds to two different decay channels, and in one of them a resonance can appear as a dip \EM.
+
+\textbf{Third trap: a hit proves nothing.} If one chooses $m=0.061$ and $d=0.623$, one vibration lies exactly where the pole of the $N(1440)$ is measured, with the right width \KM. These are two free numbers for two measured values. It is not a prediction.
+
+\section{A cross-check with a different inertia}\label{sec:435gegen}
+
+One can also assume that each strand moves outwards and inwards like a massless particle with a momentum of its own \SetzM:
+\begin{equation}
+H=\sum_{i=1}^3\sqrt{p_i^2+\frac1{r_i^2}}+r_1r_2r_3\qquad(\hbar=c=1,\ b=1).
+\end{equation}
+Calculated on two grids of different fineness, the first excitations lie at $1.121$ times the ground energy, twice, and at $1.194$ times \KM. The first two are counter-motions and invisible under uniform excitation. None lies at the $N(1440)$.
+
+The size no longer fits either. Doc.~422 has $E_0R_0/(\hbar c)=4$, and the four fits the measured charge radius. Here it is $7.56$ \KM, and the value cannot lie below $2\sqrt5=4.47$ \BM. The reason is that $-\partial_r^2\geq\frac1{4r^2}$, hence $\sqrt{p^2+1/r^2}\geq\frac{\sqrt5}{2r}$ \EM. The motion carries three quarters of the energy, and the mean of $1/r$ is at least the reciprocal of the mean of $r$. Together, $E_0\geq\frac43\cdot3\cdot\frac{\sqrt5}2/\langle r\rangle$. As a picture of the proton this ansatz is excluded if the mean radius is the charge radius \XM.
+
+\section{Unit check}\label{sec:435einheit}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Formula & with $\hbar=c=1$ & SI \\
+\midrule
+$E=3\hbar c/R+bR^3$ & $E$; $[b]=E^4$ & $\mathrm{J\,m/m}=\mathrm{J}$; $[b]=\mathrm{J/m^3}$ \\
+$bR_0^4=\hbar c$ & $1$ & $\mathrm{J\,m}$ \\
+$E''=12\hbar c/R_0^3$ & $E^3$ & $\mathrm{J/m^2}=\mathrm{N/m}$, a spring constant \\
+$R_0^2E''/E_0=3$ & $1$ & $1$ \\
+$VA^2/R^2$, $1/(VA^2)$ in~\eqref{eq:435U}, $[A]=E$ & $E$ & with $\hbar c$ or $c$: $\mathrm J$ \\
+$\omega=\sqrt2/(R_0\sqrt{\varepsilon_0\mu_0})$ & $E$ & $\mathrm{(m/s)/m=s^{-1}}$ \\
+$\lambda=(\omega R_0/c)^2$, $z$, $m$, $d$ & $1$ & $1$ \\
+$\hbar\omega=332\,$MeV & $E$ & $5.31\cdot10^{-11}\,\mathrm J$; $f=8.0\cdot10^{22}\,\mathrm{Hz}$ with $h f$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows work out. Divided by $\frac{4\pi}3$, the value $b=0.394\,\mathrm{GeV/fm^3}$ is the energy density $0.094\,\mathrm{GeV/fm^3}$ of Doc.~421.
+
+\section{Result}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item The restoring force against common widening follows from the energy in Doc.~422 without a free number (Theorem~1) \BM. About counter-motions of the strands this energy says nothing (Theorem~2) \BM.
+\item With three circulating waves \SetzM\ breathing costs $\frac{\sqrt2}4$ of the rest energy, and the state would lie at $1270\,$MeV \BM, \KM.
+\item Between $1270$ and $1407\,$MeV a proton that vibrates without loss and only on its own has no state in this ansatz \SetzM\ (Theorem~4) \BM.
+\item The $\Delta^+$ is not such a vibration \XM. The $N(1440)$ can be one if the pion vibrates along \SM. Its position is not derived. For the $\Delta(1600)$ breathing lies in the measured range if one puts in the mass of the $\Delta(1232)$ \KM.
+\item The number of humps is not the number of vibrations, and a single measured resonance does not fix the inner structure (Section~\ref{sec:435hoecker}) \BM, \KM.
+\end{enumerate}
+
+\section{What remains open}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Whether the three strands run on three different circles or on the same one. Breathing does not depend on this, the counter-motions do \SetzM.
+\item How strongly breathing couples to proton and pion. From this one quantity the position and the width of the $N(1440)$ would have to follow together. That would be the test, because then one number would stand against two measured values.
+\item Where the distance between proton and $\Delta$ comes from. For this the spin of the quarks must enter the energy \SM.
+\item Whether the energy density $b$ follows from $\xi$. Until then the proton mass is a yardstick here and not a prediction \SM.
+\end{itemize}
+
+\section*{Tools and Method}
+\addcontentsline{toc}{section}{Tools and Method}
+
+Claude (Anthropic) was used as a tool for: calculations, proofs, check script, Lean proofs, separate cross-checking (also with other programs), figure and \LaTeX\ sources. The idea of reading particles as humps of coupled circuits, and of examining critical and overcritical coupling for this purpose, comes from the author.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{PDG} F.~Takahashi et al.\ (Particle Data Group), \textit{Review of Particle Physics}, Int.\ J.\ Mod.\ Phys.\ A \textbf{41} (2026) 2630011, listings of $N(1440)$, $\Delta(1232)$ and $\Delta(1600)$.
+\end{thebibliography}

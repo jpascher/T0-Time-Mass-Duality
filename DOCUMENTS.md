@@ -370,3 +370,4 @@
 | 432 | The Particle Zoo — Which kinds and charges arise from T̃·m = 1 | [PDF](2/pdf/432_Teilchenzoo_En.pdf) |
 | 433 | The Field of the Torus — A common field without a charge of its own as a new choice | [PDF](2/pdf/433_Feld_des_Torus_En.pdf) |
 | 434 | The Empty Places — Which unknown particle would change everything | [PDF](2/pdf/434_Leere_Plaetze_En.pdf) |
+| 435 | The Vibrating Proton — Where its heavier relatives could come from | [PDF](2/pdf/435_Schwingendes_Proton_En.pdf) |

@@ -64,6 +64,20 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The Vibrating Proton (Doc. 435) · 31 December 2026
+
+Coupled resonant circuits show two humps without any component being added. Do the heavier relatives of the proton arise in the same way, as
+vibrations of its three strands? The restoring force is already contained in the energy of Doc. 422 [B]. With three circulating waves as inertia
+[SETZUNG], breathing costs the proton √2/4 of its rest energy without any free number, and the state would lie at 1270 MeV [K].
+
+Above it, up to 1407 MeV, lies a gap in which a proton on its own cannot vibrate [B]. The N(1440) has the right spin, but its pole lies in this gap.
+Without losses that is possible only if something lower vibrates along, and the pion is a candidate for this [S]. The position of the N(1440) is
+not derived by this. The Δ⁺ is not such a vibration, because its spin is different [X].
+
+[English PDF](2/pdf/435_Schwingendes_Proton_En.pdf) ·
+[German PDF](2/pdf/435_Schwingendes_Proton_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/435_Schwingendes_Proton_En.tex) · [Python](2/python/Dok435_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/Dok435Schwingung.lean)
+
 ## The Empty Places (Doc. 434) · 30 December 2026
 
 The particle zoo of Doc. 432 has 36 empty places. Which unknown particle would change the whole situation, and why would it need exactly its
