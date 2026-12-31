@@ -3202,7 +3202,7 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 435: Das schwingende Proton
 
-### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 10/10 Seiten)
+### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 12/12 Seiten)
 
 Entstehen die schwereren Verwandten des Protons als Schwingungen seiner drei Stränge, so wie zwei gekoppelte Schwingkreise zwei Höcker zeigen? Die Rückstellkraft gegen gemeinsames Aufweiten folgt aus der Energie in Dok. 422 ohne freie Zahl, die gegen Gegenbewegungen nicht [B], [L]. Mit drei umlaufenden Wellen als Trägheit [SETZUNG] kostet das Atmen √2/4 der Ruheenergie, der Zustand läge bei 1270 MeV [B], [K]. Zwischen 1270 und 1407 MeV hat ein Proton, das ohne Verlust und nur für sich schwingt, keinen Zustand, gleich welche Trägheit die Halbmesser haben (Satz 4) [B], [L]. Das Δ⁺ ist keine solche Schwingung, weil sich der Spin beim Atmen nicht ändert [X]. Beim N(1440) passen Spin und Parität, sein Pol liegt aber in der Lücke; ohne Verluste geht das nur, wenn etwas tiefer Liegendes mitschwingt, und Proton mit Pion ab 1073 MeV kommt dafür in Frage [S]. Seine Lage ist nicht hergeleitet. Beim Δ(1600) liegt das Atmen mit 1515 bis 1542 MeV im gemessenen Bereich, wenn man die Masse des Δ(1232) einsetzt [K]. Die Zahl der Höcker ist nicht die Zahl der Schwingungen [K]. Eine Gegenprobe mit eigenem Impuls je Strang scheidet an der Größe des Protons aus [X].
 
@@ -3217,5 +3217,23 @@ Register: kein Eintrag.
 Bei einer Kette gleicher Schwingkreise trägt die Kopplung im Gleichtakt nichts bei, die tiefste Frequenz sinkt ohne eigene Rückstellkraft auf null [B], [L]. Beim überall gleichen Gluonfeld in einem Kasten [SETZUNG] holt die Nullpunktsbewegung quer zum Feld jede Komponente mit der festen Kraft g·√(C_A/2) zurück [B], Kern [L]. Die Energien bilden getrennte Stufen und wachsen wie g^(2/3)·ħc/L; beim Licht ist C_A = 0, und die Kraft fehlt. Die tiefste Energie liegt zwischen 10,1 und 13,0 in Einheiten von g^(2/3)·ħc/L [K]. Ein Beweis der Massenlücke ist das nicht, denn die Stufen sinken mit 1/L, solange g gleich bleibt. Für den Kastentest aus Dok. 425 ist notwendig, dass die erste Stufe ΔE·L/(ħc) mindestens 4,45 erreicht [B]. Dok. 435 unterscheidet seine Lücke jetzt ausdrücklich von der Massenlücke.
 
 Prüfskript: `2/python/Dok421_Skripte/pruef_421_rueckstell.py` (16/16). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok421Rueckstell.lean` (4 Sätze).
+
+Register: kein Eintrag.
+
+### Dok. 428 — Satz 3 reicht jetzt bis 6/g² = 1,50 (De/En)
+
+Bei starker Kraft ist die Bedingung für die Lücke bis 6/g² = 1,50 bewiesen, vorher bis 1,48; x(2) ≤ 0,0184 [B] (Rechenbeweis). Neu ist Schritt 13 in Anhang C: Der Faktor je Kante ist 1 + 8F statt 1 + 9F, der Rand einer Fläche zählt höchstens 1,29-fach, und die Dreiheit trennt die Linien, die um den ganzen Raum laufen. Viel weiter trägt der Weg nicht: Bei 1,54 ist die Summe über verzweigte Bilder neunzigmal so groß wie bei 1,48 [K]. Das Ziel an der kleinsten Länge ist 50. Dok. 421 und 425 nennen die neue Grenze.
+
+Prüfskript: `2/python/Dok428_Skripte/beweis_b150.py`.
+
+### Dok. 435 — Was das Pion dazu tut (De/En)
+
+Neuer Abschnitt 5. Eine einzelne Kopplungszahl legt Lage und Breite einer Resonanz nicht zugleich fest [B]. Atmet nur die Größe der Quelle, so ist die Kopplung höchstens 0,20 g_A und die Breite für Nukleon und Pion höchstens 36 MeV statt rund 124 MeV [X]. Eine Quelle proportional zur Amplitude der Wellen gibt 98 MeV, ohne Anpassung, aber aus vier Versuchen ausgewählt [K]. Bei schwacher Kopplung ist die Verschiebung in allen 16 gerechneten Fällen negativ, gebraucht würde eine nach oben [K]. Mit voller Rückwirkung trifft ein Modell aus nur zwei Zuständen die Lage (1374 MeV), aber nicht die Breite (2,5 MeV), und mit weiteren Stufen hält beides nicht [X]. Ein festes Ergebnis gibt es nur für die Quellen VA² und 1/A: 1200 bis 1270 MeV, zu tief und zu schmal, auch mit Δ und Pion als zweitem Kanal [K]. Ein Pionenpaar, an die Rückstellkraft gekoppelt [SETZUNG], gibt genug Breite, hebt den Zustand mit drei bis fünf Stufen aber bei keiner gerechneten Stärke über 1330 MeV [K]. Hängen die Abgabeorte der beiden Pionen zusammen, bleibt es unter 1350 MeV; aus genau demselben Punkt abgegeben, gibt die Rechnung ohne weitere Annahme kein Ergebnis [K]. Zwei Zustände an einem einzigen Zerfallskanal haben immer eine Überlagerung ohne Verlust [B]. Mit dem Pion allein ist das N(1440) damit nicht als atmendes Proton erklärt. Die Vermutung vom Morgen, das Pion könne die Lage erklären, ist zurückgenommen.
+
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_pion.py` (17/17), `2/python/Dok435_Skripte/pruef_435_pol.py` (15/15), `2/python/Dok435_Skripte/pruef_435_zweipion.py` (11/11), `2/python/Dok435_Skripte/pruef_435_orte.py` (8/8).
+
+### Dok. 421 — Satz D genauer gefasst (De/En)
+
+g·√(C_A/2) ist die Kraft im Vergleichsfeld, das die Energie nach unten abschätzt, nicht die wahre Kraft an jeder Stelle. Der Wert bei 0,93 fm ist 0,944 GeV.
 
 Register: kein Eintrag.

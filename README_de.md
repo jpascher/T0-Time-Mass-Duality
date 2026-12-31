@@ -73,8 +73,8 @@ Schwingungen seiner drei Stränge? Die Rückstellkraft steckt schon in der Energ
 [SETZUNG] kostet das Atmen des Protons ohne freie Zahl √2/4 seiner Ruheenergie, der Zustand läge bei 1270 MeV [K].
 
 Darüber liegt bis 1407 MeV eine Lücke, in der ein Proton für sich allein nicht schwingen kann [B]. Das N(1440) hat den richtigen Spin, sein Pol liegt
-aber in dieser Lücke. Ohne Verluste geht das nur, wenn etwas tiefer Liegendes mitschwingt, und dafür kommt das Pion in Frage [S]. Die Lage des N(1440)
-ist damit nicht hergeleitet. Das Δ⁺ ist keine solche Schwingung, weil sein Spin ein anderer ist [X].
+aber in dieser Lücke. Rechnet man das Pion mit, so liegt der Zustand dort, wo die Rechnung ein festes Ergebnis hat, zu tief und ist zu schmal [K]. Das N(1440)
+ist damit nicht erklärt. Das Δ⁺ ist keine solche Schwingung, weil sein Spin ein anderer ist [X].
 
 [PDF auf Deutsch](2/pdf/435_Schwingendes_Proton_De.pdf) ·
 [PDF auf Englisch](2/pdf/435_Schwingendes_Proton_En.pdf) ·

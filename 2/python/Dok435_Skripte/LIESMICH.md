@@ -2,4 +2,12 @@
 
 `pruef_435_schwingung.py` (37/37, braucht numpy, scipy und sympy, wenige Sekunden).
 
+`pruef_435_pion.py` (17/17, numpy und scipy, wenige Sekunden): Breite und Verschiebung des N(1440) durch die Kopplung an Proton und Pion, für vier Quellen; g_A, F_π und die Massen sind eingesetzt.
+
+`pruef_435_pol.py` (15/15, numpy und scipy, wenige Sekunden): Lage des Pols mit voller Rückwirkung und einer wachsenden Zahl von Atemstufen.
+
+`pruef_435_zweipion.py` (11/11, numpy, scipy und sympy, rund eine Minute): unmittelbarer Zerfall in zwei Pionen mit wachsender Stärke.
+
+`pruef_435_orte.py` (8/8, rund drei Minuten): Einfluss des Abstands der beiden Abgabeorte.
+
 Teil 1 bis 5 rechnen ohne Messwerte: Rückstellkraft aus der Energie von Dok. 422, Trägheit dreier umlaufender Wellen, die Lücke 2 < λ < 4 mit zufälligen Trägheiten und angehängten Kreisen, Dämpfung und Zahl der Höcker, Gegenprobe mit eigenem Impuls je Strang. Teil 6 vergleicht mit den Werten der Particle Data Group (2026).

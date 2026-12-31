@@ -12,7 +12,7 @@
 
 ## Der Rechenbeweis zu Satz 3
 
-Satz 3: Für reines Gluonfeld auf dem gewöhnlichen Gitter mit dem üblichen Gewicht ist x(2) < 0,0231 für alle 0 ≤ 6/g² ≤ 1,48. Der Beweis steht in Dok. 428, Anhang C. Vier seiner Schritte sind gerechnet. Benötigt werden Python mit numpy, ein C-Übersetzer und für die Zählung rund 700 MB Speicher. Alle Befehle in diesem Ordner ausführen.
+Satz 3: Für reines Gluonfeld auf dem gewöhnlichen Gitter mit dem üblichen Gewicht ist x(2) < 0,0231 für alle 0 ≤ 6/g² ≤ 1,50. Der Beweis steht in Dok. 428, Anhang C. Vier seiner Schritte sind gerechnet. Benötigt werden Python mit numpy, ein C-Übersetzer und für die Zählung rund 700 MB Speicher. Alle Befehle in diesem Ordner ausführen.
 
 1. **Schritt 4, die Zahlen F und V** (rund 10 Sekunden):
    ```
@@ -32,5 +32,10 @@ Satz 3: Für reines Gluonfeld auf dem gewöhnlichen Gitter mit dem üblichen Gew
    Das Ergebnis liegt in `beweis_b148.json`. Wer neu rechnet, gibt eine andere Zieldatei an und vergleicht.
 5. **Schritt 10 bis 12, der Schluss** (5 Sekunden): `python3 beweis_schluss.py`
    Erwartet: `Spur A <= 0.10270 (erlaubt 0.10784), x(2) <= 0.02098` und `BEWIESEN`.
+
+6. **Schritt 13, von 1,48 bis 1,50** (30 Sekunden): `python3 beweis_b150.py`
+   Erwartet: `BEWIESEN: x(2) < 0,0184 < 0,0231 fuer 0 <= 6/g^2 <= 1,50`. Benutzt die gespeicherte Zählung bei 1,48.
+
+Gegenprobe zur Reichweite: `python3 beweis_lauf.py b154.json 0.0961924 0.0961923 0.05 2.7983 14.868 68.27 456.2 alle_auf` gibt bei 1,54 den Wert 1,6796, also eine Summe über verzweigte Bilder von 0,66 statt 0,0073.
 
 `beweis_grund.py` enthält die gemeinsamen Grundlagen (Farbzahlen, Durchlässe, Zerlegung von Produkten). Zwei Gegenproben gehören dazu: `beweis_klein.c` zählt alle Kantenmengen mit wenigen Kanten einzeln auf (`./beweis_klein 11`), und `beweis_probe.py` rechnet die ganze Schlusskette an der kleinsten nichtabelschen Gruppe genau nach.
