@@ -189,4 +189,14 @@ end Ordnung
 theorem Satz4_rand : (4 * 1 + 2 * 1 + 2 * 1 + (2 * (-2) + 2 * (-2)) = (2 * 0 : Int)) ∧
     (2 * 1 + 2 * 1 + 4 * (-2) = (2 * (-2) : Int)) := by decide
 
+/-- Satz 8: Auf dem Kreis hat eine Welle mit k Wirkungseinheiten im Spiegel das Vorzeichen (-1)^k. Hier steht statt
+    des Vorzeichens die Zahl modulo 2; das Antiquark zählt eins mehr. Tragen fünf Stränge je mindestens eine Einheit
+    und hat das Ganze die Parität des Protons (drei Quarks mit je einer Einheit), so sind es mindestens sechs. -/
+theorem Satz8_mindestens_sechs (a b c d e : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c) (hd : 1 ≤ d) (he : 1 ≤ e)
+    (h : (a + b + c + d + (e + 1)) % 2 = (1 + 1 + 1) % 2) : 6 ≤ a + b + c + d + e := by omega
+
+/-- Sechs werden erreicht, und fünf Grundwellen haben die umgekehrte Parität. -/
+theorem Satz8_scharf : (2 + 1 + 1 + 1 + (1 + 1)) % 2 = (1 + 1 + 1) % 2 ∧
+    (1 + 1 + 1 + 1 + (1 + 1)) % 2 ≠ (1 + 1 + 1) % 2 := by decide
+
 end FfgftPilot.Dok435Schwingung

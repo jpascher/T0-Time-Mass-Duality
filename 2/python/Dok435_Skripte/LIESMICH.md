@@ -10,6 +10,10 @@
 
 `pruef_435_orte.py` (8/8, rund drei Minuten): Einfluss des Abstands der beiden Abgabeorte.
 
-`pruef_435_phasen.py` (16/16, numpy, scipy und sympy, Sekunden): Phasen der Stränge, ihre Ladungen und Ströme, mehr als drei Stränge.
+`pruef_435_phasen.py` (20/20, numpy, scipy und sympy, Sekunden): Phasen der Stränge, ihre Ladungen und Ströme, mehr als drei Stränge.
+
+`pruef_435_gruppen.py` (14/14, numpy und scipy, rund eine Minute): Volumen bei ungleichen Halbmessern, Zusammenlegen zweier Gruppen, Spinkraft für zwei bis sechs Stränge, Nukleon und Pion in einer Mulde.
+
+`pruef_435_pionmasse.py` (14/14, numpy, scipy und sympy, Sekunden): Partner umgekehrter Parität, Kaon aus dem Pion, Abzug der Eigenbewegung.
 
 Teil 1 bis 5 von `pruef_435_schwingung.py` rechnen ohne Messwerte: Rückstellkraft aus der Energie von Dok. 422, Trägheit dreier umlaufender Wellen, die Lücke 2 < λ < 4 mit zufälligen Trägheiten und angehängten Kreisen, Dämpfung und Zahl der Höcker, Gegenprobe mit eigenem Impuls je Strang. Teil 6 vergleicht mit den Werten der Particle Data Group (2026).

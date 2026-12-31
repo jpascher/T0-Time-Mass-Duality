@@ -35,6 +35,14 @@ check("fuenf Straenge mit einer Einheit Drehimpuls: 1578 (Kreis), 1492 und 1551 
 dreh=lambda z,anteil=1.:g(z)*(1+1/(anteil*(4*z/3)**2))      # hbar^2 L(L+1)/(2I), L=1, I = anteil*E R^2/c^2, E R/(hbar c) = 4z/3
 check("Drehung im Ganzen: mindestens 31 MeV, also 1407 MeV; drei gegen zwei im Abstand R: 1505 MeV",abs(dreh(5)-1407.3)<.5 and abs(dreh(5,.24)-1505)<1,(dreh(5),dreh(5,.24)))
 check("Gegenprobe drei Straenge: 1164, 1069, 1135 und 997 MeV; gemessen 1500 bis 1520",np.allclose((g(4),g(2+a1/a0),g(2+a2/a0),dreh(3)),(1164,1069,1135,997),atol=1),(g(4),g(2+a1/a0),g(2+a2/a0),dreh(3)))
+from itertools import product
+check("Satz 8: fuenf Straenge mit der Paritaet des Protons tragen mindestens 6 Einheiten",min(sum(k) for k in product(range(1,5),repeat=5) if (-1)**(sum(k)+1)==(-1)**3)==6)
+ph,th=s.symbols("phi theta",real=True); inv=lambda w:w.subs({ph:ph+s.pi,th:-th},simultaneous=True); lap=lambda w:-s.diff(w,ph,2)-s.diff(w,th,2)
+wl=[s.cos(ph),s.sin(ph),s.cos(th),s.sin(th)]
+check("Torus: vier Wellen gleicher Energie, im Raum gespiegelt nur cos(theta) gerade",all(s.simplify(lap(w)-w)==0 for w in wl) and [int(s.simplify(inv(w)/w)) for w in wl]==[-1,-1,1,-1])
+check("Aufschlag 0 oder sqrt2-1: fuenf Straenge 1376 und 1461 MeV, Proton umgekehrter Paritaet 938 und 1034 MeV",np.allclose((g(5),g(4+2**.5),g(3),g(2+2**.5)),(1376,1461,938,1034),atol=1),(g(5),g(4+2**.5),g(3),g(2+2**.5)))
+auf=[3*(m/g(3))**(4/3)-3 for m in (1500,1520)]
+check("Gemessener Aufschlag beim Proton 2,61 bis 2,71 Einheiten; damit fuenf Straenge bei 1890 bis 1904 MeV",np.allclose(auf,(2.606,2.706),atol=.005) and np.allclose([g(5+a) for a in auf],(1886,1904),atol=6),(auf,[g(5+a) for a in auf]))
 t=[s.Matrix(k)/2 for k in ([[0,1],[1,0]],[[0,-s.I],[s.I,0]],[[1,0],[0,-1]])]; Z=s.zeros(2); Vv=[s.diag(k,k) for k in t]; Aa=[s.diag(k,-k) for k in t]; K=lambda a,b:a*b-b*a; Sp=s.Matrix([[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]])
 check("links und rechts: [V,V]=iV, [V,A]=iA, [A,A]=iV; im Spiegel V gerade, A ungerade",K(Vv[0],Vv[1])==s.I*Vv[2] and K(Vv[0],Aa[1])==s.I*Aa[2] and K(Aa[0],Aa[1])==s.I*Vv[2] and all(Sp*k*Sp==k for k in Vv) and all(Sp*k*Sp==-k for k in Aa))
 print(f"\n{sum(ok)}/{len(ok)}")
