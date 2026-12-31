@@ -3399,3 +3399,11 @@ Prüfskript: `2/python/Dok421_Skripte/pruef_421_wellen.py` (10/10).
 Ergebnistabelle und offene Punkte enthalten jetzt den Vergleich von Baryonen und Mesonen je Quark und den Satz, dass das Proton keine Gluonmasse braucht.
 
 Register: kein Eintrag.
+
+## 31. Dezember 2026 — Bücher, Teil 9 mit dem Abendstand
+
+### Teil 9 der Gesamtserie (De und En)
+
+Neu gebaut in allen drei Formaten mit den Ergänzungen in Dok. 421 und 422, dazu die vier Druckumschläge. Seiten De/En: eBook 529/518, Paperback 536/525, Hardcover 549/530. Das deutsche Hardcover ist damit voll.
+
+Register: kein Eintrag.

@@ -103,9 +103,9 @@ Quantenrechner“ folgen, sobald ihre neuen Dateien im Repo stehen.
 **31. Dezember 2026:** Teil 1, 3, 5, 7, 8 und 9 neu gebaut (nur dort hat sich seit dem 30. Dezember ein Kapitel geändert),
 Ränder geprüft. Teil 9 enthält jetzt auch Dok. 433–435; Einleitung und Rückseitentext nennen Dok. 396–435, und die
 Beschreibung auf KDP ist beim nächsten Upload darauf anzupassen. Seiten De/En, in der Reihenfolge 1, 3, 5, 7, 8, 9:
-eBook 506/493, 459/446, 458/439, 382/369, 455/437, 523/511;
-Paperback 506/493, 459/446, 473/453, 386/373, 460/443, 530/518;
-Hardcover 514/499, 464/455, 479/461, 393/384, 476/454, 543/524.
-Die Druckumschläge dieser sechs Teile passen dazu. Teil 9 Hardcover De liegt mit 543 Seiten dicht an der Grenze von 550;
-weitere Dokumente gehören in einen Teil 10. Die KPF-Dateien der zwölf eBooks sind in Kindle Create neu zu erzeugen,
+eBook 506/493, 459/446, 458/439, 382/369, 455/437, 529/518;
+Paperback 506/493, 459/446, 473/453, 386/373, 460/443, 536/525;
+Hardcover 514/499, 464/455, 479/461, 393/384, 476/454, 549/530.
+Die Druckumschläge dieser sechs Teile passen dazu. Teil 9 Hardcover De liegt mit 549 Seiten an der Grenze von 550;
+weitere Dokumente gehören in einen Teil 10, und Dok. 396–435 dürfen vorher nicht mehr wachsen. Die KPF-Dateien der zwölf eBooks sind in Kindle Create neu zu erzeugen,
 der Upload auf KDP steht aus.
