@@ -16,4 +16,6 @@
 
 `pruef_435_pionmasse.py` (19/19, numpy, scipy und sympy, Sekunden): Partner umgekehrter Parität, Kaon aus dem Pion, Abzug der Eigenbewegung, Paarbildung und Pion bei starker Kopplung.
 
+`pruef_435_paare.py` (5/5, numpy, scipy und gcc, rund eine Minute; mit `lang` rund 20 Minuten) und `wurm_435.c`: Paarbildung, Pion, ρ und F_π bei unendlich starker Kopplung ohne Näherung.
+
 Teil 1 bis 5 von `pruef_435_schwingung.py` rechnen ohne Messwerte: Rückstellkraft aus der Energie von Dok. 422, Trägheit dreier umlaufender Wellen, die Lücke 2 < λ < 4 mit zufälligen Trägheiten und angehängten Kreisen, Dämpfung und Zahl der Höcker, Gegenprobe mit eigenem Impuls je Strang. Teil 6 vergleicht mit den Werten der Particle Data Group (2026).
