@@ -14,6 +14,6 @@
 
 `pruef_435_gruppen.py` (14/14, numpy und scipy, rund eine Minute): Volumen bei ungleichen Halbmessern, Zusammenlegen zweier Gruppen, Spinkraft für zwei bis sechs Stränge, Nukleon und Pion in einer Mulde.
 
-`pruef_435_pionmasse.py` (14/14, numpy, scipy und sympy, Sekunden): Partner umgekehrter Parität, Kaon aus dem Pion, Abzug der Eigenbewegung.
+`pruef_435_pionmasse.py` (19/19, numpy, scipy und sympy, Sekunden): Partner umgekehrter Parität, Kaon aus dem Pion, Abzug der Eigenbewegung, Paarbildung und Pion bei starker Kopplung.
 
 Teil 1 bis 5 von `pruef_435_schwingung.py` rechnen ohne Messwerte: Rückstellkraft aus der Energie von Dok. 422, Trägheit dreier umlaufender Wellen, die Lücke 2 < λ < 4 mit zufälligen Trägheiten und angehängten Kreisen, Dämpfung und Zahl der Höcker, Gegenprobe mit eigenem Impuls je Strang. Teil 6 vergleicht mit den Werten der Particle Data Group (2026).

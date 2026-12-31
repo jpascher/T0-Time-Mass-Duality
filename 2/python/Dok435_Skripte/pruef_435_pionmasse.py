@@ -31,4 +31,20 @@ a,b_,h,x=sy.symbols("a b h x",positive=True); p1,p2,p3=sy.symbols("p1:4",real=Tr
 for name,W in(("s^4-s^2",lambda s:b_*s**4-a*s**2),("s^2 ln s",lambda s:b_*s**2*sy.log(s)-a*s)):
     st=sy.diff(W(r),p1,2).subs({p1:0,p2:0,p3:0}); check(f"Satz 12, W={name}: Steifigkeit quer = W'(x)/x, im Minimum h/x",sy.simplify(st-sy.diff(W(x),x)/x)==0)
 m=139.57; k=3*(m/941.55)**(4/3); check("Pion mit einer Kopplung: K=0,2354 (88,23 % weniger), kappa=0,9596",abs(k-.23535)<1e-4 and abs(1-k/2-.8823)<1e-4 and abs(1-(m/694.66)**2-.9596)<1e-4)
+# starke Kopplung, niedrigste Ordnung: Punktintegral (m + 2u)^3 mit u = <M>/3, Nachbarkern (1/2N) sum cos q
+def lam(m):   # Selbstkonsistenz durch Iterieren: Zahl der Paare je Farbe u = 1/lambda, 8 Nachbarn, Kern 1/(4N)
+    u=1.
+    for _ in range(4000): u=.5*(u+1/(m+8/4*u))
+    return m+2*u
+check("Paare auch ohne Quarkmasse: lambda = Wurzel 2",abs(lam(0)-2**.5)<1e-12)
+def pol(m,vz):  # 1 = -(1/(2 lambda^2)) * Summe cos q; Zeitrichtung cos(pi + i E a) = -cosh, Raum vz = +-1
+    L=lam(m); return brentq(lambda E:1+(-np.cosh(E)+sum(vz))/(2*L*L),0,6)
+def mes(m): return pol(m,(-1,-1,-1)),pol(m,(1,-1,-1))
+m0=1e-3; check("cosh(m_pi a)=1+2ma lambda, cosh(m_rho a)=3+2ma lambda",all(abs(np.cosh(x)-c-2*m0*lam(m0))<1e-10 for x,c in zip(mes(m0),(1,3))))
+mq=(2.272+4.734)/2; inv=brentq(lambda s_:s_*mes(mq/s_)[1]-775,200,900); mp=inv*mes(mq/inv)[0]
+check("Abstand aus dem rho: 438 MeV = 0,45 fm; Pion 93 MeV",abs(inv-438)<1 and abs(mp-93)<1,(inv,hc/inv,mp))
+f=lambda m:(lambda s_:s_*mes(m/s_)[0])(brentq(lambda s_:s_*mes(m/s_)[1]-775,200,900)); mn=brentq(lambda m:f(m)-138.04,1,20)
+check("fuer 138 MeV noetig: m = 7,7 MeV, das 2,2-Fache",abs(mn-7.7)<.1 and abs(mn/mq-2.2)<.05,mn)
+q1,q2=sy.symbols("q1 q2"); HA=sy.hessian(sy.cosh(q1+q2),(q1,q2)).subs({q1:0,q2:0}); HB=sy.hessian(sy.cosh(q1)+sy.cosh(q2),(q1,q2)).subs({q1:0,q2:0})
+check("Dualitaet: beide Energien gerade in q, Steifigkeiten 0;2 und 1;1; Exponent von xi 0,18",sorted(HA.eigenvals())==[0,2] and HB.eigenvals()=={1:2} and abs(np.log(138.04/692)/np.log(4/3e4)-.18)<.002)
 print(f"\n{sum(ok)}/{len(ok)}")

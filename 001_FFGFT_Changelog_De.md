@@ -3202,7 +3202,7 @@ Register: kein Eintrag.
 
 ## 31. Dezember 2026 — Dok. 435: Das schwingende Proton
 
-### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 18/18 Seiten)
+### Dok. 435 — Woher seine schwereren Verwandten kommen könnten (De/En, 19/18 Seiten)
 
 Entstehen die schwereren Verwandten des Protons als Schwingungen seiner drei Stränge, so wie zwei gekoppelte Schwingkreise zwei Höcker zeigen? Die Rückstellkraft gegen gemeinsames Aufweiten folgt aus der Energie in Dok. 422 ohne freie Zahl, die gegen Gegenbewegungen nicht [B], [L]. Mit drei umlaufenden Wellen als Trägheit [SETZUNG] kostet das Atmen √2/4 der Ruheenergie, der Zustand läge bei 1270 MeV [B], [K]. Zwischen 1270 und 1407 MeV hat ein Proton, das ohne Verlust und nur für sich schwingt, keinen Zustand, gleich welche Trägheit die Halbmesser haben (Satz 4) [B], [L]. Das Δ⁺ ist keine solche Schwingung, weil sich der Spin beim Atmen nicht ändert [X]. Beim N(1440) passen Spin und Parität, sein Pol liegt aber in der Lücke; ohne Verluste geht das nur, wenn etwas tiefer Liegendes mitschwingt, und Proton mit Pion ab 1073 MeV kommt dafür in Frage [S]. Seine Lage ist nicht hergeleitet. Beim Δ(1600) liegt das Atmen mit 1515 bis 1542 MeV im gemessenen Bereich, wenn man die Masse des Δ(1232) einsetzt [K]. Die Zahl der Höcker ist nicht die Zahl der Schwingungen [K]. Eine Gegenprobe mit eigenem Impuls je Strang scheidet an der Größe des Protons aus [X].
 
@@ -3244,8 +3244,8 @@ Neuer Abschnitt 6. Nimmt man die Phasen der drei Wellen wieder auf [SETZUNG], so
 
 Neuer Abschnitt 7, zwei Gruppen von Strängen. Gleiche Halbmesser sind für jede Zahl von Strängen am günstigsten (Satz 9) [B]. Zusammenlegen senkt die Energie, vor der Berührung wirkt keine Kraft (Satz 10) [B]. Ohne Spin würden zwei Nukleonen mit 299 MeV verschmelzen [X], mit der Spinkraft bleiben 27 oder 5 MeV [K]. Nukleon und Pion ergeben in der Mulde aus der Feldenergie Resonanzen zwischen 1128 und 1415 MeV, aber nicht zugleich mit der gemessenen Breite [K].
 
-Neuer Abschnitt 8, warum das Pion so leicht ist. Sind die sechs Ladungen erhalten und lässt der leere Raum sie gelten, so hätte das Proton einen gleich schweren Partner umgekehrter Parität (Satz 11) [B]; den gibt es nicht, also müssen die Pionen fast masselos sein [E]. Mit den Quarkmassen aus Dok. 006 folgt aus dem Pion ein Kaon von 517 MeV, gemessen 496 [K]. Bilden sich im leeren Raum Paare aus linken und rechten Quarks, so ist das Pion ohne Quarkmassen genau masselos (Satz 12) [B]. Für starke Kopplung auf dem Gitter ist die Paarbildung bei U(2) bis U(4) bewiesen (Salmhofer und Seiler 1991) [Q]; für SU(3) und kleine Längen ist sie offen.
+Neuer Abschnitt 8, warum das Pion so leicht ist. Sind die sechs Ladungen erhalten und lässt der leere Raum sie gelten, so hätte das Proton einen gleich schweren Partner umgekehrter Parität (Satz 11) [B]; den gibt es nicht, also müssen die Pionen fast masselos sein [E]. Mit den Quarkmassen aus Dok. 006 folgt aus dem Pion ein Kaon von 517 MeV, gemessen 496 [K]. Bilden sich im leeren Raum Paare aus linken und rechten Quarks, so ist das Pion ohne Quarkmassen genau masselos (Satz 12) [B]. Für starke Kopplung auf dem Gitter ist die Paarbildung bei U(2) bis U(4) bewiesen (Salmhofer und Seiler 1991) [Q]; für SU(3) und kleine Längen ist sie offen. In der niedrigsten Ordnung bei starker Kopplung bilden sich die Paare auch mit drei Farben; mit den Quarkmassen aus Dok. 006 und dem ρ als Maßstab wiegt das Pion dort 93 MeV, gemessen 138 [K]. Die Zeit-Masse-Dualität allein erzwingt kein masseloses Pion [B].
 
-Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (20/20), `2/python/Dok435_Skripte/pruef_435_gruppen.py` (14/14), `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (14/14).
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (20/20), `2/python/Dok435_Skripte/pruef_435_gruppen.py` (14/14), `2/python/Dok435_Skripte/pruef_435_pionmasse.py` (19/19).
 
 Register: kein Eintrag.
