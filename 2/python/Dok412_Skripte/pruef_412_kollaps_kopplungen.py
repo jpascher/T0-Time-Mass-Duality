@@ -263,4 +263,26 @@ la=lambda r: float(sum(x*float(q[0]) for x,q in zip(r,q5))); mix=[r for r in W_ 
 offen=any(any(np.array_equal(a+b,r) for r in W_) and abs(abs(la(a+b))-4/3)<1e-9 for a in rest for b in rest)
 check("von den 24 gemischten haben 6 die Ladung 4/3; ohne sie schliesst sich der Rest nicht", len(mix)==24 and sum(abs(abs(la(r))-4/3)<1e-9 for r in mix)==6 and offen)
 lp=(ia[2]-.6*ia[1]-.4*ia[0])/((4.1+.6*19/6+.4*7)/p2); check("vierte Farbe mit links und rechts: 5e13 GeV, 1/alpha 38,6 und 43,2", abs(mz_*np.exp(lp)/5.1e13-1)<.03 and abs(ia[0]+7/p2*lp-38.6)<.1 and abs(ia[1]+19/6/p2*lp-43.2)<.1, f"{mz_*np.exp(lp):.2e}")
+from scipy.integrate import quad
+E4=np.zeros((4,4)); E4=sum((lambda a,b:a@b-b@a)(np.outer(np.eye(4)[i],np.eye(4)[3]),np.outer(np.eye(4)[3],np.eye(4)[i])) for i in range(3)); check("Summe der Kommutatoren von S und Gegenstueck = diag(1,1,1,-3)", np.allclose(E4,np.diag([1,1,1,-3])))
+def fq(t,b=0): s_=SM.sol(t); return (-8*s_[2]**2+10/3*s_[0]**2-1.5*b*s_[3]**2)/(16*pi**2)     # Lauf von m_q/m_l, eine Schleife; b: Top-Beitrag
+R_=np.array([3.6,.34,1.])*np.exp([quad(fq,log(1e6),log(5e13),args=(b,))[0] for b in (0,0,1)]); check("5e13 GeV: Quark/Lepton 2,6/0,24/0,67, b/a = +0,18/-0,44/-0,11", np.allclose(R_,(2.55,.241,.674),atol=.02) and np.allclose((R_-1)/(3*R_+1),(.18,-.44,-.11),atol=.01), str(R_.round(3)))
+mu5,ta5=102.5,1743.; ms5,mb5=mu5*R_[1],ta5*R_[2]; wn=sorted(abs(mu5+v*ms5)/(3*mb5-ta5) for v in (1,-1)); wS=6*.5*(4*pi/38.6)/(16*pi**2)
+check("S-Austausch: noetig 4 bis 7 %, vorhanden rund 0,6 %; Ladung von (15,2,2) bis 5/3", .04<wn[0]<wn[1]<.075 and .005<wS<.007 and Fr(1,2)+Fr(1,2)+Fr(4,3)/2==Fr(5,3), f"{wn[0]:.3f} bis {wn[1]:.3f}; {wS:.4f}")
+ke=(206.77-1)**2/206.77/9; vh=bq(lambda x:(x-1)**2/x-ke,2,100); check("Zusatz nur bei der zweiten Generation: m_s/m_d = 24,7, gemessen 19,8", abs(vh-24.7)<.05 and abs(92.74/4.69-19.8)<.05)
+
+print("--- 7 Satz E: V_ub aus den Massen")
+F3=np.array([[np.exp(2j*pi*r*k/3) for r in (0,1,-1)] for k in range(3)])/3**.5; rg=np.random.default_rng(5); gutE=True
+for _ in range(50):
+    Dr=rg.normal(size=(3,3)); M_=F3.conj().T@(Dr+Dr.T)@F3+np.diag(rg.normal(size=3)); gutE&=abs(abs(M_[0,1])-abs(M_[0,2]))<1e-12 and abs(abs(M_[0,1])-abs(M_[1,2]))>1e-6
+check("Satz E: Welle 0 gleich stark mit +1 und -1 verbunden, +1 mit -1 frei", gutE)
+def ckm(a_,b_,c_,d_):
+    x_,y_,z_=[np.sqrt(1-v*v) for v in (a_,b_,c_)]; e_=np.exp(1j*d_); return np.array([[x_*z_,a_*z_,c_/e_],[-a_*y_-x_*b_*c_*e_,x_*y_-a_*b_*c_*e_,b_*z_],[a_*b_-x_*y_*c_*e_,-x_*b_-a_*y_*c_*e_,y_*z_]])
+dl_=np.angle(rb_+1j*eb_)
+def vub(vz,a_=.22517,b_=.04189,d_=dl_,q_=11.761*4.580,p_=19.774):
+    mm_=np.diag([vz[0]/p_,vz[1],q_]); return bq(lambda x:(lambda M:abs(M[0,1])-abs(M[0,2]))(ckm(a_,b_,x,d_)@mm_@ckm(a_,b_,x,d_).conj().T),.002,.006)
+wa=[vub(v) for v in ((-1,-1),(1,1),(1,-1),(-1,1))]; st=np.std([vub((-1,-1),rg.normal(.22517,.00068),rg.normal(.04189,.00075),rg.normal(dl_,.02),rg.normal(11.761,.029)*rg.normal(4.58,.007),rg.normal(19.77,.3)) for _ in range(400)])
+check("V_ub = 0,00373 +- 0,00002; andere Vorzeichen 0,00401, 0,00414, 0,00443", np.allclose(wa,(.00373,.00401,.00414,.00443),atol=6e-6) and st<2.5e-5, str(np.round(wa,5)))
+ab_=[(x-.003763)/np.hypot(st,.000086) for x in wa]; check("Abstand zur Gesamtauswertung: -0,4, 2,8, 4,2, 7,5 sigma", np.allclose(ab_,(-.4,2.8,4.2,7.5),atol=.25), str(np.round(ab_,1)))
+xz=np.exp(rg.uniform(log(.001),log(.01),200000)); zu=np.mean(np.min([abs(xz/w_-1) for w_ in wa],0)<.024); check("beliebiges V_ub trifft eine der vier Wahlen in rund 8 %", .065<zu<.09, f"{zu:.3f}; V_cb/V_ub = {.04189/.003763:.1f}")
 print(f"\nErgebnis: {n_ok}/{n_all}"); sys.exit(n_ok != n_all)
