@@ -1,7 +1,7 @@
 # T0 Time-Mass Duality · FFGFT
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17390357.svg)](https://doi.org/10.5281/zenodo.17390357)
-**Version: v1.5.5** (28 December 2026) — supersedes v1.5.4 · Release notes: [RELEASE_NOTES_v1_5_5_En.md](RELEASE_NOTES_v1_5_5_En.md)
+**Version: v1.5.6** (31 December 2026) — supersedes v1.5.5 · Release notes: [RELEASE_NOTES_v1_5_6_En.md](RELEASE_NOTES_v1_5_6_En.md)
 
 **FFGFT — Fundamental Fractal-Geometric Field Theory** shows:
 All Standard Model constants follow from a single dimensionless
@@ -743,7 +743,7 @@ T0-Time-Mass-Duality/
 ├── 001_FFGFT_Changelog_De.md  # laufend (ab v1.3.4)
 ├── 000_FFGFT_Changelog_De.md  # Archiv bis v1.3.3 (eingefroren)
 ├── DOCUMENTS.md               # vollständiges Dokumentenverzeichnis
-├── RELEASE_NOTES_v1_5_5_De/En.md  # current release notes (De/En)
+├── RELEASE_NOTES_v1_5_6_De/En.md  # current release notes (De/En)
 ├── release_notes_sicherung/   # earlier release notes
 ├── README.md
 └── README.md
@@ -908,7 +908,7 @@ Physik* (in `2/tex-n/completed/`).
 
 ## Version history
 
-Release notes of the current version: **[RELEASE_NOTES_v1_5_5_En.md](RELEASE_NOTES_v1_5_5_En.md)**.
+Release notes of the current version: **[RELEASE_NOTES_v1_5_6_En.md](RELEASE_NOTES_v1_5_6_En.md)**.
 Earlier release notes are kept in [`release_notes_sicherung/`](release_notes_sicherung/); all versions with their DOIs are on
 [Zenodo](https://doi.org/10.5281/zenodo.17390357) and as [GitHub releases](https://github.com/jpascher/T0-Time-Mass-Duality/releases) · Changelog (German):
 **[001_FFGFT_Changelog_De.md](001_FFGFT_Changelog_De.md)**

@@ -3407,3 +3407,9 @@ Register: kein Eintrag.
 Neu gebaut in allen drei Formaten mit den Ergänzungen in Dok. 421 und 422, dazu die vier Druckumschläge. Seiten De/En: eBook 529/518, Paperback 536/525, Hardcover 549/530. Das deutsche Hardcover ist damit voll.
 
 Register: kein Eintrag.
+
+## 31. Dezember 2026 — v1.5.6 Release
+
+Release Notes: [RELEASE_NOTES_v1_5_6_De.md](RELEASE_NOTES_v1_5_6_De.md). Umfasst Dok. 431 bis 435, die Ergänzungen in Dok. 412, 421, 422, 424 und 427 bis 429, die Lean-Beweise seit dem 28. Dezember und die Gesamtserie bis Dok. 435.
+
+Register: kein Eintrag.
