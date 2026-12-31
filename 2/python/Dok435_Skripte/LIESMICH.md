@@ -10,6 +10,6 @@
 
 `pruef_435_orte.py` (8/8, rund drei Minuten): Einfluss des Abstands der beiden Abgabeorte.
 
-`pruef_435_phasen.py` (11/11, numpy und sympy, Sekunden): Phasen der Stränge, ihre Ladungen und Ströme, mehr als drei Stränge.
+`pruef_435_phasen.py` (16/16, numpy, scipy und sympy, Sekunden): Phasen der Stränge, ihre Ladungen und Ströme, mehr als drei Stränge.
 
 Teil 1 bis 5 von `pruef_435_schwingung.py` rechnen ohne Messwerte: Rückstellkraft aus der Energie von Dok. 422, Trägheit dreier umlaufender Wellen, die Lücke 2 < λ < 4 mit zufälligen Trägheiten und angehängten Kreisen, Dämpfung und Zahl der Höcker, Gegenprobe mit eigenem Impuls je Strang. Teil 6 vergleicht mit den Werten der Particle Data Group (2026).

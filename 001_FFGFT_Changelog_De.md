@@ -3240,8 +3240,8 @@ Register: kein Eintrag.
 
 ### Dok. 435 — Die Phasen der Stränge (De/En)
 
-Neuer Abschnitt 6. Nimmt man die Phasen der drei Wellen wieder auf [SETZUNG], so lassen sie sich bei gleichen Halbmessern beliebig ineinander drehen, aber nur die drei einzelnen Wirkungen bleiben dabei fest (Satz 7) [B]. Aus Wellen gleicher Parität lässt sich kein Strom bilden, an den ein einzelnes Pion koppelt [B]; die Phasen allein geben die Pionenquelle also nicht [X]. Mit z Strängen wächst die Energie wie (z/3)^(3/4) [B]. Fünf Stränge, drei Quarks und ein Paar [SETZUNG], liegen ohne freie Zahl bei 1376 MeV, der gemessene Pol des N(1440) bei 1360 bis 1380 [K]. Dagegen sprechen die Parität und der Vergleich mit dem Δ(1600) und den Mesonen; es ist eine Spur und kein Ergebnis [S].
+Neuer Abschnitt 6. Nimmt man die Phasen der drei Wellen wieder auf [SETZUNG], so lassen sie sich bei gleichen Halbmessern beliebig ineinander drehen, aber nur die drei einzelnen Wirkungen bleiben dabei fest (Satz 7) [B]. Aus Wellen gleicher Parität lässt sich kein Strom bilden, an den ein einzelnes Pion koppelt [B]; die Phasen allein geben die Pionenquelle also nicht [X]. Mit z Strängen wächst die Energie wie (z/3)^(3/4) [B]. Fünf Stränge, drei Quarks und ein Paar [SETZUNG], liegen ohne freie Zahl bei 1376 MeV, der gemessene Pol des N(1440) bei 1360 bis 1380 [K]. Mit dem Drehimpuls, den die Parität verlangt, werden daraus 1407 bis 1578 MeV [K]. Dieselbe Rechnung gibt beim Proton selbst einen Zustand bei 997 bis 1164 MeV, den es nicht gibt; das leichteste gemessene Gegenstück liegt bei 1500 bis 1520 [X]. Die Spur ist damit unwahrscheinlich [S]. Eine Quelle für das Pion verlangt sechs Ladungen, drei für links und drei für rechts; behandelt die starke Kraft up und down und beide Händigkeiten gleich, so sind sie da [B], Voraussetzung [SETZUNG].
 
-Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (11/11).
+Prüfskript: `2/python/Dok435_Skripte/pruef_435_phasen.py` (16/16).
 
 Register: kein Eintrag.

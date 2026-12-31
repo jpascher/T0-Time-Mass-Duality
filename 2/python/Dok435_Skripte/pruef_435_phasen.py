@@ -1,4 +1,4 @@
-"""Dok. 435, Abschnitt "Die Phasen der Straenge": Ladungen, Stroeme und mehr als drei Straenge. Braucht numpy, sympy; Sekunden."""
+"""Dok. 435, Abschnitt "Die Phasen der Straenge": Ladungen, Stroeme und mehr als drei Straenge. Braucht numpy, scipy, sympy; Sekunden."""
 import numpy as np, sympy as s
 ok=[]
 def check(n,x,z=""): ok.append(bool(x)); print("  ["+("OK" if x else "FEHLER")+"]  ",n,z)
@@ -27,4 +27,14 @@ check("fuenf Straenge: 1376 MeV (mit 941,55: 1381), sieben: 1771 MeV",abs(g(5)-1
 check("Gegenprobe Delta: Faktor gibt 1775, gleicher Schritt 1648 MeV; gemessen 1470 bis 1590",abs(1210*(5/3)**.75-1775)<1 and abs(1210+g(5)-mp-1648)<1)
 check("Gegenprobe Mesonen: zwei Straenge 692 MeV; Spinmittel aus Pion und Rho 616 MeV",abs(g(2)-692)<1 and abs((3*775.3+138)/4-616)<1)
 check("Platz im gemeinsamen Halbmesser: R(5)/R(3) = (5/3)^(1/4) = 1,136",abs((5/3)**.25-1.136)<1e-3)
+from scipy.optimize import brentq
+j=lambda n,x:{0:np.sin(x)/x,1:np.sin(x)/x**2-np.cos(x)/x,2:(3/x**3-1/x)*np.sin(x)-3*np.cos(x)/x**2}[n]
+a0,a1,a2=brentq(lambda x:j(0,x)-j(1,x),1.5,2.5),brentq(lambda x:j(1,x)-j(2,x),2.5,3.6),brentq(lambda x:j(0,x)+j(1,x),3.3,4.2)
+check("masselose Quarks in einer Kugel: 2,043; 3,204; 3,812",np.allclose((a0,a1,a2),(2.0428,3.2039,3.8115),atol=1e-4))
+check("fuenf Straenge mit einer Einheit Drehimpuls: 1578 (Kreis), 1492 und 1551 MeV (Kugel)",np.allclose((g(6),g(4+a1/a0),g(4+a2/a0)),(1578,1492,1551.4),atol=.6),(g(6),g(4+a1/a0),g(4+a2/a0)))
+dreh=lambda z,anteil=1.:g(z)*(1+1/(anteil*(4*z/3)**2))      # hbar^2 L(L+1)/(2I), L=1, I = anteil*E R^2/c^2, E R/(hbar c) = 4z/3
+check("Drehung im Ganzen: mindestens 31 MeV, also 1407 MeV; drei gegen zwei im Abstand R: 1505 MeV",abs(dreh(5)-1407.3)<.5 and abs(dreh(5,.24)-1505)<1,(dreh(5),dreh(5,.24)))
+check("Gegenprobe drei Straenge: 1164, 1069, 1135 und 997 MeV; gemessen 1500 bis 1520",np.allclose((g(4),g(2+a1/a0),g(2+a2/a0),dreh(3)),(1164,1069,1135,997),atol=1),(g(4),g(2+a1/a0),g(2+a2/a0),dreh(3)))
+t=[s.Matrix(k)/2 for k in ([[0,1],[1,0]],[[0,-s.I],[s.I,0]],[[1,0],[0,-1]])]; Z=s.zeros(2); Vv=[s.diag(k,k) for k in t]; Aa=[s.diag(k,-k) for k in t]; K=lambda a,b:a*b-b*a; Sp=s.Matrix([[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]])
+check("links und rechts: [V,V]=iV, [V,A]=iA, [A,A]=iV; im Spiegel V gerade, A ungerade",K(Vv[0],Vv[1])==s.I*Vv[2] and K(Vv[0],Aa[1])==s.I*Aa[2] and K(Aa[0],Aa[1])==s.I*Vv[2] and all(Sp*k*Sp==k for k in Vv) and all(Sp*k*Sp==-k for k in Aa))
 print(f"\n{sum(ok)}/{len(ok)}")
