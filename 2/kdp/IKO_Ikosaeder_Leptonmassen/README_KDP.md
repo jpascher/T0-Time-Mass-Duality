@@ -24,6 +24,7 @@ En — Wissenschaft & Mathematik › Physik › Mathematische Physik, Quantenphy
 - `tex/` — LaTeX-Quellen v2.
 - `tools/` — Skript für die Umschlaggestaltung.
 
-## Offen
-- Die deutsche Titelseite im Buch trägt noch „Warum das Ikosaeder — Drei, Fünf und das Geheimnis der Leptonmassen", Cover und KDP-Metadaten dagegen „Die Zahl, die niemand erklärte". Bei einer Neuauflage angleichen.
-- Kopfzeile zeigt „FFGF Theorie/Theory" statt „FFGFT".
+## Geprüfter Stand der Buchdateien
+
+- Die deutsche Innentitelseite trägt den Haupttitel „Die Zahl, die niemand erklärte“. Der Untertitel endet im Buch auf „angeht“, im KDP-Eintrag auf „löst“. Die englische Innentitelseite verwendet entsprechend „Approaches“, der KDP-Eintrag „Solves“.
+- Die Kopfzeile lautet in beiden Sprachen „FFGFT“. Geprüft wurden die TeX-Quellen und die Innenteil-PDFs für Kindle und Taschenbuch. Die beiden KPF-Dateien enthalten jeweils dasselbe PDF wie die zugehörige Kindle-PDF-Datei.
