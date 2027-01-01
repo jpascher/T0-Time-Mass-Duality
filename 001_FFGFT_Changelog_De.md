@@ -3451,3 +3451,15 @@ Berichtigt in Lean: Das Friedmann-Integral (Dok. 408) verlangte die Bewegungsgle
 Lean: neu `2/lean/Dok339_Pilot/FfgftPilot/Allgemein.lean`, erweitert `Koide.lean`, `Dok428.lean`, `Dok434Leer.lean`, `Dok434Produkte.lean`, `2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean`. Pilotpaket: 49 Module, 1590 Sätze, nur die drei Standardaxiome.
 
 Register: kein Eintrag.
+
+## 1. Januar 2027 — Dok. 421: Woher die Elf kommt
+
+### Dok. 421 — Zerlegung 11 = 12 − 1 begründet (De/En)
+
+Die Zerlegung stand schon in Dok. 421, jetzt steht dort auch, woher sie kommt. In einem gleichmäßigen Farbfeld gibt die Summe über die Stufen einer kleinen Welle 12σ² − 1: −1 von der Bewegung, 12 vom Spin der Gluonen [B][L]. Eingegangen sind C_A = 3 aus den 120° [B][L], der Spin 1 aus der Setzung, dass jeder Ort seine Farbe für sich drehen darf [SETZUNG], das Nichtvertauschen der Farbschritte in der Welle selbst, das die zweite Hälfte des magnetischen Moments gibt [B], und die vier Richtungen. Der Spin ist nicht von Hand eingesetzt: Die Gitterwirkung gibt ihn von selbst, und die Summe trifft die Formel auf besser als 1 %. Die Zahl 1/12 ist dieselbe wie in 2/9 aus Dok. 429; ein Zusammenhang der beiden Größen folgt daraus nicht. Die Elf ist seit 1973 bekannt und keine Vorhersage.
+
+Prüfskript: `2/python/Dok421_Skripte/pruef_421_elf.py` (18/18).
+
+Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok421Winkel.lean`, fünf Sätze mehr. Pilotpaket: 49 Module, 1595 Sätze.
+
+Register: kein Eintrag.

@@ -16,12 +16,15 @@
     jede Größe n.
   * Die Zahlen 11/3·C_A = 11 und 34/3·C_A² = 102; mit N Quarksorten sind 11 − 2N/3 und 102 − 38N/3
     genau für N ≤ 8 beide positiv.
+  * Die Zerlegung 11 = 12 − 1 = 12σ² − 1 bei σ = 1 aus der Summe über die Stufen im Farbfeld; die
+    vier Richtungen; und dass die Bewegung allein das halbe magnetische Moment gibt.
   * Dreht jeder Ort seine Farbe für sich, so ändert sich die Spur auf keinem geschlossenen Weg, für
     jede Größe n und jede Länge des Wegs.
 
   Nicht Gegenstand des Beweises: dass die acht Schritte die Gluonen sind; dass C_A sagt, wie stark
   ein Gluon auf andere wirkt; dass die beiden Zahlen den Lauf der Kraft bestimmen und wie sie von
-  der Zahl der Quarksorten abhängen (Caswell); und die Massenlücke selbst. Die Drehwinkel stehen
+  der Zahl der Quarksorten abhängen (Caswell); der Wert der Stufensumme selbst und dass die zweite
+  Hälfte des magnetischen Moments aus dem Nichtvertauschen kommt; und die Massenlücke selbst. Die Drehwinkel stehen
   hier als Einheitswurzeln: q = 1, ω, ω² für 0°, 120°, −120° und q = −1 für 180°.
 -/
 import FfgftPilot.Determinante
@@ -892,5 +895,40 @@ theorem elf_und_hundertzwei : Bruch.gleich (Bruch.mal (11, 3) (3, 1)) (11, 1) = 
 theorem bis_acht_Sorten (N : Int) :
     (0 < 3 * 11 - 2 * N ∧ 0 < 3 * 102 - 38 * N ↔ N ≤ 8) ∧ (0 < 3 * 11 - 2 * N ↔ N ≤ 16) := by
   omega
+
+/-! ## Woher die 12 und die −1 in der Elf kommen -/
+
+/-- Die Stufen (2n + 1 − 2σ)·B einer Welle mit dem Spin σ längs des Felds sind 2B·(n + a) mit
+    2a = 1 − 2σ. Ihre Summe ist bis auf einen festen Faktor a² − a + 1/6 (vorausgesetzt, als
+    bekannte Zeta-Summe). Zwölfmal dieser Wert ist 12σ² − 1, hier mit s = 2σ geschrieben. -/
+theorem Stufensumme {α : Type} [Lean.Grind.CommRing α] (a s : α) (h : 2 * a = 1 - s) : 12 * (a * a) - 12 * a + 2 = 3 * (s * s) - 1 := by
+  have h2 : 12 * (a * a) - 12 * a + 2 = 3 * ((2 * a) * (2 * a)) - 6 * (2 * a) + 2 := by grind +ring
+  rw [h2, h]; grind +ring
+
+/-- Ohne Spin −1, beim Quark (s = 1) 2, beim Gluon (s = 2) 12 − 1 = 11. Mit C_A = 3 ist
+    11/3·C_A = 11. -/
+theorem zwoelf_minus_eins : 3 * (0 * 0) - 1 = (-1 : Int) ∧ 3 * (1 * 1) - 1 = (2 : Int) ∧
+    3 * (2 * 2) = (12 : Int) ∧ 3 * (2 * 2) - 1 = (11 : Int) := by decide
+
+/-- Von d Richtungen schwingt eine Welle in d − 2. Zwei davon sind die Drehsinne um das Feld, die
+    übrigen d − 4 haben längs des Felds keinen Spin. Die Summe 2·11 − (d − 4) ist genau bei vier
+    Richtungen 2·11. -/
+theorem vier_Richtungen (d : Int) : 2 * 11 - (d - 4) = 2 * 11 ↔ d = 4 := by omega
+
+/-- Dieselbe Zahl 1/12 steht in 2/9 = (3 − 1/3)/12 (Dok. 429) und in 11 = 12·(1 − 1/12). -/
+theorem gleiches_Zwoelftel : Bruch.gleich (Bruch.mal (8, 3) (1, 12)) (2, 9) = true ∧
+    Bruch.gleich (Bruch.mal (12, 1) (11, 12)) (11, 1) = true := by decide
+
+/-- Woher die erste Hälfte des magnetischen Moments kommt. X und Y sind die Schritte in zwei
+    Richtungen, als Abbildungen, die Summen achten; im Feld gilt X(Yu) = Y(Xu) + F(u). Für die Welle
+    (a, b) steht links Wirbel und Quelle zusammen, rechts die Bewegung XX + YY für jede Richtung und
+    dazu einmal F, das a und b ineinander dreht. -/
+theorem Bewegung_gibt_F {α : Type} [Lean.Grind.CommRing α] (X Y F : α → α)
+    (hX : ∀ u v, X (u + v) = X u + X v) (hY : ∀ u v, Y (u + v) = Y u + Y v)
+    (h : ∀ u, X (Y u) = Y (X u) + F u) (a b : α) :
+    X (X a + Y b) + Y (Y a) - Y (X b) = X (X a) + Y (Y a) + F b ∧
+    Y (X a + Y b) + X (X b) - X (Y a) = X (X b) + Y (Y b) - F a := by
+  rw [hX, hY, h b, h a]
+  constructor <;> grind +ring
 
 end FfgftPilot.Dok421Winkel
