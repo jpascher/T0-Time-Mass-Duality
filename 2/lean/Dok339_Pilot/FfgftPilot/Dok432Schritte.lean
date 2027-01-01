@@ -11,17 +11,20 @@
     ganzen Zahlen. Ein Dreier aus D und X kann sich nicht in Freies auflösen.
   * „Wenige Teilnehmer“ für alle Vorgänge mit höchstens fünf; mit sechs gibt es ein Gegenbeispiel.
     „Knoten“: die ganze Tabelle.
-  * Satz 7 in jedem Rechenbereich, die Erhaltung der r für beliebig viele Teilnehmer.
+  * Satz 7 in jedem Rechenbereich, die Erhaltung der r für beliebig viele Teilnehmer; dazu, dass die
+    Welle r = 0 von K zu jeder Kopie die passende Änderung von k mitbringt.
   * Satz 9 (a) für Leitern jeder Länge, (b) für Leitern aus zwei und drei Sorten und für E, die beiden
     N und das Gegenstück von E.
-  * Satz 10 als Folge daraus, wie der Tausch auf die Kopien wirkt; das ist innen nachgerechnet.
+  * Satz 10 als Folge daraus, wie der Tausch auf die Kopien wirkt; das ist innen nachgerechnet. Kehrt er
+    die Phasen um, so sind alle drei Massen von E frei wählbar.
   * Die acht Farbschritte bleiben unter sich. Mit S von der Ladung 2/3 sind es genau fünfzehn Schritte,
     der neue ist 3(B − ℓ); mit W und beiden S genau 39. In jedem kommutativen Ring, in dem man durch 2
     und 3 teilen kann, ist die Basis angegeben und ihre Unabhängigkeit bewiesen.
 
   Nicht Gegenstand des Beweises: dass die komplexe Zahl e^{2πi/80} die Annahmen an ζ erfüllt und dass
   1, ζ, …, ζ³¹ über den ganzen Zahlen unabhängig sind (beides bekannt; das Zweite steht als Annahme im
-  Satz `Satz6_a_Umwandlung`). Dass eine Ladung außen ganz zählt, dass die Vermittler unter sich
+  Satz `Satz6_a_Umwandlung`). Auch der Schluss von Satz 9 (a) auf ein weiteres neutrales
+  Kraftteilchen ist keine Rechnung. Dass eine Ladung außen ganz zählt, dass die Vermittler unter sich
   bleiben und dass Massen eine Symmetrie achten, sind Setzungen. Nicht bewiesen sind die Angaben zu
   45 Schritten bei drei Kopien und zu zehn Vermittlern bei drei Wellen von K. Welches Teilchen
   welche Sorte ist, sagt kein Beweis.
@@ -979,6 +982,36 @@ theorem Satz7_b (k₁ q₁ k₂ q₂ : Int) (h : (q₂ - q₁) % 3 ≠ 0) :
     have b := hκ 1 (by simp)
     omega
 
+/-- Satz 7 (b), zweiter Teil: Die Welle r = 0 von K enthält alle drei Kopien, und die Kopie j bringt
+    k₃ + (q₂ − q₁)·j mit, denn K trägt den Unterschied der beiden q. Zu jeder Kopie i des Dings gibt es
+    eine Kopie von K, die genau die nötige Änderung von k leistet, und zu verschiedenen Kopien i gehören
+    verschiedene Kopien von K. -/
+theorem Satz7_b_Welle (k₁ q₁ k₂ q₂ k₃ : Int) (h : (q₂ - q₁) % 3 ≠ 0) :
+    (∀ i : Int, ∃ j ∈ [0, 1, 2], (k₃ + (q₂ - q₁) * j) % 3 =
+      ((k₂ + q₂ * i) - (k₁ + q₁ * i)) % 3) ∧
+    ∀ i i' j : Int, (k₃ + (q₂ - q₁) * j) % 3 = ((k₂ + q₂ * i) - (k₁ + q₁ * i)) % 3 →
+      (k₃ + (q₂ - q₁) * j) % 3 = ((k₂ + q₂ * i') - (k₁ + q₁ * i')) % 3 → i % 3 = i' % 3 := by
+  constructor
+  · intro i
+    have e : (k₂ + q₂ * i) - (k₁ + q₁ * i) = k₂ - k₁ + (q₂ - q₁) * i := by
+      rw [Int.sub_mul]; omega
+    rw [e]
+    generalize (q₂ - q₁) * i = c
+    have h' : (q₂ - q₁) % 3 = 1 ∨ (q₂ - q₁) % 3 = 2 := by omega
+    generalize q₂ - q₁ = d at *
+    have t : (k₂ - k₁ + c - k₃) % 3 = 0 ∨ (k₂ - k₁ + c - k₃) % 3 = 1 ∨
+      (k₂ - k₁ + c - k₃) % 3 = 2 := by omega
+    rcases t with t | t | t
+    · exact ⟨0, by simp, by omega⟩
+    · rcases h' with h' | h'
+      · exact ⟨1, by simp, by omega⟩
+      · exact ⟨2, by simp, by omega⟩
+    · rcases h' with h' | h'
+      · exact ⟨2, by simp, by omega⟩
+      · exact ⟨1, by simp, by omega⟩
+  · intro i i' j h1 h2
+    exact (Satz7_b k₁ q₁ k₂ q₂ h).1 i i' (h1.symm.trans h2)
+
 /-- Summe über die drei Kopien 0, 1, 2. -/
 def drei (f : Nat → α) : α := f 0 + f 1 + f 2
 
@@ -1469,6 +1502,75 @@ theorem Satz10_b {β : Type} (w : α) (quer : α → α) (q0 : quer 0 = 0)
     masse (welle w false 1) = masse (welle w false 2) := by
   rw [← gegenstueck (welle w false 1), tauschen_umgekehrt_welle w quer q0 q,
     ← tausch_achten (welle w false 2), tauschen_welle]
+
+omit [CommRing α] in
+/-- Zweimal getauscht ist nichts geändert. -/
+theorem tauschen_zweimal (quer : α → α) (hin : ∀ x, quer (quer x) = x) (ψ : Bool → Nat → α) :
+    tauschen_umgekehrt quer (tauschen_umgekehrt quer ψ) = ψ := by
+  funext d j; simp [tauschen_umgekehrt, hin]
+
+theorem eins_nicht_null (h3 : (3 : α) ≠ 0) : (1 : α) ≠ 0 := by
+  intro h
+  have e : (3 : α) = 1 + 1 + 1 := by grind +ring
+  have n : (0 : α) + 0 + 0 = 0 := by grind +ring
+  exact h3 (by rw [e, h, n])
+theorem w_nicht_eins (w : α) (hw : w ^ 2 + w + 1 = 0) (h3 : (3 : α) ≠ 0) : w ≠ 1 := by
+  intro h
+  have e : (1 : α) ^ 2 + 1 + 1 = 3 := by grind +ring
+  rw [h] at hw
+  exact h3 (e.symm.trans hw)
+theorem w2_nicht_eins (w : α) (hw : w ^ 2 + w + 1 = 0) (h3 : (3 : α) ≠ 0) : w ^ 2 ≠ 1 := by
+  intro h; apply h3; clear h3; grind +ring
+theorem w2_nicht_w (w : α) (hw : w ^ 2 + w + 1 = 0) (h3 : (3 : α) ≠ 0) : w ^ 2 ≠ w := by
+  intro h; apply h3; clear h3; grind +ring
+
+open Classical in
+/-- Satz 10 (b), letzter Teil: Kehrt der Tausch die Phasen um, so ist er bei E derselbe Übergang wie der
+    zum Gegenstück, und für E folgt nichts. Zu beliebig vorgegebenen Massen M 0, M 1, M 2 gibt es nämlich
+    eine Massenfunktion, die diesen Übergang achtet und den drei Wellen von E genau diese Massen gibt. -/
+theorem Satz10_b_folgt_nichts {β : Type} (w : α) (hw : w ^ 2 + w + 1 = 0) (h3 : (3 : α) ≠ 0)
+    (quer : α → α) (q0 : quer 0 = 0) (hin : ∀ x, quer (quer x) = x) (M : Nat → β) :
+    ∃ masse : (Bool → Nat → α) → β, (∀ ψ, masse (tauschen_umgekehrt quer ψ) = masse ψ) ∧
+      ∀ r ∈ [0, 1, 2], masse (welle w false r) = M r := by
+  have um : ∀ ψ φ : Bool → Nat → α, tauschen_umgekehrt quer ψ = φ ↔
+      ψ = tauschen_umgekehrt quer φ := by
+    intro ψ φ; constructor
+    · intro h; rw [← h, tauschen_zweimal quer hin]
+    · intro h; rw [h, tauschen_zweimal quer hin]
+  have gl : ∀ r s, welle w false r = welle w false s → w ^ r = w ^ s := by
+    intro r s h
+    have := congrFun (congrFun h false) 1
+    simpa [welle] using this
+  have seite : ∀ r s, welle w false r ≠ tauschen_umgekehrt quer (welle w false s) := by
+    intro r s h
+    have := congrFun (congrFun h false) 0
+    simp [welle, tauschen_umgekehrt, q0, CommRing.pow_zero] at this
+    exact eins_nicht_null h3 this
+  have p0 : w ^ 0 = 1 := CommRing.pow_zero w
+  have p1 : w ^ 1 = w := by grind +ring
+  refine ⟨fun ψ => if ψ = welle w false 0 ∨ ψ = tauschen_umgekehrt quer (welle w false 0) then M 0
+    else if ψ = welle w false 1 ∨ ψ = tauschen_umgekehrt quer (welle w false 1) then M 1
+    else M 2, ?_, ?_⟩
+  · intro ψ
+    have k : ∀ r, (tauschen_umgekehrt quer ψ = welle w false r ∨
+        tauschen_umgekehrt quer ψ = tauschen_umgekehrt quer (welle w false r)) ↔
+        (ψ = welle w false r ∨ ψ = tauschen_umgekehrt quer (welle w false r)) := by
+      intro r
+      rw [um, um, tauschen_zweimal quer hin]
+      exact Or.comm
+    simp only [k]
+  · have n10 : welle w false 1 ≠ welle w false 0 := fun h => w_nicht_eins w hw h3 (by
+      have := gl _ _ h; rwa [p0, p1] at this)
+    have n20 : welle w false 2 ≠ welle w false 0 := fun h => w2_nicht_eins w hw h3 (by
+      have := gl _ _ h; rwa [p0] at this)
+    have n21 : welle w false 2 ≠ welle w false 1 := fun h => w2_nicht_w w hw h3 (by
+      have := gl _ _ h; rwa [p1] at this)
+    intro r hr
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl
+    · simp
+    · simp [n10, seite]
+    · simp [n20, n21, seite]
 end
 
 /-! ## Wie viele Schritte es sind, wenn sie unter sich bleiben sollen

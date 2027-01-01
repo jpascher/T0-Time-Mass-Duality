@@ -64,6 +64,19 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## What Was Already Known (Doc. 436) · 1 January 2027
+
+Docs. 339, 431 and 432 work with three digits, a beat and rounds. The mathematics behind them is old: Gauss, Galois, Frobenius, Artin and Schreier,
+Hasse [E]. Doc. 436 says what has been known since when, and what FFGFT adds. The 8 groups of three and the 23 rounds already follow from a counting
+formula by Gauss. They must therefore not be taken as confirmation of the physics.
+
+That counting and vibrating belong together is also known, in general form as the Langlands program. The ring from Doc. 431 has a wave on the same
+lattice [E]. New in the corpus is the closed zeta function of the lattice D₄ [B]. A separate section names how the AI that was used may have steered the path.
+
+[English PDF](2/pdf/436_Vorlaeufer_En.pdf) ·
+[German PDF](2/pdf/436_Vorlaeufer_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/436_Vorlaeufer_En.tex) · [Python](2/python/Dok436_Skripte/)
+
 ## The Vibrating Proton (Doc. 435) · 31 December 2026
 
 Coupled resonant circuits show two humps without any component being added. Do the heavier relatives of the proton arise in the same way, as

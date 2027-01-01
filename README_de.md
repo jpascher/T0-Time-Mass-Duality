@@ -66,6 +66,19 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Was daran schon bekannt war (Dok. 436) · 1. Januar 2027
+
+Die Dokumente 339, 431 und 432 rechnen mit drei Ziffern, einem Takt und Runden. Die Mathematik dahinter ist alt: Gauß, Galois, Frobenius, Artin und
+Schreier, Hasse [E]. Dok. 436 sagt, was seit wann bekannt ist und was die FFGFT dazusetzt. Die 8 Dreiergruppen und die 23 Runden folgen schon aus einer
+Zählformel von Gauß. Sie dürfen deshalb nicht als Bestätigung der Physik gelten.
+
+Auch dass Zählen und Schwingen zusammengehören, ist bekannt, allgemein als Langlands-Programm. Zum Ring aus Dok. 431 gehört eine Welle auf demselben
+Gitter [E]. Neu im Korpus ist die geschlossene Zeta-Funktion des Gitters D₄ [B]. Ein eigener Abschnitt benennt, wie die verwendete KI den Weg gelenkt haben kann.
+
+[PDF auf Deutsch](2/pdf/436_Vorlaeufer_De.pdf) ·
+[PDF auf Englisch](2/pdf/436_Vorlaeufer_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/436_Vorlaeufer_De.tex) · [Python](2/python/Dok436_Skripte/)
+
 ## Das schwingende Proton (Dok. 435) · 31. Dezember 2026
 
 Gekoppelte Schwingkreise zeigen zwei Höcker, ohne dass ein Bauteil dazukommt. Entstehen die schwereren Verwandten des Protons genauso, als

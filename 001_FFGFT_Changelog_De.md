@@ -3413,3 +3413,25 @@ Register: kein Eintrag.
 Release Notes: [RELEASE_NOTES_v1_5_6_De.md](RELEASE_NOTES_v1_5_6_De.md). Umfasst Dok. 431 bis 435, die Ergänzungen in Dok. 412, 421, 422, 424 und 427 bis 429, die Lean-Beweise seit dem 28. Dezember und die Gesamtserie bis Dok. 435.
 
 Register: kein Eintrag.
+
+## 1. Januar 2027 — Dok. 436: Was daran schon bekannt war
+
+### Dok. 436 — Die Vorläufer der Rechnungen in Dok. 339, 431 und 432 (De/En, 9/9 Seiten)
+
+Geschichtliche Einordnung: endliche Körper (Gauß, Galois, Moore), Takt (Galois, Frobenius), Rundenzahl (Gauß), Grundgleichung (Artin und Schreier 1927), Plätze und Lücke (Hasse), D₄ (Korkine und Zolotareff), Schalen (Jacobi), Zählen und Schwingen (Langlands 1967) [E]. Dazu endliche Körper in der Quantenphysik seit 2004 [Q]. Die Zahlen 8, 23, 36 und 75 folgen aus den drei Ziffern und zählen nicht als Bestätigung.
+
+Gerechnet: geschlossene Zeta-Funktion des Gitters D₄, 24·2^(−s)·(1−2^(1−s))·ζ(s)·ζ(s−1) [B], die in Dok. 316 fehlt; die Gleichung z³−z=1 und ihre Welle; die Welle zum Ring aus Dok. 431 auf demselben Gitter ℤ+λℤ [E], beide an 77 Primzahlen nachgezählt. Ein Abschnitt benennt den Einfluss der KI auf den Weg. Ältere Dokumente sind nicht geändert, die Bände der Gesamtserie enthalten Dok. 436 noch nicht.
+
+Prüfskript: `2/python/Dok436_Skripte/pruef_436_vorlaeufer.py` (16/16).
+
+Register: kein Eintrag.
+
+## 1. Januar 2027 — Dok. 432: Was in Lean wirklich bewiesen ist
+
+### Dok. 432 — Lean-Angabe berichtigt (De/En, 25/25 Seiten)
+
+Die Angabe „alle Sätze außer Satz 4“ ging zu weit. Eine Rückübersetzung der 34 Lean-Aussagen, ohne Kenntnis des Dokuments, und der Vergleich mit dem Text haben gezeigt, dass bei den Sätzen 1 (b), 7 (b), 9 (a) und 10 (b) je ein Stück fehlte; widersprochen hat kein Lean-Satz. Zwei Lücken sind jetzt bewiesen [L]: dass die Welle r = 0 von K zu jeder Kopie die passende Änderung von k mitbringt (Satz 7 b), und dass für E nichts folgt, wenn der Tausch die Phasen umkehrt (Satz 10 b). Vier Stücke sind nicht in Lean bewiesen und im Dokument benannt: Satz 1 (b) und 6 (a) je eine bekannte Tatsache [E], Satz 4 die Erhaltung, Satz 9 (a) der Schluss auf ein weiteres Kraftteilchen. Die Sätze selbst sind nicht geändert.
+
+Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok432Schritte.lean`, sieben Sätze mehr. Neu ist `2/lean/pruefung/Axiome.lean`: Alle 1569 Sätze des Pilotpakets stützen sich nur auf die drei Standardaxiome. In die GitHub-Action ist diese Prüfung noch nicht eingebaut.
+
+Register: kein Eintrag.

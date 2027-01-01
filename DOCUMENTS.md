@@ -371,3 +371,4 @@
 | 433 | The Field of the Torus — A common field without a charge of its own as a new choice | [PDF](2/pdf/433_Feld_des_Torus_En.pdf) |
 | 434 | The Empty Places — Which unknown particle would change everything | [PDF](2/pdf/434_Leere_Plaetze_En.pdf) |
 | 435 | The Vibrating Proton — Where its heavier relatives could come from | [PDF](2/pdf/435_Schwingendes_Proton_En.pdf) |
+| 436 | What Was Already Known — The predecessors of the calculations in Docs. 339, 431 and 432 | [PDF](2/pdf/436_Vorlaeufer_En.pdf) |
