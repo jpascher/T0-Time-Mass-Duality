@@ -20,7 +20,7 @@ Wahrscheinlichkeit (Dok.~230). Dieses Dokument fragt, was daraus für das Rechne
 beantwortet es mit exakter Arithmetik, die im Beweisassistenten Lean geprüft ist. Ohne Mittelwert
 geht die gesamte Rechnung: Die Entwicklung durch die Gatter ist deterministisch, und Algorithmen,
 deren Endzustand auf einer Antwort sitzt, liefern sie in einem einzigen Lauf. Für
-Bernstein-Vazirani ist das für jedes Geheimwort bewiesen; photonisch ist der Algorithmus eine
+Bernstein-Vazirani ist das für drei und vier Bits und jedes Geheimwort in Lean bewiesen; photonisch ist der Algorithmus eine
 Überlagerung von Phasen in $n$ getrennten Interferometern, mit klassischem Licht und ohne
 exponentiellen Aufwand, weil das Orakel in Einzel-Bit-Phasen zerfällt. Der
 Mittelwert bleibt dort, wo er in der Definition der Größe steckt, etwa beim CHSH-Wert, der vier
@@ -44,7 +44,8 @@ Ausgänge $\pm1$; eine auf die mittlere Feldstärke normierte Korrelation ist da
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_De_ch}
 Prüfskript: \path{2/python/Dok401_Skripte/pruef_401_einzellauf.py} (26/26); Lean-Modul
-\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q9).
+\texttt{FfgftPilot/Quantenrechner.lean} (Abschnitte Q1--Q9), für die Dämpfung
+\texttt{FfgftPilot/Allgemein.lean}.
 
 % ============================================================
 \section{Die Frage}
@@ -89,7 +90,7 @@ erzeugt $(|00\rangle+|11\rangle)/\sqrt2$ exakt \LeanM.
 
 Die T0-Hadamard von Dok.~147 hat diese Form: eine Hadamard-Drehung, gefolgt
 von einer Bell-Dämpfung, die den Bloch-Vektor um den Faktor $d=e^{-\xi\ln n/D_f}$ verkürzt, ohne
-Renormierung. Die Dämpfung vertauscht mit jeder Drehung und ist als Kanal vollständig positiv,
+Renormierung. Die Dämpfung vertauscht mit jeder Drehung und ist für jedes $d$ zwischen $0$ und $1$ als Kanal vollständig positiv,
 also physikalisch zulässig \LeanM. Weil sich die Verkürzung durch keine Wahl der Messwinkel
 rückgängig machen lässt, gilt $S\le2\sqrt2\,d$ für alle Winkel. Auf die Phase kommt es dabei an: Ein Gatter, das nur
 $z$ und $r$ tauscht, bildet $|{+}\rangle$ und $|{+}i\rangle$ auf denselben Zustand ab und ist nicht umkehrbar \LeanM.
@@ -137,7 +138,7 @@ und liefern das Ergebnis direkt, ohne Mittelwert und ohne exponentiellen Träger
 Der Grund ist, dass Bernstein-Vazirani keine Kopplung zwischen den Bits braucht: Der Zustand bleibt
 während der ganzen Rechnung ein Produkt aus Einzel-Bit-Zuständen. Anders bei Orakeln, die nicht in
 Einzelbits zerfallen. Schon das UND zweier Bits mit den Vorzeichen $(1,1,1,-1)$ lässt sich nicht als
-Produkt schreiben \LeanM. Solche Rechnungen, und dazu gehört Shors Algorithmus, brauchen entweder
+Produkt schreiben, denn die zugehörige Determinante ist $-2$ und nicht null \LeanM. Solche Rechnungen, und dazu gehört Shors Algorithmus, brauchen entweder
 gekoppelte Träger oder, mit getrennten klassischen Wellen, $2^n$ Wege. Genau hier wird die Kopplung
 wichtig, die Dok.~230 der geschlossenen T$^4$-Geometrie zuschreibt (Abschnitt~6). Eine Simulation
 auf einem gewöhnlichen Rechner, die die Amplituden ausrechnet, hat dieselbe Grenze: Produktzustände
@@ -160,6 +161,7 @@ vorliegen, und kein Algorithmus verwendet ihn.
 
 Die Frage, ob überlagerte Phasenlagen die gemessenen Korrelationen tragen, lässt sich direkt
 rechnen. Die Phase $\lambda$ läuft über den Kreis; jede Variante legt den Ausgang jedes Laufs fest.
+In Lean ist der lokale Wert $2$ mit $36$ Lagen von $\lambda$ gerechnet.
 
 \begin{center}
 \small
@@ -456,8 +458,8 @@ Aussage & Status & Abschnitt \\
 \midrule
 Einzellauf nach Dok.~230: fester Ausgang, Anteil $(1+z)/2$ & \BM\,\LeanM & 2 \\
 Gatter deterministisch, T0-Hadamard umkehrbar, Dämpfung zulässig & \LeanM & 3 \\
-Bernstein-Vazirani: ein Lauf, sichere Antwort, für jedes Geheimwort & \LeanM & 4 \\
-photonisch: $n$ getrennte Interferometer genügen, Orakel zerfällt in Einzelbits & \LeanM & 4 \\
+Bernstein-Vazirani: ein Lauf, sichere Antwort, für jedes Geheimwort ($n=3,4$) & \LeanM & 4 \\
+photonisch: $n$ getrennte Interferometer genügen, Orakel zerfällt in Einzelbits (Lean: $n=3,4$) & \BM/\LeanM & 4 \\
 nicht zerfallende Orakel (z.\,B.\ UND, Shor): Kopplung oder $2^n$ Wege & \LeanM/\BM & 4, 6 \\
 CHSH-Wert braucht mehrere Läufe; für das Rechnen nicht nötig & \BM & 5 \\
 lokale Phasen höchstens $S=2$; gekoppelte Phasen $2\sqrt2$ & \LeanM/\KM & 6 \\

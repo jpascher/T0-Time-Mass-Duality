@@ -11,11 +11,12 @@
     je freier Amplitude bei festgelegter Phase) geben genau die beiden letzten
     Q = 2/3; die ersten beiden geben Q = 1.
   * K3: Für Z_N ist die Zahl der reellen Sektoren (Bahnen von k ↦ −k) gleich
-    ⌊N/2⌋ + 1, und gleiches Gewicht je Sektor gibt Q = r/N; für N = 2 … 12 ist
-    Q = 2/3 nur bei N = 3 und N = 6.
-  * K4: 2 ist keine Norm in ℤ[ω], und a² = 2·N(b) hat für 1 ≤ a ≤ 10 und
-    Eisenstein-Zahlen b mit Koordinaten bis 10 keine Lösung; in ℤ[i] gibt es
-    eine (2² = 2·(1² + 1²)).
+    ⌊N/2⌋ + 1, und gleiches Gewicht je Sektor gibt Q = r/N; Q = 2/3 ist das nur
+    bei N = 3 und N = 6. Beides gilt für jedes N ≥ 2 (abgezählt bis 12, dann
+    allgemein bewiesen).
+  * K4: 2 ist keine Norm in ℤ[ω], und a² = 2·N(b) hat in ganzen Zahlen nur die
+    Lösung a = 0 (abgezählt bis 10, dann mit dem Abstieg für alle ganzen Zahlen
+    bewiesen); in ℤ[i] gibt es eine (2² = 2·(1² + 1²)).
   * K5: Im Hurwitz-Gitter D4 gibt es 24 Elemente der Norm 1 und 24 der Norm 2;
     Multiplikation mit 1 + i bildet die erste Schale genau auf die zweite ab.
 
@@ -136,5 +137,85 @@ theorem EinsPlusI_Schale1_auf_Schale2 :
     ((schale1.map malEinsPlusI).all (fun w => schale2.contains w)
       && schale2.all (fun w => (schale1.map malEinsPlusI).contains w)) = true := by
   decide +kernel
+
+/-! ## K3 und K4 ohne Grenze -/
+
+set_option grind.warning false
+
+/-- Von den Zahlen 0, …, m − 1 sind min(m, h + 1) höchstens h. -/
+theorem filter_bis (h m : Nat) :
+    ((List.range m).filter (fun k => decide (k ≤ h))).length = min m (h + 1) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [List.range_succ, List.filter_append, List.length_append, ih]
+    by_cases hk : m ≤ h
+    · simp [hk]; omega
+    · simp [hk]; omega
+
+/-- K3 für jedes N: Die Zahl der Bahnen von k ↦ −k in Z_N ist ⌊N/2⌋ + 1. -/
+theorem Sektoren_allgemein (n : Nat) (hn : 2 ≤ n) : sektoren n = n / 2 + 1 := by
+  have h1 : (List.range n).filter (fun k => decide (k ≤ negN n k)) =
+      (List.range n).filter (fun k => decide (k ≤ n / 2)) := by
+    apply List.filter_congr
+    intro k hk
+    have hk' := List.mem_range.1 hk
+    have : (k ≤ negN n k) ↔ (k ≤ n / 2) := by
+      unfold negN
+      rcases Nat.eq_zero_or_pos k with h0 | h0
+      · subst h0; simp
+      · rw [Nat.mod_eq_of_lt (by omega)]; omega
+    simp only [this]
+  unfold sektoren
+  rw [h1, filter_bis]; omega
+
+/-- Q = r/N ist für jedes N ≥ 2 nur bei N = 3 und N = 6 gleich 2/3. -/
+theorem Q_zwei_Drittel_allgemein (n : Nat) (hn : 2 ≤ n) :
+    3 * sektoren n = 2 * n ↔ n = 3 ∨ n = 6 := by
+  rw [Sektoren_allgemein n hn]; omega
+
+/-- Ist die Eisenstein-Norm gerade, so sind beide Koordinaten gerade. -/
+theorem Norm_gerade (x y m : Int) (h : eNorm x y = 2 * m) : x % 2 = 0 ∧ y % 2 = 0 := by
+  unfold eNorm at h
+  have e : (x * x - x * y + y * y) % 2 = 0 := by omega
+  rcases Int.emod_two_eq x with hx | hx <;> rcases Int.emod_two_eq y with hy | hy <;>
+    simp [Int.add_emod, Int.sub_emod, Int.mul_emod, hx, hy] at e ⊢
+
+/-- Doppelte Koordinaten geben die vierfache Norm. -/
+theorem Norm_doppelt (x y : Int) : eNorm (2 * x) (2 * y) = 4 * eNorm x y := by
+  unfold eNorm; grind +ring
+
+/-- K4 für alle ganzen Zahlen: 2 ist keine Eisenstein-Norm. -/
+theorem Zwei_nie_Norm (x y : Int) : eNorm x y ≠ 2 := by
+  intro h
+  obtain ⟨hx, hy⟩ := Norm_gerade x y 1 (by omega)
+  obtain ⟨a, rfl⟩ : ∃ a, x = 2 * a := ⟨x / 2, by omega⟩
+  obtain ⟨b, rfl⟩ : ∃ b, y = 2 * b := ⟨y / 2, by omega⟩
+  rw [Norm_doppelt] at h; omega
+
+/-- Der Abstieg: a² = 2·N(b) hat in ganzen Zahlen nur die Lösung a = 0. √2 ist also kein Quotient
+    von Längen aus ℤ[ω]. -/
+theorem Abstieg (a x y : Int) (h : a * a = 2 * eNorm x y) : a = 0 := by
+  have key : ∀ n : Nat, ∀ a x y : Int, a.natAbs ≤ n → a * a = 2 * eNorm x y → a = 0 := by
+    intro n
+    induction n with
+    | zero => intro a _ _ hn _; omega
+    | succ n ih =>
+      intro a x y hn h
+      have ha : a % 2 = 0 := by
+        have e : (a * a) % 2 = 0 := by omega
+        rcases Int.emod_two_eq a with h0 | h0
+        · exact h0
+        · simp [Int.mul_emod, h0] at e
+      obtain ⟨b, rfl⟩ : ∃ b, a = 2 * b := ⟨a / 2, by omega⟩
+      have h2 : 2 * b * (2 * b) = 4 * (b * b) := by grind +ring
+      obtain ⟨hx, hy⟩ := Norm_gerade x y (b * b) (by omega)
+      obtain ⟨u, rfl⟩ : ∃ u, x = 2 * u := ⟨x / 2, by omega⟩
+      obtain ⟨v, rfl⟩ : ∃ v, y = 2 * v := ⟨y / 2, by omega⟩
+      rw [Norm_doppelt] at h
+      by_cases hb : b = 0
+      · omega
+      · have := ih b u v (by omega) (by omega); omega
+  exact key a.natAbs a x y (Nat.le_refl _) h
 
 end FfgftPilot.Koide

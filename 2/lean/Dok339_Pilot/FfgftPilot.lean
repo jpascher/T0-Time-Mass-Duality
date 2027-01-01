@@ -29,6 +29,7 @@ import FfgftPilot.Determinante
 import FfgftPilot.Dok421Winkel
 import FfgftPilot.Dok429
 import FfgftPilot.Ordnung
+import FfgftPilot.Allgemein
 import FfgftPilot.Dok425
 import FfgftPilot.Dok427
 import FfgftPilot.Dok430

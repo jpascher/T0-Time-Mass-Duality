@@ -175,17 +175,24 @@ theorem halbzyklus_immer (a η p : ℝ) (ha : a ≠ 0) (hη : η ≠ 0) (hp : p 
     1 - a * (p * (p - 1) * a / η ^ 2) / (p * a / η) ^ 2 = 1 / p := by
   field_simp; ring
 
-/-- Aus ä = −(4πG/3)·M/a² (M = ρa³ fest) folgt, dass ½ȧ² − (4πG/3)M/a konstant ist. -/
-theorem friedmann_integral (a v : ℝ → ℝ) (k : ℝ) (hpos : ∀ t, 0 < a t)
-    (h1 : ∀ t, HasDerivAt a (v t) t) (h2 : ∀ t, HasDerivAt v (-k / a t ^ 2) t) (t s : ℝ) :
-    v t ^ 2 / 2 - k / a t = v s ^ 2 / 2 - k / a s := by
-  have hd : ∀ t, HasDerivAt (fun t => v t ^ 2 / 2 - k * (a t)⁻¹) 0 t := by
-    intro t
-    have h3 := (((h2 t).pow 2).div_const 2).sub (((h1 t).inv (hpos t).ne').const_mul k)
+/-- Aus ä = −(4πG/3)·M/a² (M = ρa³ fest) folgt, dass ½ȧ² − (4πG/3)M/a konstant ist. Die
+    Bewegungsgleichung wird nur auf einem Zeitabschnitt [α, β] verlangt. Für alle Zeiten zugleich
+    wäre sie bei Anziehung (k > 0) nie erfüllt, denn eine überall positive Lösung gibt es dann
+    nicht; auf einem Abschnitt mit α > 0 erfüllt sie zum Beispiel a = t^(2/3) mit k = 2/9. -/
+theorem friedmann_integral (a v : ℝ → ℝ) (k α β : ℝ) (hpos : ∀ t ∈ Set.Icc α β, 0 < a t)
+    (h1 : ∀ t ∈ Set.Icc α β, HasDerivAt a (v t) t)
+    (h2 : ∀ t ∈ Set.Icc α β, HasDerivAt v (-k / a t ^ 2) t) :
+    ∀ t ∈ Set.Icc α β, v t ^ 2 / 2 - k / a t = v α ^ 2 / 2 - k / a α := by
+  have hd : ∀ t ∈ Set.Icc α β, HasDerivAt (fun t => v t ^ 2 / 2 - k * (a t)⁻¹) 0 t := by
+    intro t ht
+    have h3 := (((h2 t ht).pow 2).div_const 2).sub (((h1 t ht).inv (hpos t ht).ne').const_mul k)
     convert h3 using 1
     norm_num; ring
-  have := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) t s
-  simpa [div_eq_mul_inv] using this
+  intro t ht
+  have h4 := constant_of_has_deriv_right_zero
+    (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
+    (fun s hs => (hd s (Set.Ico_subset_Icc_self hs)).hasDerivWithinAt) t ht
+  simpa [div_eq_mul_inv] using h4
 
 /-! ## 4. Dok. 409: die Feldgleichung und β -/
 

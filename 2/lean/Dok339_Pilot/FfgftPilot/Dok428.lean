@@ -4388,4 +4388,44 @@ theorem Bild_eine_Raumrichtung :
 
 end
 
+/-! ## Anhang B, zwei Vakua: der strenge Fall -/
+
+section
+open FfgftPilot.Ordnung FfgftPilot.Dok425
+variable {K : Type} [CommRing K] [Geordnet K]
+
+/-- Bleibt neben den beiden gleich schweren Vakua noch etwas übrig, ist also R > 1, so ist
+    Z(L)² > 2·Z(2L) und damit x(L) streng größer als ln 2. -/
+theorem Zwei_Vakua_streng (S : FeineZustandssumme K) (t s₁ s₂ s₃ : Nat) (ht : 0 < t)
+    (h : 1 < S.R t s₁ s₂ s₃) :
+    2 * S.Z (2 * t) s₁ s₂ s₃ < S.Z t s₁ s₂ s₃ * S.Z t s₁ s₂ s₃ := by
+  have e : (1 : K) ≠ 0 := by
+    intro h1
+    have h2 := Geordnet.mal _ _ (sub_pos.2 h) (sub_pos.2 h)
+    have h3 : (S.R t s₁ s₂ s₃ - 1) * (S.R t s₁ s₂ s₃ - 1) = 0 := by
+      have : ∀ x : K, x = 1 * x := fun x => by grind +ring
+      rw [this ((S.R t s₁ s₂ s₃ - 1) * (S.R t s₁ s₂ s₃ - 1)), h1]; grind +ring
+    rw [h3] at h2; exact Geordnet.nicht_selbst 0 h2
+  rw [S.summe t _ _ _ ht, S.summe (2 * t) _ _ _ (by omega), Nat.two_mul t, CommRing.pow_add,
+    ← Nat.two_mul t]
+  have hv := pow_pos e (S.vak_pos s₁ s₂ s₃) t
+  have h1 := S.R_faellt t (2 * t) s₁ s₂ s₃ ht (by omega)
+  have h0 := S.R_nonneg t s₁ s₂ s₃ ht
+  generalize S.vak s₁ s₂ s₃ ^ t = v at *
+  generalize S.R t s₁ s₂ s₃ = a at *
+  generalize S.R (2 * t) s₁ s₂ s₃ = b at *
+  have ha : (0 : K) < 1 + a := by
+    have h2 := lt_of_lt_of_le (one_pos e) (show (1 : K) ≤ 1 + a from le_aus h0 (by clear h h1 h0 hv e; grind +ring))
+    exact h2
+  have p := Geordnet.mal _ _ (Geordnet.mal _ _ hv hv) (Geordnet.mal _ _ ha (sub_pos.2 h))
+  have q := mul_nonneg (le_of_lt (Geordnet.mal _ _ hv hv)) (mul_nonneg (zahl_nonneg (K := K) 2) (sub_nonneg.2 h1))
+  have q' : v * v * ((1 + a) * (a - 1)) ≤ v * v * ((1 + a) * (a - 1)) + v * v * (2 * (a - b)) :=
+    le_aus q (by clear p q ha h h1 h0 hv e; grind +ring)
+  apply sub_pos.1
+  have e1 : v * (1 + a) * (v * (1 + a)) - 2 * (v * v * (1 + b)) =
+      v * v * ((1 + a) * (a - 1)) + v * v * (2 * (a - b)) := by clear p q q' ha h h1 h0 hv e; grind +ring
+  rw [e1]; exact lt_of_lt_of_le p q'
+
+end
+
 end FfgftPilot.Dok428

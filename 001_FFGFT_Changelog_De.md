@@ -3435,3 +3435,19 @@ Die Angabe „alle Sätze außer Satz 4“ ging zu weit. Eine Rückübersetzung 
 Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok432Schritte.lean`, sieben Sätze mehr. Neu ist `2/lean/pruefung/Axiome.lean`: Alle 1569 Sätze des Pilotpakets stützen sich nur auf die drei Standardaxiome. In die GitHub-Action ist diese Prüfung noch nicht eingebaut.
 
 Register: kein Eintrag.
+
+## 1. Januar 2027 — Alle [L]-Stellen mit Lean verglichen
+
+### Lean-Vermerke in 27 Dokumenten berichtigt, sechs Beweise erweitert (De/En)
+
+Alle 1446 Lean-Sätze zu den Dokumenten außer 431 und 432 sind ohne Kenntnis der Dokumente in Klartext zurückübersetzt und mit den deutschen Texten verglichen worden. Von 692 Stellen mit [L] deckten sich 643 mit Lean. An 10 Stellen sagte der Text mehr, als bewiesen war, an 39 war er ungenau; eine falsche Aussage war nicht darunter.
+
+Neu bewiesen [L]: Cauchy–Schwarz mit Gleichheitsfall für jedes n (Dok. 372); Dämpfung vertauscht mit jeder Drehung und ist für jedes d zwischen 0 und 1 zulässig (Dok. 147, 190, 401); Zahl der Bahnen von Z_N für jedes N, Q = 2/3 nur bei N = 3 und 6, und a² = 2·N(b) ohne Lösung für alle ganzen Zahlen (Dok. 402); zwei Vakua und ein Rest geben x streng über ln 2 (Dok. 428); die Form des Zusatzes in Satz 4 und Satz 13 (b) für alle Ebenen (Dok. 434). In Dok. 428 und 434 war deshalb am Text nichts zu ändern.
+
+Im Text berichtigt: Dok. 147, 189, 190, 321, 325, 330, 333, 345, 347, 349, 355, 356, 357, 363, 372, 400, 401, 402, 406, 408, 411, 413, 414, 415, 417, 418, 419. Dass die Händigkeit beim Ausrollen erhalten bleibt, ist jetzt überall [B]; [L] gilt für die Wirkung auf dem Träger. In Dok. 414 steht die Schallgeschwindigkeit genau, c_s² = ε/(2+3ε) ≈ ε/2.
+
+Offen: Das Friedmann-Integral (Dok. 408) verlangte die Bewegungsgleichung für alle Zeiten, was bei Anziehung nie erfüllt ist. Der Satz in `Ausrollen.lean` gilt jetzt auf einem Zeitabschnitt. Er braucht Mathlib und wird erst vom Lauf auf GitHub geprüft; bis dahin trägt die Stelle in Dok. 408 nur [B].
+
+Lean: neu `2/lean/Dok339_Pilot/FfgftPilot/Allgemein.lean`, erweitert `Koide.lean`, `Dok428.lean`, `Dok434Leer.lean`, `Dok434Produkte.lean`, `2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean`. Pilotpaket: 49 Module, 1590 Sätze, nur die drei Standardaxiome.
+
+Register: kein Eintrag.

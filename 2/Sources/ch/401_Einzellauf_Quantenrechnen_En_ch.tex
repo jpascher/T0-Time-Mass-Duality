@@ -19,7 +19,7 @@ position of the qubit and an apparatus quantity, and the Born value is a geometr
 probability (Doc.~230). This document asks what follows from this for computation, and answers
 with exact arithmetic checked in the Lean proof assistant. The entire computation works without
 averaging: evolution through the gates is deterministic, and algorithms whose final state sits on
-one answer deliver it in a single run. For Bernstein--Vazirani this is proved for every secret
+one answer deliver it in a single run. For Bernstein--Vazirani this is proved in Lean for three and four bits and every secret
 word; photonically the algorithm is a superposition of phases in $n$ separate interferometers,
 with classical light and without exponential cost, because the oracle factorizes into single-bit
 phases. Averaging remains where it is part of the definition of
@@ -44,7 +44,8 @@ a correlation normalized to the mean field strength is inadmissible for them.
 % ============================================================
 \input{../ch/000_Statusmarker_Legende_En_ch}
 Check script: \path{2/python/Dok401_Skripte/pruef_401_einzellauf.py} (26/26); Lean module
-\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q9).
+\texttt{FfgftPilot/Quantenrechner.lean} (sections Q1--Q9), and for the damping
+\texttt{FfgftPilot/Allgemein.lean}.
 
 % ============================================================
 \section{The question}
@@ -89,7 +90,7 @@ $(|00\rangle+|11\rangle)/\sqrt2$ exactly \LeanM.
 
 The T0 Hadamard of Doc.~147 has this form: the Hadamard rotation, followed
 by a Bell damping that shortens the Bloch vector by the factor $d=e^{-\xi\ln n/D_f}$, without
-renormalization. The damping commutes with every rotation and is completely positive as a
+renormalization. The damping commutes with every rotation and, for every $d$ between $0$ and $1$, is completely positive as a
 channel, hence physically admissible \LeanM. Because no choice of measurement angles can undo the
 shortening, $S\le2\sqrt2\,d$ holds for all angles. The phase matters here: a gate that only swaps $z$ and $r$
 sends $|{+}\rangle$ and $|{+}i\rangle$ to the same state and is not invertible \LeanM.
@@ -136,7 +137,7 @@ averaging and without an exponential carrier.
 The reason is that Bernstein--Vazirani needs no coupling between the bits: throughout the
 computation the state remains a product of single-bit states. Oracles that do not factorize into
 single bits are different. Already the AND of two bits, with signs $(1,1,1,-1)$, cannot be written
-as a product \LeanM. Such computations, and Shor's algorithm is one of them, need either coupled
+as a product, because the associated determinant is $-2$ and not zero \LeanM. Such computations, and Shor's algorithm is one of them, need either coupled
 carriers or, with separate classical waves, $2^n$ paths. This is exactly where the coupling that
 Doc.~230 attributes to the closed T$^4$ geometry becomes important (Section~6). A simulation on an
 ordinary computer that computes the amplitudes has the same limit: product states cost $2n$
@@ -159,6 +160,7 @@ correlations are present, and no algorithm uses it.
 
 Whether superposed phase positions carry the measured correlations can be computed directly. The
 phase $\lambda$ runs over the circle; each variant fixes the outcome of every run.
+In Lean the local value $2$ is computed with $36$ positions of $\lambda$.
 
 \begin{center}
 \small
@@ -447,8 +449,8 @@ Statement & Status & Section \\
 \midrule
 Single run according to Doc.~230: fixed outcome, fraction $(1+z)/2$ & \BM\,\LeanM & 2 \\
 Gates deterministic, T0 Hadamard invertible, damping admissible & \LeanM & 3 \\
-Bernstein--Vazirani: one run, certain answer, for every secret word & \LeanM & 4 \\
-Photonically: $n$ separate interferometers suffice, oracle factorizes into single bits & \LeanM & 4 \\
+Bernstein--Vazirani: one run, certain answer, for every secret word ($n=3,4$) & \LeanM & 4 \\
+Photonically: $n$ separate interferometers suffice, oracle factorizes into single bits (Lean: $n=3,4$) & \BM/\LeanM & 4 \\
 Non-factorizing oracles (e.g.\ AND, Shor): coupling or $2^n$ paths & \LeanM/\BM & 4, 6 \\
 CHSH value needs several runs; not needed for computation & \BM & 5 \\
 Local phases at most $S=2$; coupled phases $2\sqrt2$ & \LeanM/\KM & 6 \\

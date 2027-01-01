@@ -233,4 +233,17 @@ theorem satz13b : ∀ a b c d : T,
     ¬ (inEbene (dreiheit3 (a,b,0,0)) (a,b,0,0) (0,0,c,d) = true ∧
        inEbene (dreiheit3 (0,0,c,d)) (a,b,0,0) (0,0,c,d) = true) := by decide +kernel
 
+/-- Der Takt ist auf den 81 Elementen ein Projektor: H² = H. -/
+theorem takt_projektor : ∀ a b c d : T, takt3 (takt3 (a,b,c,d)) = takt3 (a,b,c,d) := by decide +kernel
+
+/-- Achtet der Takt eine Ebene mit nichtverschwindender Paarung, so bleibt sie unter der Dreiheit nicht
+    bestehen. Geprüft für jede von zwei Elementen x, y aufgespannte Ebene, ohne Annahme über ihre Lage
+    (alle 81·81 Paare). -/
+theorem satz13b_alle : ∀ a b c d a' b' c' d' : T,
+    paar3 (a,b,c,d) (a',b',c',d') ≠ 0 →
+    ¬ ((inEbene (takt3 (a,b,c,d)) (a,b,c,d) (a',b',c',d') &&
+        inEbene (takt3 (a',b',c',d')) (a,b,c,d) (a',b',c',d') &&
+        inEbene (dreiheit3 (a,b,c,d)) (a,b,c,d) (a',b',c',d') &&
+        inEbene (dreiheit3 (a',b',c',d')) (a,b,c,d) (a',b',c',d')) = true) := by decide +kernel
+
 end FfgftPilot.Dok434Produkte

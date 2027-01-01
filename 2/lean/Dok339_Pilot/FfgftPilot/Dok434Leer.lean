@@ -396,4 +396,22 @@ theorem Satz7_Zaehlung : ∀ z ∈ zuordnungen,
       [(1, 1, 2), (2, 2, 1)] := by
   decide +kernel
 
+/-- Satz 4, die Form: Der Zusatz zerfällt in den Teil a von φ, der beim Weiterrücken um w wächst, und
+    den Teil b des Gegenstücks, der um w⁻¹ = w² wächst. Dann steht auf der Kopie j der Wert
+    u·wʲ + v·w⁻ʲ mit u = a 0 und v = b 0. -/
+theorem Satz4_Form {α : Type} [Lean.Grind.CommRing α] (w : α) (a b : Nat → α) (hw : w ^ 2 + w + 1 = 0)
+    (ha : ∀ j, a (j + 1) = w * a j) (hb : ∀ j, b (j + 1) = w ^ 2 * b j) :
+    diag (a 0 + b 0) (a 1 + b 1) (a 2 + b 2) = beitrag w (a 0) (b 0) := by
+  have h1 := ha 0; have h2 := ha 1; have h3 := hb 0; have h4 := hb 1
+  simp only [Nat.zero_add] at h1 h3
+  have h5 : w ^ 2 * w ^ 2 = w := by grind +ring
+  unfold beitrag
+  have e1 : a 1 + b 1 = a 0 * w + b 0 * w ^ 2 := by rw [h1, h3]; grind +ring
+  have e2 : a 2 + b 2 = a 0 * w ^ 2 + b 0 * w := by
+    show a (1 + 1) + b (1 + 1) = _
+    rw [h2, h4, h1, h3]
+    have : w ^ 2 * (w ^ 2 * b 0) = (w ^ 2 * w ^ 2) * b 0 := by grind +ring
+    rw [this, h5]; grind +ring
+  rw [e1, e2]
+
 end FfgftPilot.Dok434Leer
