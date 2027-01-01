@@ -3446,7 +3446,7 @@ Neu bewiesen [L]: Cauchy–Schwarz mit Gleichheitsfall für jedes n (Dok. 372); 
 
 Im Text berichtigt: Dok. 147, 189, 190, 321, 325, 330, 333, 345, 347, 349, 355, 356, 357, 363, 372, 400, 401, 402, 406, 408, 411, 413, 414, 415, 417, 418, 419. Dass die Händigkeit beim Ausrollen erhalten bleibt, ist jetzt überall [B]; [L] gilt für die Wirkung auf dem Träger. In Dok. 414 steht die Schallgeschwindigkeit genau, c_s² = ε/(2+3ε) ≈ ε/2.
 
-Offen: Das Friedmann-Integral (Dok. 408) verlangte die Bewegungsgleichung für alle Zeiten, was bei Anziehung nie erfüllt ist. Der Satz in `Ausrollen.lean` gilt jetzt auf einem Zeitabschnitt. Er braucht Mathlib und wird erst vom Lauf auf GitHub geprüft; bis dahin trägt die Stelle in Dok. 408 nur [B].
+Berichtigt in Lean: Das Friedmann-Integral (Dok. 408) verlangte die Bewegungsgleichung für alle Zeiten, was bei Anziehung nie erfüllt ist. Der Satz in `Ausrollen.lean` gilt jetzt auf einem Zeitabschnitt, und der Lauf auf GitHub hat ihn bestätigt [L].
 
 Lean: neu `2/lean/Dok339_Pilot/FfgftPilot/Allgemein.lean`, erweitert `Koide.lean`, `Dok428.lean`, `Dok434Leer.lean`, `Dok434Produkte.lean`, `2/lean/FfgftMathlib/FfgftMathlib/Ausrollen.lean`. Pilotpaket: 49 Module, 1590 Sätze, nur die drei Standardaxiome.
 
