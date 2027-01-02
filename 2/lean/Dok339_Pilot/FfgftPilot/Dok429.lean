@@ -19,10 +19,18 @@
     Kopienschritten bleibt nur ein gemeinsamer Wert.
   * Satz 3: 1/12·(3 − 1/3) = 2/9, für n Stränge 1/12·(n − 1/n) = (n² − 1)/(12n). Dieselbe Zahl geben
     für jedes n die Gewichte ½·(k/n)·(1 − k/n), über k summiert.
+  * Warum 2/9: Der Tausch der Stränge gibt jeder richtigen Mischung nur eine Phase, und die Summe der
+    Quadrate dieser Phasen ist für jedes n derselbe Wert, bei drei Strängen (1/3)² + 0 + (1/3)².
+    Getauschte Stränge und Stränge mit diesen Phasen auf einem Dreiecksgitter haben bis zur Energie 10
+    auf jeder Stufe gleich viele Zustände.
+  * Drei reihum gekoppelte Kreise: Die Phasen der Kopplungen zählen nur als Summe über den ganzen
+    Rundgang. Wirkt die Kopplung in beide Richtungen gleich, so sind zwei Werte gleich.
+    Energieunterschiede zwischen den drei Zuständen geben auf dem Rundgang null.
 
   Nicht Gegenstand des Beweises: dass die acht Produkte die Gluonen und die drei Kopien die
   Generationen sind; dass die Phasenregel gilt; die Grundenergie −1/12·hc/L einer geschlossenen
-  Saite; und dass 2/9 der Winkel der Leptonen ist.
+  Saite; dass die Energie mit dem Quadrat der Phase geht; dass die Unterschiede der Stränge sich auf
+  einem Dreiecksgitter schließen; und dass 2/9 der Winkel der Leptonen ist.
 -/
 import FfgftPilot.Dok421Winkel
 
@@ -761,5 +769,103 @@ theorem Satz3_Neuntel :
     Bruch.gleich (Bruch.plus (1, 9) (1, 9)) (2, 9) = true ∧
     Bruch.gleich (Bruch.plus (2, 9) (2, 9)) (4, 9) = true ∧
     Bruch.gleich (Bruch.plus (2, 9) (1, 3)) (5, 9) = true := by decide
+
+/-! ## Warum 2/9: der Tausch der Stränge als Drehung um 120° -/
+
+/-- Hilfssatz: 3·Σ_{j<m}(2j + c)², ausmultipliziert. -/
+theorem Quadratsumme (c : Int) (m : Nat) :
+    3 * summe m (fun j => (2 * (j : Int) + c) * (2 * (j : Int) + c)) =
+      2 * m * (m - 1) * (2 * m - 1) + 6 * c * m * (m - 1) + 3 * m * (c * c) := by
+  induction m with
+  | zero => simp [summe]
+  | succ m ih =>
+    simp only [summe, Int.natCast_add, Int.natCast_one] at ih ⊢
+    generalize summe m (fun j => (2 * (j : Int) + c) * (2 * (j : Int) + c)) = x at *
+    generalize (m : Int) = y at *
+    grind +ring
+
+/-- Mischt man n reihum getauschte Stränge richtig, so bekommt jede Mischung nur eine Phase,
+    (2j + 1 − n)/(2n) Umlauf für j = 0, …, n − 1, von der Mitte aus gemessen (bei geradem n bis auf eine
+    gemeinsame Phase). Die Summe der Quadrate ist (n² − 1)/(12n), hier mit
+    12n² malgenommen: 3·Σ(2j + 1 − n)² = n·(n² − 1). Das ist der Wert aus Satz 3. -/
+theorem Satz3_Phasen (n : Nat) :
+    3 * summe n (fun j => (2 * (j : Int) + (1 - n)) * (2 * (j : Int) + (1 - n))) =
+      n * (n * n - 1) := by
+  rw [Quadratsumme]
+  generalize (n : Int) = y
+  grind +ring
+
+/-- Drei Stränge: (1/3)² + 0 + (1/3)² = 2/9 = 8/3·1/12. Dieselben 8/3 stehen in C_F = 8/3·1/2 = 4/3. -/
+theorem Satz3_drei_Phasen :
+    Bruch.gleich (Bruch.plus (Bruch.quadrat (1, 3)) (Bruch.quadrat (1, 3))) (2, 9) = true ∧
+    Bruch.gleich (Bruch.mal (8, 3) (1, 12)) (2, 9) = true ∧
+    Bruch.gleich (Bruch.mal (8, 3) (1, 2)) (4, 3) = true := by decide
+
+/-- Die Mischung k hat auf dem Strang j den Anteil w^(k·j). Rückt man um einen Strang weiter, so ändert
+    sie sich nur um den Faktor w^k, auch beim Übergang vom letzten zum ersten Strang. -/
+theorem Tausch_gibt_Phase {α : Type} [Lean.Grind.CommRing α] (w : α) (n k : Nat) (hw : w ^ n = 1) :
+    (∀ j, w ^ (k * (j + 1)) = w ^ k * w ^ (k * j)) ∧ w ^ (k * n) = w ^ (k * 0) := by
+  constructor
+  · intro j
+    rw [Nat.mul_add, Nat.mul_one, CommRing.pow_add, CommRing.mul_comm]
+  · have e : ∀ m, w ^ (n * m) = 1 := by
+      intro m
+      induction m with
+      | zero => rw [Nat.mul_zero, CommRing.pow_zero]
+      | succ m ih => rw [Nat.mul_add, Nat.mul_one, CommRing.pow_add, ih, hw, CommRing.mul_one]
+    rw [Nat.mul_comm, e, Nat.mul_zero, CommRing.pow_zero]
+
+/-- Eine Liste von Anzahlen je Stufe (in Dritteln), um eine Schwingung der Höhe h erweitert. -/
+def schwingung (M h : Nat) (l : List Nat) : List Nat :=
+  ((List.range (M + 1)).foldl (fun (r : Array Nat) i =>
+    r.push (l.getD i 0 + (if h ≤ i then r.getD (i - h) 0 else 0))) #[]).toList
+
+/-- Reihum getauschte Stränge ohne ihren gemeinsamen Schwerpunkt: Schwingungen in allen Dritteln, die
+    nicht ganz sind. -/
+def getauscht (M : Nat) : List Nat :=
+  ((List.range (M + 1)).filter (fun h => h % 3 != 0)).foldl (fun l h => schwingung M h l)
+    (1 :: List.replicate M 0)
+
+/-- Stränge mit den Phasen 1/3, 0, −1/3 auf dem Dreiecksgitter: Die Lage (a, b − a, −b) gibt die Stufe
+    3·(½·|Lage + Phase|² − 1/9) = 3(a² − ab + b²) + a + b, dazu zwei Sorten ganzer Schwingungen. -/
+def gedreht3 (M g : Nat) : List Nat :=
+  let p : List Int := (List.range (2 * g + 1)).map (fun i : Nat => (i : Int) - g)
+  let e := p.flatMap (fun a => p.map (fun b => 3 * (a * a - a * b + b * b) + a + b))
+  let l := (List.range (M + 1)).map (fun i : Nat => e.count (i : Int))
+  ((List.range (M / 3)).foldl (fun l h => schwingung M (3 * (h + 1)) (schwingung M (3 * (h + 1)) l)) l)
+
+/-- Beide Beschreibungen haben auf allen Stufen bis zur Energie 10 gleich viele Zustände. Die Lagen
+    sind dafür bis ±5 gezählt. -/
+theorem gleiche_Stufen : getauscht 30 = gedreht3 30 5 := by decide +kernel
+
+/-! ## Drei reihum gekoppelte Kreise -/
+
+/-- Die Determinante von x·1 − K für drei reihum gekoppelte gleiche Kreise, x vom gemeinsamen Wert aus
+    gezählt. Vorwärts stehen die Kopplungen g·a, g·b, g·c, rückwärts g·a', g·b', g·c' mit den
+    Kehrwerten a', b', c'. In die Werte gehen die drei Phasen nur über das Produkt a·b·c und dessen
+    Kehrwert ein, also nur über den ganzen Rundgang. -/
+theorem nur_der_Rundgang {α : Type} [Lean.Grind.CommRing α] (x g a b c a' b' c' : α)
+    (ha : a * a' = 1) (hb : b * b' = 1) (hc : c * c' = 1) :
+    x * (x * x - (-(g * b')) * (-(g * b)))
+      - (-(g * a')) * ((-(g * a)) * x - (-(g * b')) * (-(g * c')))
+      + (-(g * c)) * ((-(g * a)) * (-(g * b)) - x * (-(g * c'))) =
+    x ^ 3 - 3 * g ^ 2 * x - g ^ 3 * (a * b * c + a' * b' * c') := by
+  have e : x * (x * x - (-(g * b')) * (-(g * b)))
+      - (-(g * a')) * ((-(g * a)) * x - (-(g * b')) * (-(g * c')))
+      + (-(g * c)) * ((-(g * a)) * (-(g * b)) - x * (-(g * c'))) =
+      x ^ 3 - g ^ 2 * x * (a * a' + b * b' + c * c') - g ^ 3 * (a * b * c + a' * b' * c') := by
+    clear ha hb hc; grind +ring
+  rw [e, ha, hb, hc]; clear e ha hb hc; grind +ring
+
+/-- Wirkt die Kopplung in beide Richtungen gleich (Rundgang 1), so sind zwei der drei Werte gleich:
+    x³ − 3g²x − 2g³ = (x + g)²(x − 2g). Elektron und Myon wären dann gleich schwer. -/
+theorem gewoehnliche_Kopplung {α : Type} [Lean.Grind.CommRing α] (x g : α) :
+    x ^ 3 - 3 * g ^ 2 * x - g ^ 3 * 2 = (x + g) ^ 2 * (x - 2 * g) := by grind +ring
+
+/-- Energieunterschiede zwischen drei Zuständen heben sich auf dem Rundgang auf. Ein Zuschlag d, der
+    bei jedem Schritt gleich dazukommt, bleibt dreifach stehen. -/
+theorem Unterschiede_heben_sich_auf (e0 e1 e2 d : Int) :
+    (e1 - e0) + (e2 - e1) + (e0 - e2) = 0 ∧
+    (e1 - e0 + d) + (e2 - e1 + d) + (e0 - e2 + d) = 3 * d := by omega
 
 end FfgftPilot.Dok429

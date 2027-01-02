@@ -3463,3 +3463,29 @@ Prüfskript: `2/python/Dok421_Skripte/pruef_421_elf.py` (18/18).
 Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok421Winkel.lean`, fünf Sätze mehr. Pilotpaket: 49 Module, 1595 Sätze.
 
 Register: kein Eintrag.
+
+## 2. Januar 2027 — Dok. 429: Warum gerade 2/9
+
+### Dok. 429 — Die drei Stränge als Phasen von 120° (De/En)
+
+Drei reihum verbundene Stränge lassen sich so mischen, dass jede Mischung nur noch eine feste Phase bekommt, −1/3, 0 oder +1/3 Umlauf. Die Summe der Quadrate ist (1/3)² + 0 + (1/3)² = 2/9 [B][L]. Das 2/9 aus Satz 3 kommt damit unmittelbar aus den 120°, ohne Differenz von Grundenergien. Für jede Zahl n von Strängen ist es (n² − 1)/(12n), und n² − 1 ist die Zahl der Schritte ohne die Eins; daher steht dieselbe 8/3 auch in C_F = 4/3 [B][L]. Auf einem Dreiecksgitter passender Größe stimmen alle Stufen überein [Q], nachgezählt bis zur Energie 20 [B], in Lean bis 10 [L]. Das Gitter steckt in D₄, seine Größe ist angenommen [S].
+
+Verworfen [X]: die Lesart 2/9 = (1/2)² − (1/6)² als Spin ½ und die Verbindung zum Gluonspin in Dok. 421. Bei zwei Strängen versagt sie.
+
+Offen bleibt, warum die Energie 2/9 als Winkel im Bogenmaß in der Massenformel der Leptonen steht.
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_straenge.py` (14/14).
+
+Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok429.lean`, acht Sätze mehr. Pilotpaket: 49 Module, 1603 Sätze. (mit dem folgenden Abschnitt)
+
+Register: kein Eintrag.
+
+### Dok. 429 — Die Massenformel als drei gekoppelte Kreise (De/En)
+
+Die Massenformel der Leptonen ist dieselbe Rechnung wie bei drei reihum gekoppelten Schwingkreisen. Nur die Phase des ganzen Rundgangs zählt, 3θ = 2/3 [B][L]. Gewöhnliche Kopplung macht Elektron und Myon gleich schwer, nötig ist eine gerichtete [B][L]; eine Laufzeit auf gewöhnlichen Leitungen hilft nicht [B]. Energieunterschiede zwischen den Generationen heben sich auf, der Zuschlag muss bei jedem Schritt gleich dazukommen [B][L]. Als Bild: Der Pfeil der Massenwurzeln dreht sich um 2/9 im Bogenmaß um die Raumdiagonale, die Achse von τ [B].
+
+Das Minus beim Schritt zurück ist keine eigene Annahme: Er ist die Umkehrung des Schritts vorwärts, und nur so sind die Massenwurzeln reell [B]. Verworfen [X] als Herkunft des Winkels: Impuls der Saite (1/9), Drehimpuls um die Raumdiagonale (1/6) und die Schraube mit 120° je Umlauf (1/3); sie geben m_μ/m_e = 7, 26 und 113 statt 207. Ebenso verworfen ist ein rotierender Ring (Sagnac-Effekt): Er gibt eine gerichtete Kopplung, aber mit 1/9, 2/9 oder 1/3 ħ nicht den Winkel. Die Regel aus Dok. 402 für √2 (gleiches Gewicht je reellem Sektor) wird gestützt, weil beide Vertauschungen als ein Schritt zählen [S]; aus T̃·m = 1 folgt √2 nicht. Der Vergleich mit dem Ikosaeder (Dok. 367) steht jetzt dabei: 2/9 und 5/9 sind dort und bei den Strängen nicht dieselbe Größe [X]. Offen bleibt, warum die Hauptschwingung nicht mitzählt. Der Zuschlag 2/9 ist für alle drei Generationen gleich, weil die Verschiebung um p die Unterschiede der Stränge nicht ändert [B]; die Werte 5/9 sind Anregungen und keine Generationen.
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_kopplung.py` (26/26).
+
+Register: kein Eintrag.
