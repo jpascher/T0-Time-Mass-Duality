@@ -3476,7 +3476,7 @@ Offen bleibt, warum die Energie 2/9 als Winkel im Bogenmaß in der Massenformel 
 
 Prüfskript: `2/python/Dok429_Skripte/pruef_429_straenge.py` (14/14).
 
-Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok429.lean`, elf Sätze mehr. Pilotpaket: 49 Module, 1606 Sätze. (mit den folgenden Abschnitten)
+Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok429.lean`, zwölf Sätze mehr. Pilotpaket: 49 Module, 1607 Sätze. (mit den folgenden Abschnitten)
 
 Register: kein Eintrag.
 
@@ -3495,5 +3495,13 @@ Register: kein Eintrag.
 Der Zuschlag 2/9 der drei Stränge und die Farbstärke C_A = 3 kommen aus demselben Quadrat des Phasenunterschieds bei einem Drittel Umlauf. Das Gluon zählt es einmal, der Strang über alle Umläufe mit 1/u². Für jede Zahl n gilt ΔE/(hc/L) = C_A/12·(1 − 1/n²) = (n² − 1)/(12n) = C_F/6 [B], die Umformungen auch [L]. Ob die Natur beides verbindet, bleibt offen [S].
 
 Dazu kommen: Der Platz schließt sich nach drei Schritten, die Phase nicht, und das ist nach Dok. 408 zulässig [B]; der Winkel 2/3 und der Defekt 1/75 sind verschiedene Nichtschließungen. 2/9 zählt im Maß T̃·m = 1, nicht in Umläufen [SETZUNG]. Der Winkel verlangt eine Händigkeit, denn die Spiegelung des Raums macht aus A den Partner B [B][L]. Beim Gluonfeld kann 2/9 kein Winkel sein [B].
+
+Register: kein Eintrag.
+
+### Dok. 429 — Probe an Gluonensträngen auf dem Gitter (De/En)
+
+Der Zuschlag aus Satz 3 ist gegen veröffentlichte Gitterrechnungen geschlossener Gluonenstränge geprüft (Athenodorou, Bringoltz, Teper; zwei und drei Raumdimensionen) [Q]. Das Gitter nähert sich ihm mit wachsender Länge; die Abweichung bei kurzen Strängen erklärt weitgehend die volle Saitenformel, ohne angepasste Zahl [K]. Das bestätigt die bekannte Saitentheorie, nicht die FFGFT im Besonderen. Zwei Gruppen von Strängen zu verbinden kostet bei gleicher Länge immer Energie [B][L]; der Zuschlag allein erklärt deshalb keine Bindung, auch nicht das Deuteron [X].
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_gitter.py` (7/7).
 
 Register: kein Eintrag.

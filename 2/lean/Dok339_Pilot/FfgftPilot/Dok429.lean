@@ -28,6 +28,7 @@
     Energieunterschiede zwischen den drei Zuständen geben auf dem Rundgang null.
   * Dasselbe Drittel: Das Quadrat des Unterschieds zwischen einer Welle mit der Phase ωᵘ und einer ohne
     ist 3, 3, 0 und so fort. Für jedes n ist n/12·(1 − 1/n²) = (n² − 1)/(12n), mit C_F also C_F/6.
+  * Zwei Gruppen von Strängen zu einer zu verbinden erhöht den Zuschlag immer.
   * Die Spiegelung des Raums macht aus A den Partner B, lässt τ stehen und tauscht p und −p.
 
   Nicht Gegenstand des Beweises: dass die acht Produkte die Gluonen und die drei Kopien die
@@ -899,6 +900,17 @@ theorem Zuschlag_und_Farbstaerke (n : Int) :
     (n * (n * n - 1)) * (12 * n) = (n * n - 1) * (12 * (n * n)) ∧
     (n * n - 1) * ((2 * n) * 6) = (n * n - 1) * (12 * n) := by
   constructor <;> grind +ring
+
+/-- Verbinden kostet immer: Für S(n) = (n² − 1)/(12n) ist S(a+b) − S(a) − S(b) = (a² + ab + b²)/(12ab(a+b)),
+    mit 12ab(a+b) malgenommen, und der Zähler ist für a, b > 0 positiv. -/
+theorem Verbinden_kostet (a b : Int) (ha : 0 < a) (hb : 0 < b) :
+    ((a + b) * (a + b) - 1) * (a * b) - (a * a - 1) * (b * (a + b)) - (b * b - 1) * (a * (a + b)) =
+      a * a + a * b + b * b ∧ 0 < a * a + a * b + b * b := by
+  refine ⟨by clear ha hb; grind +ring, ?_⟩
+  have h1 := Int.mul_pos ha ha
+  have h2 := Int.mul_pos ha hb
+  have h3 := Int.mul_pos hb hb
+  omega
 
 /-- Zeile mal Spalte für 4×4-Matrizen aus ganzen Zahlen. -/
 def mal4 (a b : List (List Int)) : List (List Int) :=

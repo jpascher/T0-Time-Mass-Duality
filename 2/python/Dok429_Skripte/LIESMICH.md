@@ -5,6 +5,7 @@
 | `pruef_429_farbe_als_phase.py` | prüft alle Zahlen und die Sätze 1 bis 3 an Beispielen, dazu die Wege von 0 nach p und die verworfenen Treffer (72/72) | wenige Sekunden |
 | `pruef_429_straenge.py` | warum gerade 2/9: getauschte Stränge als Phasen −1/3, 0, +1/3, Gegenprobe mit 2 bis 7 Strängen, alle Stufen bis zur Energie 20, das Dreiecksgitter in D₄ und die verworfene Lesart über den Spin (14/14) | Sekunden |
 | `pruef_429_kopplung.py` | die Massenformel als drei reihum gekoppelte Kreise: nur der ganze Rundgang zählt, gewöhnliche Kopplung reicht nicht, Drehung um die Raumdiagonale, Laufzeit zwischen den Kreisen, der Schritt zurück als Umkehrung, rotierender Ring, Summe über die Umläufe (2/9 und C_A = 3), Spiegelung des Raums, verworfene Wege (30/30) | Sekunden |
+| `pruef_429_gitter.py` | der Zuschlag aus Satz 3 gegen veröffentlichte Gitterrechnungen geschlossener Gluonenstränge, in zwei und drei Raumdimensionen; Verbinden kostet immer Energie (7/7) | unter 1 Sekunde |
 | `abb_429_straenge.py` | Abbildung zu Satz 3 (De/En): drei einzelne Ringe gegen einen dreimal so langen, dazu die Grundenergien | Sekunden |
 
 Benötigt werden Python mit numpy, scipy, mpmath und sympy, für die Abbildung matplotlib.
@@ -13,6 +14,7 @@ Benötigt werden Python mit numpy, scipy, mpmath und sympy, für die Abbildung m
 python3 pruef_429_farbe_als_phase.py
 python3 pruef_429_straenge.py
 python3 pruef_429_kopplung.py
+python3 pruef_429_gitter.py
 python3 abb_429_straenge.py ../../Sources/figures
 ```
 
