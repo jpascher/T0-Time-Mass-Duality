@@ -3609,9 +3609,11 @@ Register: kein Eintrag.
 
 ## 2. Januar 2027 — Dok. 438: Die Verschachtelung physikalischer Systeme
 
-### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 27 und 26 Seiten)
+### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 31 und 30 Seiten)
 
 Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, gegliedert nach Entstehung, Kopplung und Umwandlung. Am Anfang steht, was die FFGFT setzt, was daraus folgt und was übernommen ist. Geprüft wird die Vermutung, dass Größe, Symmetrie und Resonanz die Natur ordnen [S].
+
+**Voraussetzungen.** Ändert man je eine Annahme aus Dok. 431, so entsteht etwas anderes: keine folgt aus den übrigen [B][K]. D₄ wird für 7500 nicht gebraucht [B]. Ein Maß zählt, wie viele gleich einfache Formeln einen Messwert ebenso gut träfen [K]: Am stärksten ist die Leptonformel (√2, 2/9), von 8281 Paaren trifft nur dieses. α und das Verhältnis der Kräfte sind nur dann auffällig, wenn 74/75 als fertiger Baustein zählt. Die Leiterformeln und α_s zählen nicht als Beleg.
 
 **Entstehung.** Bei zwei gebundenen Ladungen addieren sich die Einzellängen und die Einzelzeiten: a = (R₁+R₂)/α und T̃_B = 2(T̃₁+T̃₂)/α² [B], die Rechnung dahinter ist bekannt [E]. Satz 1 kommt ohne Kopplung aus: T̃_B·(T̃₁+T̃₂) = 2(a/c)² gilt für die elektrische Kraft, die Kernkraft (Deuteron) und zwei Heliumatome [B]; auf Kreisbahnen kommt der Drehimpuls dazu [E]. Satz 2: Bei mehr als zwei Ladungen ist das Ganze mindestens so langsam wie die Summe der Beiträge [B], bei zwei Elektronen und einem Positron um 7,4 % langsamer [K]. Im Wasserstoffmolekül gehen die Kernzeiten als Summe unter einer Wurzel ein; mit zwei an H₂ und T₂ angepassten Zahlen folgen HD, HT, D₂ und DT auf besser als 2·10⁻⁷ Hartree [Q][K]. Beim Proton versagt die Regel, passend zu Dok. 319. Daraus folgt ein Vorschlag, lose, steife und geschlossene Systeme zu unterscheiden [S].
 
@@ -3623,6 +3625,6 @@ Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, geg
 
 Die Rechnungen benutzen bekannte Physik und sind keine neue Vorhersage. Offen bleiben die Kopplungen aller Stufen aus ξ, der Vorgang hinter v und die kleine Kopplung aus Dok. 242 [S].
 
-Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (28/28).
+Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (30/30), `2/python/Dok438_Skripte/pruef_438_voraussetzungen.py` (17/17).
 
 Register: kein Eintrag.

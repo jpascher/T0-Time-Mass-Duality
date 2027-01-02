@@ -20,6 +20,8 @@ for k, m in q.items(): print(f"   {k:3s} {m:12.3f} MeV  T = {hq/m:.3e} s  f = {m
 nam = sorted(q, key=q.get); v = np.array([q[k] for k in nam]); r = v[1:]/v[:-1]
 print("   Abstaende:", ", ".join(f"{a}-{b} {x:.2f}" for a, b, x in zip(nam, nam[1:], r)))
 pruef("drei Stufen groesser als zehn: d-s 19,9, mu-c 12,0, b-W 19,2", np.allclose(r[r > 10], (19.894, 12.048, 19.212), atol=.01))
+pruef("Massen in Elektronmassen wie in der Tabelle", np.allclose(v/v[0], (1, 4.2, 9.2, 183.0, 206.8, 2491, 3477, 8186, 157266, 178450, 244873, 337691), rtol=7e-3) and abs(v[4]/v[0]-206.768) < .001)
+pruef("Anteil des Protons an den Zeiten im Wasserstoff: 1/1837", abs((q['e']+938.27208943)/q['e']-1837.15) < .01)
 ant = np.sort(np.log(r))[::-1][:3].sum()/np.log(r).sum()
 rng = np.random.default_rng(1); Z = np.sort(rng.random((200000, 10)), 1)
 Z = np.diff(np.hstack([np.zeros((len(Z), 1)), Z, np.ones((len(Z), 1))]), axis=1); z = np.sort(Z, 1)[:, -3:].sum(1)
