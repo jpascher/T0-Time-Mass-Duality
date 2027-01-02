@@ -3609,7 +3609,7 @@ Register: kein Eintrag.
 
 ## 2. Januar 2027 — Dok. 438: Die Verschachtelung physikalischer Systeme
 
-### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 47 und 46 Seiten)
+### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 46 und 45 Seiten)
 
 Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, gegliedert nach Entstehung, Kopplung und Umwandlung. Am Anfang steht, was die FFGFT setzt, was daraus folgt und was übernommen ist. Geprüft wird die Vermutung, dass Größe, Symmetrie und Resonanz die Natur ordnen [S].
 
