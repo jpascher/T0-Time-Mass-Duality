@@ -3505,3 +3505,19 @@ Der Zuschlag aus Satz 3 ist gegen veröffentlichte Gitterrechnungen geschlossene
 Prüfskript: `2/python/Dok429_Skripte/pruef_429_gitter.py` (7/7).
 
 Register: kein Eintrag.
+
+### Dok. 353 und 402 — Koide-Amplitude: zwei Schritte statt des Kehrwerts (De/En)
+
+Dok. 353 ließ offen, ob das Kopplungsgewicht 1/√2 aus Dok. 348 selbst oder als Kehrwert in die Amplitude d/c eingeht. Keines von beiden: Der Kosinus besteht aus einem Schritt vorwärts und einem rückwärts, und mit 1/√2 je Schritt ist d/c = √2 [B][L]. Die Übertragung dieses Gewichts auf die Leptonen untereinander bleibt offen [S]; der Umweg über die Neutrinos gibt zwei gleiche Eigenwerte [X].
+
+Dok. 402 enthält dazu: Bleiben und Wechseln sind beide auf eins normiert, ihre gleiche Stärke bleibt gesetzt [SETZUNG]. Ist das Produkt der beiden Gewichte fest, so liegt die Ruhelage ohne weitere Annahme beim gleichen Gewicht [B][L]. Das Elektron ist leicht, weil sich seine Wellen fast auslöschen. Die 15° sind kein eigener Ausgangszustand [X].
+
+Prüfskript: `2/python/Dok353_Skripte/pruef_353c_zwei_schritte.py` (12/12, mit dem folgenden Abschnitt). Lean: `2/lean/Dok339_Pilot/FfgftPilot/Koide.lean`, zwei Sätze mehr. Pilotpaket: 49 Module, 1609 Sätze.
+
+Register: R217.
+
+### Dok. 402 — Mögliche dynamische Begründung der Gleichverteilung (De/En)
+
+Der Tausch von Masse und Zeit allein erzwingt das gleiche Gewicht nicht; Gegenbeispiel sind die Wurzeln (2, 1, 1/2) [B], und die Leptonen gehen beim Tausch nicht in sich über [X]. Wächst ein Anteil mit der Größe eines Kreises wie R^n und fällt der andere wie 1/R, so ist das Verhältnis in der Ruhelage n [B]. Gemessen ist 1, der Wert eines Strangs [K]. Das Gleichgewicht steht in Dok. 312, der Tausch von Takt und Weg in Dok. 410; die Zuordnung zu Bleiben und Wechseln ist neu und nicht begründet [S]. Zwei direkte Wege zu ihr sind geprüft und tragen nicht.
+
+Register: kein Eintrag.

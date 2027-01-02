@@ -218,4 +218,27 @@ theorem Abstieg (a x y : Int) (h : a * a = 2 * eNorm x y) : a = 0 := by
       · have := ih b u v (by omega) (by omega); omega
   exact key a.natAbs a x y (Nat.le_refl _) h
 
+/-! ## K6 Zwei Schritte statt des Kehrwerts; die Ruhelage -/
+
+/-- Bleiben hat das Gewicht c, jeder der beiden Schritte b, und im Kosinus stehen beide, also d = 2b.
+    Sind beide Schritte zusammen so stark wie das Bleiben, b² + b² = c², so ist d² = 2c², und umgekehrt. -/
+theorem Zwei_Schritte (b c d : Int) (hd : d = 2 * b) : b * b + b * b = c * c ↔ d * d = 2 * (c * c) := by
+  subst hd
+  have h : 2 * b * (2 * b) = 4 * (b * b) := by grind +ring
+  rw [h]; omega
+
+/-- Bei festem Produkt ist die Summe zweier Gewichte am kleinsten, wenn sie gleich sind, und nur dort. -/
+theorem Ruhelage (a b : Int) :
+    4 * (a * b) ≤ (a + b) * (a + b) ∧ ((a + b) * (a + b) = 4 * (a * b) ↔ a = b) := by
+  have h : (a + b) * (a + b) = 4 * (a * b) + (a - b) * (a - b) := by grind +ring
+  have h0 : 0 ≤ (a - b) * (a - b) := by
+    rcases Int.le_total 0 (a - b) with h1 | h1
+    · exact Int.mul_nonneg h1 h1
+    · exact Int.mul_nonneg_of_nonpos_of_nonpos h1 h1
+  refine ⟨by omega, ?_, ?_⟩
+  · intro e
+    have : (a - b) * (a - b) = 0 := by omega
+    rcases Int.mul_eq_zero.mp this with h1 | h1 <;> omega
+  · intro e; subst e; grind +ring
+
 end FfgftPilot.Koide
