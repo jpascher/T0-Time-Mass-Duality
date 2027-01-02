@@ -77,6 +77,8 @@ no resonance pattern beyond chance is found [K].
 For the proton the rule of formation fails, which fits Doc. 319: only the whole has a torus of its own. This is known quantum mechanics written in times, not a
 new prediction [E]. Whether the couplings of all stages follow from ξ remains open [S].
 
+New is the assessment across all levels: what they have in common is the way in which parts become a whole, not a fixed step from stage to stage. With running ξ the cycle provably never closes. And three different masses of the generations can be the lowest state as soon as the three copies have a sense of rotation. The angle 2/9 is then one third of the phase of a full round. Where this phase comes from is open.
+
 [English PDF](2/pdf/438_Verschachtelung_En.pdf) ·
 [German PDF](2/pdf/438_Verschachtelung_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/438_Verschachtelung_En.tex) · [Python](2/python/Dok438_Skripte/)

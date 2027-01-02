@@ -3609,7 +3609,7 @@ Register: kein Eintrag.
 
 ## 2. Januar 2027 — Dok. 438: Die Verschachtelung physikalischer Systeme
 
-### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 31 und 30 Seiten)
+### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, je 40 Seiten)
 
 Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, gegliedert nach Entstehung, Kopplung und Umwandlung. Am Anfang steht, was die FFGFT setzt, was daraus folgt und was übernommen ist. Geprüft wird die Vermutung, dass Größe, Symmetrie und Resonanz die Natur ordnen [S].
 
@@ -3623,8 +3623,16 @@ Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, geg
 
 **Gegenproben.** Summen und ganzzahlige Verhältnisse unter 25 Massen sind nicht häufiger als bei Zufall [K]; als Ordnung der Massen durch einfache Resonanz [X]. Satz 5: Für die Bindung addieren sich die Zeiten, für das Ganze ihre Kehrwerte [B].
 
-Die Rechnungen benutzen bekannte Physik und sind keine neue Vorhersage. Offen bleiben die Kopplungen aller Stufen aus ξ, der Vorgang hinter v und die kleine Kopplung aus Dok. 242 [S].
+**Feld.** Satz 6: Auf jeder Schale des D₄-Torus kommen die drei Wellen gleich oft vor; ein einfaches Feld macht die Generationen gleich schwer [B]. Satz 7: Ein lineares Feld bindet zwei Anregungen nicht [B]. Satz 8: Ist die Wirkung von der Größe unabhängig, so ist keine Größe ausgezeichnet [B]. Satz 9: Nur bei einer Kraft mit 1/r fallen die Massen aus der Regel der Bindung heraus [B]. Für das Deuteron müsste die Stärke der Kernkraft auf besser als ein Prozent bekannt sein [K].
 
-Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (30/30), `2/python/Dok438_Skripte/pruef_438_voraussetzungen.py` (17/17).
+**Nichtschließung.** Satz 10: Mit laufendem ξ hat die Summe der Versätze den Nenner 75^(2^(N−1)) und wird nie ganz [B].
+
+**Drei Kopien.** Satz 11: Mit der Phase 2/9 geben die Leptonen ihre Schwingung nie ganz weiter, aber beliebig nahe daran [B]. Satz 12: g = 1/√2, Q = 2/3 und gleich viel Selbstanteil wie Kopplung sind dieselbe Aussage [B]; bei Quarks und Neutrinos gilt das nicht [X]. Satz 13: Ein Glied dritter Potenz, das die Reihenfolge der Kopien spürt, macht drei verschiedene Massen zum tiefsten Zustand; der Winkel ist ein Drittel seiner Phase δ [B]. Gebraucht wird δ = 2/3, hergeleitet ist das nicht [S]. Ein einzelner Rundweg mit einer Phase aus einem einfachen Bruch von π scheidet aus [X].
+
+**Gesamtbewertung.** Verschachtelung ist durchgängig als Art, wie aus Teilen ein Ganzes wird [B][E], nicht als fester Schritt, als ein Gesetz für Masse und Größe oder als Leiter von Resonanzen [X]. Die Werte der Neutrinos liegen 2,3 und 2,7 Standardfehler neben der Messung [K].
+
+Die Rechnungen zu Bindung und Zerfall benutzen bekannte Physik und sind keine neue Vorhersage. Offen bleiben die Kopplungen aller Stufen aus ξ, der Vorgang hinter v und die kleine Kopplung aus Dok. 242 [S].
+
+Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (30/30), `2/python/Dok438_Skripte/pruef_438_voraussetzungen.py` (17/17), `2/python/Dok438_Skripte/pruef_438_ebenen.py` (30/30).
 
 Register: kein Eintrag.
