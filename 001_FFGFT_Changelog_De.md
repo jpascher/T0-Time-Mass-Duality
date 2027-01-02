@@ -3585,11 +3585,13 @@ Register: kein Eintrag.
 
 ## 2. Januar 2027 — Dok. 437: Drei Massen aus einem Feld
 
-### Dok. 437 — Was 2/9 als Winkel verlangt (De/En, 14 Seiten)
+### Dok. 437 — Was 2/9 als Winkel verlangt (De/En, 20 Seiten)
 
 Die Zahl 2/9 entsteht in Dok. 429 ohne Anpassung als Schwingungsenergie dreier Stränge [B]. In der Massenformel der Leptonen steht sie als Winkel. Dafür braucht es die Setzung, dass ein Schritt zur nächsten Generation die Zeit T̃ dauert [SETZUNG]. Dok. 437 übernimmt aus Dok. 429 alles, was über andere Wege zum Winkel, über Händigkeit und Zeitrichtung, über Masse und Massenwurzel und über die Energie geprüft ist; kein anderer Weg trifft [K][X].
 
 Neu ist Satz 2: Mit gewöhnlichen Potenzen kann erst eine Energie ab der sechsten √2 und 2/9 gemeinsam festhalten. Mit dem Quadrat des Polynoms der drei Werte sind die Leptonen bei festem Mittelwert sogar der einzige tiefste Zustand [B], aber beide Zahlen stecken darin schon [K]. Energien, die den Tausch von Masse und Zeit achten, brauchen bei freiem Bezugswert nur das Quadrat; der Bezugswert 33,9 MeV und die zweite Zahl sind zurückgerechnet, und ein Zustand mit zwei gleichen kleinen Massen liegt 25-mal tiefer [K][X]. Im Korpus steht eine solche Energie nicht.
+
+Das Dokument ist in der neuen Lesefassung geschrieben: eine Frage je Abschnitt, Formeln in eigener Zeile, danach „Was heißt das?“, Status am Ende, Beweise gesammelt in Abschnitt 7.
 
 Die Suche nach weiteren Energieformen endet hier. Offen bleibt die Übersetzung von der Energie 2/9 zum Winkel 2/9 im Bogenmaß [S].
 
@@ -3598,8 +3600,29 @@ Prüfskripte: `2/python/Dok437_Skripte/` mit `pruef_437_symmetrie.py` (19/19), `
 Register: kein Eintrag.
 
 
-### Dok. 429 — Gekürzt (De/En, 22 und 21 Seiten)
+### Dok. 429 — Aufgeteilt und in Lesefassung (De/En, 31 und 30 Seiten)
 
-Die nach Dok. 437 übernommenen Abschnitte sind durch eine kurze Zusammenfassung mit Verweis ersetzt. Zu Farbe und Strängen ist nichts geändert. Der frühere Satz 5 heißt jetzt Satz 1 in Dok. 437.
+Die nach Dok. 437 übernommenen Abschnitte sind durch eine kurze Zusammenfassung mit Verweis ersetzt. Zu Farbe und Strängen ist am Inhalt nichts geändert. Der Text steht jetzt in der Lesefassung wie Dok. 437: eine Frage je Abschnitt, Formeln in eigener Zeile, „Was heißt das?“, Status am Ende, Beweise gesammelt in Abschnitt 13. Der frühere Satz 5 heißt jetzt Satz 1 in Dok. 437.
+
+Register: kein Eintrag.
+
+
+## 2. Januar 2027 — Dok. 438: Die Verschachtelung physikalischer Systeme
+
+### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 27 und 26 Seiten)
+
+Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, gegliedert nach Entstehung, Kopplung und Umwandlung. Am Anfang steht, was die FFGFT setzt, was daraus folgt und was übernommen ist. Geprüft wird die Vermutung, dass Größe, Symmetrie und Resonanz die Natur ordnen [S].
+
+**Entstehung.** Bei zwei gebundenen Ladungen addieren sich die Einzellängen und die Einzelzeiten: a = (R₁+R₂)/α und T̃_B = 2(T̃₁+T̃₂)/α² [B], die Rechnung dahinter ist bekannt [E]. Satz 1 kommt ohne Kopplung aus: T̃_B·(T̃₁+T̃₂) = 2(a/c)² gilt für die elektrische Kraft, die Kernkraft (Deuteron) und zwei Heliumatome [B]; auf Kreisbahnen kommt der Drehimpuls dazu [E]. Satz 2: Bei mehr als zwei Ladungen ist das Ganze mindestens so langsam wie die Summe der Beiträge [B], bei zwei Elektronen und einem Positron um 7,4 % langsamer [K]. Im Wasserstoffmolekül gehen die Kernzeiten als Summe unter einer Wurzel ein; mit zwei an H₂ und T₂ angepassten Zahlen folgen HD, HT, D₂ und DT auf besser als 2·10⁻⁷ Hartree [Q][K]. Beim Proton versagt die Regel, passend zu Dok. 319. Daraus folgt ein Vorschlag, lose, steife und geschlossene Systeme zu unterscheiden [S].
+
+**Resonanz.** Sie gilt beim Austausch zwischen gleich schweren Zuständen und beim Entstehen kurzlebiger Teilchen [E][Q]. Satz 3: Drei gleich schwere Kopien mischen immer zu gleichen Teilen, ganz übergeben sie aber nur bei passender Phase; ohne Phase bleibt mindestens ein Neuntel zurück [B].
+
+**Zerfall.** Die Zerfälle ordnet Resonanz nicht [X]. Satz 4: Die Rate geht mit der fünften Potenz der übrig bleibenden Energie [B]; Myon und Tau haben dabei auf 0,2 bis 0,4 % dieselbe Stärke [Q][K]. In Zeiten: τ_μ/T̃_μ = 384π³(T̃_μ/T̃_v)⁴. Mit v/E_P = ξ⁴/(5π) weicht die Lebensdauer um −0,9 % ab; das ist derselbe Vergleich wie −0,23 % bei v, keine zweite Bestätigung [K].
+
+**Gegenproben.** Summen und ganzzahlige Verhältnisse unter 25 Massen sind nicht häufiger als bei Zufall [K]; als Ordnung der Massen durch einfache Resonanz [X]. Satz 5: Für die Bindung addieren sich die Zeiten, für das Ganze ihre Kehrwerte [B].
+
+Die Rechnungen benutzen bekannte Physik und sind keine neue Vorhersage. Offen bleiben die Kopplungen aller Stufen aus ξ, der Vorgang hinter v und die kleine Kopplung aus Dok. 242 [S].
+
+Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (28/28).
 
 Register: kein Eintrag.

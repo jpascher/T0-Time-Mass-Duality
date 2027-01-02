@@ -373,3 +373,4 @@
 | 435 | The Vibrating Proton — Where its heavier relatives could come from | [PDF](2/pdf/435_Schwingendes_Proton_En.pdf) |
 | 436 | What Was Already Known — The predecessors of the calculations in Docs. 339, 431 and 432 | [PDF](2/pdf/436_Vorlaeufer_En.pdf) |
 | 437 | Three Masses from One Field — What 2/9 as an angle requires | [PDF](2/pdf/437_Drei_Massen_aus_einem_Feld_En.pdf) |
+| 438 | The Nesting of Physical Systems — Structures of Their Own, Resonances and Transitions in FFGFT | [PDF](2/pdf/438_Verschachtelung_En.pdf) |

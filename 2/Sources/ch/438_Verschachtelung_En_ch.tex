@@ -1,0 +1,1073 @@
+% 438_Verschachtelung_En_ch.tex
+% Johann Pascher, 2. Jan. 2027
+
+\providecommand{\BM}{\textbf{[B]}}
+\providecommand{\SM}{\textbf{[S]}}
+\providecommand{\EM}{\textbf{[E]}}
+\providecommand{\KM}{\textbf{[K]}}
+\providecommand{\QM}{\textbf{[Q]}}
+\providecommand{\XM}{\textbf{[X]}}
+\providecommand{\LM}{\textbf{[L]}}
+\providecommand{\SetzM}{\textbf{[SETZUNG]}}
+\providecommand{\heisst}[1]{\par\medskip\noindent\textbf{What does this mean?} #1\par}
+\providecommand{\stand}[1]{\par\medskip\noindent{\small\emph{Status:} #1}\par\medskip}
+\providecommand{\skript}[1]{\href{https://github.com/jpascher/T0-Time-Mass-Duality/blob/main/2/python/#1}{\nolinkurl{2/python/#1}}}
+
+\chapter*{The Nesting of Physical Systems}
+\addcontentsline{toc}{chapter}{The Nesting of Physical Systems}
+
+\begin{abstract}
+An atom consists of particles, a molecule of atoms, a planetary system of celestial bodies. This document asks about three processes: how do independent systems arise, how do larger ones come from them, and how do they turn into one another? For this it brings together results from the corpus and tests the conjecture that size, symmetry and resonance order everything. For the formation there is a common rule: for two bound parts the light transit time across the extent is, up to a fixed factor, the geometric mean of the common time and the sum of the individual times, for the electric force as well as for the nuclear force. Resonance orders the exchange between equally heavy states and the formation of short-lived particles. It does not order the decays: there it counts how much energy is left over, for the muon and the tau with the fifth power and with the same strength. What is allowed at all is decided by the symmetries, among them the threefoldness. In the masses of the particles themselves no pattern of resonances is found that goes beyond chance. The calculations use known quantum mechanics and are not a new prediction of FFGFT. What follows from it, what is posited and what is taken over is stated at the beginning. What remains open above all is whether the strengths of all couplings follow from $\xi$.
+\end{abstract}
+
+\section*{In Simple Terms}
+\addcontentsline{toc}{section}{In Simple Terms}
+
+Anyone who builds accordions knows this: the reed vibrates, the air in the chamber vibrates, and together they sound different from each on its own.
+
+\textbf{Every thing has a time of its own.} A heavy particle oscillates fast, a light one slowly. The electron is light, so its time is long. The proton is heavy, and its time is short.
+
+\textbf{Two things together.} When electron and proton hold on to each other, something new arises, the hydrogen atom. It oscillates much more slowly than either. The new time can be calculated: add the two individual times and enlarge the sum. By how much is set by the force between them. The more weakly it pulls, the larger and slower the whole becomes.
+
+\textbf{And if there are more?} With three or more parts it is no longer so simple. The whole is then a little slower still than the sum says.
+
+\textbf{When do the parts remain what they are?} In the atom the parts are far apart and move at a leisurely pace. They can be told apart. In the proton it is so narrow that the quarks no longer stand on their own. There, only the whole exists.
+
+\textbf{When does a thing pass on its vibration?} Two equally tuned reeds on one piece of wood set each other sounding. If they are tuned differently, they hardly do so. It is the same with particles that turn into one another and back again.
+
+\textbf{And when a particle decays?} That is something else. It does not come back. A stone that falls from a high table has more energy left over than one that rolls off a step. The more is left over, the faster the decay. Nothing has to be equally tuned for this.
+
+\textbf{Why does the electron not decay?} Because there is nothing lighter that could carry its charge. Some things are forbidden, no matter how much energy would be left over.
+
+\textbf{Is this something new?} The calculations are known. What is new is writing them in times instead of masses. Then one sees that the atom, the atomic nucleus and the orbit of a planet follow the same rule.
+
+\section*{Status Markers}
+\input{../ch/000_Statusmarker_Legende_En_ch}
+\medskip\noindent\textbf{Where the calculations are.} Two programs check all numbers of this document:
+\begin{itemize}\raggedright
+\item formation of larger systems (25/25):\\ \skript{Dok438_Skripte/pruef_438_verschachtelung.py}
+\item scales, resonance, decay and cross-checks (28/28):\\ \skript{Dok438_Skripte/pruef_438_umwandlung.py}
+\end{itemize}
+
+\section*{Terms and Symbols}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}p{11.5cm}@{}}
+\toprule
+$\tilde T_i$, $R_i$ & individual time and individual length of a part, $\tilde T_i=\hbar/(m_ic^2)$ and $R_i=\hbar/(m_ic)=c\,\tilde T_i$ (Docs.~182, 403) \\
+$E_B$, $\tilde T_B$ & binding energy of the whole and the time belonging to it, $\tilde T_B=\hbar/E_B$; it is a measure, not a measured orbital period \\
+$a$ & decay length: far outside, the wave of the bound state falls by the factor $e$ per length $a$; for hydrogen this is the Bohr radius \\
+$\mu$ & reduced mass of two parts, $1/\mu=1/m_1+1/m_2$ \\
+$\alpha$ & strength of the electric force, measured as $1/137.036$ \\
+$s$ & sum of the times of the nuclei divided by the time of the electron \\
+hartree & unit of energy in atomic physics, $\alpha^2m_ec^2=27.211\,$eV \\
+$\Delta$ & distance between two energies; in a decay the energy that is left over \\
+$g$ & in Section~\ref{sec:438resonanz} the strength with which two states couple to each other, as an energy \\
+$\tau$, $\Gamma$ & lifetime and width, $\Gamma=\hbar/\tau$ \\
+$N$ & lifetime measured in the particle's own time, $N=\tau/\tilde T=mc^2/\Gamma$; for the orbit of a planet $N$ stands for the angular momentum \\
+$v$ & value of the Higgs field, $246.22\,$GeV; in Section~\ref{sec:438regel} a speed \\
+$r$ & wave over the three copies, $r=0$, $+1$ or $-1$ (Doc.~432); in the proof of Theorem~1 the distance \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Starting Question and Assumptions}\label{sec:438frage}
+
+\subsection*{Which conjecture is tested?}
+
+\begin{quote}
+Nature could be built from systems with vibrations of their own that are nested inside one another. How they act on each other is determined by their sizes, their symmetries and the conditions for resonance.
+\end{quote}
+
+This is a working hypothesis. Three processes hold the document together:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Process & guiding question & sections \\
+\midrule
+formation & How do independent systems form? & \ref{sec:438feld}, \ref{sec:438skalen}, \ref{sec:438torus} \\
+coupling & How do larger ones arise from them? & \ref{sec:438resonanz} to \ref{sec:438molekuel} \\
+transformation & How do they turn into one another? & \ref{sec:438zerfall}, \ref{sec:438rolle} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{Each of the three parts of the conjecture is tested separately: size, symmetry, resonance. What is left of it is stated in Section~\ref{sec:438proben}.}
+\stand{conjecture \SM.}
+
+\subsection*{What does FFGFT presuppose, and what does it take over?}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Origin & What & Document \\
+\midrule
+posited & $\tilde T\cdot m=1$, the digits $0$, $+1$, $-1$, and that only $\tilde T+m$ goes outside & 431 \\
+posited & the densest packing, that is the lattice $D_4$ & 431 \\
+posited & every system has a torus of its own & 182 \\
+posited & matter has product $-$, forces have $+$; the generations are three waves; the formula for the charge & 432 \\
+posited & the field on the torus and its three positions & 433 \\
+\midrule
+follows from this & four rolled-up directions and the threefoldness & 431 \\
+follows from this & the numbers $7500=1/\xi$ and $\frac{74}{75}$; their place in the formulas is posited & 431 \\
+follows from this & eight kinds in three copies each; what shows a third is never free & 432 \\
+follows from this & the proton does not decay if the charge is counted in full & 432 \\
+\midrule
+taken over & the quantum mechanics of binding and the rule for the rate of a decay & here \\
+taken over & that the weak force acts only on the left & 427 \\
+\midrule
+measured & masses, lifetimes and binding energies; one mass as the anchor for the unit MeV & 351 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{Which kinds of particles exist comes largely from inside. How they move and how fast they decay, this document calculates with known physics. The two must not be confused.}
+
+Measured values are not entirely free of assumptions either. The value of the Higgs field, for example, is never measured directly but determined from the lifetime of the muon (Doc.~351). This becomes important in Section~\ref{sec:438zerfall}.
+
+\stand{overview following the documents named; what is posited there \SetzM, what follows \BM, what is taken over \EM.}
+
+\subsection*{What is the question here?}
+
+Doc.~242 describes two things: the ladder of scales, and a very small geometric coupling between scales far apart. The second task, a formula for this small coupling, remains open there and is not dealt with here. This document is only about the strong side: how neighbouring parts form a new whole through their ordinary force.
+
+This also includes how states are exchanged and how they decay.
+
+\section{One Field, Many Structures of Their Own}\label{sec:438feld}
+
+\subsection*{What is meant by nesting?}
+
+According to Doc.~182 every single system has its own torus with the radius
+\[
+R=\frac\hbar{mc} .
+\]
+They are not stacked inside one another like Russian dolls. Nor does the formula hold for composite systems. If the mass of the hydrogen atom is inserted, the result is $0.2102\,$fm. But the atom is $252\,000$ times as large.
+
+\heisst{The total mass does not say how large a composite system is. It must be the binding. This document calculates how.}
+\stand{calculated \KM; a torus of its own for each system is posited \SetzM\ (Doc.~182).}
+
+\subsection*{What do all systems have in common?}
+
+Two things, and it is worth keeping them apart.
+
+\textbf{A common shape.} Every torus has the same algebra: four directions, the threefoldness, the lattice $D_4$. Only the size differs. Two electrons on two stars share this shape without knowing of each other.
+
+\textbf{A common field.} If two systems act on each other, the result is not simply the sum of two fields. It is a common vibration that fits both (Doc.~366).
+
+\heisst{Built alike does not yet mean connected. Two systems are connected only when a coupling acts between them.}
+\stand{common shape \SetzM\ (Doc.~182), its algebra \BM\ (Doc.~431); one field on the carrier \SetzM\ (Doc.~366).}
+
+\subsection*{When is a system closed?}
+
+Inside, every round shows a third or none. Only what together shows no third stands free: a free round, a pair of a thing and its counterpart, or a triple.
+
+\heisst{An electron is closed by itself. A quark is not, only three together are. The counting thus says what can be a system. It does not say how large it becomes.}
+\stand{\BM\,\LM\ (Doc.~432, Theorem~3); that only what is closed has a torus of its own \SetzM\ (Docs.~319, 422).}
+
+\section{The Order of Scales in Nature}\label{sec:438skalen}
+
+\subsection*{What is the characteristic time of each particle?}
+
+To every mass belong a time, a length and a frequency:
+\[
+\tilde T=\frac\hbar{mc^2},\qquad R=c\,\tilde T,\qquad f=\frac{mc^2}h=\frac1{2\pi\tilde T} .
+\]
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Particle & $mc^2$ & $\tilde T$ in s & $f$ in Hz & step to the next \\
+\midrule
+electron & $0.511\,$MeV & $1.29\cdot10^{-21}$ & $1.24\cdot10^{20}$ & $4.2$ \\
+up & $2.16\,$MeV & $3.05\cdot10^{-22}$ & $5.22\cdot10^{20}$ & $2.2$ \\
+down & $4.70\,$MeV & $1.40\cdot10^{-22}$ & $1.14\cdot10^{21}$ & \textbf{19.9} \\
+strange & $93.5\,$MeV & $7.04\cdot10^{-24}$ & $2.26\cdot10^{22}$ & $1.1$ \\
+muon & $105.66\,$MeV & $6.23\cdot10^{-24}$ & $2.55\cdot10^{22}$ & \textbf{12.0} \\
+charm & $1.273\,$GeV & $5.17\cdot10^{-25}$ & $3.08\cdot10^{23}$ & $1.4$ \\
+tau & $1.777\,$GeV & $3.70\cdot10^{-25}$ & $4.30\cdot10^{23}$ & $2.4$ \\
+bottom & $4.183\,$GeV & $1.57\cdot10^{-25}$ & $1.01\cdot10^{24}$ & \textbf{19.2} \\
+W & $80.36\,$GeV & $8.19\cdot10^{-27}$ & $1.94\cdot10^{25}$ & $1.1$ \\
+Z & $91.19\,$GeV & $7.22\cdot10^{-27}$ & $2.20\cdot10^{25}$ & $1.4$ \\
+Higgs & $125.1\,$GeV & $5.26\cdot10^{-27}$ & $3.03\cdot10^{25}$ & $1.4$ \\
+top & $172.6\,$GeV & $3.81\cdot10^{-27}$ & $4.17\cdot10^{25}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Photon and gluon are not in the table, because they have no mass and hence no time of their own. The three neutrinos are much lighter than the electron. Their masses have not been measured individually; Doc.~340 assumes about $4.5$, $9.8$ and $50\,$meV.
+
+\heisst{Heavy particles oscillate fast, light ones slowly. The quark masses depend on how they are defined (Doc.~351), because a single quark cannot be weighed.}
+\stand{masses \cite{PDG25,PDG26} \QM; times and frequencies \KM; neutrinos \SM.}
+
+\subsection*{Are there groups?}
+
+At first sight, yes: $(e,u,d)$, $(s,\mu)$, $(c,\tau,b)$ and $(W,Z,H,t)$, separated by three large steps. These three make up $66\,\%$ of the whole span, measured logarithmically. If twelve masses are distributed at random, it is $60\,\%$ on average, and in one case out of five at least as much as in nature.
+
+\heisst{The groups are striking but no evidence of an order. Nor do they match the three generations exactly, because the top quark stands with W, Z and Higgs.}
+\stand{\KM.}
+
+\subsection*{What part does $\xi$ play in the order?}
+
+The corpus writes several quantities as powers of $\xi$:
+\[
+\frac v{E_P}=\frac{\xi^4}{5\pi},\qquad \alpha=\xi\,\Bigl(\frac{E_0}{1\,\mathrm{MeV}}\Bigr)^2,\qquad \alpha_s(m_\tau)=3\,\xi^{1/4} .
+\]
+The first meets $v$ to within $0.23\,\%$ (Doc.~427), the second gives the value $137.04$ (Doc.~011), the third lies $2.3\,\%$ below the measurement (Doc.~160).
+
+\heisst{$\xi$ connects stages that lie far apart. But there is not yet a process that produces the exponents. With enough choice, a power of $\xi$ also hits an arbitrary number (Docs.~427, 393).}
+\stand{\KM, \SM\ (Docs.~011, 160, 427).}
+
+\subsection*{Which stages are there?}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+System & size in metres & held together by \\
+\midrule
+proton & $10^{-15}$ & strong force \\
+atomic nucleus & $10^{-15}$ to $10^{-14}$ & nuclear force \\
+atom & $10^{-10}$ & electric force \\
+molecule & $10^{-10}$ to $10^{-8}$ & electric force \\
+cell & $10^{-6}$ to $10^{-4}$ & electric force \\
+planet & $10^{7}$ & gravity \\
+solar system & $10^{13}$ & gravity \\
+galaxy & $10^{21}$ & gravity \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{The distances between the stages are very different. From the nucleus to the atom it is a jump of more than ten thousand times, from the atom to the smallest molecule hardly a step. There is no fixed factor of enlargement.}
+\stand{known \EM.}
+
+\section{Coupling and Resonance}\label{sec:438resonanz}
+
+\subsection*{When does a vibration pass over completely?}
+
+Two states are a distance $\Delta$ apart and couple with the strength $g$. At first everything is in the first one. Then it wanders back and forth, and at most this much passes over:
+\begin{equation}
+P_{\max}=\frac{4g^2}{4g^2+\Delta^2} . \label{eq:438resonanz}
+\end{equation}
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+distance $\Delta/g$ & $0$ & $1$ & $2$ & $10$ & $100$ \\
+\midrule
+transferred at most & $100\,\%$ & $80\,\%$ & $50\,\%$ & $3.8\,\%$ & $0.04\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{The weaker the coupling, the more exactly the two must be tuned alike. The width of the resonance is set by the coupling: at $\Delta=2g$ half still passes over.}
+\stand{\BM, known \EM.}
+
+\subsection*{Where does this occur with particles?}
+
+Where a state and its counterpart are exactly equally heavy and can turn into each other. The neutral mesons $K^0$, $B^0$ and $B_s$ do this. The coupling shows up as a tiny difference between the two common vibrations:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Meson & splitting divided by the mass & angle of rotation per lifetime (radians) \\
+\midrule
+$K^0$ & $7.0\cdot10^{-15}$ & $0.47$ \\
+$B^0$ & $6.3\cdot10^{-14}$ & $0.77$ \\
+$B_s$ & $2.2\cdot10^{-12}$ & $27$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the $K^0$ the shorter of its two lifetimes is meant.
+
+\heisst{Even a coupling of a few trillionths of the mass is enough, because the partners are exactly equally heavy. The $B_s$ changes back and forth several times before it decays.}
+\stand{measured values \cite{PDG25} \QM; ratios \KM.}
+
+\subsection*{And the three copies of FFGFT?}
+
+According to Doc.~432 every kind exists in three equally heavy copies. So they are tuned exactly alike. If each couples to the next with the strength $g$, a phase $\varphi$ may also appear.
+
+\begin{quote}
+\textbf{Theorem 3} \BM. The common vibrations are the three waves $r=0,\pm1$. Each lies with exactly one third on every copy, and their energies are
+\[
+E_r=E_0+2g\cos\Bigl(\varphi+\frac{2\pi r}3\Bigr) .
+\]
+If everything starts on one copy, then: for $\varphi=0$ at least $\frac19$ always stays behind there. For $\varphi=90^\circ$ everything goes round in turn, first completely to the one neighbouring copy, then completely to the other.
+\end{quote}
+
+\heisst{Being equally heavy is enough for mixing, but not for a complete handover. For that the phase must be right. Through the coupling, three equal copies become three different energies, and this is the way from the copies to the generations.}
+
+The mass formula in Doc.~411 has the same form with the cosine, there for the square roots of the masses.
+
+\stand{\BM; that the generations are these waves \SetzM\ (Docs.~411, 432).}
+
+\subsection*{What do overtones, sums and differences bring?}
+
+If a system responds in exact proportion, the response contains only the frequencies that go in. If a term with the square is added, new ones arise:
+\[
+\omega_1,\ \omega_2\quad\longrightarrow\quad 2\omega_1,\quad 2\omega_2,\quad \omega_1+\omega_2,\quad |\omega_1-\omega_2| .
+\]
+From $300$ and $170\,$Hz there thus also come $600$, $340$, $470$ and $130\,$Hz and a constant part.
+
+\heisst{New frequencies exist only if the coupling is not proportional. How strong they are depends on this additional term. The equation $\omega_1+\omega_2=\omega_3$ by itself does not connect anything.}
+\stand{\BM, known \EM.}
+
+\subsection*{When does symmetry cancel a coupling?}
+
+When the contributions add up to zero. A coupling that treats all three copies alike connects two different waves with the sum
+\[
+1+\omega+\omega^2=0,\qquad \omega=e^{2\pi i/3} .
+\]
+
+\heisst{However well frequency and strength may fit, the coupling is zero all the same. As long as everything treats the three copies alike, the wave $r$ is conserved.}
+\stand{\BM\ (Doc.~432).}
+
+\subsection*{Does this hold on large scales too?}
+
+Yes. Jupiter's moons Io, Europa and Ganymede keep a relation between whole numbers, and in the asteroid belt there are gaps where the orbital periods stand in a simple ratio to that of Jupiter (Doc.~366). Resonance is possible there because small pushes add up over many orbits.
+
+\heisst{Resonance needs time. It acts where two things stay in step for long enough.}
+\stand{\QM, \KM\ (Doc.~366).}
+
+\section{Two Charges: The Individual Times Add Up}
+
+\subsection*{How large is the hydrogen atom?}
+
+The known calculation gives
+\[
+a=\frac\hbar{\mu c\,\alpha},\qquad E_B=\frac12\,\mu c^2\alpha^2 .
+\]
+It contains the reduced mass, that is $\frac1\mu=\frac1{m_e}+\frac1{m_p}$. Masses add up as reciprocals here. Times are reciprocals of masses, because $\tilde T\cdot m=1$. So the times add up:
+\begin{equation}
+a=\frac{R_e+R_p}\alpha,\qquad \tilde T_B=\frac2{\alpha^2}\,\bigl(\tilde T_e+\tilde T_p\bigr) . \label{eq:438summe}
+\end{equation}
+
+\heisst{Written in times, the formula becomes simpler than in masses. The reduced mass disappears, and a sum remains.}
+\stand{calculation known \EM; rewriting proved \BM.}
+
+\subsection*{Does this hold for other pairs as well?}
+
+Yes, for any two singly charged particles that attract each other:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+System & $R_1+R_2$ & $a$ & $E_B$ \\
+\midrule
+hydrogen & $386.37\,$fm & $52.947\,$pm & $13.598\,$eV \\
+deuterium & $386.26\,$fm & $52.932\,$pm & $13.602\,$eV \\
+positronium (electron, positron) & $772.32\,$fm & $105.835\,$pm & $6.803\,$eV \\
+muonium (antimuon, electron) & $388.03\,$fm & $53.174\,$pm & $13.540\,$eV \\
+muonic hydrogen & $2.078\,$fm & $0.2847\,$pm & $2528\,$eV \\
+\bottomrule
+\end{tabular}
+\end{center}
+Relativistic and other small corrections are not included.
+
+If the parts carry more than one charge, the product $g=Z_1Z_2\,\alpha$ takes the place of $\alpha$. For the helium ion He$^+$, $g=2\alpha$, and this gives $26.462\,$pm and $54.415\,$eV. Mass and coupling thus act differently:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Change & length & energy & time \\
+\midrule
+reduced mass doubled & $\frac12$ & $2$ & $\frac12$ \\
+coupling doubled & $\frac12$ & $4$ & $\frac14$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{The slower partner determines the whole. For hydrogen this is almost entirely the electron. That is why a nucleus twice as heavy changes the size by only $0.027\,\%$.}
+\stand{calculated \KM\ with the constants from \cite{CODATA}.}
+
+\subsection*{What does not depend on the masses at all?}
+
+The product of energy and size:
+\[
+\frac{E_B\,a}{\hbar c}=\frac\alpha2 .
+\]
+Length and time grow by different amounts:
+\[
+\frac a{R_1+R_2}=\frac1\alpha\approx137,\qquad \frac{\tilde T_B}{\tilde T_1+\tilde T_2}=\frac2{\alpha^2}\approx37\,558 .
+\]
+
+\heisst{From one stage to the next, the time grows with the square of the factor by which the length grows.}
+\stand{proved \BM.}
+
+\subsection*{How does $\xi$ come in?}
+
+Through the coupling. In the corpus (Doc.~011)
+\[
+\alpha=\xi\,\Bigl(\frac{E_0}{1\,\mathrm{MeV}}\Bigr)^2,\qquad E_0=7.398\,\mathrm{MeV} .
+\]
+The unit belongs to it, otherwise $\alpha$ would have a dimension. If the value without the fractal correction is taken, $E_0=\sqrt{m_em_\mu}=7.348\,$MeV, the factor $K_{\text{frak}}$ is added, and the result is $\alpha^{-1}=137.06$. With the first value,
+\[
+a=\frac{R_e+R_p}{\xi}\Bigl(\frac{1\,\mathrm{MeV}}{E_0}\Bigr)^2 .
+\]
+In the basic form $\alpha$ is contained in the redefined charge. Here it is written out, because lengths in metres and energies in electronvolts can then be read off.
+
+\heisst{The size of the atom thus depends on the individual lengths and on $\xi$. The binding itself is taken over from quantum mechanics.}
+\stand{$\alpha$ from $\xi$ and $E_0$: \KM\ (Doc.~011).}
+
+\section{One Rule for Every Force}\label{sec:438regel}
+
+\subsection*{Does it work without the electric force?}
+
+The nucleus of deuterium, the deuteron, is held by the nuclear force. There is no $\alpha$ for it. But the coupling can be left out altogether.
+
+\begin{quote}
+\textbf{Theorem 1} \BM. Let two parts be slow compared with light and bound in a state without angular momentum. Let the force be of short range, or let the state be the ground state of two opposite charges. Then
+\begin{equation}
+\tilde T_B\,\bigl(\tilde T_1+\tilde T_2\bigr)=2\,\Bigl(\frac ac\Bigr)^2 . \label{eq:438satz1}
+\end{equation}
+\end{quote}
+
+\heisst{The light transit time $a/c$ across the extent lies between the short time of the parts and the long time of the whole. Up to the factor $2$ it is their geometric mean, no matter which force binds.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+System & force & $E_B$ & $a$ & $a/(R_1+R_2)$ \\
+\midrule
+deuteron & nuclear force & $2.2246\,$MeV & $4.318\,$fm & $10.3$ \\
+hydrogen & electric & $13.598\,$eV & $52.947\,$pm & $137$ \\
+two helium atoms & attraction of neutral atoms & $1.5\cdot10^{-7}\,$eV & $8.3\,$nm & $7.8\cdot10^7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For helium the parts are themselves whole atoms. The rule therefore also holds at the next stage, with the time of the whole atom as the individual time. The binding energy there was determined from the measured decay of the wave, using precisely this relation \cite{Zeller}. It is therefore not an independent confirmation.
+
+\stand{proved \BM, known as mathematics \EM; measured values \cite{Nijmegen,Zeller} \QM; numbers calculated \KM.}
+
+\subsection*{What enlarges the time?}
+
+If Theorem~1 is solved for the common time, it gives the sum of the individual times multiplied by a factor:
+\[
+\tilde T_B=\bigl(\tilde T_1+\tilde T_2\bigr)\cdot F,\qquad F=2\,\Bigl(\frac a{R_1+R_2}\Bigr)^2 .
+\]
+For two charges $F=2/\alpha^2$.
+
+\heisst{The factor depends only on how much larger the whole is than the sum of the individual lengths. It does not reveal which force stands behind it. It can be predicted only if the force is known.}
+\stand{proved \BM\ under the conditions of Theorem~1.}
+
+\subsection*{Does this even hold for planets?}
+
+With one addition, yes. On a circular orbit with the angular momentum $N\hbar$,
+\[
+\tilde T_B\,\bigl(\tilde T_1+\tilde T_2\bigr)=\frac2{N^2}\,\Bigl(\frac ac\Bigr)^2 ,
+\]
+now with $a$ as the radius of the orbit. For the Earth and the Sun $N=2.5\cdot10^{74}$.
+
+\heisst{The rule remains, but the angular momentum now determines the size. A planetary system is therefore not an enlarged atom in its ground state. Its size depends on how it came about.}
+\stand{known \EM; calculated \KM.}
+
+\subsection*{What does the ratio $a/(R_1+R_2)$ mean?}
+
+The decay length $a$ goes with the momentum $\hbar/a$ and hence with the speed
+\[
+v=\frac\hbar{\mu a}=c\;\frac{R_1+R_2}a .
+\]
+
+\heisst{The ratio says how much more slowly than light the parts move. For hydrogen the speed is $\alpha$ times that of light, for the deuteron about a tenth. The slower they are, the more independent the parts.}
+\stand{proved \BM.}
+
+\section{Three and More Charges: Slower Than the Sum}
+
+\subsection*{Does the sum still hold?}
+
+No. But something general remains.
+
+\begin{quote}
+\textbf{Theorem 2} \BM. Let any number of charges be bound by their electric force and be slow compared with light. Let their charges and spins be fixed and their individual times $\tilde T_i$ free. Then for the time $\tilde T_B$ of the total binding energy:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item If all individual times are multiplied by the same number, so is $\tilde T_B$.
+\item If one individual time becomes longer, $\tilde T_B$ does not become shorter.
+\item $\tilde T_B$ is at least as large as the sum of the contributions obtained when only part of the individual times counts each time and the others are zero.
+\end{itemize}
+\end{quote}
+
+\heisst{For two charges there is an equals sign in the last point, and that is the sum in Equation~\eqref{eq:438summe}. From three charges onwards the whole is in general slower.}
+
+An individual time of zero means: this part is infinitely heavy and at rest.
+
+\stand{proved \BM.}
+
+\subsection*{How much slower?}
+
+One example is two electrons and a positron, all equally heavy. Times in units of $\hbar$ per hartree:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+\toprule
+ & $\tilde T_B$ \\
+\midrule
+only the two electrons count (nucleus at rest) & $1.895$ \\
+only the positron counts (two equal charges at rest) & $1.659$ \\
+sum & $3.555$ \\
+actual value, all three together & $3.817$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{The difference is $7.4\,\%$. That is how much it matters that all three move at the same time.}
+\stand{calculated \KM, tested with six ratios of the masses; the value for two charges at rest is known \EM.}
+
+\section{The Molecule: The Times of the Nuclei Stand Under a Square Root}\label{sec:438molekuel}
+
+\subsection*{Why does it hold together at all?}
+
+Two hydrogen atoms are neutral to the outside. If only their total charges are inserted, the coupling is zero, and there would be no binding. Yet the molecule holds, with $4.478\,$eV.
+
+\heisst{The next stage sees not only how much charge an atom has but how it is distributed within it. The electrons of both atoms form a common state. The molecule therefore does not follow from the times of the whole atoms alone.}
+\stand{known \EM.}
+
+\subsection*{What is added in the molecule?}
+
+In the hydrogen molecule H$_2$ two electrons hold two nuclei together. The nuclei are heavy, so their times are short. They enter through
+\[
+s=\frac{\tilde T_{K1}+\tilde T_{K2}}{\tilde T_e} .
+\]
+If the nuclei were at rest, the binding energy would be $E_\infty=1.174476$ hartree \cite{Pachucki}. Because they vibrate, it is smaller:
+\begin{equation}
+E_B=E_\infty-c_1\sqrt s-c_2\,s . \label{eq:438mol}
+\end{equation}
+
+\heisst{Here too the sum of the individual times counts. But it stands under a square root. This is the vibration at rest of the two nuclei.}
+\stand{known \EM\ \cite{BO}; the notation in times proved \BM.}
+
+\subsection*{How well does this agree?}
+
+The energies of all six molecules made of hydrogen~(H), deuterium~(D) and tritium~(T) have been published \cite{Kinghorn}. Two of them, H$_2$ and T$_2$, fix the two numbers:
+\[
+c_1=0.3043,\qquad c_2=0.3759\quad\text{hartree.}
+\]
+The four others then follow:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Molecule & $s$ & $E_B$ in hartree \cite{Kinghorn} & deviation of the formula \\
+\midrule
+HD & $8.171\cdot10^{-4}$ & $1.165472$ & $+0.1\cdot10^{-7}$ \\
+HT & $7.265\cdot10^{-4}$ & $1.166002$ & $-1.7\cdot10^{-7}$ \\
+D$_2$ & $5.449\cdot10^{-4}$ & $1.167169$ & $+1.9\cdot10^{-7}$ \\
+DT & $4.544\cdot10^{-4}$ & $1.167820$ & $+0.8\cdot10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{Even with two different nuclei only the sum of their times counts.}
+\stand{energies from the literature \QM; $c_1$ and $c_2$ fitted, the rest calculated \KM.}
+
+\subsection*{Does a heavier nucleus act equally at all stages?}
+
+No. Deuterium has almost twice the nuclear mass. The fundamental vibrations have been measured as $4161.166$, $3632.161$ and $2993.617\,\mathrm{cm^{-1}}$ for H$_2$, HD and D$_2$ \cite{Dickenson}:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & change from H to D & depends on \\
+\midrule
+binding energy of the atom & $+0.027\,\%$ & $\tilde T_e+\tilde T_K$ \\
+vibration of the molecule & $-28.1\,\%$ & $\sqrt s$ \\
+rotation of the molecule & $-50.0\,\%$ & $s$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+From $\sqrt s$ alone the result would be $-29.3\,\%$. The rest is due to the hollow in which the nuclei vibrate not being an exact parabola.
+
+\heisst{The same change acts differently at every stage. What matters is who is moving there.}
+\stand{measured values \QM; calculated \KM.}
+
+\subsection*{How do the new times lie relative to one another?}
+
+A molecule has three kinds of motion: the electrons run round, the nuclei vibrate, and the whole rotates. With the measured values for vibration and rotation \cite{NISTdiat},
+\[
+\frac{E_{\text{vibration}}^2}{E_{\text{electron}}\,E_{\text{rotation}}}=1.450\ (\mathrm H_2),\quad 1.451\ (\mathrm{HD}),\quad 1.453\ (\mathrm D_2) ,
+\]
+with $E_{\text{electron}}=1$ hartree.
+
+\heisst{The vibration lies at the geometric mean between the fast motion of the electrons and the slow rotation, up to a factor that is the same for all three. Once again a geometric mean connects a fast and a slow stage, as in Theorem~1.}
+\stand{measured values \QM; calculated \KM; the relation is known \EM\ \cite{BO}.}
+
+\subsection*{Why is the molecule hardly larger than the atom?}
+
+Because its size comes from the electrons. The distance between the nuclei is $74.1\,$pm, which is $1.4$ times the Bohr radius. If it were determined by the times of the nuclei, Theorem~1 would give only $3.0\,$pm with the binding energy of $4.478\,$eV.
+
+\heisst{The nuclei sit in a hollow made by the electrons and tremble in it only a little. A molecule takes over its length from the stage below.}
+\stand{calculated \KM; measured values known \EM.}
+
+\section{When Does a System Have a Torus of Its Own?}\label{sec:438torus}
+
+\subsection*{What happens in the proton?}
+
+If the individual lengths are worked out for its three quarks, together they come to about $225\,$fm. But the proton measures only $0.84\,$fm. The ratio $a/(R_1+R_2+R_3)$ would be $\frac1{267}$.
+
+\heisst{By the simple calculation the quarks would have to move faster than light. So the calculation does not hold there, and the individual lengths of the quarks mean nothing in the proton.}
+
+This fits Doc.~319: only what is closed is a system. The proton has a torus of its own, the single quark does not. Where its energy comes from is explained in Docs.~422 and 435.
+
+\stand{calculated \KM\ with the usual quark masses \QM; the proton's own torus is posited \SetzM.}
+
+\subsection*{How can the three cases be recognised?}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\toprule
+Case & characteristic & examples \\
+\midrule
+loose & $a$ much larger than the sum of the individual lengths; the size follows from Theorem~1 & deuteron, atom, two helium atoms \\
+stiff & distance much larger than $a$; the length comes from the stage below & molecule, crystal, reed \\
+closed & extent much smaller than the sum of the individual lengths; the parts are not independent & proton \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{In the loose and the stiff case every part keeps its own time and its own torus, and the whole gains additional times. In the closed case there is only the torus of the whole.}
+\stand{ratios calculated \KM; the classification is a proposal \SM.}
+
+\subsection*{Does the atom as a whole have a torus too?}
+
+This remains open. By the formula $\hbar/(mc)$ it would be $0.21\,$fm in size for hydrogen, and for helium this time really does count as soon as the whole atom is again part of a larger system. It has nothing to do with the visible size of the atom.
+
+\heisst{A composite system shows two lengths. One belongs to its total mass and counts towards the outside. The other belongs to its binding and counts inside.}
+\stand{proved for the binding of two atoms \BM; whether a torus in the strict sense belongs to the first length is open \SM.}
+
+\section{Transformation and Decay}\label{sec:438zerfall}
+
+\subsection*{What distinguishes a decay from an exchange?}
+
+In an exchange the vibration comes back. In a decay it does not. The reason is that the rest of the energy leaves as motion, and for motion there are unlimited possibilities.
+
+The relation
+\[
+\omega_1=\omega_2+\omega_3+\text{motion}
+\]
+is then simply the conservation of energy. It can always be satisfied as soon as the products are lighter.
+
+\heisst{A decay needs no matching frequency. It always finds a state that fits exactly.}
+\stand{known \EM.}
+
+\subsection*{Does the distance between the masses decide?}
+
+Yes, but the other way round from resonance. The measurements are:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Decay & energy left over $\Delta$ & lifetime & rate$/\Delta^5$, muon $=1$ \\
+\midrule
+neutron & $1.293\,$MeV & $878.3\,$s & $9.1$ \\
+muon & $105.66\,$MeV & $2.197\cdot10^{-6}\,$s & $1$ \\
+tau, only into the electron & $1777\,$MeV & $1.63\cdot10^{-12}\,$s & $1.002$ to $1.004$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the neutron, $\Delta$ is the difference from the proton, for the muon and the tau it is the whole mass. For the tau, the lifetime $2.903\cdot10^{-13}\,$s is divided by the share of this decay. Both $17.82$ and $17.85\,\%$ are given for it, hence the range.
+
+\begin{quote}
+\textbf{Theorem 4} \BM. If the rate of a decay depends only on the energy left over $\Delta$ and on the square of a strength $S$ that is itself one over an energy squared, then
+\begin{equation}
+\Gamma=C\,S^2\,\Delta^5 \label{eq:438fuenf}
+\end{equation}
+with a pure number $C$.
+\end{quote}
+
+\heisst{Resonance would say: the closer, the easier. The decay says: the farther, the faster. Between the neutron and the tau lie almost $15$ powers of ten in time, and a single strength is enough.}
+
+The factor $9$ for the neutron is no contradiction. If its inner structure and the mass of the electron are taken into account, the result is $8.4$. The rest comes from known corrections, above all the attraction between proton and electron.
+
+\stand{measured values \cite{PDG25,PDG26} \QM; theorem \BM; comparison \KM; corrections \EM.}
+
+\subsection*{How does this read in times?}
+
+The strength of the weak force is $1/v^2$, up to a fixed factor. With $\tilde T_v=\hbar/v$ the known formula for the muon becomes
+\begin{equation}
+\frac{\tau_\mu}{\tilde T_\mu}=384\,\pi^3\,\Bigl(\frac{\tilde T_\mu}{\tilde T_v}\Bigr)^4 . \label{eq:438tau}
+\end{equation}
+
+\heisst{Measured in its own time, the life of the muon depends on one ratio only: how much more slowly it oscillates than the Higgs field.}
+
+With this formula one can test what the corpus says about $v$ (Doc.~395):
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$v$ from & deviation of $v$ & deviation of the lifetime \\
+\midrule
+$v/E_P=\xi^4/(5\pi)$ (Doc.~427) & $-0.23\,\%$ & $-0.9\,\%$ \\
+$v/m_\mu=5/(16\,\xi)$ (Doc.~395) & $+0.58\,\%$ & $+2.3\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{This is not a second confirmation. The measured value of $v$ is itself determined from the lifetime of the muon. Both columns show the same comparison, once with the fourth power.}
+\stand{formula known \EM; rewritten in times \BM; comparison \KM; $v$ from $\xi$ \SM.}
+
+\subsection*{What does the width say about the lifetime?}
+
+If two particles collide with exactly the right energy, a short-lived particle is formed especially often. If one is off by $\delta$, the frequency drops to
+\[
+\frac{\Gamma^2}{\Gamma^2+4\,\delta^2},\qquad \Gamma=\frac\hbar\tau .
+\]
+This is the same form as in Equation~\eqref{eq:438resonanz}. For the Z, $\Gamma$ is about $2.5\,$GeV.
+
+\heisst{For the formation, then, resonance does hold, and it is the sharper, the longer the particle lives. The width of the resonance and the lifetime are two views of the same quantity.}
+\stand{known \EM; measured value \cite{PDG25} \QM.}
+
+\subsection*{How many beats of its own does a life last?}
+
+The number $N=\tau/\tilde T$ corresponds to the quality factor of an oscillating circuit:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Particle & lifetime in s & $N$ & what causes the decay \\
+\midrule
+$\Delta(1232)$ & $5.6\cdot10^{-24}$ & $11$ & strong force \\
+Z & $2.6\cdot10^{-25}$ & $37$ & weak force, directly \\
+W & $3.1\cdot10^{-25}$ & $38$ & weak force, directly \\
+$\pi^0$ & $8.4\cdot10^{-17}$ & $1.7\cdot10^7$ & electric force \\
+tau & $2.9\cdot10^{-13}$ & $7.8\cdot10^{11}$ & weak force via the W \\
+$\Lambda$ & $2.6\cdot10^{-10}$ & $4.4\cdot10^{14}$ & weak force via the W \\
+$\pi^\pm$ & $2.6\cdot10^{-8}$ & $5.5\cdot10^{15}$ & weak force via the W \\
+$K^\pm$ & $1.2\cdot10^{-8}$ & $9.3\cdot10^{15}$ & weak force via the W \\
+muon & $2.2\cdot10^{-6}$ & $3.5\cdot10^{17}$ & weak force via the W \\
+neutron & $878$ & $1.3\cdot10^{27}$ & weak force, hardly any energy left over \\
+electron & $>2\cdot10^{36}$ & $>1.6\cdot10^{57}$ & no decay observed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{For the W and the $\Delta$, the strong and the weak force are not that different. A life becomes long only when the heavy W is needed as an intermediate step and little energy is left over.}
+\stand{measured values \cite{PDG25,PDG26} \QM; $N$ \KM.}
+
+\subsection*{What must be conserved?}
+
+Before energy or strength matter, the decay must be allowed:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+Transition & example & reason \\
+\midrule
+allowed & muon into electron, neutrino and antineutrino & energy, charge and $r$ balance \\
+allowed, never seen & $\tau^-\to\mu^-\mu^-e^+$ and $\tau^-\to e^-e^-\mu^+$ & $r$ balances; rarer than $2.5$ in a hundred million \\
+suppressed & decay of the neutron & hardly any energy left over, fifth power \\
+excluded & muon into electron and light & $r$ would not balance; measured at most $1.5$ in ten trillion \\
+excluded & proton into positron and pion & the charge, counted in full (Doc.~432); measured more than $2.4\cdot10^{34}$ years \\
+excluded & decay of the electron & nothing lighter carries its charge \\
+\bottomrule
+\end{tabular}
+\end{center}
+If electron, muon and tau are given the waves $0$, $+1$ and $-1$, then of all decays into three charged leptons exactly the two named are allowed. Strictly, $r$ is not conserved, because the neutrinos mix (Doc.~411).
+
+\heisst{Symmetry decides whether something can happen. Energy decides how fast. If muons were found that decay into an electron and light, this rule for $r$ would be wrong for the charged leptons.}
+\stand{selection \BM, if $r$ is conserved \SetzM\ (Doc.~432); known as a rule in the literature \cite{Ma,Bigaran} \EM; limits \cite{MEG,Belle,SuperK} \QM.}
+
+\section{The Roles of the Different Particles}\label{sec:438rolle}
+
+Only here is a comparison made with the usual classification.
+
+\subsection*{What is permanent, and what exists only briefly?}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\toprule
+Role & particles & why \\
+\midrule
+permanent & electron, proton, lightest neutrino, photon & no allowed way to anything lighter \\
+permanent only in company & neutron in many nuclei & the binding takes away its surplus energy \\
+part of a whole & quarks, gluons & show a third or carry colour \\
+long excitation & muon, pion, kaon, $\Lambda$, tau & allowed, but only via the heavy W \\
+short resonance & W, Z, top, $\Delta$ & only about ten to a good hundred beats of their own \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{Whether a particle is elementary says nothing about how long it lasts. The proton is composite and holds, the muon is not and decays.}
+\stand{known \EM; protection of the proton \BM\ under what is posited in Doc.~432.}
+
+\subsection*{What mediates the forces?}
+
+In the counting of Doc.~432 forces have product $+$. Photon and W are waves with $r=0$, which is why they leave the generation as it is. The eight gluons are steps between the colours. The Z has no place of its own, it is a mixture.
+
+\heisst{A force particle is a step from one state to another. What it does not change is conserved in the exchange.}
+\stand{assignment \SetzM; consequences \BM\ (Docs.~410, 432).}
+
+\subsection*{Why three generations?}
+
+Because there are three copies, and three copies make exactly three waves (Theorem~3). The number follows from the threefoldness. The masses do not follow from it: for the charged leptons the angle $\frac29$ is needed as well, and its origin is open (Doc.~437).
+
+\heisst{That there are three is understood. Why the muon and the tau are exactly as heavy as they are is not yet.}
+\stand{three waves \BM; reading them as generations \SetzM; angle \SM.}
+
+\subsection*{And antimatter?}
+
+To every thing belongs a counterpart with reversed numbers. Both are equally heavy, so they oscillate equally fast. If they meet, all conserved numbers cancel, and the whole energy can leave as light. If the thing is neutral and the counting permits it, the two can also turn into each other, as in Section~\ref{sec:438resonanz}.
+
+\heisst{The most exact resonance in nature is the one between a particle and its counterpart.}
+\stand{counterparts \BM\ (Doc.~432); equal mass known \EM.}
+
+\subsection*{And the remaining places?}
+
+Of the $63$ places in the counting, $36$ are empty (Doc.~434). These are not automatically new particles. No calculation in this document needs them.
+
+\stand{counting \BM\,\LM\ (Doc.~434).}
+
+\section{Connection with Fractal Geometry}\label{sec:438fraktal}
+
+\subsection*{Is there a fixed step from stage to stage?}
+
+No. The enlargement is $10$ for the deuteron, $137$ for the atom and $78$ million for two helium atoms. What stays the same is the way a new stage arises:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item The parts enter with their times, and the times add up, in the molecule under a square root.
+\item The force determines how much slower and larger the whole is.
+\item The fast processes inside run on. The new, slow ones are added.
+\end{itemize}
+
+The reed is an example. It vibrates at $440\,$Hz while the atoms in its steel vibrate trillions of times per second. The one does not replace the other.
+
+\heisst{It is the rule that is self-similar, not the scale.}
+\stand{rules as above; as an interpretation of the fractal nesting of Doc.~182 a proposal \SM.}
+
+\subsection*{Is there a rule that repeats from stage to stage?}
+
+There are two rules, and every stage uses both. One is the rule for the time of the binding from Theorem~1. The other belongs to the time of the whole as seen from outside, $\tilde T_G=\hbar/(Mc^2)$:
+
+\begin{quote}
+\textbf{Theorem 5} \BM. For two bound parts, exactly
+\[
+\frac1{\tilde T_G}=\frac1{\tilde T_1}+\frac1{\tilde T_2}-\frac1{\tilde T_B} .
+\]
+If the binding is weak, then $\tilde T_G\,(\tilde T_1+\tilde T_2)\approx\tilde T_1\,\tilde T_2$.
+\end{quote}
+
+\heisst{This is familiar from resistors. For the time of the binding the individual times are in series, they add up. For the time of the whole they are in parallel, and their reciprocals add up. The time of the binding thus becomes longer than each individual time, that of the whole shorter.}
+
+It is $\tilde T_G$ that enters the next stage. So it was with the two helium atoms: each counts there with the time of the whole atom. What is missing is the factor $F$ from Theorem~1. At every stage it comes from a different force.
+
+\stand{\BM; application to helium \KM.}
+
+\subsection*{Where do the three and the eight occur?}
+
+Inside: three colours, eight gluons, three copies, three generations. Between nucleus, atom and molecule they do not occur. There the rules contain only the two from the energy of motion.
+
+\heisst{The threefoldness orders which states exist. It does not order the nesting of sizes.}
+\stand{inside \BM\ (Docs.~410, 432); outside \KM\ for the stages calculated here.}
+
+\subsection*{What does not depend on size?}
+
+Everything that is a ratio:
+\[
+\frac a{R_1+R_2},\qquad \frac{\tilde T_B}{\tilde T_1+\tilde T_2},\qquad N=\frac\tau{\tilde T},\qquad \frac\Delta g .
+\]
+If, at fixed coupling, all individual times are made twice as long, the time of the binding and the extent also double (Theorem~2). The first two numbers stay the same. In a decay $\tilde T_v$ must grow along with them, then $N$ stays the same.
+
+\heisst{Two systems look alike if these ratios are equal, not if they are equally large.}
+\stand{\BM.}
+
+\section{Cross-Checks}\label{sec:438proben}
+
+\subsection*{Are the masses themselves tuned to one another?}
+
+If so, strikingly many masses would have to be sums of two others or stand in whole-number ratios. $25$ particles from the electron to the Higgs were tested. For comparison, the same masses were shifted at random $3000$ times by up to $6\,\%$:
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Accuracy & sums & by chance & whole-number ratios & by chance \\
+\midrule
+$0.2\,\%$ & $8$ & $4.6\pm2.1$ & $3$ & $2.2\pm1.5$ \\
+$0.5\,\%$ & $10$ & $11.5\pm3.2$ & $5$ & $5.5\pm2.2$ \\
+$1.0\,\%$ & $23$ & $23.1\pm4.4$ & $10$ & $11.0\pm3.1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{There are not significantly more hits than by chance. Even the highest value, eight sums, would occur by itself in one attempt out of eleven. A connected system of resonances is not visible in the masses.}
+
+This does not rule out an order that looks different. The mass formula for electron, muon and tau in Doc.~411, for instance, is neither a sum nor a whole-number ratio.
+
+\stand{\KM; as an order of the masses through simple resonance \XM.}
+
+\subsection*{What is left of the conjecture?}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Part & holds for & does not hold for \\
+\midrule
+size & binding: Theorems~1, 2 and~5; decay: Theorem~4 & a fixed step from stage to stage \XM \\
+symmetry & which states exist and which transitions are allowed & how large and how fast something is \\
+resonance & exchange between equally heavy states; formation of short-lived particles; orbits of moons & sequence of the decays \XM; order of the masses \XM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heisst{The conjecture is right in parts. It lacks a fourth building block: the strength of the coupling. Only this says how large a system becomes and how long it lives.}
+\stand{summary of Sections \ref{sec:438skalen} to \ref{sec:438fraktal}.}
+
+\subsection*{What would come out without fitted numbers?}
+
+Theorems~1 to~5 contain no fitted number. Only $c_1$ and $c_2$ for the molecule are fitted. All other numerical values need measured masses and a measured strength, or $\xi$ in its place.
+
+\section{The Proofs}\label{sec:438beweise}
+
+\subsection*{Theorem 1}
+
+Outside the range of the force, the wave $u(r)=r\,\psi(r)$ satisfies
+\[
+-\frac{\hbar^2}{2\mu}\,u''=-E_B\,u,\qquad\text{hence}\qquad u\propto e^{-r/a}\quad\text{with}\quad E_B=\frac{\hbar^2}{2\mu a^2} .
+\]
+For the ground state of two charges, $\psi\propto e^{-r/a}$ holds everywhere, with the same relation between $E_B$ and $a$.
+
+Now $\frac\hbar{\mu c^2}=\tilde T_1+\tilde T_2$. This gives
+\[
+\tilde T_B=\frac\hbar{E_B}=\frac{2\mu a^2}\hbar=\frac{2a^2}{c^2\,(\tilde T_1+\tilde T_2)} .\qquad\square
+\]
+
+\subsection*{Theorem 2}
+
+The energy of a state $\psi$ is the sum of motion and position. With $k_i=\frac{c^2}{2\hbar}\langle p_i^2\rangle$ and $V=\langle V\rangle$ it reads
+\[
+E[\psi]=\sum_i\tilde T_i\,k_i+V .
+\]
+The individual times stand in it only as factors. If $\psi$ is stretched by the factor $1/\lambda$, the motion becomes $\lambda^2$ times and the position $\lambda$ times as large. If $V<0$, the most favourable stretching gives $-V^2/\bigl(4\sum_i\tilde T_ik_i\bigr)$. Hence
+\[
+\tilde T_B=\hbar\,\min_\psi\;\frac{4\sum_i\tilde T_i\,k_i}{V^2} ,
+\]
+strictly speaking the greatest lower bound.
+
+On the right there is, for every $\psi$, a sum of the $\tilde T_i$ with factors that are never negative. The three points follow from this. A common factor can be taken out. If one $\tilde T_i$ grows, none of the sums becomes smaller. And the minimum of a sum is at least as large as the sum of the separate minima. \hfill$\square$
+
+For two charges the interior, in the rest frame, depends only on $\tilde T_1+\tilde T_2$. That is why equality holds there.
+
+\subsection*{Equation~\eqref{eq:438resonanz}}
+
+The energies of the two common vibrations are $\Omega=\sqrt{\Delta^2+4g^2}$ apart. If everything starts in the first state, then at the time $t$ the share in the second is
+\[
+\frac{4g^2}{\Omega^2}\,\sin^2\frac{\Omega t}{2\hbar} .
+\]
+The sine is at most one. \hfill$\square$
+
+\subsection*{Theorem 3}
+
+The coupling is $g\,(e^{i\varphi}X+e^{-i\varphi}X^{-1})$, where $X$ moves on by one copy in turn. On the wave $r$, $X$ acts as the number $\omega^r$. The energies follow from this. Every wave has the modulus $1/\sqrt3$ on every copy.
+
+On the initial copy there stands, at the time $t$, the mean of three phases, $\frac13\sum_re^{-iE_rt/\hbar}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item For $\varphi=0$ the energies are $2g$, $-g$, $-g$. Two of the phases are always equal, and the modulus is at least $\frac13(2-1)=\frac13$. The share is thus at least $\frac19$.
+\item For $\varphi=90^\circ$ they are $0$, $-\sqrt3\,g$, $+\sqrt3\,g$. After the time $t=\frac{2\pi}{3\sqrt3}\,\frac\hbar g$ the three phases have turned by $0$, $+120^\circ$ and $-120^\circ$. This is exactly one step on, and everything stands on the next copy. After twice the time it stands on the one after that. \hfill$\square$
+\end{itemize}
+
+\subsection*{New frequencies}
+
+We have $(\cos x+\cos y)^2=1+\frac12\cos2x+\frac12\cos2y+\cos(x+y)+\cos(x-y)$. \hfill$\square$
+
+\subsection*{Theorem 4}
+
+$\Gamma$ is an energy, $S^2$ has the unit energy$^{-4}$. The only power of $\Delta$ for which $S^2\Delta^n$ is an energy is $n=5$. By assumption there is no second energy with which a pure number could be formed. \hfill$\square$
+
+For the tau into the electron and for the muon the assumption is well satisfied, because the mass of the electron hardly counts there. For the neutron it is not.
+
+For Equation~\eqref{eq:438tau} one inserts $G_F=1/(\sqrt2\,v^2)$ into $\Gamma=G_F^2m^5/(192\pi^3)$ and divides by $m$, in natural units.
+
+\subsection*{Theorem 5}
+
+The energy of the whole is $Mc^2=m_1c^2+m_2c^2-E_B$. Dividing by $\hbar$ gives the theorem. If $E_B$ is left out, then $\tilde T_G=\tilde T_1\tilde T_2/(\tilde T_1+\tilde T_2)$. \hfill$\square$
+
+\section{Check of Units}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+Formula & natural units & SI \\
+\midrule
+$\tilde T=\hbar/(mc^2)$ & $E^{-1}$ & $\mathrm{Js/J=s}$ \\
+$R=\hbar/(mc)=c\,\tilde T$ & $E^{-1}$ & $\mathrm{Js/(kg\,m/s)=m}$ \\
+$a=(R_1+R_2)/\alpha$ & $E^{-1}$ & $\mathrm m$ \\
+$\tilde T_B=2(\tilde T_1+\tilde T_2)/\alpha^2$ & $E^{-1}$ & $\mathrm s$ \\
+$E_B\,a/(\hbar c)=\alpha/2$ & $1$ & $\mathrm{J\,m/(Js\cdot m/s)}=1$ \\
+$\alpha=\xi\,(E_0/1\,\mathrm{MeV})^2$ & $1$ & $1$ \\
+$\tilde T_B(\tilde T_1+\tilde T_2)=2(a/c)^2$ & $E^{-2}$ & $\mathrm{s^2}$ \\
+$v=\hbar/(\mu a)$ & $1$ & $\mathrm{Js/(kg\,m)=m/s}$ \\
+$\tilde T_i\,k_i$ with $k_i=c^2\langle p_i^2\rangle/(2\hbar)$ & $E$ & $\mathrm{s\cdot J/s=J}$ \\
+$s$; $c_1$, $c_2$ & $1$; $E$ & $1$; $\mathrm J$ \\
+$f=mc^2/h$ & $E$ & $\mathrm{J/(Js)=1/s}$ \\
+$4g^2/(4g^2+\Delta^2)$ & $1$ & $\mathrm{J^2/J^2}=1$ \\
+$\Gamma=C\,S^2\Delta^5$ with $S\sim1/v^2$ & $E^{-4}\cdot E^5=E$ & $\mathrm{J^{-4}\,J^5=J}$ \\
+$\tau=\hbar/\Gamma$ & $E^{-1}$ & $\mathrm{Js/J=s}$ \\
+$\tau_\mu/\tilde T_\mu=384\pi^3(\tilde T_\mu/\tilde T_v)^4$ & $1$ & $1$ \\
+$1/\tilde T_G=1/\tilde T_1+1/\tilde T_2-1/\tilde T_B$ & $E$ & $\mathrm{1/s}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third new row $v$ is an energy. All rows are consistent.
+
+\section{Result}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Question & Answer & Status \\
+\midrule
+Does the total mass determine the size? & no, the binding determines it & \KM \\
+How does the new time arise with two charges? & from the sum of the individual times, multiplied by $2/\alpha^2$ & \BM, calculation \EM \\
+Does this hold for other forces as well? & yes, if the size is used instead of the coupling: $\tilde T_B(\tilde T_1+\tilde T_2)=2(a/c)^2$ & \BM, \EM \\
+And with more than two charges? & the whole is at least as slow as the sum, usually slower & \BM \\
+And in the molecule? & the times of the nuclei add up under a square root & \EM, \KM \\
+Why does a quark have no torus of its own? & the proton is $267$ times narrower than the individual lengths would need & \KM; own torus \SetzM \\
+Is there a fixed factor of enlargement? & no; what stays the same is the rule & \KM, interpretation \SM \\
+Do three equally heavy copies pass everything on? & they always mix in equal parts; they hand over completely only with the right phase & \BM \\
+Does resonance order the decays? & no; what counts is the energy left over, for the muon and the tau with the fifth power & \BM, \QM, \XM \\
+Where does resonance hold for particles? & in the exchange with the counterpart and in the formation of short-lived particles & \EM, \QM \\
+What decides what is allowed? & the conserved numbers: energy, charge, third, wave $r$ & \BM, \SetzM \\
+Are the masses sums or multiples of one another? & not more often than by chance & \KM, \XM \\
+What repeats from stage to stage? & two rules of calculation, series and parallel; the factor between them does not & \BM, \KM \\
+Is this a prediction of FFGFT? & no; it is known quantum mechanics, written in times & \EM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What Remains Open}
+
+\textbf{The main question:} Do the couplings of all stages follow from $\xi$? Doc.~011 gives a value for the electric force, Doc.~160 for the strong force. For the nuclear force, and thus for the number $10$ of the deuteron, it is missing \SM. Besides this there remain:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Whether a composite system made of independent parts has a torus of its own in the strict sense \SM.
+\item Whether there is an equally general rule for the closed case, the proton \SM.
+\item The small geometric coupling between scales far apart from Doc.~242 \SM.
+\item Which process produces the value $v/E_P=\xi^4/(5\pi)$. All lifetimes via the W depend on it \SM.
+\item Whether the rule for the rate of a decay can be derived from $\tilde T\cdot m=1$. Here it is taken over \SM.
+\item Which phase the coupling of the three copies has, and whether it is connected with the angle $\frac29$ (Docs.~411, 437) \SM.
+\end{itemize}
+
+\section*{Tools and Method}
+\addcontentsline{toc}{section}{Tools and Method}
+
+Claude (Anthropic) was used as a tool for: searching the corpus, literature search, calculations, proofs, writing and running the check script and preparing the \LaTeX\ sources. From the author come the picture of nesting, the comparison with coupled oscillating circuits and with the reed, and the question how new characteristic times arise from those of existing systems. The structure and resonance as the working hypothesis were given by the author.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{CODATA} P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor, E.~Tiesinga, \textit{CODATA recommended values of the fundamental physical constants: 2022}, Rev.\ Mod.\ Phys.\ \textbf{97} (2025) 025002, arXiv:2409.03787.
+\bibitem{Nijmegen} J.~J.~de~Swart, C.~P.~F.~Terheggen, V.~G.~J.~Stoks, \textit{The Low-Energy $np$ Scattering Parameters and the Deuteron}, arXiv:nucl-th/9509032 (1995).
+\bibitem{Zeller} S.~Zeller et al., \textit{Imaging the He$_2$ quantum halo state using a free electron laser}, Proc.\ Natl.\ Acad.\ Sci.\ \textbf{113} (2016) 14651--14655, arXiv:1601.03247.
+\bibitem{Pachucki} K.~Pachucki, \textit{Born-Oppenheimer potential for H$_2$}, arXiv:1007.0322 (2010).
+\bibitem{BO} M.~Born, R.~Oppenheimer, \textit{Zur Quantentheorie der Molekeln}, Ann.\ Phys.\ \textbf{389} (1927) 457--484.
+\bibitem{Kinghorn} D.~B.~Kinghorn, L.~Adamowicz, \textit{High accuracy non-Born-Oppenheimer calculations for the isotopomers of the hydrogen molecule with explicitly correlated Gaussian functions}, J.\ Chem.\ Phys.\ \textbf{113} (2000) 4203--4205.
+\bibitem{Dickenson} G.~D.~Dickenson et al., \textit{The Fundamental Vibration of Molecular Hydrogen}, arXiv:1304.6390 (2013).
+\bibitem{NISTdiat} NIST, \textit{Computational Chemistry Comparison and Benchmark Database, Experimental Diatomic Data}, \url{https://cccbdb.nist.gov/expdiatomicsx.asp}.
+\bibitem{PDG25} S.~Navas et al.\ (Particle Data Group), \textit{Review of Particle Physics}, Phys.\ Rev.\ D \textbf{110} (2024) 030001, with 2025 update.
+\bibitem{PDG26} F.~Takahashi et al.\ (Particle Data Group), \textit{Review of Particle Physics}, Int.\ J.\ Mod.\ Phys.\ A \textbf{41} (2026) 2630011.
+\bibitem{SuperK} Super-Kamiokande Collaboration, \textit{Search for proton decay via $p\to e^+\pi^0$ and $p\to\mu^+\pi^0$ with an enlarged fiducial volume in Super-Kamiokande I--IV}, Phys.\ Rev.\ D \textbf{102} (2020) 112011, arXiv:2010.16098.
+\bibitem{MEG} MEG~II Collaboration, \textit{New limit on the $\mu^+\to e^+\gamma$ decay with the MEG~II experiment}, Eur.\ Phys.\ J.\ C \textbf{85} (2025) 1177, arXiv:2504.15711.
+\bibitem{Ma} E.~Ma, \textit{Quark and lepton flavor triality}, Phys.\ Rev.\ D \textbf{82} (2010) 037301, arXiv:1006.3524.
+\bibitem{Bigaran} I.~Bigaran, X.-G.~He, M.~A.~Schmidt, G.~Valencia, R.~Volkas, \textit{Lepton-flavour-violating tau decays from triality}, arXiv:2212.09760 (2022).
+\bibitem{Belle} Belle~II Collaboration, \textit{Search for the lepton-flavor-violating $\tau^-\to e^\mp\ell^\pm\ell^-$ decays at Belle~II}, JHEP \textbf{12} (2025) 169, arXiv:2507.18236.
+\end{thebibliography}
+

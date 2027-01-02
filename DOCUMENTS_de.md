@@ -374,3 +374,4 @@
 | 435 | Das schwingende Proton — Woher seine schwereren Verwandten kommen könnten | [PDF](2/pdf/435_Schwingendes_Proton_De.pdf) |
 | 436 | Was daran schon bekannt war — Die Vorläufer der Rechnungen in Dok. 339, 431 und 432 | [PDF](2/pdf/436_Vorlaeufer_De.pdf) |
 | 437 | Drei Massen aus einem Feld — Was 2/9 als Winkel verlangt | [PDF](2/pdf/437_Drei_Massen_aus_einem_Feld_De.pdf) |
+| 438 | Die Verschachtelung physikalischer Systeme — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT | [PDF](2/pdf/438_Verschachtelung_De.pdf) |

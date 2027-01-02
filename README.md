@@ -64,6 +64,23 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## The Nesting of Physical Systems (Doc. 438) · 2 January 2027
+
+Doc. 438 connects results from the corpus on three questions: how systems arise, how they couple and how they turn into one another. First the formation: how the times of the parts give the time of the whole, from the atom to the molecule. With T̃·m = 1, lengths and times
+of two bound charges simply add up: the Bohr radius is the sum of the two individual lengths divided by α [B]. One rule holds for the electric force, the
+nuclear force and even two loosely bound helium atoms: T̃_B·(T̃₁+T̃₂) = 2(a/c)² [B]. In the hydrogen molecule the times of the nuclei stand under a square root [E].
+
+Resonance orders the exchange between equally heavy states and the formation of short-lived particles [E]. It does not order the decays [X]: there it counts how much
+energy is left over, and for the muon and the tau a single strength is enough [B][Q]. What is allowed at all is decided by the symmetries. In the masses themselves
+no resonance pattern beyond chance is found [K].
+
+For the proton the rule of formation fails, which fits Doc. 319: only the whole has a torus of its own. This is known quantum mechanics written in times, not a
+new prediction [E]. Whether the couplings of all stages follow from ξ remains open [S].
+
+[English PDF](2/pdf/438_Verschachtelung_En.pdf) ·
+[German PDF](2/pdf/438_Verschachtelung_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/438_Verschachtelung_En.tex) · [Python](2/python/Dok438_Skripte/)
+
 ## Three Masses from One Field (Doc. 437) · 2 January 2027
 
 Three strands that pass into one another in turn have a ground energy 2/9 above that of three single ones, without any adjustment (Doc. 429) [B]. In the

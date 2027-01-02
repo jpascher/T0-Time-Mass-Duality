@@ -66,6 +66,24 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Die Verschachtelung physikalischer Systeme (Dok. 438) · 2. Januar 2027
+
+Dok. 438 verbindet Ergebnisse aus dem Korpus zu drei Fragen: wie Systeme entstehen, wie sie koppeln und wie sie ineinander übergehen. Zuerst die Entstehung: wie aus den Zeiten der Teile die Zeit des Ganzen wird, vom Atom bis zum Molekül. Mit T̃·m = 1 addieren sich
+bei zwei gebundenen Ladungen Längen und Zeiten einfach: Der Bohrsche Radius ist die Summe der beiden Einzellängen, geteilt durch α [B]. Eine Regel gilt
+für die elektrische Kraft, die Kernkraft und sogar für zwei lose gebundene Heliumatome: T̃_B·(T̃₁+T̃₂) = 2(a/c)² [B]. Im Wasserstoffmolekül stehen die
+Kernzeiten unter einer Wurzel [E].
+
+Resonanz ordnet den Austausch zwischen gleich schweren Zuständen und das Entstehen kurzlebiger Teilchen [E]. Die Zerfälle ordnet sie nicht [X]: Dort zählt, wie viel
+Energie übrig bleibt, und bei Myon und Tau genügt eine einzige Stärke [B][Q]. Was überhaupt erlaubt ist, entscheiden die Symmetrien. In den Massen selbst findet sich
+kein Resonanzmuster, das über den Zufall hinausgeht [K].
+
+Beim Proton versagt die Regel der Entstehung, und das passt zu Dok. 319: Nur das Ganze hat einen eigenen Torus. Es ist bekannte Quantenmechanik, in Zeiten geschrieben,
+und keine neue Vorhersage [E]. Ob die Kopplungen aller Stufen aus ξ folgen, bleibt offen [S].
+
+[PDF auf Deutsch](2/pdf/438_Verschachtelung_De.pdf) ·
+[PDF auf Englisch](2/pdf/438_Verschachtelung_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/438_Verschachtelung_De.tex) · [Python](2/python/Dok438_Skripte/)
+
 ## Drei Massen aus einem Feld (Dok. 437) · 2. Januar 2027
 
 Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie ohne jede Anpassung um 2/9 über drei einzelnen (Dok. 429) [B]. In der
