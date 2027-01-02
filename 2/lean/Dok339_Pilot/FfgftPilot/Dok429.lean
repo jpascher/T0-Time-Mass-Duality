@@ -26,6 +26,9 @@
   * Drei reihum gekoppelte Kreise: Die Phasen der Kopplungen zählen nur als Summe über den ganzen
     Rundgang. Wirkt die Kopplung in beide Richtungen gleich, so sind zwei Werte gleich.
     Energieunterschiede zwischen den drei Zuständen geben auf dem Rundgang null.
+  * Dasselbe Drittel: Das Quadrat des Unterschieds zwischen einer Welle mit der Phase ωᵘ und einer ohne
+    ist 3, 3, 0 und so fort. Für jedes n ist n/12·(1 − 1/n²) = (n² − 1)/(12n), mit C_F also C_F/6.
+  * Die Spiegelung des Raums macht aus A den Partner B, lässt τ stehen und tauscht p und −p.
 
   Nicht Gegenstand des Beweises: dass die acht Produkte die Gluonen und die drei Kopien die
   Generationen sind; dass die Phasenregel gilt; die Grundenergie −1/12·hc/L einer geschlossenen
@@ -867,5 +870,57 @@ theorem gewoehnliche_Kopplung {α : Type} [Lean.Grind.CommRing α] (x g : α) :
 theorem Unterschiede_heben_sich_auf (e0 e1 e2 d : Int) :
     (e1 - e0) + (e2 - e1) + (e0 - e2) = 0 ∧
     (e1 - e0 + d) + (e2 - e1 + d) + (e0 - e2 + d) = 3 * d := by omega
+
+/-! ## Dasselbe Drittel bei Strängen und Gluonen; die Spiegelung des Raums -/
+
+/-- Das Quadrat des Unterschieds zwischen einer Welle mit der Phase ωᵘ und einer ohne, also
+    (1 − ωᵘ)(1 − ω²ᵘ): Nach u Umläufen ist es 3, und 0, wenn u durch drei teilbar ist. -/
+theorem Umlauf_Quadrat {α : Type} [Lean.Grind.CommRing α] (w : α) (hw : w * w + w + 1 = 0) (m : Nat) :
+    (1 - w ^ (3 * m)) * (1 - (w ^ 2) ^ (3 * m)) = 0 ∧
+    (1 - w ^ (3 * m + 1)) * (1 - (w ^ 2) ^ (3 * m + 1)) = 3 ∧
+    (1 - w ^ (3 * m + 2)) * (1 - (w ^ 2) ^ (3 * m + 2)) = 3 := by
+  have h3 : w ^ 3 = 1 := by grind +ring
+  have h6 : (w ^ 2) ^ 3 = 1 := by grind +ring
+  have e : ∀ x : α, x ^ 3 = 1 → ∀ k : Nat, x ^ (3 * k) = 1 := by
+    intro x hx k
+    induction k with
+    | zero => rw [Nat.mul_zero, CommRing.pow_zero]
+    | succ k ih => rw [Nat.mul_add, Nat.mul_one, CommRing.pow_add, ih, hx, CommRing.mul_one]
+  have a := e w h3 m
+  have b := e (w ^ 2) h6 m
+  refine ⟨?_, ?_, ?_⟩
+  · rw [a, b]; grind +ring
+  · rw [CommRing.pow_add, CommRing.pow_add, a, b]; clear a b e; grind +ring
+  · rw [CommRing.pow_add, CommRing.pow_add, a, b]; clear a b e; grind +ring
+
+/-- Für jede Zahl n von Strängen oder Farben, mit C_A = n und C_F = (n² − 1)/(2n):
+    C_A/12·(1 − 1/n²) = (n² − 1)/(12n) = C_F/6. Kreuzweise malgenommen. -/
+theorem Zuschlag_und_Farbstaerke (n : Int) :
+    (n * (n * n - 1)) * (12 * n) = (n * n - 1) * (12 * (n * n)) ∧
+    (n * n - 1) * ((2 * n) * 6) = (n * n - 1) * (12 * n) := by
+  constructor <;> grind +ring
+
+/-- Zeile mal Spalte für 4×4-Matrizen aus ganzen Zahlen. -/
+def mal4 (a b : List (List Int)) : List (List Int) :=
+  a.map (fun z => (List.range 4).map (fun j => ((List.range 4).map (fun k => z.getD k 0 * (b.getD k []).getD j 0)).sum))
+
+/-- Matrix mal Spalte. -/
+def mit4 (a : List (List Int)) (v : List Int) : List Int :=
+  a.map (fun z => ((List.range 4).map (fun k => z.getD k 0 * v.getD k 0)).sum)
+
+/-- Spiegelung von x₁, x₂, x₃ bei festem x₄. Die Reihenfolge ist hier x₄, x₁, x₂, x₃. -/
+def Spiegel : List (List Int) := [[1,0,0,0],[0,-1,0,0],[0,0,-1,0],[0,0,0,-1]]
+/-- Das Doppelte der Dreiheit A, Multiplikation von rechts mit (−1, −1, −1, −1)/2. -/
+def zweiA : List (List Int) := [[-1,1,1,1],[-1,-1,-1,1],[-1,1,-1,-1],[-1,-1,1,-1]]
+/-- Das Doppelte des Partners B. -/
+def zweiB : List (List Int) := [[-1,-1,-1,-1],[1,-1,-1,1],[1,1,-1,-1],[1,-1,1,-1]]
+
+/-- Die Spiegelung des Raums macht aus A den Partner B, lässt die Vertauschung AB = τ stehen und führt
+    p = (1; −1/3, −1/3, −1/3) in −p über, bis auf den Gittervektor (2; 0, 0, 0). Die letzte Zeile rechnet mit 3p. -/
+theorem Spiegelung_des_Raums :
+    mal4 (mal4 Spiegel zweiA) Spiegel = zweiB ∧ zweiA ≠ zweiB ∧
+    mal4 zweiA zweiB = [[4,0,0,0],[0,0,4,0],[0,0,0,4],[0,4,0,0]] ∧
+    mal4 (mal4 Spiegel (mal4 zweiA zweiB)) Spiegel = mal4 zweiA zweiB ∧
+    mit4 Spiegel [3,-1,-1,-1] = List.zipWith (· + ·) [-3,1,1,1] [6,0,0,0] := by decide
 
 end FfgftPilot.Dok429

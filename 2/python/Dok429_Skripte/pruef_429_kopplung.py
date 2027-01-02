@@ -72,4 +72,13 @@ for s_ in(1,-1):
         for m in range(1,5): W=abs(F.conj().T@dr(a,2*pi*m/5)@F)**2; fz.append((round(9*W[0,1],6),round(9*W[0,0],6)))
 p('24 Fuenferdrehungen: zwoelfmal 2/9 mit Rest 5/9, zwoelfmal 4/9 mit Rest 1/9; Straenge 2/9 mit 5/9 und 4/9 mit 7/9',sorted(fz)==[(2.,5.)]*12+[(4.,1.)]*12)
 R5=dr((0,1,phi),2*pi/5); u=np.ones(3); z1=np.exp(2j*pi/3*np.arange(3)); p('ohne Normierung ist der Zaehler wurzel 2, die Mitte aber wurzel 5 (gedreht) oder 3 (ungedreht)',np.allclose([abs(u@R5@z1),u@R5@u,u@u],[sqrt(2),sqrt(5),3]))
+# Dasselbe Drittel: Quadrat des Phasenunterschieds, einmal (Gluon) und ueber alle Umlaeufe (Strang)
+um=np.arange(1,400001); ph=lambda n:.5*sum(4*np.sin(pi*k*um/n)**2 for k in range(n)); rest=lambda n:(n-1)/um[-1]/(2*pi**2)      # Rest der abgebrochenen Summe
+p('D_n(u) = n, und 0, wenn n die Zahl u teilt (n = 2 bis 7)',all(np.allclose(ph(n)[:210],np.where(um[:210]%n==0,0,n)) for n in range(2,8)))
+p('Summe ueber die Umlaeufe = (n^2-1)/(12n) = C_A/12 (1-1/n^2) = C_F/6, bei drei 2/9',all(abs((ph(n)/um**2).sum()/(2*pi**2)+rest(n)-(n*n-1)/(12*n))<1e-9 and abs(n/12*(1-1/n**2)-(n*n-1)/(2*n)/6)<1e-15 for n in range(2,8)))
+# Spiegelung des Raums, Reihenfolge x4, x1, x2, x3
+Sp=np.diag([1,-1,-1,-1]); A2=np.array([[-1,1,1,1],[-1,-1,-1,1],[-1,1,-1,-1],[-1,-1,1,-1]]); B2=Sp@A2@Sp; t2=A2@B2//4; q=np.array([1,-1/3,-1/3,-1/3]); Xs=np.eye(3)[[0,2,1]]
+def spiegelbar(t): U=np.exp(1j*t)*tau; M=(U+U.conj().T)/sqrt(2); return any(np.allclose(Xs@M@Xs,np.diag(d)@M@np.diag(np.conj(d))) for a_ in range(3) for b_ in range(3) for d in [np.exp(2j*pi/3*np.array([0,a_,b_]))])
+p('Spiegelung: A wird B, tau = AB bleibt, p wird -p; die Massenformel bleibt dabei nur bei 0 und 60 Grad',not np.array_equal(A2,B2) and np.array_equal(t2,np.array([[1,0,0,0],[0,0,1,0],[0,0,0,1],[0,1,0,0]])) and np.array_equal(Sp@t2@Sp,t2) and gi(Sp@q+q) and [g_ for g_ in range(0,61) if spiegelbar(radians(g_))]==[0,60] and not spiegelbar(T))
+p('der Platz schliesst sich im Raum: 3 (1/3,1/3,-2/3,0) ist Gittervektor; 2/9 von einem Umlauf gibt 14; dreimal 120 Grad geht auf, dreimal 2/9 nicht',gi(np.array([1,1,-2,0])) and round(v(4*pi/9))==14 and abs(np.exp(2j*pi)-1)<1e-12 and abs(np.exp(3j*T)-1)>.1)
 print(f'{ok}/{n_}')

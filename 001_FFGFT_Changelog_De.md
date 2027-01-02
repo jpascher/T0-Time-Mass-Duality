@@ -3476,7 +3476,7 @@ Offen bleibt, warum die Energie 2/9 als Winkel im Bogenmaß in der Massenformel 
 
 Prüfskript: `2/python/Dok429_Skripte/pruef_429_straenge.py` (14/14).
 
-Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok429.lean`, acht Sätze mehr. Pilotpaket: 49 Module, 1603 Sätze. (mit dem folgenden Abschnitt)
+Lean: `2/lean/Dok339_Pilot/FfgftPilot/Dok429.lean`, elf Sätze mehr. Pilotpaket: 49 Module, 1606 Sätze. (mit den folgenden Abschnitten)
 
 Register: kein Eintrag.
 
@@ -3486,6 +3486,14 @@ Die Massenformel der Leptonen ist dieselbe Rechnung wie bei drei reihum gekoppel
 
 Das Minus beim Schritt zurück ist keine eigene Annahme: Er ist die Umkehrung des Schritts vorwärts, und nur so sind die Massenwurzeln reell [B]. Verworfen [X] als Herkunft des Winkels: Impuls der Saite (1/9), Drehimpuls um die Raumdiagonale (1/6) und die Schraube mit 120° je Umlauf (1/3); sie geben m_μ/m_e = 7, 26 und 113 statt 207. Ebenso verworfen ist ein rotierender Ring (Sagnac-Effekt): Er gibt eine gerichtete Kopplung, aber mit 1/9, 2/9 oder 1/3 ħ nicht den Winkel. Die Regel aus Dok. 402 für √2 (gleiches Gewicht je reellem Sektor) wird gestützt, weil beide Vertauschungen als ein Schritt zählen [S]; aus T̃·m = 1 folgt √2 nicht. Der Vergleich mit dem Ikosaeder (Dok. 367) steht jetzt dabei: 2/9 und 5/9 sind dort und bei den Strängen nicht dieselbe Größe [X]. Offen bleibt, warum die Hauptschwingung nicht mitzählt. Der Zuschlag 2/9 ist für alle drei Generationen gleich, weil die Verschiebung um p die Unterschiede der Stränge nicht ändert [B]; die Werte 5/9 sind Anregungen und keine Generationen.
 
-Prüfskript: `2/python/Dok429_Skripte/pruef_429_kopplung.py` (26/26).
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_kopplung.py` (30/30, mit dem folgenden Abschnitt).
+
+Register: kein Eintrag.
+
+### Dok. 429 — Dasselbe Drittel bei Strängen und Gluonen (De/En)
+
+Der Zuschlag 2/9 der drei Stränge und die Farbstärke C_A = 3 kommen aus demselben Quadrat des Phasenunterschieds bei einem Drittel Umlauf. Das Gluon zählt es einmal, der Strang über alle Umläufe mit 1/u². Für jede Zahl n gilt ΔE/(hc/L) = C_A/12·(1 − 1/n²) = (n² − 1)/(12n) = C_F/6 [B], die Umformungen auch [L]. Ob die Natur beides verbindet, bleibt offen [S].
+
+Dazu kommen: Der Platz schließt sich nach drei Schritten, die Phase nicht, und das ist nach Dok. 408 zulässig [B]; der Winkel 2/3 und der Defekt 1/75 sind verschiedene Nichtschließungen. 2/9 zählt im Maß T̃·m = 1, nicht in Umläufen [SETZUNG]. Der Winkel verlangt eine Händigkeit, denn die Spiegelung des Raums macht aus A den Partner B [B][L]. Beim Gluonfeld kann 2/9 kein Winkel sein [B].
 
 Register: kein Eintrag.
