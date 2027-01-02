@@ -80,7 +80,7 @@ kein Resonanzmuster, das über den Zufall hinausgeht [K].
 Beim Proton versagt die Regel der Entstehung, und das passt zu Dok. 319: Nur das Ganze hat einen eigenen Torus. Es ist bekannte Quantenmechanik, in Zeiten geschrieben,
 und keine neue Vorhersage [E]. Ob die Kopplungen aller Stufen aus ξ folgen, bleibt offen [S].
 
-Neu ist die Bewertung über alle Ebenen: Gemeinsam ist ihnen die Art, wie aus Teilen ein Ganzes wird, nicht ein fester Schritt von Stufe zu Stufe. Mit laufendem ξ schließt sich der Umlauf nachweislich nie. Und drei verschiedene Massen der Generationen können der tiefste Zustand sein, sobald die drei Kopien einen Umlaufsinn haben. Der Winkel 2/9 ist dann ein Drittel der Phase einer vollen Runde. Woher diese Phase kommt, ist offen.
+Neu ist die Bewertung über alle Ebenen: Gemeinsam ist ihnen die Art, wie aus Teilen ein Ganzes wird, nicht ein fester Schritt von Stufe zu Stufe. Mit laufendem ξ schließt sich der Umlauf nachweislich nie. Bei den Massen der Leptonen ist jetzt bewiesen, dass die bisherigen Setzungen die Zahlen 1/√2 und 2/9 nicht festlegen können: Es fehlt eine Aussage darüber, wie die drei Kopien miteinander koppeln. Mehrere naheliegende Wege dorthin sind ausgeschlossen.
 
 [PDF auf Deutsch](2/pdf/438_Verschachtelung_De.pdf) ·
 [PDF auf Englisch](2/pdf/438_Verschachtelung_En.pdf) ·

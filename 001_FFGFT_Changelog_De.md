@@ -3609,7 +3609,7 @@ Register: kein Eintrag.
 
 ## 2. Januar 2027 — Dok. 438: Die Verschachtelung physikalischer Systeme
 
-### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, je 40 Seiten)
+### Dok. 438 — Eigenstrukturen, Resonanzen und Übergänge in der FFGFT (De/En, 47 und 46 Seiten)
 
 Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, gegliedert nach Entstehung, Kopplung und Umwandlung. Am Anfang steht, was die FFGFT setzt, was daraus folgt und was übernommen ist. Geprüft wird die Vermutung, dass Größe, Symmetrie und Resonanz die Natur ordnen [S].
 
@@ -3631,8 +3631,10 @@ Verbindungsdokument zu Dok. 182, 242, 319, 366, 395, 410, 411 und 427–437, geg
 
 **Gesamtbewertung.** Verschachtelung ist durchgängig als Art, wie aus Teilen ein Ganzes wird [B][E], nicht als fester Schritt, als ein Gesetz für Masse und Größe oder als Leiter von Resonanzen [X]. Die Werte der Neutrinos liegen 2,3 und 2,7 Standardfehler neben der Messung [K].
 
+**Offene Fragen, vier Runden.** Satz 14: Die drei Lagen aus Dok. 433 sind unter einer Spiegelung gleich, sie haben keinen Umlaufsinn [B]; der Weg aus Satz 13 scheidet damit dort aus [X]. Satz 15: Ein einzelnes gewöhnliches Feld bleibt auf dem Torus nur stabil, wenn es überall gleich ist [B]. Satz 16: Ein Umlaufsinn braucht mindestens den dritten Grad [B]. Sätze 17 und 18: Dualität, Dreiheit und gleichwertige Kopien legen weder 1/√2 noch 2/9 fest [B]. Satz 19: Stoßen sich die Massenwurzeln logarithmisch ab, so ist Q = 2/N genau, bei drei Kopien 2/3, aber das Elektron bleibt masselos [B]. Satz 20: Mit der gemessenen Masse des Elektrons wäre auf diesem Weg höchstens Q = 0,64 möglich [B]; als Erklärung scheidet er aus [X]. Satz 21: Wirkt das Zeitfeld auf die Massen, so folgt die Anziehung −G·m₁·m₂/r; Feldenergie und G sind Eingabe [B][SETZUNG]. Eine Zuordnung der Rekursionsschritte zu Stufen der Natur sagt ohne Regel für n nichts [B].
+
 Die Rechnungen zu Bindung und Zerfall benutzen bekannte Physik und sind keine neue Vorhersage. Offen bleiben die Kopplungen aller Stufen aus ξ, der Vorgang hinter v und die kleine Kopplung aus Dok. 242 [S].
 
-Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (30/30), `2/python/Dok438_Skripte/pruef_438_voraussetzungen.py` (17/17), `2/python/Dok438_Skripte/pruef_438_ebenen.py` (30/30).
+Prüfskripte: `2/python/Dok438_Skripte/pruef_438_verschachtelung.py` (25/25), `2/python/Dok438_Skripte/pruef_438_umwandlung.py` (30/30), `2/python/Dok438_Skripte/pruef_438_voraussetzungen.py` (17/17), `2/python/Dok438_Skripte/pruef_438_ebenen.py` (30/30), `2/python/Dok438_Skripte/pruef_438_offen.py` (21/21).
 
 Register: kein Eintrag.

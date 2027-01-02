@@ -8,6 +8,8 @@
 
 `pruef_438_ebenen.py` (30/30) rechnet die Sätze 6 bis 13 nach: Schalen des D4-Torus, lineares Feld, eigene Länge einer Kraft, Deuteron, drei Kopien mit Phase 2/9, Anteil der Kopplung, Umlauf ohne Schluss, Masse und Größe, Winkel aus einem gerichteten Glied.
 
+`pruef_438_offen.py` (21/21) rechnet die Sätze 14 bis 21 und die offenen Fragen nach: Spiegelung der drei Lagen, ein Feld allein, kleinste Zutat für einen Umlaufsinn, Suche nach einer Energie ohne angepasste Zahl, Abstoßung der Massenwurzeln, Bindung aus dem Zeitfeld.
+
 Alle brauchen numpy und scipy, je rund eine Minute.
 
 `pruef_438_verschachtelung.py` (25/25) checks the formation of larger systems: two bound charges, Theorem 1 for hydrogen, the deuteron and two helium atoms, the orbit of the Earth, Theorem 2 for three charges with six ratios of the masses, the six hydrogen molecules and the proton.
@@ -18,9 +20,12 @@ Alle brauchen numpy und scipy, je rund eine Minute.
 
 `pruef_438_ebenen.py` (30/30) checks Theorems 6 to 13: shells of the D4 torus, linear field, the length of a force, the deuteron, three copies with phase 2/9, share of the coupling, the cycle that never closes, mass and size, the angle from a term with a sense of rotation.
 
+`pruef_438_offen.py` (21/21) checks Theorems 14 to 21 and the open questions: reflection of the three layers, a single field, the smallest ingredient for a sense of rotation, search for an energy without a fitted number, repulsion of the roots of the masses, binding from the time field.
+
 All need numpy and scipy, about one minute each.
 
     python3 pruef_438_verschachtelung.py
     python3 pruef_438_umwandlung.py
     python3 pruef_438_voraussetzungen.py
     python3 pruef_438_ebenen.py
+    python3 pruef_438_offen.py
