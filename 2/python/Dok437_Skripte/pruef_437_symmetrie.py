@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Pruefskript zu Dok. 429: welche Symmetrien der Winkel bricht, woher der gerichtete Teil der Kopplung kommen kann
+# Pruefskript zu Dok. 437: welche Symmetrien der Winkel bricht, woher der gerichtete Teil der Kopplung kommen kann
 # und was den Wert 2/9 nicht festlegt. Laufzeit unter einer Minute.
 import numpy as np, itertools
 from math import *

@@ -372,3 +372,4 @@
 | 434 | The Empty Places — Which unknown particle would change everything | [PDF](2/pdf/434_Leere_Plaetze_En.pdf) |
 | 435 | The Vibrating Proton — Where its heavier relatives could come from | [PDF](2/pdf/435_Schwingendes_Proton_En.pdf) |
 | 436 | What Was Already Known — The predecessors of the calculations in Docs. 339, 431 and 432 | [PDF](2/pdf/436_Vorlaeufer_En.pdf) |
+| 437 | Three Masses from One Field — What 2/9 as an angle requires | [PDF](2/pdf/437_Drei_Massen_aus_einem_Feld_En.pdf) |

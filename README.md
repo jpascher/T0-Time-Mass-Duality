@@ -64,6 +64,19 @@ Doc. 409 continues the calculation to the sign of this algebra and to SU(2)_L, D
 [German PDF](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_De.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_En.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Three Masses from One Field (Doc. 437) · 2 January 2027
+
+Three strands that pass into one another in turn have a ground energy 2/9 above that of three single ones, without any adjustment (Doc. 429) [B]. In the
+mass formula of the leptons the same 2/9 stands as an angle in radians. Doc. 437 asks what leads from the one to the other. The theory posits that each
+step to the next generation takes the time T̃ [SETZUNG]; none of the other ways checked gives the angle [K][X].
+
+It also proves which energies could hold the angle in place and which could not [B]. Those that fit contain numbers calculated backwards from the masses,
+so they do not derive 2/9. What remains open is the physical reason why the energy becomes an angle [S].
+
+[English PDF](2/pdf/437_Drei_Massen_aus_einem_Feld_En.pdf) ·
+[German PDF](2/pdf/437_Drei_Massen_aus_einem_Feld_De.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/437_Drei_Massen_aus_einem_Feld_En.tex) · [Python](2/python/Dok437_Skripte/)
+
 ## What Was Already Known (Doc. 436) · 1 January 2027
 
 Docs. 339, 431 and 432 work with three digits, a beat and rounds. The mathematics behind them is old: Gauss, Galois, Frobenius, Artin and Schreier,

@@ -3548,16 +3548,58 @@ Register: kein Eintrag.
 
 ### Dok. 429 — Händigkeit und Zeitrichtung; was den Wert nicht festlegt (De/En)
 
-Drei verschiedene Massen verlangen, dass die Spiegelung des Raums und die Umkehr der Zeit je für sich gebrochen sind; beide zusammen dürfen gelten [B]. Die Händigkeit von A und die Zeitrichtung geben zusammen eine Richtung, die Raumdiagonale [B]. Ob die Feldgleichung ein solches gerichtetes Glied enthält, ist offen [S]; ein freies Feld gibt damit höchstens 3,6° statt 12,7° [K][X].
+Achten die Massen das Weiterrücken der Kopien, so verlangen drei verschiedene Massen, dass die Spiegelung des Raums und die Umkehr der Zeit je für sich gebrochen sind; beide zusammen dürfen gelten [B]. Die Händigkeit von A und die Zeitrichtung geben zusammen eine Richtung, die Raumdiagonale [B]. Ob die Feldgleichung ein solches gerichtetes Glied enthält, ist offen [S]; ein freies Feld gibt damit höchstens 3,6° statt 12,7° [K][X].
 
 Die Wirkung aus Dok. 410, die Rekursion, eine Randbedingung und der Tausch von Masse und Zeit legen den Wert 2/9 nicht fest [B][X]. Die Setzung, dass ein Schritt mit T̃·m = 1 gemessen wird, bleibt.
 
-Prüfskript: `2/python/Dok429_Skripte/pruef_429_symmetrie.py` (19/19).
+Prüfskript: `2/python/Dok437_Skripte/pruef_437_symmetrie.py` (früher bei Dok. 429) (19/19).
+
+Register: kein Eintrag.
+
+### Dok. 429 — Dirac-Gleichung; Masse und Massenwurzel (De/En)
+
+Der gerichtete Teil der Dirac-Gleichung ist eingerollt am Ort p genau null; ausgerollt bleibt er klein und steht nicht im Massenglied [B]. Das Higgs-Feld erzeugt Massen, die Massenformel gibt ihre Wurzeln: Für die Massen selbst lauten die Zielzahlen 0,9167 und 3,02° statt 0,7071 und 12,73° [B][K]. Ein überall gleiches Higgs-Feld koppelt die Kopien nicht [B], überlappende Kopien erreichen beide Zahlen nicht zugleich [K][X]. Die Aussage zu den höchstens 3,6° ist als Suche und nicht als Beweis gekennzeichnet.
+
+Prüfskript: `2/python/Dok437_Skripte/pruef_437_masse.py` (früher bei Dok. 429) (10/10).
+
+Register: kein Eintrag.
+
+### Dok. 429 — Was die Massenwurzel bedeuten könnte (De/En)
+
+Zwei Bedeutungen sind geprüft. Zwei Schritte über einen schweren Zwischenzustand geben K² [B], das Zeitfeld kann dabei aber nicht vermitteln, wenn es überall gleich ist (Dok. 434, Satz 10) [B]. Mit √2 und 2/9 genau verlangt m_μ/m_e 10,7 TeV, und m_τ läge 2,7 Standardabweichungen zu tief [K]. Als Amplitude am Ort des Higgs-Felds entsteht K†K nur, wenn das Higgs-Feld nicht überall gleich ist [B]. Auch verschiedene Wellenformen links und rechts geben mit dem Feld aus Dok. 433 drei gleiche Massen [B]. Keine der beiden gibt 1/√2 oder 2/9. Genannt sind Koide (2005), Haba und Koide (2008), Sumino (2009) und Koide und Nishiura (2014).
+
+Als zentrale offene Frage ist festgehalten: Das Feld aus Dok. 433 gibt drei gleichwertige Lagen und mit überall gleichem Higgs-Feld auch drei gleiche Massen. Es gibt zwei Auswege, einen Übergang zwischen den Lagen oder ein Vakuum, das sie verschieden behandelt. Im zweiten Fall ergibt schon ein gewöhnliches, über den Torus veränderliches Feld die Form der Massenwurzeln (Dok. 434, Satz 4) [B]; Stärke und Phase bleiben frei [S]. √2 heißt dann gleiche mittlere Leistung von Gleichanteil und Welle [B]. Die Wellen aus Dok. 433 geben dieses Profil nicht von selbst [B][X]. Der Tausch von Masse und Zeit legt die Phase nicht auf 2/9, und aus einer Energie mit endlich vielen Gliedern aus Brüchen und Wurzeln kann genau 2/9 nicht kommen [B]. Summe und Quadratsumme der drei Werte hängen vom Winkel nicht ab; Energien bis zur fünften Potenz haben ihre Ruhelage bei 0° oder 60° [B]. Neuer Satz 5: Ohne Vorzeichenwechsel der dritten Ableitung hat keine Summe gleicher örtlicher Energien ein Minimum dazwischen [B]; ob 2/9 eine Ruhelage ist und ob sie stabil ist, zeigt sich an drei Arbeitspunkten [B]. Bei festem Mittelwert kann eine Energie mit Potenzen nur bis zur fünften Stärke und Winkel nicht zusammen festhalten (Folgesatz) [B]. Sind auch Stärke und Mittelwert frei, so liegt eine Energie aus gleichen örtlichen Beiträgen mit drei gleichen Werten am tiefsten [B]; drei verschiedene Massen brauchen also etwas, das die Lagen verbindet [S]; auch von den geprüften Formen aus dem Korpus hat keine eine bei 2/9 [K][X].
+
+Die Suche nach dem Winkel ist damit vorerst abgeschlossen; 1/√2 und die Ablesung von 2/9 als Winkel bleiben gesetzt.
+
+Prüfskript: `2/python/Dok437_Skripte/pruef_437_wurzel.py` (früher bei Dok. 429) (28/28).
 
 Register: kein Eintrag.
 
 ### Dok. 116, 028 — Literaturangaben berichtigt (De/En)
 
 Brannens Arbeiten sind Manuskripte ohne arXiv-Nummer; die angegebenen Nummern gehörten nicht dazu. „The strange formula of Dr. Koide“ ist von Rivero und Gsponer (Dok. 028).
+
+Register: kein Eintrag.
+
+
+## 2. Januar 2027 — Dok. 437: Drei Massen aus einem Feld
+
+### Dok. 437 — Was 2/9 als Winkel verlangt (De/En, 14 Seiten)
+
+Die Zahl 2/9 entsteht in Dok. 429 ohne Anpassung als Schwingungsenergie dreier Stränge [B]. In der Massenformel der Leptonen steht sie als Winkel. Dafür braucht es die Setzung, dass ein Schritt zur nächsten Generation die Zeit T̃ dauert [SETZUNG]. Dok. 437 übernimmt aus Dok. 429 alles, was über andere Wege zum Winkel, über Händigkeit und Zeitrichtung, über Masse und Massenwurzel und über die Energie geprüft ist; kein anderer Weg trifft [K][X].
+
+Neu ist Satz 2: Mit gewöhnlichen Potenzen kann erst eine Energie ab der sechsten √2 und 2/9 gemeinsam festhalten. Mit dem Quadrat des Polynoms der drei Werte sind die Leptonen bei festem Mittelwert sogar der einzige tiefste Zustand [B], aber beide Zahlen stecken darin schon [K]. Energien, die den Tausch von Masse und Zeit achten, brauchen bei freiem Bezugswert nur das Quadrat; der Bezugswert 33,9 MeV und die zweite Zahl sind zurückgerechnet, und ein Zustand mit zwei gleichen kleinen Massen liegt 25-mal tiefer [K][X]. Im Korpus steht eine solche Energie nicht.
+
+Die Suche nach weiteren Energieformen endet hier. Offen bleibt die Übersetzung von der Energie 2/9 zum Winkel 2/9 im Bogenmaß [S].
+
+Prüfskripte: `2/python/Dok437_Skripte/` mit `pruef_437_symmetrie.py` (19/19), `pruef_437_masse.py` (10/10), `pruef_437_wurzel.py` (28/28) und `pruef_437_energie.py` (24/24).
+
+Register: kein Eintrag.
+
+
+### Dok. 429 — Gekürzt (De/En, 22 und 21 Seiten)
+
+Die nach Dok. 437 übernommenen Abschnitte sind durch eine kurze Zusammenfassung mit Verweis ersetzt. Zu Farbe und Strängen ist nichts geändert. Der frühere Satz 5 heißt jetzt Satz 1 in Dok. 437.
 
 Register: kein Eintrag.

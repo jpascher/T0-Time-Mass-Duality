@@ -66,6 +66,19 @@ Dok. 409 führt die Rechnung zum Vorzeichen dieser Algebra und zu SU(2)_L weiter
 [PDF auf Englisch](2/pdf/407_Eine_Dreiheit_zwei_Haendigkeiten_En.pdf) ·
 [LaTeX](2/Sources/wr_standalone_A4/407_Eine_Dreiheit_zwei_Haendigkeiten_De.tex) · [Python](2/python/Dok407_Skripte/) · [Lean 4](2/lean/Dok339_Pilot/FfgftPilot/ZweiHaelften.lean)
 
+## Drei Massen aus einem Feld (Dok. 437) · 2. Januar 2027
+
+Drei Stränge, die reihum ineinander übergehen, liegen in ihrer Grundenergie ohne jede Anpassung um 2/9 über drei einzelnen (Dok. 429) [B]. In der
+Massenformel der Leptonen steht dieselbe 2/9 als Winkel im Bogenmaß. Dok. 437 fragt, was vom einen zum anderen führt. Gesetzt ist, dass jeder Schritt
+zur nächsten Generation die Zeit T̃ dauert [SETZUNG]; kein anderer geprüfter Weg gibt den Winkel [K][X].
+
+Bewiesen ist auch, welche Energien den Winkel festhalten könnten und welche nicht [B]. Die passenden enthalten aus den Massen zurückgerechnete Zahlen
+und leiten 2/9 deshalb nicht her. Offen bleibt der physikalische Grund, warum aus der Energie ein Winkel wird [S].
+
+[PDF auf Deutsch](2/pdf/437_Drei_Massen_aus_einem_Feld_De.pdf) ·
+[PDF auf Englisch](2/pdf/437_Drei_Massen_aus_einem_Feld_En.pdf) ·
+[LaTeX](2/Sources/wr_standalone_A4/437_Drei_Massen_aus_einem_Feld_De.tex) · [Python](2/python/Dok437_Skripte/)
+
 ## Was daran schon bekannt war (Dok. 436) · 1. Januar 2027
 
 Die Dokumente 339, 431 und 432 rechnen mit drei Ziffern, einem Takt und Runden. Die Mathematik dahinter ist alt: Gauß, Galois, Frobenius, Artin und

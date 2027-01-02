@@ -7,8 +7,9 @@
 | `pruef_429_kopplung.py` | die Massenformel als drei reihum gekoppelte Kreise: nur der ganze Rundgang zählt, gewöhnliche Kopplung reicht nicht, Drehung um die Raumdiagonale, Laufzeit zwischen den Kreisen, der Schritt zurück als Umkehrung, rotierender Ring, Summe über die Umläufe (2/9 und C_A = 3), Spiegelung des Raums, verworfene Wege (30/30) | Sekunden |
 | `pruef_429_gitter.py` | der Zuschlag aus Satz 3 gegen veröffentlichte Gitterrechnungen geschlossener Gluonenstränge, in zwei und drei Raumdimensionen; Zahl der Querrichtungen und der Farben; drei Stränge mit zwei Querrichtungen sind dieselbe Drehung wie A (Satz 4); Verbinden kostet immer Energie (11/11) | Sekunden |
 | `pruef_429_gewicht.py` | die Farbe als su(3) auf Stufe 3 in so(8), das Gewicht 2/9 des Farbtripletts gegen die um A verdrehten Schwingungen; fünf Wege vom Verhältnis 2/9 zum Winkel; zwei Schritte aus einer fremden Herleitung; schwingender Halbmesser und freie Ganghöhe (15/15) | Sekunden |
-| `pruef_429_symmetrie.py` | Raumspiegelung und Zeitumkehr an der Kopplung der drei Kopien, Gittermodell ohne Verlust, die Richtung aus A und der Zeitachse; Wirkung, Rekursion, Randbedingung und Tausch von Masse und Zeit legen 2/9 nicht fest (19/19) | Sekunden |
 | `abb_429_straenge.py` | Abbildung zu Satz 3 (De/En): drei einzelne Ringe gegen einen dreimal so langen, dazu die Grundenergien | Sekunden |
+
+Die Skripte zu Spiegelung und Zeitumkehr, zur Dirac-Gleichung und zur Massenwurzel stehen jetzt bei Dok. 437 (`2/python/Dok437_Skripte/`).
 
 Benötigt werden Python mit numpy, scipy, mpmath und sympy, für die Abbildung matplotlib.
 
@@ -18,7 +19,6 @@ python3 pruef_429_straenge.py
 python3 pruef_429_kopplung.py
 python3 pruef_429_gitter.py
 python3 pruef_429_gewicht.py
-python3 pruef_429_symmetrie.py
 python3 abb_429_straenge.py ../../Sources/figures
 ```
 
