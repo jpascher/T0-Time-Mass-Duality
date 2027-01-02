@@ -3502,7 +3502,7 @@ Register: kein Eintrag.
 
 Der Zuschlag aus Satz 3 ist gegen veröffentlichte Gitterrechnungen geschlossener Gluonenstränge geprüft (Athenodorou, Bringoltz, Teper; zwei und drei Raumdimensionen) [Q]. Das Gitter nähert sich ihm mit wachsender Länge; die Abweichung bei kurzen Strängen erklärt weitgehend die volle Saitenformel, ohne angepasste Zahl [K]. Das bestätigt die bekannte Saitentheorie, nicht die FFGFT im Besonderen. Zwei Gruppen von Strängen zu verbinden kostet bei gleicher Länge immer Energie [B][L]; der Zuschlag allein erklärt deshalb keine Bindung, auch nicht das Deuteron [X].
 
-Prüfskript: `2/python/Dok429_Skripte/pruef_429_gitter.py` (7/7).
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_gitter.py` (11/11, mit dem späteren Abschnitt).
 
 Register: kein Eintrag.
 
@@ -3519,5 +3519,45 @@ Register: R217.
 ### Dok. 402 — Mögliche dynamische Begründung der Gleichverteilung (De/En)
 
 Der Tausch von Masse und Zeit allein erzwingt das gleiche Gewicht nicht; Gegenbeispiel sind die Wurzeln (2, 1, 1/2) [B], und die Leptonen gehen beim Tausch nicht in sich über [X]. Wächst ein Anteil mit der Größe eines Kreises wie R^n und fällt der andere wie 1/R, so ist das Verhältnis in der Ruhelage n [B]. Gemessen ist 1, der Wert eines Strangs [K]. Das Gleichgewicht steht in Dok. 312, der Tausch von Takt und Weg in Dok. 410; die Zuordnung zu Bleiben und Wechseln ist neu und nicht begründet [S]. Zwei direkte Wege zu ihr sind geprüft und tragen nicht.
+
+Register: kein Eintrag.
+
+### Dok. 429 — Eine Ebene, zwei Ebenen; neue Gitterdaten (De/En)
+
+Im betrachteten Saitenmodell trägt jede um ein Drittel gedrehte Ebene 2/9 bei. Die Leptonen haben eine, die Farbdrehung A hat zwei, daher 2/9 und 4/9 [B]. Neuer Satz 4: Drei Stränge mit zwei Querrichtungen sind in anderen Koordinaten dieselbe Drehung wie A mit zwei festen Richtungen, für alle Umläufe und bei freien Wellen für alle Stufen [B][L]. Dass die Farbe aus solchen Strängen besteht, folgt daraus nicht [S].
+
+Die Probe am Gitter benutzt jetzt für drei Raumdimensionen die neuere Arbeit von Athenodorou, Dubovsky, Luo und Teper, mit drei verbundenen Strängen [Q]. Strangzahl und Farbzahl sind getrennt: Im Rahmen der Genauigkeit hängt der Zuschlag nicht merklich von der Farbzahl ab, und die Zahl der Querrichtungen kommt als 2,05 ± 0,05 heraus [K]. C_F/6 ist eine richtige Gleichung, aber kein Gesetz für Gluonenstränge.
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_gitter.py` (11/11). Lean: `Dok429.lean`, ein Satz mehr. Pilotpaket: 49 Module, 1610 Sätze.
+
+Register: kein Eintrag.
+
+### Dok. 429 — Ein eigenes 2/9 der Farbe; vom Verhältnis zum Winkel; Arbeiten anderer (De/En)
+
+Unter A bleibt von den 28 Moden aus Dok. 407 die su(3) der Farbe auf Stufe 3 übrig. Das Gewicht eines Farbtripletts ist damit 2/9 je Laufrichtung, und die um A verdrehten Schwingungen haben genau die zugehörigen Zustandszahlen [B]. Vorausgesetzt ist die Torusgröße, bei der alle 28 Moden auftreten [SETZUNG]. Für die Leptonen folgt daraus nichts.
+
+Ein Verhältnis 2/9 wird auf den geprüften Wegen nur als reine Laufzeit zum passenden Winkel; Arcustangens, Allpass, Mischungswinkel und ganze Periode scheiden aus [K][X]. Ist 2/9 genau, so kann keine endliche Kopplungsmatrix aus Brüchen und Wurzeln die Drehung genau erzeugen (Dok. 282, 367) [E][B]. Warum ein Schritt die Zeit T̃ dauert, bleibt offen.
+
+Auch ein schwingender Halbmesser zeichnet T̃ nicht aus, und ausgerollt ist jede Ganghöhe des Schritts möglich; die Geometrie lässt ein Bogenmaß zu, wählt es aber nicht aus [B][X].
+
+Genannt sind jetzt Brannen (2006) für die Form der Massenformel, auch in Dok. 292 und 367, und Ndiaye (2026) für die Verbindung von 2/9 mit C_F/6.
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_gewicht.py` (15/15).
+
+Register: kein Eintrag.
+
+### Dok. 429 — Händigkeit und Zeitrichtung; was den Wert nicht festlegt (De/En)
+
+Drei verschiedene Massen verlangen, dass die Spiegelung des Raums und die Umkehr der Zeit je für sich gebrochen sind; beide zusammen dürfen gelten [B]. Die Händigkeit von A und die Zeitrichtung geben zusammen eine Richtung, die Raumdiagonale [B]. Ob die Feldgleichung ein solches gerichtetes Glied enthält, ist offen [S]; ein freies Feld gibt damit höchstens 3,6° statt 12,7° [K][X].
+
+Die Wirkung aus Dok. 410, die Rekursion, eine Randbedingung und der Tausch von Masse und Zeit legen den Wert 2/9 nicht fest [B][X]. Die Setzung, dass ein Schritt mit T̃·m = 1 gemessen wird, bleibt.
+
+Prüfskript: `2/python/Dok429_Skripte/pruef_429_symmetrie.py` (19/19).
+
+Register: kein Eintrag.
+
+### Dok. 116, 028 — Literaturangaben berichtigt (De/En)
+
+Brannens Arbeiten sind Manuskripte ohne arXiv-Nummer; die angegebenen Nummern gehörten nicht dazu. „The strange formula of Dr. Koide“ ist von Rivero und Gsponer (Dok. 028).
 
 Register: kein Eintrag.

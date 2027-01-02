@@ -28,6 +28,7 @@
     Energieunterschiede zwischen den drei Zuständen geben auf dem Rundgang null.
   * Dasselbe Drittel: Das Quadrat des Unterschieds zwischen einer Welle mit der Phase ωᵘ und einer ohne
     ist 3, 3, 0 und so fort. Für jedes n ist n/12·(1 − 1/n²) = (n² − 1)/(12n), mit C_F also C_F/6.
+  * Satz 4: Drei Stränge mit zwei Querrichtungen sind dieselbe Drehung wie 1₂ ⊕ A.
   * Zwei Gruppen von Strängen zu einer zu verbinden erhöht den Zuschlag immer.
   * Die Spiegelung des Raums macht aus A den Partner B, lässt τ stehen und tauscht p und −p.
 
@@ -934,5 +935,29 @@ theorem Spiegelung_des_Raums :
     mal4 zweiA zweiB = [[4,0,0,0],[0,0,4,0],[0,0,0,4],[0,4,0,0]] ∧
     mal4 (mal4 Spiegel (mal4 zweiA zweiB)) Spiegel = mal4 zweiA zweiB ∧
     mit4 Spiegel [3,-1,-1,-1] = List.zipWith (· + ·) [-3,1,1,1] [6,0,0,0] := by decide
+
+/-! ## Satz 4: Drei Stränge mit zwei Querrichtungen und die Dreiheit A -/
+
+/-- Zeile mal Spalte für 6×6-Matrizen aus ganzen Zahlen. -/
+def mal6 (a b : List (List Int)) : List (List Int) :=
+  a.map (fun z => (List.range 6).map (fun j => ((List.range 6).map (fun k => z.getD k 0 * (b.getD k []).getD j 0)).sum))
+
+/-- Das k-Fache der Einheitsmatrix. -/
+def eins6 (k : Int) : List (List Int) :=
+  (List.range 6).map (fun i => (List.range 6).map (fun j => if i = j then k else 0))
+
+/-- P ⊕ P: drei Stränge reihum vertauscht, in zwei Querrichtungen. -/
+def PplusP : List (List Int) := [[0,0,1,0,0,0],[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,0,0,0,1],[0,0,0,1,0,0],[0,0,0,0,1,0]]
+/-- Das Doppelte von 1₂ ⊕ A, mit der Matrix `zweiA` im unteren Block. -/
+def zweiEinsA : List (List Int) := [[2,0,0,0,0,0],[0,2,0,0,0,0]] ++ zweiA.map ([0,0] ++ ·)
+/-- Die Umrechnung M der Koordinaten und das Sechsfache ihrer Umkehrung. -/
+def umM : List (List Int) := [[1,1,1,0,0,0],[0,0,0,1,1,1],[-1,0,1,-1,0,1],[-1,1,0,0,1,-1],[0,0,0,-1,1,0],[0,1,-1,0,0,0]]
+def umN : List (List Int) := [[2,0,-2,-2,2,0],[2,0,1,1,-1,3],[2,0,1,1,-1,-3],[0,2,-1,1,-3,-1],[0,2,-1,1,3,-1],[0,2,2,-2,0,2]]
+
+/-- Satz 4: M·(P ⊕ P) = (1₂ ⊕ A)·M, und M ist umkehrbar. Beide sind also dieselbe Drehung in
+    verschiedenen Koordinaten, und damit auch alle ihre Potenzen. -/
+theorem Straenge_und_A :
+    mal6 (mal6 (eins6 2) umM) PplusP = mal6 zweiEinsA umM ∧
+    mal6 umM umN = eins6 6 ∧ mal6 umN umM = eins6 6 := by decide
 
 end FfgftPilot.Dok429
