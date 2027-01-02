@@ -4,6 +4,12 @@ Alle wesentlichen Änderungen dieser Serie. Format: Datum · Dokument · Inhalt.
 
 ---
 
+## 2027-01-02
+
+- **A060** (De + En) Zeit: „langsamste Zeit“ am Horizont berichtigt. `τ₀` ist die **kürzeste**
+  Zeit; langsamer geht nur eine Uhr am Horizont, von weit weg gesehen. Vermerk im Dokument.
+- Gesamtbuch (De + En) neu gebaut.
+
 ## 2026-12-26
 
 Alle 52 Dokumente (De + En) sind ganz gelesen, nachgerechnet und an den heutigen Stand des
